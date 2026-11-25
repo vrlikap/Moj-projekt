@@ -1,6 +1,6 @@
 // ===== main: WebGL2 photo layer, player, in-browser MP4 export =====
 class PhotoGL {
-  // photo layer: camera, 2.5D parallax from a depth map, cinemagraph liquid ripple (neon-green pixels only), cut blur
+  // photo layer: camera, 2.5D parallax from a depth map, cinemagraph liquid ripple (neon-green pixels only), masked warps (breathing, lapping), cut blur
   constructor(imgs, depths) {
     this.canvas = document.createElement('canvas'); this.canvas.width = W; this.canvas.height = H;
     const gl = this.canvas.getContext('webgl2', { preserveDrawingBuffer: true, premultipliedAlpha: false, antialias: false });
@@ -16,7 +16,8 @@ vec2 tuv(vec2 uv, vec4 c){ vec2 px = (uv - 0.5) * vec2(${W}., ${H}.); float cs =
   px = vec2(cs * px.x - sn * px.y, sn * px.x + cs * px.y); px /= c.x; return px / vec2(${W}., ${H}.) + c.yz; }
 vec3 samp(sampler2D t, sampler2D d, vec2 uv, vec4 c, vec4 P, vec4 R[4], vec4 E[4]){
   vec2 q = tuv(uv, c);
-  if (P.x != 0. || P.y != 0. || P.z != 0.) { float dep = texture(d, q).r - 0.25; q = c.yz + (q - c.yz) / (1. + P.x * dep) - P.yz * dep; }
+  vec4 aux = texture(d, q);
+  if (P.x != 0. || P.y != 0. || P.z != 0.) { float dep = aux.r - 0.25; q = c.yz + (q - c.yz) / (1. + P.x * dep) - P.yz * dep; }
   float glint = 0.;
   for (int i = 0; i < 4; i++) {
     float ty = E[i].x; if (ty < 0.5) continue;
@@ -29,6 +30,10 @@ vec3 samp(sampler2D t, sampler2D d, vec2 uv, vec4 c, vec4 P, vec4 R[4], vec4 E[4
       vec2 gq = q * vec2(38., 68.) + vec2(time * 0.35, -time * 0.22);
       float n = sin(gq.x) * sin(gq.y * 1.3 + sin(gq.x * 0.7)) * sin(gq.x * 0.37 + gq.y * 0.53 + time * 0.9);
       glint += m * smoothstep(0.62, 0.95, n) * E[i].z;
+    } else {                              // masked vertical warp: breathing back line / lapping tongue
+      float w = smoothstep(1.0, 0.0, l) * (E[i].w > 0.5 ? aux.g : 1.);
+      float ph = 0.5 - 0.5 * cos(time * 6.2831 * E[i].z);
+      q.y -= E[i].y * w * ph;
     }
   }
   vec3 col;
@@ -57,7 +62,7 @@ void main(){ vec2 uv = vec2(v.x, 1. - v.y); vec3 col = samp(ta, da, uv, ca, pa, 
   }
   sceneUniforms(sc, cam, which) {
     const gl = this.gl, R = new Float32Array(16), E = new Float32Array(16);
-    (sc.fx || []).slice(0, 4).forEach((f, i) => { R.set([f.c[0], f.c[1], f.r[0], f.r[1]], i * 4); E.set([1, f.amp, f.k || 0, 0], i * 4); });
+    (sc.fx || []).slice(0, 4).forEach((f, i) => { R.set([f.c[0], f.c[1], f.r[0], f.r[1]], i * 4); E.set(f.type === 'liquid' ? [1, f.amp, f.k || 0, 0] : [2, f.amp, f.rate, f.mask ? 1 : 0], i * 4); });
     gl.uniform4fv(this.u['r' + which], R); gl.uniform4fv(this.u['e' + which], E);
     const P = sc.para && this.dep[sc.img] ? sc.para : null, k = (cam.e - 0.5) * 2;
     gl.uniform4f(this.u['p' + which], P ? P.push * k : 0, P ? (P.lat[0] || 0) * k : 0, P ? (P.lat[1] || 0) * k : 0, 0);

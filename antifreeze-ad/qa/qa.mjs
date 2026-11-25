@@ -10,8 +10,9 @@ const p = await b.newPage({ viewport: { width: 600, height: 1000 } });
 p.on('pageerror', e => console.log('PAGEERROR', e.message));
 await p.goto('file://' + path.resolve('preview.html'));
 await p.waitForFunction(() => window.__ready === true, null, { timeout: 60000 });
+if (process.env.CAM_T) await p.evaluate(v => { window.__qaCamT = v; }, +process.env.CAM_T);
 const save = async (t, name, q = 0.9, w = 1080) => {
-  const d = await p.evaluate(([t, q, w]) => { window.renderAt(t); const v = document.getElementById('view');
+  const d = await p.evaluate(([t, q, w]) => { window.__camT = (window.__qaCamT ?? null); window.renderAt(t); const v = document.getElementById('view');
     if (w === 1080) return v.toDataURL('image/jpeg', q);
     const c = document.createElement('canvas'); c.width = w; c.height = Math.round(w * 16 / 9); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', q); }, [t, q, w]);
   fs.writeFileSync(path.join(dir, name), Buffer.from(d.split(',')[1], 'base64'));

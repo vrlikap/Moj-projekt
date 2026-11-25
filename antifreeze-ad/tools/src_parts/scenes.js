@@ -12,20 +12,20 @@ const cutAt = pi => rv(PHR[pi].s) - 0.06;
 
 // ---- scenes (images are media/out/NN.jpg, natural colours) ----
 const SC = [
-  { img: '01', t0: 0, para: { push: 0.01, lat: [0.005, 0] }, fx: [{ type: 'liquid', c: [.53, .59], r: [.21, .04], amp: .0022, k: .16 }], snow: 0.5, cam: { s: [1.10, 1.27], f: [[.52, .52], [.53, .585]] }, cap: { y: 230 } },
-  { img: '02', t0: cutAt(1), fx: [{ type: 'liquid', c: [.55, .625], r: [.46, .095], amp: .0024, k: .18 }, { type: 'warp', c: [.53, .52], r: [.13, .085], amp: .0042, rate: 1.7, mask: false }], cam: { s: [1.06, 1.17], f: [[.50, .50], [.53, .53]] }, cap: { y: 230 } },
-  { img: '05', t0: cutAt(3), fx: [{ type: 'warp', c: [.42, .54], r: [.36, .13], amp: -.0031, rate: 0.32, mask: true }], cam: { s: [1.05, 1.15], f: [[.50, .52], [.53, .55]] }, cap: { y: 230 } },
+  { img: '01', t0: 0, fx: [{ type: 'liquid', c: [.53, .59], r: [.21, .04], amp: .0022, k: .16 }], snow: 0.5, cam: { s: [1.10, 1.27], f: [[.52, .52], [.53, .585]] }, cap: { y: 230 } },
+  { img: '02', t0: cutAt(1), fx: [{ type: 'liquid', c: [.55, .675], r: [.46, .07], amp: .0024, k: .18 }], cam: { s: [1.06, 1.17], f: [[.50, .50], [.53, .53]] }, cap: { y: 230 } },
+  { img: '05', t0: cutAt(3), cam: { s: [1.05, 1.15], f: [[.50, .52], [.53, .55]] }, cap: { y: 230 } },
   { img: '03', t0: cutAt(5), fx: [{ type: 'liquid', c: [.60, .57], r: [.39, .08], amp: .0023, k: .16 }], cam: { s: [1.05, 1.14], f: [[.50, .48], [.52, .50]] }, cap: { y: 1262, cx: 486, maxW: 880 } },
   { img: '04', t0: cutAt(9), cam: { s: [1.10, 1.14], f: [[.50, .42], [.50, .43]] }, cap: { y: 220 },
     rot: t => { const k = seg(t, rv(ws(9, 'DRUNK')) - 0.2, rv(ws(9, 'DRUNK')) + 0.6); return (0.006 + 0.016 * smooth(k)) * Math.sin(t * 2.7); },
     pan: t => { const k = seg(t, rv(ws(9, 'DRUNK')) - 0.2, rv(ws(9, 'DRUNK')) + 0.6); return [(0.004 + 0.01 * smooth(k)) * Math.sin(t * 1.9 + 1), 0]; } },
-  { img: '06', t0: cutAt(11), para: { push: 0.01, lat: [0.006, 0] }, cam: { s: [1.04, 1.12], f: [[.50, .50], [.50, .47]] }, cap: { y: 220 } },
+  { img: '06', t0: cutAt(11), cam: { s: [1.04, 1.12], f: [[.50, .50], [.50, .47]] }, cap: { y: 220 } },
   { img: '07', t0: cutAt(13), snow: 1, cam: { s: [1.06, 1.12], f: [[.51, .51], [.535, .53]] }, cap: { y: 230 } },
-  { img: '08', t0: cutAt(16), para: { push: 0.01, lat: [-0.006, 0] }, snow: 0.8, cam: { s: [1.06, 1.09], f: [[.475, .485], [.465, .475]] }, cap: { y: 220 } },
+  { img: '08', t0: cutAt(16), snow: 0.8, cam: { s: [1.06, 1.09], f: [[.475, .485], [.465, .475]] }, cap: { y: 220 } },
   { img: '09', t0: cutAt(17), fx: [{ type: 'liquid', c: [.72, .725], r: [.17, .042], amp: .0021, k: .14 }], cam: { s: [1.04, 1.10], f: [[.50, .50], [.52, .53]] }, cap: { y: 690, cx: 486, maxW: 800 } },
-  { img: '02', t0: cutAt(18), fx: [{ type: 'liquid', c: [.55, .625], r: [.46, .095], amp: .0024, k: .18 }, { type: 'warp', c: [.53, .52], r: [.13, .085], amp: .0042, rate: 1.7, mask: false }], cam: { s: [1.20, 1.32], f: [[.54, .55], [.53, .58]] }, cap: { y: 230 } },
-  { img: '06', t0: cutAt(20), para: { push: 0.01, lat: [-0.006, 0] }, cam: { s: [1.18, 1.27], f: [[.54, .46], [.55, .44]] }, cap: { y: 220 } },
-  { img: '10', t0: cutAt(22), para: { push: 0.012, lat: [0.006, 0] }, snow: 0.9, cam: { s: [1.04, 1.12], f: [[.50, .50], [.50, .52]] }, cap: { y: 230 } },
+  { img: '02', t0: cutAt(18), fx: [{ type: 'liquid', c: [.55, .675], r: [.46, .07], amp: .0024, k: .18 }], cam: { s: [1.20, 1.32], f: [[.54, .55], [.53, .58]] }, cap: { y: 230 } },
+  { img: '06', t0: cutAt(20), cam: { s: [1.18, 1.27], f: [[.54, .46], [.55, .44]] }, cap: { y: 220 } },
+  { img: '10', t0: cutAt(22), snow: 0.9, cam: { s: [1.04, 1.12], f: [[.50, .50], [.50, .52]] }, cap: { y: 230 } },
   { img: null, t0: LOGO_T, logo: true },
 ];
 SC.forEach((s, i) => { s.t1 = i + 1 < SC.length ? SC[i + 1].t0 : T_END; s.k = i; });
@@ -431,6 +431,7 @@ function renderFrame(ctx, photo, t) {
   const lt = t - LOGO_T, logoBlur = lt > -0.12 ? Math.sin(clamp((lt + 0.12) / 0.3) * Math.PI / 2) * 0.09 : 0;
   photo.draw(A, camera(A, t), st.b >= 0 ? SC[st.b] : null, st.b >= 0 ? camera(SC[st.b], t) : null, st.m, Math.max(st.blur, logoBlur), t);
   ctx.drawImage(photo.canvas, 0, 0, W, H);
+  if (typeof window !== 'undefined' && window.__photoOnly) return;   // QA only: photo layer alone
   if (t < LOGO_T + 0.2) { const sc = SC[sceneAt(t)]; if (!sc.logo) { const a = fadeSc(sc, t); if (sc.snow) whiteSnow(ctx, t, sc.snow * a, sc.k); } }
   if (t < LOGO_T + 0.2) {
     const k = sceneAt(t), sc = SC[k];

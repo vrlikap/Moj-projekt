@@ -11,6 +11,7 @@ p.on('pageerror', e => console.log('PAGEERROR', e.message));
 await p.goto('file://' + path.resolve('preview.html'));
 await p.waitForFunction(() => window.__ready === true, null, { timeout: 60000 });
 if (process.env.CAM_T) await p.evaluate(v => { window.__qaCamT = v; }, +process.env.CAM_T);
+if (process.env.PHOTO_ONLY) await p.evaluate(() => { window.__photoOnly = true; });
 const save = async (t, name, q = 0.9, w = 1080) => {
   const d = await p.evaluate(([t, q, w]) => { window.__camT = (window.__qaCamT ?? null); window.renderAt(t); const v = document.getElementById('view');
     if (w === 1080) return v.toDataURL('image/jpeg', q);

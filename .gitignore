@@ -2,3 +2,4 @@ node_modules/
 antifreeze-ad/build/
 antifreeze-ad/qa/out/
 __pycache__/
+antifreeze-ad/export/

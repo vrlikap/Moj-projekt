@@ -12,20 +12,20 @@ const cutAt = pi => rv(PHR[pi].s) - 0.06;
 
 // ---- scenes (images are media/out/NN.jpg, natural colours) ----
 const SC = [
-  { img: '01', t0: 0, cam: { s: [1.10, 1.27], f: [[.52, .52], [.53, .585]] }, cap: { y: 230 } },
-  { img: '02', t0: cutAt(1), cam: { s: [1.06, 1.17], f: [[.50, .50], [.53, .53]] }, cap: { y: 230 } },
-  { img: '05', t0: cutAt(3), cam: { s: [1.05, 1.15], f: [[.50, .52], [.53, .55]] }, cap: { y: 230 } },
-  { img: '03', t0: cutAt(5), cam: { s: [1.05, 1.14], f: [[.50, .48], [.52, .50]] }, cap: { y: 1262, cx: 486, maxW: 880 } },
+  { img: '01', t0: 0, para: { push: 0.03, lat: [0.003, 0] }, fx: [{ type: 'liquid', c: [.53, .59], r: [.21, .04], amp: .0016, k: .10 }], snow: 0.5, cam: { s: [1.10, 1.27], f: [[.52, .52], [.53, .585]] }, cap: { y: 230 } },
+  { img: '02', t0: cutAt(1), fx: [{ type: 'liquid', c: [.55, .625], r: [.46, .095], amp: .0018, k: .12 }], cam: { s: [1.06, 1.17], f: [[.50, .50], [.53, .53]] }, cap: { y: 230 } },
+  { img: '05', t0: cutAt(3), fx: [{ type: 'breath', c: [.50, .60], r: [.30, .085], amp: .022, k: .3 }], cam: { s: [1.05, 1.15], f: [[.50, .52], [.53, .55]] }, cap: { y: 230 } },
+  { img: '03', t0: cutAt(5), fx: [{ type: 'liquid', c: [.60, .555], r: [.39, .09], amp: .0017, k: .10 }, { type: 'liquid', c: [.50, .44], r: [.05, .05], amp: .002, k: .06 }], cam: { s: [1.05, 1.14], f: [[.50, .48], [.52, .50]] }, cap: { y: 1262, cx: 486, maxW: 880 } },
   { img: '04', t0: cutAt(9), cam: { s: [1.10, 1.14], f: [[.50, .42], [.50, .43]] }, cap: { y: 220 },
     rot: t => { const k = seg(t, rv(ws(9, 'DRUNK')) - 0.2, rv(ws(9, 'DRUNK')) + 0.6); return (0.006 + 0.016 * smooth(k)) * Math.sin(t * 2.7); },
     pan: t => { const k = seg(t, rv(ws(9, 'DRUNK')) - 0.2, rv(ws(9, 'DRUNK')) + 0.6); return [(0.004 + 0.01 * smooth(k)) * Math.sin(t * 1.9 + 1), 0]; } },
-  { img: '06', t0: cutAt(11), cam: { s: [1.04, 1.12], f: [[.50, .50], [.50, .47]] }, cap: { y: 220 } },
-  { img: '07', t0: cutAt(13), cam: { s: [1.06, 1.12], f: [[.51, .51], [.535, .53]] }, cap: { y: 230 } },
-  { img: '08', t0: cutAt(16), cam: { s: [1.06, 1.09], f: [[.475, .485], [.465, .475]] }, cap: { y: 220 } },
-  { img: '09', t0: cutAt(17), cam: { s: [1.04, 1.10], f: [[.50, .50], [.52, .53]] }, cap: { y: 690, cx: 486, maxW: 800 } },
-  { img: '02', t0: cutAt(18), cam: { s: [1.20, 1.32], f: [[.54, .55], [.53, .58]] }, cap: { y: 230 } },
-  { img: '06', t0: cutAt(20), cam: { s: [1.18, 1.27], f: [[.54, .46], [.55, .44]] }, cap: { y: 220 } },
-  { img: '10', t0: cutAt(22), cam: { s: [1.04, 1.12], f: [[.50, .50], [.50, .52]] }, cap: { y: 230 } },
+  { img: '06', t0: cutAt(11), para: { push: 0.035, lat: [0.004, 0] }, cam: { s: [1.04, 1.12], f: [[.50, .50], [.50, .47]] }, cap: { y: 220 } },
+  { img: '07', t0: cutAt(13), snow: 1, cam: { s: [1.06, 1.12], f: [[.51, .51], [.535, .53]] }, cap: { y: 230 } },
+  { img: '08', t0: cutAt(16), para: { push: 0.045, lat: [-0.004, 0] }, snow: 0.8, cam: { s: [1.06, 1.09], f: [[.475, .485], [.465, .475]] }, cap: { y: 220 } },
+  { img: '09', t0: cutAt(17), fx: [{ type: 'liquid', c: [.72, .725], r: [.17, .042], amp: .0015, k: .08 }], cam: { s: [1.04, 1.10], f: [[.50, .50], [.52, .53]] }, cap: { y: 690, cx: 486, maxW: 800 } },
+  { img: '02', t0: cutAt(18), fx: [{ type: 'liquid', c: [.55, .625], r: [.46, .095], amp: .0018, k: .12 }], cam: { s: [1.20, 1.32], f: [[.54, .55], [.53, .58]] }, cap: { y: 230 } },
+  { img: '06', t0: cutAt(20), para: { push: 0.035, lat: [-0.004, 0] }, cam: { s: [1.18, 1.27], f: [[.54, .46], [.55, .44]] }, cap: { y: 220 } },
+  { img: '10', t0: cutAt(22), para: { push: 0.05, lat: [0.005, 0] }, snow: 0.9, cam: { s: [1.04, 1.12], f: [[.50, .50], [.50, .52]] }, cap: { y: 230 } },
   { img: null, t0: LOGO_T, logo: true },
 ];
 SC.forEach((s, i) => { s.t1 = i + 1 < SC.length ? SC[i + 1].t0 : T_END; s.k = i; });
@@ -44,7 +44,7 @@ function camera(sc, t) {
   if (sc.pan) { const p = sc.pan(t); fx += p[0]; fy += p[1]; }
   const m = Math.abs(rot) * 1.1;
   fx = clamp(fx, 0.5 / s + m, 1 - 0.5 / s - m); fy = clamp(fy, 0.5 / s + m * 0.56, 1 - 0.5 / s - m * 0.56);
-  return { s, fx, fy, rot };
+  return { s, fx, fy, rot, e };
 }
 // image point (0..1) -> screen px under the scene camera
 function camPoint(sc, t, ix, iy) {
@@ -59,7 +59,7 @@ const CAP_SIZE = 76, PADX = 44, PADY = 30, SAFE_BOTTOM = 1536;
 const layoutCache = {};
 function groupTimes(g) {
   const first = PHR[GROUPS[g][0]];
-  const tIn = rv(first.s) - (g === 0 ? 0.4 : 0.07);
+  const tIn = rv(first.s) - (g === 0 ? 0.4 : 0.03);
   const tOut = g + 1 < GROUPS.length ? rv(PHR[GROUPS[g + 1][0]].s) - 0.02 : LOGO_T + 0.08;
   return { tIn, tOut };
 }
@@ -98,10 +98,10 @@ function wordAnim(g, w, t) {
 }
 function drawGroup(ctx, g, t) {
   const { tIn, tOut } = groupTimes(g);
-  if (t < tIn - 0.15 || t > tOut + 0.01) return;
-  if (GROUPS[g].length === 1 && PHR[GROUPS[g][0]].i === 10) return drawList(ctx, g, t, eOut(seg(t, tIn - 0.12, tIn + 0.08)) * (1 - seg(t, tOut - 0.07, tOut)));
+  if (t < tIn - 0.06 || t > tOut + 0.01) return;
+  if (GROUPS[g].length === 1 && PHR[GROUPS[g][0]].i === 10) return drawList(ctx, g, t, eOut(seg(t, tIn - 0.05, tIn + 0.1)) * (1 - seg(t, tOut - 0.07, tOut)));
   const L = layoutGroup(ctx, g), cfg = L.cfg;
-  const ain = eOut(seg(t, tIn - 0.12, tIn + 0.08)), aout = 1 - seg(t, tOut - 0.07, tOut);
+  const ain = eOut(seg(t, tIn - 0.05, tIn + 0.1)), aout = 1 - seg(t, tOut - 0.07, tOut);
   const a = ain * aout; if (a <= 0) return;
   // card hugs what has been said so far (smoothly), never smaller than the first word
   let rw = 0, rh = 0;
@@ -113,7 +113,7 @@ function drawGroup(ctx, g, t) {
     rh += L.lh * p0;
   });
   const bw = rw + PADX * 2, bh = rh + PADY * 2;
-  const sc = lerp(0.95, 1, eBack(seg(t, tIn - 0.12, tIn + 0.14))) * lerp(1, 0.97, 1 - aout);
+  const sc = lerp(0.95, 1, eBack(seg(t, tIn - 0.05, tIn + 0.16))) * lerp(1, 0.97, 1 - aout);
   ctx.save(); ctx.translate(L.left, L.y); ctx.scale(sc, sc); ctx.translate(-L.left, -L.y);
   card(ctx, L.left, L.y, bw, bh, a, 28);
   setFont(ctx, cfg.size); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
@@ -173,8 +173,8 @@ function wordStates(t) {
   const out = [];
   GROUPS.forEach((grp, g) => grp.forEach(pi => PHR[pi].words.forEach(w => {
     const { tIn, tOut } = groupTimes(g), m = wordAnim(g, w, t);
-    const card = eOut(seg(t, tIn - 0.12, tIn + 0.08)) * (1 - seg(t, tOut - 0.07, tOut));
-    out.push({ i: w.i, t: w.t, s: w.s, e: w.e, a: (t < tIn - 0.15 || t > tOut + 0.01) ? 0 : m.a * card });
+    const card = eOut(seg(t, tIn - 0.05, tIn + 0.1)) * (1 - seg(t, tOut - 0.07, tOut));
+    out.push({ i: w.i, t: w.t, s: w.s, e: w.e, a: (t < tIn - 0.06 || t > tOut + 0.01) ? 0 : m.a * card });
   })));
   return out;
 }
@@ -301,6 +301,46 @@ FX[11] = (ctx, t, sc) => {
   if (t > sf + 0.15) sparks(ctx, 210, 1150, sf + 0.15, t, 12, 13, 170, 0.6);
 };
 
+// ---- cinemagraph overlays: real snowfall (3 depth layers) and breath vapour in the cold ----
+function whiteSnow(ctx, t, a, seed) {
+  if (a <= 0) return;
+  const layers = [[70, 2.2, 55, 0.75], [38, 4.5, 110, 0.6], [12, 11, 230, 0.35]];   // count, size, speed px/s, alpha
+  ctx.save();
+  layers.forEach(([n, sz, sp, al], L) => {
+    for (let i = 0; i < n; i++) {
+      const h1 = hash(seed * 97 + L * 1000 + i), h2 = hash(seed * 31 + L * 2000 + i * 3), h3 = hash(L * 3000 + i * 7);
+      const s = sz * (0.7 + 0.6 * h3), v = sp * (0.8 + 0.4 * h2);
+      const y = ((h2 * (H + 100) + t * v) % (H + 100)) - 50;
+      const x = ((h1 * W + Math.sin(t * (0.6 + h3) + i) * 26 * (L + 1) + t * 14 * (L + 1)) % (W + 40)) - 20;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, s * (L === 2 ? 2.2 : 1.4));
+      g.addColorStop(0, `rgba(255,255,255,${al * a})`); g.addColorStop(L === 2 ? 0.25 : 0.55, `rgba(255,255,255,${al * a * 0.6})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, s * (L === 2 ? 2.2 : 1.4), 0, TAU); ctx.fill();
+    }
+  });
+  ctx.restore();
+}
+function breathVapor(ctx, sc, t, a) {
+  if (a <= 0) return;
+  const [nx, ny] = camPoint(sc, t, sc.breathAt[0], sc.breathAt[1]);
+  const period = 2.4;
+  ctx.save();
+  for (let j = 0; j < 3; j++) {
+    const tt = t - j * 0.8; if (tt < 0) continue;
+    const u = (tt / period) % 1, cyc = Math.floor(tt / period) * 3 + j;
+    const life = clamp(u / 0.9);
+    const al = Math.sin(Math.pow(life, 0.6) * Math.PI) * 0.34 * a;
+    for (let k = 0; k < 6; k++) {
+      const hk = hash(cyc * 13 + k), hk2 = hash(cyc * 7 + k * 3);
+      const x = nx + (hk - 0.5) * 24 + life * (70 + 60 * hk2), y = ny + 6 - life * (40 + 70 * hk);
+      const r = 14 + life * (70 + 50 * hk);
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, `rgba(248,248,248,${al})`); g.addColorStop(0.5, `rgba(248,248,248,${al * 0.45})`); g.addColorStop(1, 'rgba(248,248,248,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
 // ---- logo outro ----
 let LOGO_IMG = null;
 function drawLogoMark(ctx, cx, cy, r, t) {
@@ -410,8 +450,9 @@ function renderFrame(ctx, photo, t) {
   const st = transitionState(t);
   const A = SC[st.a].logo ? SC[st.a - 1] : SC[st.a];
   const lt = t - LOGO_T, logoBlur = lt > -0.12 ? Math.sin(clamp((lt + 0.12) / 0.3) * Math.PI / 2) * 0.09 : 0;
-  photo.draw(A.img, camera(A, t), st.b >= 0 ? SC[st.b].img : null, st.b >= 0 ? camera(SC[st.b], t) : null, st.m, Math.max(st.blur, logoBlur));
+  photo.draw(A, camera(A, t), st.b >= 0 ? SC[st.b] : null, st.b >= 0 ? camera(SC[st.b], t) : null, st.m, Math.max(st.blur, logoBlur), t);
   ctx.drawImage(photo.canvas, 0, 0, W, H);
+  if (t < LOGO_T + 0.2) { const sc = SC[sceneAt(t)]; if (!sc.logo) { const a = fadeSc(sc, t); if (sc.breathAt) breathVapor(ctx, sc, t, a); if (sc.snow) whiteSnow(ctx, t, sc.snow * a, sc.k); } }
   if (t < LOGO_T + 0.2) {
     const k = sceneAt(t), sc = SC[k];
     if (!sc.logo && FX[k]) { ctx.save(); ctx.globalAlpha = fadeSc(sc, t); FX[k](ctx, t, sc); ctx.restore(); }

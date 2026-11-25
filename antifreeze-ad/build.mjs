@@ -6,8 +6,10 @@ const muxer = fs.readFileSync('node_modules/mp4-muxer/build/mp4-muxer.js', 'utf8
 const font = f => b64(`node_modules/@fontsource/${f}`, 'font/woff2');
 const img = {};
 for (const f of fs.readdirSync('media/out').filter(f => /^\d\d\.jpg$/.test(f)).sort()) img[f.slice(0, 2)] = b64('media/out/' + f, 'image/jpeg');
+const depth = {};
+for (const f of fs.readdirSync('media/out').filter(f => /^\d\d_d\.png$/.test(f)).sort()) depth[f.slice(0, 2)] = b64('media/out/' + f, 'image/png');
 const logo = fs.existsSync('media/out/logo.png') ? b64('media/out/logo.png', 'image/png') : null;
-const MEDIA = { img, logo, mix: b64('audio/mix.mp3', 'audio/mpeg') };
+const MEDIA = { img, depth, logo, mix: b64('audio/mix.mp3', 'audio/mpeg') };
 const html = `<title>Antifreeze Trap</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>

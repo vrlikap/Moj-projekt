@@ -1,50 +1,84 @@
 // ===== main: WebGL2 photo layer, player, in-browser MP4 export =====
 class PhotoGL {
-  constructor(imgs) {
+  // photo layer: camera, 2.5D parallax from a depth map, cinemagraph effects (liquid ripple, breathing), cut blur
+  constructor(imgs, depths) {
     this.canvas = document.createElement('canvas'); this.canvas.width = W; this.canvas.height = H;
     const gl = this.canvas.getContext('webgl2', { preserveDrawingBuffer: true, premultipliedAlpha: false, antialias: false });
-    this.gl = gl; this.tex = {};
+    this.gl = gl; this.tex = {}; this.dep = {};
     if (!gl) { this.ctx = this.canvas.getContext('2d'); this.imgs = imgs; return; }
     const vs = `#version 300 es
 in vec2 p; out vec2 v; void main(){ v = p * 0.5 + 0.5; gl_Position = vec4(p, 0., 1.); }`;
     const fs = `#version 300 es
 precision highp float; in vec2 v; out vec4 o;
-uniform sampler2D ta, tb; uniform vec4 ca, cb; uniform float mixv, blur, hasB;
+uniform sampler2D ta, tb, da, db; uniform vec4 ca, cb, pa, pb; uniform float mixv, blur, hasB, time;
+uniform vec4 ra[4], ea[4], rb[4], eb[4];
 vec2 tuv(vec2 uv, vec4 c){ vec2 px = (uv - 0.5) * vec2(${W}., ${H}.); float cs = cos(-c.w), sn = sin(-c.w);
   px = vec2(cs * px.x - sn * px.y, sn * px.x + cs * px.y); px /= c.x; return px / vec2(${W}., ${H}.) + c.yz; }
-vec3 samp(sampler2D t, vec2 uv, vec4 c){ vec2 q = tuv(uv, c); if (blur < 0.002) return texture(t, q).rgb;
-  vec3 acc = vec3(0.); for (int i = 0; i < 14; i++){ float k = float(i) / 13.; acc += texture(t, mix(q, c.yz, k * blur)).rgb; } return acc / 14.; }
-void main(){ vec2 uv = vec2(v.x, 1. - v.y); vec3 a = samp(ta, uv, ca); vec3 col = a;
-  if (hasB > 0.5) { vec3 b = samp(tb, uv, cb); col = mix(a, b, mixv); }
+vec3 samp(sampler2D t, sampler2D d, vec2 uv, vec4 c, vec4 P, vec4 R[4], vec4 E[4]){
+  vec2 q = tuv(uv, c);
+  if (P.x != 0. || P.y != 0. || P.z != 0.) { float dep = texture(d, q).r - 0.25; q = c.yz + (q - c.yz) / (1. + P.x * dep) - P.yz * dep; }
+  float glint = 0.;
+  for (int i = 0; i < 4; i++) {
+    float ty = E[i].x; if (ty < 0.5) continue;
+    vec2 e = (q - R[i].xy) / R[i].zw; float l = length(e);
+    if (ty < 1.5) {                       // liquid: wobble + travelling glints
+      float m = smoothstep(1.0, 0.45, l); float A = E[i].y;
+      q += m * A * vec2(sin(q.y * 95. + time * 2.6) + 0.5 * sin(q.x * 41. - time * 1.7 + q.y * 30.), 0.56 * (cos(q.x * 73. - time * 2.2) + 0.5 * cos(q.y * 57. + time * 1.4)));
+      // sparse, slowly drifting highlights (no regular stripes)
+      vec2 gq = q * vec2(38., 68.) + vec2(time * 0.35, -time * 0.22);
+      float n = sin(gq.x) * sin(gq.y * 1.3 + sin(gq.x * 0.7)) * sin(gq.x * 0.37 + gq.y * 0.53 + time * 0.9);
+      glint += m * smoothstep(0.62, 0.95, n) * E[i].z;
+    } else {                              // breathing: soft scale around the chest
+      float m = smoothstep(1.0, 0.0, l); float br = 0.5 + 0.5 * sin(time * 6.2831 * E[i].z);
+      q = R[i].xy + (q - R[i].xy) * (1. - E[i].y * m * br);
+    }
+  }
+  vec3 col;
+  if (blur < 0.002) col = texture(t, q).rgb;
+  else { vec3 acc = vec3(0.); for (int i = 0; i < 14; i++){ float k = float(i) / 13.; acc += texture(t, mix(q, c.yz, k * blur)).rgb; } col = acc / 14.; }
+  return col + glint * vec3(1.0, 0.98, 0.9);
+}
+void main(){ vec2 uv = vec2(v.x, 1. - v.y); vec3 col = samp(ta, da, uv, ca, pa, ra, ea);
+  if (hasB > 0.5) col = mix(col, samp(tb, db, uv, cb, pb, rb, eb), mixv);
   o = vec4(col, 1.); }`;
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
     const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
     const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    this.u = {}; for (const n of ['ta', 'tb', 'ca', 'cb', 'mixv', 'blur', 'hasB']) this.u[n] = gl.getUniformLocation(pr, n);
-    gl.uniform1i(this.u.ta, 0); gl.uniform1i(this.u.tb, 1);
-    for (const k in imgs) {
-      const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, imgs[k]);
-      gl.generateMipmap(gl.TEXTURE_2D);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      this.tex[k] = t;
-    }
+    this.u = {}; for (const n of ['ta', 'tb', 'da', 'db', 'ca', 'cb', 'pa', 'pb', 'mixv', 'blur', 'hasB', 'time', 'ra', 'ea', 'rb', 'eb']) this.u[n] = gl.getUniformLocation(pr, n);
+    gl.uniform1i(this.u.ta, 0); gl.uniform1i(this.u.tb, 1); gl.uniform1i(this.u.da, 2); gl.uniform1i(this.u.db, 3);
+    const mk = (src, mip) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+      if (mip) gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; };
+    for (const k in imgs) this.tex[k] = mk(imgs[k], true);
+    for (const k in depths) this.dep[k] = mk(depths[k], false);
+    const z = document.createElement('canvas'); z.width = z.height = 1; z.getContext('2d').fillRect(0, 0, 1, 1); this.zero = mk(z, false);
     gl.viewport(0, 0, W, H);
   }
-  draw(a, ca, b, cb, m, blur) {
+  sceneUniforms(sc, cam, which) {
+    const gl = this.gl, R = new Float32Array(16), E = new Float32Array(16);
+    (sc.fx || []).slice(0, 4).forEach((f, i) => { R.set([f.c[0], f.c[1], f.r[0], f.r[1]], i * 4); E.set([f.type === 'liquid' ? 1 : 2, f.amp, f.k || 0, 0], i * 4); });
+    gl.uniform4fv(this.u['r' + which], R); gl.uniform4fv(this.u['e' + which], E);
+    const P = sc.para && this.dep[sc.img] ? sc.para : null, k = (cam.e - 0.5) * 2;
+    gl.uniform4f(this.u['p' + which], P ? P.push * k : 0, P ? (P.lat[0] || 0) * k : 0, P ? (P.lat[1] || 0) * k : 0, 0);
+  }
+  draw(A, ca, B, cb, m, blur, t) {
     const gl = this.gl;
-    if (!gl) {                                    // Canvas2D fallback
+    if (!gl) {                                    // Canvas2D fallback (no effects)
       const c = this.ctx; c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
-      const one = (k, cam, alpha) => { if (!k) return; c.save(); c.globalAlpha = alpha; c.translate(W / 2, H / 2); c.rotate(cam.rot); c.scale(cam.s, cam.s); c.translate(-cam.fx * W, -cam.fy * H); c.drawImage(this.imgs[k], 0, 0, W, H); c.restore(); };
-      one(a, ca, 1); if (b) one(b, cb, m); return;
+      const one = (sc, cam, alpha) => { if (!sc) return; c.save(); c.globalAlpha = alpha; c.translate(W / 2, H / 2); c.rotate(cam.rot); c.scale(cam.s, cam.s); c.translate(-cam.fx * W, -cam.fy * H); c.drawImage(this.imgs[sc.img], 0, 0, W, H); c.restore(); };
+      one(A, ca, 1); if (B) one(B, cb, m); return;
     }
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.tex[a]);
-    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.tex[b || a]);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.tex[A.img]);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.tex[(B || A).img]);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, this.dep[A.img] || this.zero);
+    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, this.dep[(B || A).img] || this.zero);
     gl.uniform4f(this.u.ca, ca.s, ca.fx, ca.fy, ca.rot);
     const c2 = cb || ca; gl.uniform4f(this.u.cb, c2.s, c2.fx, c2.fy, c2.rot);
-    gl.uniform1f(this.u.mixv, m); gl.uniform1f(this.u.blur, blur); gl.uniform1f(this.u.hasB, b ? 1 : 0);
+    this.sceneUniforms(A, ca, 'a'); this.sceneUniforms(B || A, c2, 'b');
+    gl.uniform1f(this.u.mixv, m); gl.uniform1f(this.u.blur, blur); gl.uniform1f(this.u.hasB, B ? 1 : 0); gl.uniform1f(this.u.time, t);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 }
@@ -57,9 +91,10 @@ const audio = new Audio(MEDIA.mix); audio.preload = 'auto';
 async function boot() {
   const load = src => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
   const imgs = {}; for (const k in MEDIA.img) imgs[k] = await load(MEDIA.img[k]);
+  const depths = {}; for (const k in (MEDIA.depth || {})) depths[k] = await load(MEDIA.depth[k]);
   if (MEDIA.logo) LOGO_IMG = await load(MEDIA.logo);
   try { await Promise.all([document.fonts.load(`900 84px Montserrat`), document.fonts.load(`700 74px Cinzel`), document.fonts.load(`900 74px Cinzel`)]); } catch (e) { }
-  photo = new PhotoGL(imgs);
+  photo = new PhotoGL(imgs, depths);
   view.width = W; view.height = H;
   draw(0); setUI();
   window.__ready = true;

@@ -50,6 +50,10 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
 
 **Jedna važna stvar:** Dog Imperium treba postati profil kojem ljudi vjeruju. Zato zdravstvene informacije provjeravamo prije objave i ne izmišljamo činjenice radi pregleda.
 
+**Emotivne priče:** stvarne, opće istine o osjećajima pasa, npr. "mnogi psi pate kad odeš iz stana". Na kraju pozivamo ljude da podijele svoje iskustvo i pišu nam ("Share your experience in the comments").
+
+**Ne izmišljaj i ne pretpostavljaj:** radi samo ono što je rečeno. Ne dodaji pretpostavke, primjere ni upozorenja na stvari koje nitko nije predložio.
+
 **Cilj:** kad ljudi vide naš video, trebaju pomisliti: "Ovo nisam znao, moram zapratiti ovaj profil."
 
 ## 4. Postupak za svaki video

@@ -1,7 +1,7 @@
 // ===== scenes: timeline, camera, captions, per-sentence animations =====
 const T_END = Math.round((VO_DUR + TAIL) * FPS) / FPS;
 const LOGO_T = 34.68;
-const TR = 0.14;                                    // cut transition (~4 frames)
+const TR = 0.12;                                    // cut transition (<= 4 frames)
 const rv = s => s - LEAD;                           // reveal time of a spoken word
 const ph = i => PHR[i];
 function ws(pi, txt) {                              // spoken start of word txt in phrase pi
@@ -12,7 +12,7 @@ const cutAt = pi => rv(PHR[pi].s) - 0.06;
 
 // ---- scenes (images are media/out/NN.jpg, natural colours) ----
 const SC = [
-  { img: '01', t0: 0, fx: [{ type: 'liquid', c: [.53, .59], r: [.21, .04], amp: .0022, k: .16 }], snow: 0.5, cam: { s: [1.10, 1.27], f: [[.52, .52], [.53, .585]] }, cap: { y: 230 } },
+  { img: '01', t0: 0, fx: [{ type: 'liquid', c: [.53, .59], r: [.21, .04], amp: .0022, k: .16 }], snow: 0.5, cam: { s: [1.10, 1.22], f: [[.52, .53], [.53, .575]] }, cap: { y: 230 } },
   { img: '02', t0: cutAt(1), fx: [{ type: 'liquid', c: [.55, .675], r: [.46, .07], amp: .0024, k: .18 }], cam: { s: [1.06, 1.17], f: [[.50, .50], [.53, .53]] }, cap: { y: 230 } },
   { img: '05', t0: cutAt(3), cam: { s: [1.05, 1.15], f: [[.50, .52], [.53, .55]] }, cap: { y: 230 } },
   { img: '03', t0: cutAt(5), fx: [{ type: 'liquid', c: [.60, .57], r: [.39, .08], amp: .0023, k: .16 }], cam: { s: [1.05, 1.14], f: [[.50, .48], [.52, .50]] }, cap: { y: 1262, cx: 486, maxW: 880 } },
@@ -345,9 +345,9 @@ function drawLogoMark(ctx, cx, cy, r, t) {
   ctx.restore();
 }
 function drawLogo(ctx, t) {
-  const lt = t - LOGO_T; if (lt < -0.08) return;
+  const lt = t - LOGO_T; if (lt < -0.06) return;
   const cx = 540, cy = 860, R = 340;
-  const bgA = eOut(seg(lt, -0.08, 0.14));
+  const bgA = eOut(seg(lt, -0.06, 0.07));
   ctx.save(); ctx.globalAlpha = bgA;
   const bg = ctx.createRadialGradient(cx, cy, 50, cx, cy, 1300);
   bg.addColorStop(0, '#2A1D0D'); bg.addColorStop(0.45, '#130E07'); bg.addColorStop(1, '#070503');
@@ -428,7 +428,7 @@ function renderFrame(ctx, photo, t) {
   t = clamp(t, 0, T_END - 1e-4);
   const st = transitionState(t);
   const A = SC[st.a].logo ? SC[st.a - 1] : SC[st.a];
-  const lt = t - LOGO_T, logoBlur = lt > -0.12 ? Math.sin(clamp((lt + 0.12) / 0.3) * Math.PI / 2) * 0.09 : 0;
+  const lt = t - LOGO_T, logoBlur = lt > -0.07 ? Math.sin(clamp((lt + 0.07) / 0.14) * Math.PI / 2) * 0.09 : 0;
   photo.draw(A, camera(A, t), st.b >= 0 ? SC[st.b] : null, st.b >= 0 ? camera(SC[st.b], t) : null, st.m, Math.max(st.blur, logoBlur), t);
   ctx.drawImage(photo.canvas, 0, 0, W, H);
   if (typeof window !== 'undefined' && window.__photoOnly) return;   // QA only: photo layer alone

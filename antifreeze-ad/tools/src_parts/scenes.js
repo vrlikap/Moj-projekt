@@ -12,20 +12,20 @@ const cutAt = pi => rv(PHR[pi].s) - 0.06;
 
 // ---- scenes (images are media/out/NN.jpg, natural colours) ----
 const SC = [
-  { img: '01', t0: 0, para: { push: 0.03, lat: [0.003, 0] }, fx: [{ type: 'liquid', c: [.53, .59], r: [.21, .04], amp: .0016, k: .10 }], snow: 0.5, cam: { s: [1.10, 1.27], f: [[.52, .52], [.53, .585]] }, cap: { y: 230 } },
+  { img: '01', t0: 0, para: { push: 0.01, lat: [0.005, 0] }, fx: [{ type: 'liquid', c: [.53, .59], r: [.21, .04], amp: .0016, k: .10 }], snow: 0.5, cam: { s: [1.10, 1.27], f: [[.52, .52], [.53, .585]] }, cap: { y: 230 } },
   { img: '02', t0: cutAt(1), fx: [{ type: 'liquid', c: [.55, .625], r: [.46, .095], amp: .0018, k: .12 }], cam: { s: [1.06, 1.17], f: [[.50, .50], [.53, .53]] }, cap: { y: 230 } },
-  { img: '05', t0: cutAt(3), fx: [{ type: 'breath', c: [.50, .60], r: [.30, .085], amp: .022, k: .3 }], cam: { s: [1.05, 1.15], f: [[.50, .52], [.53, .55]] }, cap: { y: 230 } },
-  { img: '03', t0: cutAt(5), fx: [{ type: 'liquid', c: [.60, .555], r: [.39, .09], amp: .0017, k: .10 }, { type: 'liquid', c: [.50, .44], r: [.05, .05], amp: .002, k: .06 }], cam: { s: [1.05, 1.14], f: [[.50, .48], [.52, .50]] }, cap: { y: 1262, cx: 486, maxW: 880 } },
+  { img: '05', t0: cutAt(3), cam: { s: [1.05, 1.15], f: [[.50, .52], [.53, .55]] }, cap: { y: 230 } },
+  { img: '03', t0: cutAt(5), fx: [{ type: 'liquid', c: [.60, .57], r: [.39, .08], amp: .0017, k: .10 }], cam: { s: [1.05, 1.14], f: [[.50, .48], [.52, .50]] }, cap: { y: 1262, cx: 486, maxW: 880 } },
   { img: '04', t0: cutAt(9), cam: { s: [1.10, 1.14], f: [[.50, .42], [.50, .43]] }, cap: { y: 220 },
     rot: t => { const k = seg(t, rv(ws(9, 'DRUNK')) - 0.2, rv(ws(9, 'DRUNK')) + 0.6); return (0.006 + 0.016 * smooth(k)) * Math.sin(t * 2.7); },
     pan: t => { const k = seg(t, rv(ws(9, 'DRUNK')) - 0.2, rv(ws(9, 'DRUNK')) + 0.6); return [(0.004 + 0.01 * smooth(k)) * Math.sin(t * 1.9 + 1), 0]; } },
-  { img: '06', t0: cutAt(11), para: { push: 0.035, lat: [0.004, 0] }, cam: { s: [1.04, 1.12], f: [[.50, .50], [.50, .47]] }, cap: { y: 220 } },
+  { img: '06', t0: cutAt(11), para: { push: 0.01, lat: [0.006, 0] }, cam: { s: [1.04, 1.12], f: [[.50, .50], [.50, .47]] }, cap: { y: 220 } },
   { img: '07', t0: cutAt(13), snow: 1, cam: { s: [1.06, 1.12], f: [[.51, .51], [.535, .53]] }, cap: { y: 230 } },
-  { img: '08', t0: cutAt(16), para: { push: 0.045, lat: [-0.004, 0] }, snow: 0.8, cam: { s: [1.06, 1.09], f: [[.475, .485], [.465, .475]] }, cap: { y: 220 } },
+  { img: '08', t0: cutAt(16), para: { push: 0.01, lat: [-0.006, 0] }, snow: 0.8, cam: { s: [1.06, 1.09], f: [[.475, .485], [.465, .475]] }, cap: { y: 220 } },
   { img: '09', t0: cutAt(17), fx: [{ type: 'liquid', c: [.72, .725], r: [.17, .042], amp: .0015, k: .08 }], cam: { s: [1.04, 1.10], f: [[.50, .50], [.52, .53]] }, cap: { y: 690, cx: 486, maxW: 800 } },
   { img: '02', t0: cutAt(18), fx: [{ type: 'liquid', c: [.55, .625], r: [.46, .095], amp: .0018, k: .12 }], cam: { s: [1.20, 1.32], f: [[.54, .55], [.53, .58]] }, cap: { y: 230 } },
-  { img: '06', t0: cutAt(20), para: { push: 0.035, lat: [-0.004, 0] }, cam: { s: [1.18, 1.27], f: [[.54, .46], [.55, .44]] }, cap: { y: 220 } },
-  { img: '10', t0: cutAt(22), para: { push: 0.05, lat: [0.005, 0] }, snow: 0.9, cam: { s: [1.04, 1.12], f: [[.50, .50], [.50, .52]] }, cap: { y: 230 } },
+  { img: '06', t0: cutAt(20), para: { push: 0.01, lat: [-0.006, 0] }, cam: { s: [1.18, 1.27], f: [[.54, .46], [.55, .44]] }, cap: { y: 220 } },
+  { img: '10', t0: cutAt(22), para: { push: 0.012, lat: [0.006, 0] }, snow: 0.9, cam: { s: [1.04, 1.12], f: [[.50, .50], [.50, .52]] }, cap: { y: 230 } },
   { img: null, t0: LOGO_T, logo: true },
 ];
 SC.forEach((s, i) => { s.t1 = i + 1 < SC.length ? SC[i + 1].t0 : T_END; s.k = i; });
@@ -93,7 +93,7 @@ function wordAnim(g, w, t) {
   const r = wordReveal(g, w), u = (t - r) / 0.16;
   const a = eOut(clamp(u * 1.35));
   const dy = (1 - eOut(clamp(u))) * 22;
-  const k = w.key ? 1 + (w.strong ? 0.24 : 0.12) * (1 - eOut(clamp((t - r) / 0.34))) * (t >= r ? 1 : 0) : 1;
+  const k = w.key ? 1 + (w.strong ? 0.10 : 0.05) * (1 - eOut(clamp((t - r) / 0.34))) * (t >= r ? 1 : 0) : 1;
   return { a, dy, k };
 }
 function drawGroup(ctx, g, t) {
@@ -106,7 +106,7 @@ function drawGroup(ctx, g, t) {
   // card hugs what has been said so far (smoothly), never smaller than the first word
   let rw = 0, rh = 0;
   L.lines.forEach((l, li) => {
-    let lw = 0; l.words.forEach(o => { const p = eOut(clamp((t - wordReveal(g, o.w) + 0.06) / 0.2)); if (p > 0) lw = Math.max(lw, o.x + o.ww * (0.35 + 0.65 * p)); });
+    let lw = 0; l.words.forEach(o => { const p = eOut(clamp((t - wordReveal(g, o.w) + 0.06) / 0.16)); if (p > 0.01) { const k = wordAnim(g, o.w, t).k; lw = Math.max(lw, o.x + o.ww * (0.55 + 0.45 * p) + o.ww * (k - 1) / 2); } });
     if (li === 0) lw = Math.max(lw, l.words[0].ww);
     rw = Math.max(rw, lw);
     const p0 = li === 0 ? 1 : eOut(clamp((t - wordReveal(g, l.words[0].w) + 0.06) / 0.18));
@@ -301,7 +301,7 @@ FX[11] = (ctx, t, sc) => {
   if (t > sf + 0.15) sparks(ctx, 210, 1150, sf + 0.15, t, 12, 13, 170, 0.6);
 };
 
-// ---- cinemagraph overlays: real snowfall (3 depth layers) and breath vapour in the cold ----
+// ---- cinemagraph overlay: real snowfall (3 depth layers) ----
 function whiteSnow(ctx, t, a, seed) {
   if (a <= 0) return;
   const layers = [[70, 2.2, 55, 0.75], [38, 4.5, 110, 0.6], [12, 11, 230, 0.35]];   // count, size, speed px/s, alpha
@@ -319,28 +319,6 @@ function whiteSnow(ctx, t, a, seed) {
   });
   ctx.restore();
 }
-function breathVapor(ctx, sc, t, a) {
-  if (a <= 0) return;
-  const [nx, ny] = camPoint(sc, t, sc.breathAt[0], sc.breathAt[1]);
-  const period = 2.4;
-  ctx.save();
-  for (let j = 0; j < 3; j++) {
-    const tt = t - j * 0.8; if (tt < 0) continue;
-    const u = (tt / period) % 1, cyc = Math.floor(tt / period) * 3 + j;
-    const life = clamp(u / 0.9);
-    const al = Math.sin(Math.pow(life, 0.6) * Math.PI) * 0.34 * a;
-    for (let k = 0; k < 6; k++) {
-      const hk = hash(cyc * 13 + k), hk2 = hash(cyc * 7 + k * 3);
-      const x = nx + (hk - 0.5) * 24 + life * (70 + 60 * hk2), y = ny + 6 - life * (40 + 70 * hk);
-      const r = 14 + life * (70 + 50 * hk);
-      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-      g.addColorStop(0, `rgba(248,248,248,${al})`); g.addColorStop(0.5, `rgba(248,248,248,${al * 0.45})`); g.addColorStop(1, 'rgba(248,248,248,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
-    }
-  }
-  ctx.restore();
-}
-
 // ---- logo outro ----
 let LOGO_IMG = null;
 function drawLogoMark(ctx, cx, cy, r, t) {
@@ -452,7 +430,7 @@ function renderFrame(ctx, photo, t) {
   const lt = t - LOGO_T, logoBlur = lt > -0.12 ? Math.sin(clamp((lt + 0.12) / 0.3) * Math.PI / 2) * 0.09 : 0;
   photo.draw(A, camera(A, t), st.b >= 0 ? SC[st.b] : null, st.b >= 0 ? camera(SC[st.b], t) : null, st.m, Math.max(st.blur, logoBlur), t);
   ctx.drawImage(photo.canvas, 0, 0, W, H);
-  if (t < LOGO_T + 0.2) { const sc = SC[sceneAt(t)]; if (!sc.logo) { const a = fadeSc(sc, t); if (sc.breathAt) breathVapor(ctx, sc, t, a); if (sc.snow) whiteSnow(ctx, t, sc.snow * a, sc.k); } }
+  if (t < LOGO_T + 0.2) { const sc = SC[sceneAt(t)]; if (!sc.logo) { const a = fadeSc(sc, t); if (sc.snow) whiteSnow(ctx, t, sc.snow * a, sc.k); } }
   if (t < LOGO_T + 0.2) {
     const k = sceneAt(t), sc = SC[k];
     if (!sc.logo && FX[k]) { ctx.save(); ctx.globalAlpha = fadeSc(sc, t); FX[k](ctx, t, sc); ctx.restore(); }
@@ -461,8 +439,8 @@ function renderFrame(ctx, photo, t) {
     if (st.b >= 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createLinearGradient(0, H * (1 - st.m * 1.4), 0, H * (1.3 - st.m * 1.4));
       g.addColorStop(0, 'rgba(241,199,91,0)'); g.addColorStop(0.5, `rgba(241,199,91,${0.22 * Math.sin(st.m * Math.PI)})`); g.addColorStop(1, 'rgba(241,199,91,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore(); }
     for (const w of STRONG_W) { if (Math.abs(t - rv(w.s) - 0.2) < 0.4) { const [x, y] = wordCenter(ctx, w); flash(ctx, x, y, rv(w.s), t, 380, 0.9); } }
+    for (const w of STRONG_W) { if (Math.abs(t - rv(w.s) - 0.4) < 0.5) { const [x, y] = wordCenter(ctx, w); sparks(ctx, x, y, rv(w.s) + 0.02, t, 16, w.i, 300, 0.8); } }   // burst from behind the card
     for (let g = 0; g < GROUPS.length; g++) drawGroup(ctx, g, t);
-    for (const w of STRONG_W) { if (Math.abs(t - rv(w.s) - 0.35) < 0.45) { const [x, y] = wordCenter(ctx, w); sparks(ctx, x, y, rv(w.s) + 0.02, t, 14, w.i, 230, 0.7); } }
   }
   drawLogo(ctx, t);
 }

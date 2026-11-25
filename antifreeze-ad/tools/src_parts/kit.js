@@ -9,7 +9,7 @@ function glowDot(ctx, x, y, r, a = 1) {
 // golden radial flash (key-word punch)
 function flash(ctx, x, y, t0, t, R = 420, k = 1) {
   const u = (t - t0) / 0.5; if (u < 0 || u > 1) return;
-  const a = (u < 0.12 ? u / 0.12 : 1 - eOut((u - 0.12) / 0.88)) * 0.55 * k;
+  const a = (u < 0.2 ? smooth(u / 0.2) : 1 - eOut((u - 0.2) / 0.8)) * 0.55 * k;
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   glowDot(ctx, x, y, R * (0.6 + 0.6 * eOut(u)), a);
   ctx.restore();

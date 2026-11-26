@@ -79,7 +79,15 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
 
 ### Dog Imperium izgled (obavezno)
 - SLIKE su u PRIRODNIM bojama, bez filtera i zasjenjivanja (`GOLD_GRADE = 0`). Pas se nikad ne deformira: nema warpova, "disanja" ni 2.5D maski na psu. Dopušteni su kruti pokret kamere, talasanje samo zelene tekućine i snijeg.
-- SLOVA i GRAFIKE su luksuzni crno-zlatni, u bojama loga: ključne riječi metalno zlato, ostale krem-bijele; kartice topla crna sa zlatnim rubom; nema crvene, zelene ni plave grafike.
+- SLOVA (dogovoreno, video o krpeljima): tekst stoji izravno na slici, bez kartice i bez tamnog oblaka iza.
+  - Obične riječi su CRNA slova (#0B0805) sa ZLATNIM rubom (oko 9 px na 1080 px širine; zlato loga: #FFEB9C, #FAC83A, #E3A21A, #A8680F) i malom sjenom.
+  - Ključne riječi su PUNO ZLATO (isti gradijent) s crnim rubom.
+  - Slova: Montserrat 900, velika, oko 76 px, centrirano.
+  - Na tamnim scenama se čita, provjereno.
+- SJAJ zlatnih riječi:
+  - Uobičajeno: samo lagani zlatni sjaj (glow) oko slova koji polako "diše".
+  - Jako bitne riječi (rijetko, oko 4–6 puta po videu): puni efekt, odnosno odsjaj koji klizi preko slova, jedna iskrica sa zlatnim iskrama kad se riječ izgovori, i glow.
+- GRAFIKE su luksuzne crno-zlatne, u bojama loga: prekidači, nišani, gumbi, ikone, iskre i bljeskovi su zlatni. Nema crvene, zelene ni plave grafike.
 - KRAJ: zlatna crta se otvori u prsten koji se sam iscrta; logo izroni iz centra, sa zlatnim odsjajem, iskrama na kruni, zlatnim zrakama i prašinom; natpis "FOLLOW FOR MORE DOG TIPS". Video traje glas + 4,2 s. Logo: `antifreeze-ad/media/src/client/dog_imperium_logo.png`.
 - Hook: kadar 0 je već u pokretu i čitljiv, catch je u prve 2 s, drop pjesme pada na catch.
 - Svaka rečenica ima svoju animaciju koja je objašnjava (termometar, krivulja, prekidač, check točke, kartice…). Udarci su samo na ključnim riječima. Sve mora biti ultra smooth, bez jakog shakea preko teksta.

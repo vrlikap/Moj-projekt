@@ -117,6 +117,22 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
 - Pasmina je DALMATINAC i isti je pas u svim scenama.
 - Hook se mijenja u: "The biggest mistake dog owners make **when it gets cold**?" (umjesto "in autumn"), pa vrijedi za jesen i zimu. Za to treba nova snimka glasa u ElevenLabsu.
 - Scena "Ticks don't die when summer ends" dobiva novu sliku (krpelj na zelenoj vlati), a stara slika s narančastim suncem ide van.
+- Dogovorene scene (odobreni primjeri su u `tick-dalmatian/ref/`):
+  1. **"Thinking tick season is over":**
+     - pozadina je dalmatinac koji trči prema kameri (prirodne boje, spori zum);
+     - kartica je crna sa zlatnim rubom, a postavljena je ispod zglobova prednjih nogu psa (y oko 1215–1455);
+     - u kartici: nova slika krpelja u zlatnom krugu, "TICK SEASON" crno sa zlatnim rubom, "ON"/"OVER" u zlatu sa sjajem, prekidač sa zlatnim rubom i zlatnim gumbom;
+     - kartica izroni na "Thinking" s upaljenim prekidačem ("ON", zlatna staza), a na "OVER" gumb klizne lijevo i natpis postane "OVER";
+     - u gornjoj rečenici zlatno je samo "OVER.";
+     - prijedlozi koji još nisu odobreni: mali zlatni bljesak na prekidaču kad se ugasi; na "IT ISN'T" prekidač se vrati upaljen s natpisom "NOT OVER" i punim efektom.
+  2. **"Ticks don't die when summer ends":** nova slika krpelja na zelenoj vlati, a zlatne su riječi "DIE" i "ENDS.".
+  3. **"Many stay active… 4 degrees Celsius. That's 40 Fahrenheit":**
+     - pozadina je dalmatinac s vlasnicom u snijegu, uz pravi snijeg koji pada;
+     - u rečenici je zlatno samo "4 DEGREES CELSIUS.", a u drugoj rečenici "40 FAHRENHEIT.";
+     - termometar lijevo: crn iznutra, zlatni rubovi, zlatna ljestvica i brojevi s lijeve strane, CRVENA živa;
+     - živa se diže od −10 i stane na 4 točno kad glas izgovori "four";
+     - tek tada se iz termometra izvuče zlatna isprekidana crta, na njenom kraju izroni krpelj koji se odmah upali u zlato uz iskricu i mrdne nožicama;
+     - u istom trenutku izroni kartica "4°C" (crna sa zlatnim rubom), a na "forty" se okrene u "40°F".
 
 ## Napravljeno
 - Antifriz: "Your dog can drink antifreeze, seem fine twelve hours later, and still be dying." Nalazi se u `antifreeze-ad/`. Artifact: https://claude.ai/artifact/5UCjE3d722S7ErwwpFnJdn

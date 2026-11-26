@@ -111,5 +111,11 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
   - sekundu kadra za cover;
   - iskrene rizike.
 
+## U tijeku: novi video o krpeljima (dalmatinac)
+- Polazište je stari video o krpeljima (WhatsApp VID-20261120-WA0049.mp4, 35,8 s), s istim konceptom: trčanje kroz prirodu, zima, veterinar, pregled…
+- Pasmina je DALMATINAC i isti je pas u svim scenama.
+- Hook se mijenja u: "The biggest mistake dog owners make **when it gets cold**?" (umjesto "in autumn"), pa vrijedi za jesen i zimu. Za to treba nova snimka glasa u ElevenLabsu.
+- Scena "Ticks don't die when summer ends" dobiva novu sliku (krpelj na zelenoj vlati), a stara slika s narančastim suncem ide van.
+
 ## Napravljeno
 - Antifriz: "Your dog can drink antifreeze, seem fine twelve hours later, and still be dying." Nalazi se u `antifreeze-ad/`. Artifact: https://claude.ai/artifact/5UCjE3d722S7ErwwpFnJdn

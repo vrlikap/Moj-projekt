@@ -133,6 +133,21 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
      - živa se diže od −10 i stane na 4 točno kad glas izgovori "four";
      - tek tada se iz termometra izvuče zlatna isprekidana crta, na njenom kraju izroni krpelj koji se odmah upali u zlato uz iskricu i mrdne nožicama;
      - u istom trenutku izroni kartica "4°C" (crna sa zlatnim rubom), a na "forty" se okrene u "40°F".
+  4. **Hook "The biggest mistake dog owners make when it gets cold?"** (primjer `ref/primjer_hook.mp4`):
+     - pozadina je dalmatinac koji trči prema kameri, uz lagani zum;
+     - zlatni nišan već u prvom kadru traži po slici i zaključa se na prsa psa na "MISTAKE";
+     - zlatna je samo riječ "MISTAKE", s punim efektom (odsjaj, iskrica, glow);
+     - "AUTUMN" je izbačen i zamijenjen s "WHEN IT GETS COLD?" (treba novi glas).
+  5. **Pozadine iza kartica** (scene "Thinking tick season is over" i "Tick activity"):
+     - slika je jako zamućena i zatamnjena, kao u frendovom videu (`ref/blur_AB.jpg`, desna verzija); to je iznimka od pravila o prirodnim bojama, samo za pozadine iza kartica;
+     - bez narančastih listića;
+     - za "Thinking tick season" pozadina je dalmatinac u travi u parku (`dal_grass.jpg`).
+  6. **"And for some ticks, autumn is actually their busiest season"** (primjer `ref/primjer_graf.mp4`):
+     - zlatno je samo "BUSIEST SEASON.";
+     - kartica "TICK ACTIVITY" je crna sa zlatnim rubom, sa slikom krpelja u zlatnom krugu;
+     - zlatna krivulja se crta kroz godinu: proljetni brijeg, pa na "BUSIEST" veliki jesenski vrh;
+     - na "SEASON" se zlatom napuni područje ispod jesenskog vrha, zasvijetli zlatni okvir iza S-O-N i slova S, O, N postanu zlatna;
+     - BEZ lista na vrhu (izbačen jer nije dobro izgledao).
 
 ## Napravljeno
 - Antifriz: "Your dog can drink antifreeze, seem fine twelve hours later, and still be dying." Nalazi se u `antifreeze-ad/`. Artifact: https://claude.ai/artifact/5UCjE3d722S7ErwwpFnJdn

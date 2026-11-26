@@ -88,6 +88,7 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
   - Uobičajeno: samo lagani zlatni sjaj (glow) oko slova koji polako "diše".
   - Jako bitne riječi (rijetko, oko 4–6 puta po videu): puni efekt, odnosno odsjaj koji klizi preko slova, jedna iskrica sa zlatnim iskrama kad se riječ izgovori, i glow.
 - GRAFIKE su luksuzne crno-zlatne, u bojama loga: prekidači, nišani, gumbi, ikone, iskre i bljeskovi su zlatni. Nema crvene, zelene ni plave grafike.
+  - Jedina iznimka: živa u termometru je CRVENA, a rubovi termometra su zlatni.
 - KRAJ: zlatna crta se otvori u prsten koji se sam iscrta; logo izroni iz centra, sa zlatnim odsjajem, iskrama na kruni, zlatnim zrakama i prašinom; natpis "FOLLOW FOR MORE DOG TIPS". Video traje glas + 4,2 s. Logo: `antifreeze-ad/media/src/client/dog_imperium_logo.png`.
 - Hook: kadar 0 je već u pokretu i čitljiv, catch je u prve 2 s, drop pjesme pada na catch.
 - Svaka rečenica ima svoju animaciju koja je objašnjava (termometar, krivulja, prekidač, check točke, kartice…). Udarci su samo na ključnim riječima. Sve mora biti ultra smooth, bez jakog shakea preko teksta.

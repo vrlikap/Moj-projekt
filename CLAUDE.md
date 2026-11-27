@@ -115,8 +115,8 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
 - BOJE ISTAKNUTIH RIJEČI (dogovoreno, video o krpeljima; vrijedi za sve videe):
   - CRVENO = upozorenje i opasnost (krpelji: MISTAKE, IT ISN'T, 4 DEGREES CELSIUS, 40 FAHRENHEIT, BUSIEST SEASON, ENOUGH, SERIOUS DISEASES, STOP, TIRED, STOPS EATING, STARTS LIMPING).
   - ZELENO = dobro, zaštita i rješenje (krpelji: PROTECTION, YEAR-ROUND PROTECTION i VET samo u "CALL YOUR VET"). Zelene riječi imaju odsjaj i iskricu.
-  - ZLATO = važne riječi koje nisu ni opasnost ni rješenje (krpelji: COLD, TICK SEASON, ENDS, AUTUMN, WALK, EARS, TOES, ARMPITS, COLLAR i TICK u pitanju na kraju).
-  - Sve tri boje imaju CRNI rub i 12 % su VEĆE od običnih riječi. Obične riječi ostaju crne sa zlatnim rubom, bez promjene.
+  - ZLATO = važne riječi koje nisu ni opasnost ni rješenje (krpelji: COLD, TICK SEASON, ENDS, AUTUMN, WALK, EARS, TOES, ARMPITS, COLLAR, TICK u pitanju na kraju, FOLLOW i SAFE).
+  - Sve tri boje imaju CRNI rub i 24 % su VEĆE od običnih riječi (ako redak ne stane u ekran, samo za taj redak malo manje). Obične riječi ostaju iste veličine i iste boje.
   - Ovo zamjenjuje stariji opis ključnih riječi i sjaja ispod; crvena i zelena slova su dopuštena samo kao boja riječi.
 - SJAJ zlatnih riječi:
   - Uobičajeno: samo lagani zlatni sjaj (glow) oko slova koji polako "diše".

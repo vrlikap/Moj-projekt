@@ -47,26 +47,30 @@ function camera(sc, t) {
 function camPoint(sc, t, ix, iy) { const c = camera(sc, t); return [W / 2 + (ix - c.fx) * W * c.s, H / 2 + (iy - c.fy) * H * c.s]; }
 
 // ---- captions: black letters with gold edge, key words solid gold (glow / full effect) ----
-const SIZE0 = 74, MAXW = 980, CAPY = 250, BIG = 1.12;   // coloured words (red / green / gold) are 12 % bigger
+const SIZE0 = 74, MAXW = 980, CAPY = 250, BIG = 1.24;   // coloured words (red / green / gold) are 24 % bigger
 const capCache = {};
 function capLayout(ctx, g) {
+  // 1) base size from ordinary-size words only (so ordinary words never shrink because of the bigger coloured ones)
+  // 2) coloured words are BIG x bigger; if a line would leave the screen, their factor is reduced just enough (max line 1040 px)
   if (capCache[g]) return capCache[g];
   const sc = SC.find(s => !s.logo && s.g <= g && (SC[s.k + 1].logo || SC[s.k + 1].g > g));
   const forced = 1 + GRP[g].words.filter(w => w.br).length;
-  let size = (sc && sc.capSize) || SIZE0, lines, best = null;
-  for (; size >= 60; size -= 2) {
+  const wrap = (size, big, maxw) => {
     ctx.font = `900 ${size}px ${FONT}`; try { ctx.letterSpacing = '1px'; } catch (e) { }
-    const sp = ctx.measureText(' ').width * 1.05; lines = []; let cur = [], w = 0;
-    for (const wd of GRP[g].words) { ctx.font = `900 ${wd.k ? size * BIG : size}px ${FONT}`; const ww = ctx.measureText(wd.t).width; ctx.font = `900 ${size}px ${FONT}`;
-      if (cur.length && (wd.br || w + sp + ww > MAXW)) { lines.push({ ws: cur, w }); cur = []; w = 0; }
+    const sp = ctx.measureText(' ').width * 1.05, lines = []; let cur = [], w = 0;
+    for (const wd of GRP[g].words) { ctx.font = `900 ${wd.k ? size * big : size}px ${FONT}`; const ww = ctx.measureText(wd.t).width; ctx.font = `900 ${size}px ${FONT}`;
+      if (cur.length && (wd.br || w + sp + ww > maxw)) { lines.push({ ws: cur, w }); cur = []; w = 0; }
       if (cur.length) w += sp; cur.push({ wd, x: w, ww }); w += ww; }
     if (cur.length) lines.push({ ws: cur, w });
-    if (!best && lines.length <= 3) best = { size, lines };
-    if (lines.length === forced) { best = { size, lines }; break; }
-  }
-  size = best.size; lines = best.lines;
+    return lines;
+  };
+  let size = (sc && sc.capSize) || SIZE0, best = null;
+  for (; size >= 60; size -= 2) { const ls = wrap(size, 1, MAXW); if (!best && ls.length <= 3) best = size; if (ls.length === forced) { best = size; break; } }
+  size = best;
+  let big = BIG, lines = wrap(size, big, 1040);
+  while (big > 1.0 && (lines.length !== forced || Math.max(...lines.map(l => l.w)) > 1040)) { big -= 0.02; lines = wrap(size, big, 1040); }
   const y0 = sc && sc.capY ? sc.capY : CAPY;
-  return (capCache[g] = { size, lines, y0, lh: size * 1.2 });
+  return (capCache[g] = { size, big, lines, y0, lh: size * (1.14 + 0.6 * (big - 1)) });
 }
 function capTimes(g) {
   const tIn = rv(GRP[g].s) - (g === 0 ? 0.12 : 0.03);
@@ -87,7 +91,7 @@ function drawCaption(ctx, g, t) {
     const base = L.y0 + L.lh * li + size * 0.86, left = 540 - ln.w / 2;
     for (const o of ln.ws) {
       const wd = o.wd, m = wordAnim(g, wd, t); if (m.a <= 0) continue;
-      const x = left + o.x, fs = wd.k ? size * BIG : size, gg = gold(base - fs * 0.82, base + fs * 0.12);
+      const x = left + o.x, fs = wd.k ? size * L.big : size, gg = gold(base - fs * 0.82, base + fs * 0.12);
       ctx.font = `900 ${fs}px ${FONT}`;
       ctx.save(); ctx.globalAlpha = m.a * aout; ctx.translate(0, m.dy);
       if (wd.k) {   // RED (3) warning / GREEN (4) good / GOLD (1): coloured fill, black edge, breathing glow

@@ -47,7 +47,7 @@ function camera(sc, t) {
 function camPoint(sc, t, ix, iy) { const c = camera(sc, t); return [W / 2 + (ix - c.fx) * W * c.s, H / 2 + (iy - c.fy) * H * c.s]; }
 
 // ---- captions: black letters with gold edge, key words solid gold (glow / full effect) ----
-const SIZE0 = 74, MAXW = 980, CAPY = 250;
+const SIZE0 = 74, MAXW = 980, CAPY = 250, BIG = 1.12;   // coloured words (red / green / gold) are 12 % bigger
 const capCache = {};
 function capLayout(ctx, g) {
   if (capCache[g]) return capCache[g];
@@ -57,7 +57,7 @@ function capLayout(ctx, g) {
   for (; size >= 60; size -= 2) {
     ctx.font = `900 ${size}px ${FONT}`; try { ctx.letterSpacing = '1px'; } catch (e) { }
     const sp = ctx.measureText(' ').width * 1.05; lines = []; let cur = [], w = 0;
-    for (const wd of GRP[g].words) { const ww = ctx.measureText(wd.t).width;
+    for (const wd of GRP[g].words) { ctx.font = `900 ${wd.k ? size * BIG : size}px ${FONT}`; const ww = ctx.measureText(wd.t).width; ctx.font = `900 ${size}px ${FONT}`;
       if (cur.length && (wd.br || w + sp + ww > MAXW)) { lines.push({ ws: cur, w }); cur = []; w = 0; }
       if (cur.length) w += sp; cur.push({ wd, x: w, ww }); w += ww; }
     if (cur.length) lines.push({ ws: cur, w });
@@ -66,7 +66,7 @@ function capLayout(ctx, g) {
   }
   size = best.size; lines = best.lines;
   const y0 = sc && sc.capY ? sc.capY : CAPY;
-  return (capCache[g] = { size, lines, y0, lh: size * 1.14 });
+  return (capCache[g] = { size, lines, y0, lh: size * 1.2 });
 }
 function capTimes(g) {
   const tIn = rv(GRP[g].s) - (g === 0 ? 0.12 : 0.03);
@@ -76,7 +76,7 @@ function capTimes(g) {
 function wordReveal(g, wd) { return rv(wd.s) - (g === 0 ? 0.12 : 0); }
 function wordAnim(g, wd, t) {
   const r = wordReveal(g, wd), u = (t - r) / 0.16;
-  return { a: eOut(clamp(u * 1.35)), dy: (1 - eOut(clamp(u))) * 22, k: wd.k ? 1 + (wd.k === 2 ? 0.10 : 0.05) * (1 - eOut(clamp((t - r) / 0.34))) * (t >= r ? 1 : 0) : 1, r };
+  return { a: eOut(clamp(u * 1.35)), dy: (1 - eOut(clamp(u))) * 22, k: wd.k ? 1 + 0.08 * (1 - eOut(clamp((t - r) / 0.34))) * (t >= r ? 1 : 0) : 1, r };
 }
 function drawCaption(ctx, g, t) {
   const { tIn, tOut } = capTimes(g); if (t < tIn - 0.05 || t > tOut + 0.01) return;
@@ -87,18 +87,22 @@ function drawCaption(ctx, g, t) {
     const base = L.y0 + L.lh * li + size * 0.86, left = 540 - ln.w / 2;
     for (const o of ln.ws) {
       const wd = o.wd, m = wordAnim(g, wd, t); if (m.a <= 0) continue;
-      const x = left + o.x, gg = gold(base - size * 0.82, base + size * 0.12);
+      const x = left + o.x, fs = wd.k ? size * BIG : size, gg = gold(base - fs * 0.82, base + fs * 0.12);
+      ctx.font = `900 ${fs}px ${FONT}`;
       ctx.save(); ctx.globalAlpha = m.a * aout; ctx.translate(0, m.dy);
-      if (wd.k) {
-        ctx.translate(x + o.ww / 2, base - size * 0.36); ctx.scale(m.k, m.k); ctx.translate(-(x + o.ww / 2), -(base - size * 0.36));
+      if (wd.k) {   // RED (3) warning / GREEN (4) good / GOLD (1): coloured fill, black edge, breathing glow
+        ctx.translate(x + o.ww / 2, base - fs * 0.36); ctx.scale(m.k, m.k); ctx.translate(-(x + o.ww / 2), -(base - fs * 0.36));
+        let fill = gg, glow = '255,205,70';
+        if (wd.k === 3) { fill = ctx.createLinearGradient(0, base - fs * 0.82, 0, base + fs * 0.12); fill.addColorStop(0, '#FF7A6E'); fill.addColorStop(0.4, '#F0281E'); fill.addColorStop(0.8, '#B5110E'); fill.addColorStop(1, '#D21A14'); glow = '255,40,30'; }
+        if (wd.k === 4) { fill = ctx.createLinearGradient(0, base - fs * 0.82, 0, base + fs * 0.12); fill.addColorStop(0, '#9DFFB8'); fill.addColorStop(0.4, '#2FD46A'); fill.addColorStop(0.8, '#0E8F3E'); fill.addColorStop(1, '#1FB454'); glow = '40,220,110'; }
         const pulse = 0.5 + 0.5 * Math.sin((t - m.r) * 2.6 - 1.57);
-        for (const [bl, al] of [[30 + 12 * pulse, 0.28 + 0.2 * pulse], [12 + 5 * pulse, 0.42 + 0.2 * pulse]]) { ctx.save(); ctx.shadowColor = `rgba(255,205,70,${al})`; ctx.shadowBlur = bl; ctx.fillStyle = gg; ctx.fillText(wd.t, x, base); ctx.restore(); }
-        ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.strokeText(wd.t, x, base); ctx.fillStyle = gg; ctx.fillText(wd.t, x, base);
-        if (wd.k === 2) {
+        for (const [bl, al] of [[28 + 12 * pulse, 0.28 + 0.2 * pulse], [10 + 5 * pulse, 0.42 + 0.2 * pulse]]) { ctx.save(); ctx.shadowColor = `rgba(${glow},${al})`; ctx.shadowBlur = bl; ctx.fillStyle = fill; ctx.fillText(wd.t, x, base); ctx.restore(); }
+        ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.strokeText(wd.t, x, base); ctx.fillStyle = fill; ctx.fillText(wd.t, x, base);
+        if (wd.k === 4) {   // good words: sheen + one sparkle at the end of the green run
           const ph = ((t - m.r) * 0.62) % 1.25 - 0.12, sx = x - o.ww * 0.3 + ph * o.ww * 1.6;
-          const sg = ctx.createLinearGradient(sx - 70, base - size, sx + 70, base + 10); sg.addColorStop(0, 'rgba(255,250,230,0)'); sg.addColorStop(0.5, 'rgba(255,252,238,0.9)'); sg.addColorStop(1, 'rgba(255,250,230,0)');
+          const sg = ctx.createLinearGradient(sx - 70, base - fs, sx + 70, base + 10); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.5, 'rgba(240,255,245,0.85)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
           ctx.globalCompositeOperation = 'source-atop'; ctx.fillStyle = sg; ctx.fillText(wd.t, x, base); ctx.globalCompositeOperation = 'source-over';
-          { const all = GRP[g].words, j = all.indexOf(wd); if (!(all[j + 1] && all[j + 1].k === 2)) fx.push([x, o.ww, base, wd.s]); }
+          { const all = GRP[g].words, j = all.indexOf(wd); if (!(all[j + 1] && all[j + 1].k === 4)) fx.push([x, o.ww, base, wd.s]); }
         }
       } else {
         ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3; ctx.lineWidth = 9; ctx.strokeStyle = gg; ctx.strokeText(wd.t, x, base); ctx.restore();

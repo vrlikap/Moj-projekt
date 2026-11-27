@@ -112,6 +112,12 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
   - Ključne riječi su PUNO ZLATO (isti gradijent) s crnim rubom.
   - Slova: Montserrat 900, velika, oko 76 px, centrirano.
   - Na tamnim scenama se čita, provjereno.
+- BOJE ISTAKNUTIH RIJEČI (dogovoreno, video o krpeljima; vrijedi za sve videe):
+  - CRVENO = upozorenje i opasnost (krpelji: MISTAKE, IT ISN'T, 4 DEGREES CELSIUS, 40 FAHRENHEIT, BUSIEST SEASON, ENOUGH, SERIOUS DISEASES, STOP, TIRED, STOPS EATING, STARTS LIMPING).
+  - ZELENO = dobro, zaštita i rješenje (krpelji: PROTECTION, YEAR-ROUND PROTECTION, VET). Zelene riječi imaju odsjaj i iskricu.
+  - ZLATO = važne riječi koje nisu ni opasnost ni rješenje (krpelji: COLD, TICK SEASON, ENDS, AUTUMN, WALK, EARS, TOES, ARMPITS, COLLAR i TICK u pitanju na kraju).
+  - Sve tri boje imaju CRNI rub i 12 % su VEĆE od običnih riječi. Obične riječi ostaju crne sa zlatnim rubom, bez promjene.
+  - Ovo zamjenjuje stariji opis ključnih riječi i sjaja ispod; crvena i zelena slova su dopuštena samo kao boja riječi.
 - SJAJ zlatnih riječi:
   - Uobičajeno: samo lagani zlatni sjaj (glow) oko slova koji polako "diše".
   - Jako bitne riječi (rijetko, oko 4–6 puta po videu): puni efekt, odnosno odsjaj koji klizi preko slova, jedna iskrica sa zlatnim iskrama kad se riječ izgovori, i glow.

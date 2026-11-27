@@ -91,7 +91,7 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
   - Iznimke (crveno je dopušteno samo tu):
     - živa u termometru je CRVENA, a rubovi termometra su zlatni;
     - veliki CRVENI X preko prekidača u sceni "So don't stop tick protection" (zlatna ruka pokuša ugasiti prekidač, ali on ostane upaljen).
-- KRAJ: zlatna crta se otvori u prsten koji se sam iscrta; logo izroni iz centra, sa zlatnim odsjajem, iskrama na kruni, zlatnim zrakama i prašinom; natpis "FOLLOW FOR MORE DOG TIPS". Video traje glas + 4,2 s. Logo: `antifreeze-ad/media/src/client/dog_imperium_logo.png`.
+- KRAJ (minimalistički, ne kičast): tamna pozadina, tanki zlatni KRUG koji se sam glatko iscrta (BEZ ravne crte), logo lagano izroni iz centra, jedan tihi odsjaj preko loga, ispod natpis "FOLLOW FOR MORE DOG TIPS". BEZ zlatnih zraka, BEZ prašine i BEZ iskri. Video traje glas + 4,2 s. Logo: `antifreeze-ad/media/src/client/dog_imperium_logo.png`.
 - Hook: kadar 0 je već u pokretu i čitljiv, catch je u prve 2 s, drop pjesme pada na catch.
 - Svaka rečenica ima svoju animaciju koja je objašnjava (termometar, krivulja, prekidač, check točke, kartice…). Udarci su samo na ključnim riječima. Sve mora biti ultra smooth, bez jakog shakea preko teksta.
 - Glazba: moja pjesma `audio/song.mp3`. Drop pada na catch, ispod glasa se stišava, ali se mora čuti.

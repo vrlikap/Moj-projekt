@@ -2400,7 +2400,7 @@ function camera(sc, t) {
 function camPoint(sc, t, ix, iy) { const c = camera(sc, t); return [W / 2 + (ix - c.fx) * W * c.s, H / 2 + (iy - c.fy) * H * c.s]; }
 
 // ---- captions: black letters with gold edge, key words solid gold (glow / full effect) ----
-const SIZE0 = 74, MAXW = 980, CAPY = 250, BIG = 2.0;   // coloured words (red / green / gold) are 2x bigger
+const SIZE0 = 74, MAXW = 980, CAPY = 250, BIG = 1.5;   // coloured words (red / green / gold) are 1.5x bigger
 const capCache = {};
 function capLayout(ctx, g) {
   // 1) base size from ordinary-size words only (so ordinary words never shrink because of the bigger coloured ones)
@@ -2421,7 +2421,7 @@ function capLayout(ctx, g) {
   for (; size >= 60; size -= 2) { const ls = wrap(size, 1, MAXW); if (!best && ls.length <= 3) best = size; if (ls.length === forced) { best = size; break; } }
   size = best;
   // coloured words are 2x; instead of shrinking them, a line that would leave the screen wraps onto an extra line
-  let big = BIG, lines = wrap(size, big, 1040);
+  let big = g === 2 ? 2.0 : BIG, lines = wrap(size, big, 1040);   // 'IT ISN'T.' stays 2x
   while (big > 1.2 && Math.max(...lines.map(l => l.w)) > 1040) { big -= 0.05; lines = wrap(size, big, 1040); }   // only when a single word is wider than the screen
   const y0 = sc && sc.capY ? sc.capY : CAPY;
   let y = y0; for (const l of lines) { const hasBig = l.ws.some(o => o.wd.k); const fsz = hasBig ? size * big : size; l.top = y; l.base = y + fsz * 0.86; y += fsz * (hasBig ? 1.02 : 1.14); }

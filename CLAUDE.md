@@ -152,6 +152,13 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
      - na "SEASON" se zlatom napuni područje ispod jesenskog vrha, zasvijetli zlatni okvir iza S-O-N i slova S, O, N postanu zlatna;
      - BEZ lista na vrhu (izbačen jer nije dobro izgledao).
 
+- Izmjene za iduću verziju videa o krpeljima (dogovoreno, još nije napravljeno):
+  1. nova slika dalmatinca u magli kao zamućena pozadina iza kartice "TICK SEASON";
+  2. crveni X i zlatna ruka na prekidaču "TICK PROTECTION";
+  3. minimalistički kraj s logom (vidi KRAJ);
+  4. crvena razina baterije na ikoni "TIRED";
+  5. kvačice za pregled (1–4): kad se popune, prsne mali snop zlatnih iskri; na 4. veći prasak i kratki zlatni bljesak preko sva četiri kruga.
+
 ## Napravljeno
 - Krpelji kad zahladi (dalmatinac): "The biggest mistake dog owners make when it gets cold?" Nalazi se u `tick-dalmatian/`. Artifact: https://claude.ai/artifact/Gyi11wbjaRBT6dAMevpGzT (zasad bez pjesme, samo glas).
 - Antifriz: "Your dog can drink antifreeze, seem fine twelve hours later, and still be dying." Nalazi se u `antifreeze-ad/`. Artifact: https://claude.ai/artifact/5UCjE3d722S7ErwwpFnJdn

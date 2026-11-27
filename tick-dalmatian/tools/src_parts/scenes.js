@@ -1,7 +1,7 @@
 // ===== scenes: Dog Imperium tick video (Dalmatian) – timeline, camera, captions, per-sentence animations =====
 const T_END = Math.round((VO_DUR + TAIL) * FPS) / FPS;
 const LOGO_T = 35.86;                               // voice ends 35.93 ("safe." ~35.8)
-const TR = 0.12;                                    // cut transition (<= 4 frames)
+const TR = 0.10;                                    // cut transition (<= 4 frames)
 let IMG = {};                                       // filled by main.js (all loaded images by key)
 const rv = s => s - LEAD;                           // reveal time of a spoken word (never late)
 function ws(g, txt) { const w = GRP[g].words.find(w => w.t.replace(/[.,:;?!]/g, '') === txt); if (!w) throw new Error('no word ' + g + ' ' + txt); return w.s; }

@@ -162,7 +162,10 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
 
 - Izmjene za verziju 4 videa o krpeljima (dogovoreno, još nije napravljeno):
   1. HOOK: nova slika, dalmatinac trči prema kameri kroz suhu travu do koljena i mediteransko raslinje (more, masline, sivo nebo, bez mraza). Zlatni nišan se zaključa na mjesto gdje trava dodiruje psa (prsa i prednje noge) na "MISTAKE". Ista slika ide i kao zamućena pozadina iza grafa "TICK ACTIVITY".
-  2. TERMOMETAR: nova slika iste šetnje (vlasnica i dalmatinac, kamene ograde), ali u kasnoj jeseni bez snijega i leda, jer snijeg proturječi rečenici "iznad 4 °C". Ista slika ide i kao zamućena pozadina iza "TICK PROTECTION". Iz obje scene ide van snijeg koji pada.
+  3. NIŠANI: zlatni s CRNIM rubom (kao slova), da se vide na žutoj travi i bijelom psu. Ne crveni.
+  4. KRAJ: samo JEDAN krug oko loga. Krug koji se iscrta mora pasti točno na zlatni rub samog loga, da se ne vide dva kruga.
+  5. ISKRICE: puni efekt (odsjaj i iskrica sa zlatnim iskrama) na 6 važnih riječi kroz video, i iskrica mora biti dovoljno velika da se vidi na mobitelu.
+  6. TERMOMETAR: nova slika iste šetnje (vlasnica i dalmatinac, kamene ograde), ali u kasnoj jeseni bez snijega i leda, jer snijeg proturječi rečenici "iznad 4 °C". Ista slika ide i kao zamućena pozadina iza "TICK PROTECTION". Iz obje scene ide van snijeg koji pada.
 
 ## Napravljeno
 - Krpelji kad zahladi (dalmatinac): "The biggest mistake dog owners make when it gets cold?" Nalazi se u `tick-dalmatian/`. Artifact: https://claude.ai/artifact/Gyi11wbjaRBT6dAMevpGzT (zasad bez pjesme, samo glas).

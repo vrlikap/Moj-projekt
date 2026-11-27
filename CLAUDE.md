@@ -160,6 +160,10 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
   5. kvačice za pregled (1–4): kad se popune, prsne mali snop zlatnih iskri; na 4. veći prasak i kratki zlatni bljesak preko sva četiri kruga.
   6. znak "YEAR-ROUND" (štit u prstenu od 12 mjeseci): štit je na početku prazan (zlatni obris na crnom) i puni se zlatom odozdo u istom ritmu kao prsten; tek kad je 12/12 pun, kvačica se sama iscrta, prsne snop zlatnih iskri i cijeli znak kratko zasvijetli.
 
+- Izmjene za verziju 4 videa o krpeljima (dogovoreno, još nije napravljeno):
+  1. HOOK: nova slika, dalmatinac trči prema kameri kroz suhu travu do koljena i mediteransko raslinje (more, masline, sivo nebo, bez mraza). Zlatni nišan se zaključa na mjesto gdje trava dodiruje psa (prsa i prednje noge) na "MISTAKE". Ista slika ide i kao zamućena pozadina iza grafa "TICK ACTIVITY".
+  2. TERMOMETAR: nova slika iste šetnje (vlasnica i dalmatinac, kamene ograde), ali u kasnoj jeseni bez snijega i leda, jer snijeg proturječi rečenici "iznad 4 °C". Ista slika ide i kao zamućena pozadina iza "TICK PROTECTION". Iz obje scene ide van snijeg koji pada.
+
 ## Napravljeno
 - Krpelji kad zahladi (dalmatinac): "The biggest mistake dog owners make when it gets cold?" Nalazi se u `tick-dalmatian/`. Artifact: https://claude.ai/artifact/Gyi11wbjaRBT6dAMevpGzT (zasad bez pjesme, samo glas).
 - Antifriz: objavljeni video (artifact) je obrisan na tvoj zahtjev. Kod u `antifreeze-ad/` ostaje jer je to predložak enginea.

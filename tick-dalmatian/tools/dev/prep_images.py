@@ -7,7 +7,7 @@ U = '/root/.claude/uploads/878178ae-729f-5ebc-98fa-c808c9a19d05/'
 SRC = {  # key: (file, horizontal centre of the crop in source px or None = centre)
     'run':    ('4fcb263f-image.jpg', None),   # dalmatian running through dry grass (late autumn)
     'tick':   ('209e3fd0-image.jpg', None),   # tick on dry grass blade
-    'snow':   ('f7e3acf7-image.jpg', 429),    # owner + dalmatian, late autumn, NO snow (3:4)
+    'snow':   ('523b4f6a-image.jpg', None),   # owner + dalmatian, Dalmatian village + stone bell tower, late autumn, NO snow
     'grass':  ('e51c4265-image.jpg', None),   # dalmatian in grass (purple collar)
     'fog':    ('6876a7fe-image.jpg', None),   # dalmatian on a misty autumn path (behind TICK SEASON)
     'vet':    ('9225087f-image.jpg', 460),    # vet + dalmatian (3:4)

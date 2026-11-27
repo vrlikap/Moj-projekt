@@ -15,7 +15,7 @@ const SC = [
   { key: 'hook',     img: 'run',        g: 0,  cam: { s: [1.00, 1.14], p: [.505, .56] } },
   { key: 'season',   img: 'fog_blur', g: 1,  cam: { s: [1.03, 1.08], p: [.5, .5] } },
   { key: 'dontdie',  img: 'tick',       g: 3,  cam: { s: [1.02, 1.08], p: [.51, .52] } },
-  { key: 'thermo',   img: 'snow',       g: 4,  cam: { s: [1.02, 1.07], p: [.5, .57] } },
+  { key: 'thermo',   img: 'snow',       g: 4,  cam: { s: [1.00, 1.05], p: [.5, .16] }, capY: 205, capSize: 62 },
   { key: 'graph',    img: 'run_blur',   g: 6,  cam: { s: [1.06, 1.10], p: [.5, .5] } },
   { key: 'park',     img: 'fog',        g: 7,  cam: { s: [1.02, 1.10], p: [.80, .64] } },
   { key: 'disease',  img: 'tick',       g: 8,  cam: { s: [1.08, 1.13], p: [.515, .52] } },
@@ -53,7 +53,7 @@ function capLayout(ctx, g) {
   if (capCache[g]) return capCache[g];
   const sc = SC.find(s => !s.logo && s.g <= g && (SC[s.k + 1].logo || SC[s.k + 1].g > g));
   const forced = 1 + GRP[g].words.filter(w => w.br).length;
-  let size = SIZE0, lines, best = null;
+  let size = (sc && sc.capSize) || SIZE0, lines, best = null;
   for (; size >= 60; size -= 2) {
     ctx.font = `900 ${size}px ${FONT}`; try { ctx.letterSpacing = '1px'; } catch (e) { }
     const sp = ctx.measureText(' ').width * 1.05; lines = []; let cur = [], w = 0;

@@ -193,6 +193,7 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
   3. NIŠANI: zlatni s CRNIM rubom (kao slova), da se vide na žutoj travi i bijelom psu. Ne crveni.
   4. KRAJ: samo JEDAN krug oko loga. Krug koji se iscrta mora pasti točno na zlatni rub samog loga, da se ne vide dva kruga.
   5. ISKRICE: veličina je dobra, ne mijenja se. Puni efekt (odsjaj i iskrica) dobiva 6 važnih riječi: MISTAKE, ISN'T, 4 DEGREES CELSIUS, ENOUGH, DISEASES, VET.
+  12. TERMOMETAR, KONAČNO: šetnja prema dalmatinskom selu s kamenim zvonikom, krovovima od kupa kanalica i morem (easter egg za Hrvatsku). Tekst u toj sceni je malo manji i viši (capY 205, veličina 62), a kamera zumira s vrha, da se zvonik vidi cijeli. Ista slika je zamućena iza "TICK PROTECTION".
   6. TERMOMETAR: nova slika iste šetnje (vlasnica i dalmatinac, kamene ograde), ali u kasnoj jeseni bez snijega i leda, jer snijeg proturječi rečenici "iznad 4 °C". Ista slika ide i kao zamućena pozadina iza "TICK PROTECTION". Iz obje scene ide van snijeg koji pada.
   11. HOOK NIŠAN: nišan se na "MISTAKE" zaključa na PRSA psa i 3 puta trepne, uz zlatne krugove i kratki sjaj, kao da je nešto našao. Na meti se NE vidi što je (bez krpelja i bez povećala), da publika ostane znatiželjna.
   10. YEAR-ROUND: oko štita su zlatna slova mjeseci J F M A M J J A S O N D, između prstena i štita. Prigušena su, a svako zasvijetli u punom zlatu kad se napuni njegov dio prstena.

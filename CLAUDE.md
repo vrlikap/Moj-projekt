@@ -59,7 +59,11 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
 ## 4. Postupak za svaki video
 
 ### Korak 1: tema i naslov
-- Kad tražim temu, daj 6–7 jakih hookova za pse. Moraju biti jasni u jednoj rečenici, sezonski (jesen, zima…) i imati stvarnu opasnost ili "nisam to znao" efekt. Svaki mora biti istinit.
+- Kad tražim temu, daj 6–7 jakih hookova za pse. Moraju biti jasni u jednoj rečenici i imati stvarnu opasnost ili "nisam to znao" efekt. Svaki mora biti istinit.
+- EVERGREEN (dogovoreno): poanta je edukacija, ne datum objave. Video mora biti točan i koristan bilo kad u godini.
+  - U tekstu NE koristimo riječi vezane uz datum: "this winter", "this month", "right now", "this year", "today".
+  - Koristimo istinite opće rečenice: "when it gets cold", "in autumn many ticks…", "every summer…".
+  - Sezonska tema je bonus (npr. čokolada pred Božić), a ne uvjet. I takav video mora vrijediti cijelu godinu.
 - Kad izaberem, napiši tekst za ElevenLabs na ENGLESKOM, 35–40 s (oko 110–120 riječi):
   - prva rečenica je hook, a odmah iza nje catch (obrat ili iznenađujuća činjenica);
   - jednostavan jezik i konkretni koraci (što provjeriti, na što paziti);

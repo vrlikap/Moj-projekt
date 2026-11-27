@@ -70,6 +70,7 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
   - brojke pisane riječima ("four degrees Celsius");
   - kraj: pitanje za komentare ("Have you ever…? Tell me in the comments.") i follow s razlogom ("And follow for more tips that keep your dog safe.").
 - Činjenice provjeri WebSearchom i navedi izvore. Nikad konkretni lijekovi ni marke, uvijek "ask your vet".
+- PASMINA (dogovoreno): svaki video ima DRUGU pasminu. Unutar jednog videa je uvijek isti pas u svim scenama. Gdje tema to traži, pasmina prati temu (npr. napuhan trbuh, odnosno GDV, kod velikih pasa dubokih prsa).
 - Uz tekst odmah daj ChatGPT promptove za slike, svaki u svom code blocku, pa se šalju jedan po jedan: `Vertical 9:16 photo, … no logos, no readable text`. Na početku novog ChatGPT chata pošalji uputu: jedna slika po promptu, uspravno 9:16, bez kolaža, isti pas na svim slikama.
 
 ### Korak 2: kad pošaljem glas i slike

@@ -133,8 +133,8 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
      - živa se diže od −10 i stane na 4 točno kad glas izgovori "four";
      - tek tada se iz termometra izvuče zlatna isprekidana crta, na njenom kraju izroni krpelj koji se odmah upali u zlato uz iskricu i mrdne nožicama;
      - u istom trenutku izroni kartica "4°C" (crna sa zlatnim rubom), a na "forty" se okrene u "40°F".
-  4. **Hook "The biggest mistake dog owners make when it gets cold?"** (primjer `ref/primjer_hook.mp4`):
-     - pozadina je dalmatinac koji trči prema kameri, uz lagani zum;
+  4. **Hook "The biggest mistake dog owners make when it gets cold?"** (primjer `ref/primjer_hook2.mp4`, slika `ref/dal_run2.jpg`):
+     - pozadina je NOVA slika: dalmatinac trči prema kameri po stazi s mrazom (more, masline), uz zum prema psu 1,0→1,14;
      - zlatni nišan već u prvom kadru traži po slici i zaključa se na prsa psa na "MISTAKE";
      - zlatna je samo riječ "MISTAKE", s punim efektom (odsjaj, iskrica, glow);
      - "AUTUMN" je izbačen i zamijenjen s "WHEN IT GETS COLD?" (treba novi glas).

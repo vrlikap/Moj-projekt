@@ -2497,11 +2497,39 @@ function cardIn(t, t0) { return eOut(clamp((t - t0) / 0.25)); }
 
 // ---- per-scene animations ----
 const FX = {};
-// hook: gold crosshair already searching on frame 0, locks on the dog's chest at "MISTAKE"
+// hook: a small real tick sits on the dog's chest; the gold crosshair searches from frame 0 and locks on it at "MISTAKE";
+// a gold-rimmed magnifier pops out beside it and shows the tick enlarged, linked to the crosshair by a thin gold line
+const HOOK_TICK = [0.515, 0.553];
 FX.hook = (ctx, t, sc) => {
-  const lockT = rv(ws(0, 'MISTAKE')) + 0.04, [tx, ty] = camPoint(sc, t, 0.508, 0.625), u = clamp(t / lockT);
+  const c = camera(sc, t), [tx, ty] = camPoint(sc, t, HOOK_TICK[0], HOOK_TICK[1]), im = IMG.tick_cut;
+  const fadeOut = 1 - seg(t, sc.t1 - 0.35, sc.t1 - 0.05);
+  // the tick on the fur (small, like in reality)
+  if (im) { const w = 30 * c.s, h = w * im.height / im.width; ctx.save(); ctx.translate(tx, ty); ctx.rotate(0.25); ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 4; ctx.shadowOffsetY = 2; ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore(); }
+  const lockT = rv(ws(0, 'MISTAKE')) + 0.04, u = clamp(t / lockT);
   const cx = lerp(330, tx, eIO(u)) + Math.sin(t * 7) * 55 * (1 - u), cy = lerp(1330, ty, eIO(u)) + Math.cos(t * 5.3) * 60 * (1 - u);
-  crosshair(ctx, cx, cy, 105, eOut(clamp((t - lockT + 0.06) / 0.2)), t, 1 - seg(t, sc.t1 - 0.35, sc.t1 - 0.05));
+  crosshair(ctx, cx, cy, 92, eOut(clamp((t - lockT + 0.06) / 0.2)), t, fadeOut);
+  // keep the tick itself visible in the centre of the locked crosshair (drawn over the centre glow)
+  if (im && t > lockT - 0.05) { const w = 30 * c.s, h = w * im.height / im.width; ctx.save(); ctx.globalAlpha *= clamp((t - lockT + 0.05) / 0.1); ctx.translate(tx, ty); ctx.rotate(0.25); ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore(); }
+  // magnifier
+  const mk = clamp((t - lockT - 0.08) / 0.32); if (mk <= 0 || !im) return;
+  const R = 118, mx = Math.min(tx + 285, 790), my = ty - 150, sc0 = eBack(mk), a = clamp(mk * 2) * fadeOut;
+  ctx.save(); ctx.globalAlpha *= a;
+  // connector line (black edge + gold)
+  const ang = Math.atan2(my - ty, mx - tx), x0 = tx + Math.cos(ang) * 60, y0 = ty + Math.sin(ang) * 60, x1 = mx - Math.cos(ang) * R * sc0, y1 = my - Math.sin(ang) * R * sc0;
+  const lp = eOut(clamp(mk * 1.6)); ctx.lineCap = 'round';
+  ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(lerp(x0, x1, lp), lerp(y0, y1, lp)); ctx.stroke();
+  ctx.lineWidth = 3.5; ctx.strokeStyle = gold(y1 - 10, y0 + 10); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(lerp(x0, x1, lp), lerp(y0, y1, lp)); ctx.stroke();
+  ctx.translate(mx, my); ctx.scale(sc0, sc0);
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 30; ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.fillStyle = INK; ctx.fill(); ctx.restore();
+  // inside: the same patch of fur, enlarged x4, with the tick
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R - 6, 0, TAU); ctx.clip();
+  const Z = 4, bg = IMG.run; if (bg) { const sw = (2 * R) / Z / W * bg.width, sh = (2 * R) / Z / H * bg.height; ctx.drawImage(bg, HOOK_TICK[0] * bg.width - sw / 2, HOOK_TICK[1] * bg.height - sh / 2, sw, sh, -R, -R, 2 * R, 2 * R); }
+  const w = 30 * Z, h = w * im.height / im.width; ctx.save(); ctx.rotate(0.25); ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4; ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore();
+  ctx.restore();
+  ctx.lineWidth = 12; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.stroke();
+  ctx.save(); ctx.shadowColor = 'rgba(255,205,70,0.6)'; ctx.shadowBlur = 14; ctx.lineWidth = 6; ctx.strokeStyle = gold(-R, R); ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.stroke(); ctx.restore();
+  ctx.restore();
+  if (t > lockT + 0.1) sparks(ctx, mx, my - R * 0.6, lockT + 0.12, t, 10, 77, 140, 0.55);
 };
 // season: tick-season card ON -> OVER at "over" -> back ON + "NOT OVER" at "isn't"
 FX.season = (ctx, t, sc) => {

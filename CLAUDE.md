@@ -162,4 +162,4 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
 
 ## Napravljeno
 - Krpelji kad zahladi (dalmatinac): "The biggest mistake dog owners make when it gets cold?" Nalazi se u `tick-dalmatian/`. Artifact: https://claude.ai/artifact/Gyi11wbjaRBT6dAMevpGzT (zasad bez pjesme, samo glas).
-- Antifriz: "Your dog can drink antifreeze, seem fine twelve hours later, and still be dying." Nalazi se u `antifreeze-ad/`. Artifact: https://claude.ai/artifact/5UCjE3d722S7ErwwpFnJdn
+- Antifriz: objavljeni video (artifact) je obrisan na tvoj zahtjev. Kod u `antifreeze-ad/` ostaje jer je to predložak enginea.

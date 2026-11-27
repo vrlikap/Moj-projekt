@@ -9,7 +9,7 @@ SRC = {  # key: (file, horizontal centre of the crop in source px or None = cent
     'tick':   ('209e3fd0-image.jpg', None),   # tick on dry grass blade
     'snow':   ('523b4f6a-image.jpg', None),   # owner + dalmatian, Dalmatian village + stone bell tower, late autumn, NO snow
     'grass':  ('e51c4265-image.jpg', None),   # dalmatian in grass (purple collar)
-    'fog':    ('6876a7fe-image.jpg', None),   # dalmatian on a misty autumn path (behind TICK SEASON)
+    'fog':    ('4723072f-image.jpg', None),   # dalmatian in a Mediterranean pine park, warm late-autumn afternoon (park scene + blurred backgrounds)
     'vet':    ('9225087f-image.jpg', 460),    # vet + dalmatian (3:4)
     'door':   ('a99c4db8-image.jpg', None),   # dalmatian at the door with leash
     'ear':    ('53ae750c-image.jpg', None),

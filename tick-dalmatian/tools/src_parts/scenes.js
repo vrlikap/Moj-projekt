@@ -12,7 +12,7 @@ const INK = '#0B0805';
 
 // ---- scenes ----  cam: s = zoom from->to, p = pivot (image point that stays put while zooming)
 const SC = [
-  { key: 'hook',     img: 'run',        g: 0,  cam: { s: [1.00, 1.14], p: [.505, .56] } },
+  { key: 'hook',     img: 'run',        g: 0,  cam: { s: [1.00, 1.14], p: [.505, .50] }, capY: 205 },
   { key: 'season',   img: 'fog_blur', g: 1,  cam: { s: [1.03, 1.08], p: [.5, .5] } },
   { key: 'dontdie',  img: 'tick',       g: 3,  cam: { s: [1.02, 1.08], p: [.51, .52] } },
   { key: 'thermo',   img: 'snow',       g: 4,  cam: { s: [1.00, 1.05], p: [.5, .16] }, capY: 205, capSize: 62 },
@@ -25,7 +25,7 @@ const SC = [
   { key: 'ear',      img: 'ear',        g: 12, cam: { s: [1.02, 1.08], p: [.42, .33] }, capY: 1250 },
   { key: 'toes',     img: 'toes',       g: 13, cam: { s: [1.02, 1.08], p: [.55, .48] } },
   { key: 'armpit',   img: 'armpit',     g: 14, cam: { s: [1.02, 1.08], p: [.31, .55] }, capY: 1250 },
-  { key: 'collar',   img: 'collar',     g: 15, cam: { s: [1.02, 1.08], p: [.78, .47] }, capY: 1250 },
+  { key: 'collar',   img: 'collar',     g: 15, cam: { s: [1.02, 1.08], p: [.78, .47] }, capY: 1150 },
   { key: 'tired',    img: 'tired',      g: 16, cam: { s: [1.02, 1.07], p: [.55, .72] } },
   { key: 'callvet',  img: 'vet',        g: 17, cam: { s: [1.10, 1.16], p: [.58, .45] } },
   { key: 'question', img: 'park_blur',  g: 18, cam: { s: [1.04, 1.08], p: [.5, .5] } },
@@ -47,7 +47,7 @@ function camera(sc, t) {
 function camPoint(sc, t, ix, iy) { const c = camera(sc, t); return [W / 2 + (ix - c.fx) * W * c.s, H / 2 + (iy - c.fy) * H * c.s]; }
 
 // ---- captions: black letters with gold edge, key words solid gold (glow / full effect) ----
-const SIZE0 = 74, MAXW = 980, CAPY = 250, BIG = 1.24;   // coloured words (red / green / gold) are 24 % bigger
+const SIZE0 = 74, MAXW = 980, CAPY = 250, BIG = 2.0;   // coloured words (red / green / gold) are 2x bigger
 const capCache = {};
 function capLayout(ctx, g) {
   // 1) base size from ordinary-size words only (so ordinary words never shrink because of the bigger coloured ones)
@@ -67,11 +67,12 @@ function capLayout(ctx, g) {
   let size = (sc && sc.capSize) || SIZE0, best = null;
   for (; size >= 60; size -= 2) { const ls = wrap(size, 1, MAXW); if (!best && ls.length <= 3) best = size; if (ls.length === forced) { best = size; break; } }
   size = best;
-  const BIG_G = { 2: 2.0 };   // 'IT ISN'T.' stands alone on screen -> twice the size
-  let big = BIG_G[g] || BIG, lines = wrap(size, big, 1040);
-  while (big > 1.0 && (lines.length !== forced || Math.max(...lines.map(l => l.w)) > 1040)) { big -= 0.02; lines = wrap(size, big, 1040); }
+  // coloured words are 2x; instead of shrinking them, a line that would leave the screen wraps onto an extra line
+  let big = BIG, lines = wrap(size, big, 1040);
+  while (big > 1.2 && Math.max(...lines.map(l => l.w)) > 1040) { big -= 0.05; lines = wrap(size, big, 1040); }   // only when a single word is wider than the screen
   const y0 = sc && sc.capY ? sc.capY : CAPY;
-  return (capCache[g] = { size, big, lines, y0, lh: size * (1.14 + 0.6 * (big - 1)) });
+  let y = y0; for (const l of lines) { const hasBig = l.ws.some(o => o.wd.k); const fsz = hasBig ? size * big : size; l.top = y; l.base = y + fsz * 0.86; y += fsz * (hasBig ? 1.02 : 1.14); }
+  return (capCache[g] = { size, big, lines, y0, bottom: y });
 }
 function capTimes(g) {
   const tIn = rv(GRP[g].s) - (g === 0 ? 0.12 : 0.03);
@@ -89,7 +90,7 @@ function drawCaption(ctx, g, t) {
   const L = capLayout(ctx, g), size = L.size, fx = [];
   ctx.save(); ctx.font = `900 ${size}px ${FONT}`; try { ctx.letterSpacing = '1px'; } catch (e) { } ctx.lineJoin = 'round'; ctx.textAlign = 'left';
   L.lines.forEach((ln, li) => {
-    const base = L.y0 + L.lh * li + size * 0.86, left = 540 - ln.w / 2;
+    const base = ln.base, left = 540 - ln.w / 2;
     for (const o of ln.ws) {
       const wd = o.wd, m = wordAnim(g, wd, t); if (m.a <= 0) continue;
       const x = left + o.x, fs = wd.k ? size * L.big : size, gg = gold(base - fs * 0.82, base + fs * 0.12);

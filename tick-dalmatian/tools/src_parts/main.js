@@ -113,7 +113,7 @@ window.renderAt = t => { draw(t); return true; };
 window.__words = t => wordStates(t);
 window.__T_END = () => T_END;
 window.__scenes = () => SC.map(s => ({ img: s.img, t0: s.t0, t1: s.t1 }));
-window.__capSizes = () => GRP.map((G, g) => { const L = capLayout(vctx, g); return [g, L.size, +L.big.toFixed(2), L.lines.length, Math.round(Math.max(...L.lines.map(l => l.w)))]; });
+window.__capSizes = () => GRP.map((G, g) => { const L = capLayout(vctx, g); return [g, L.size, L.lines.length, Math.round(Math.max(...L.lines.map(l => l.w))), Math.round(L.bottom)]; });
 
 // ---------- export ----------
 const status = m => { $('status').textContent = m; };

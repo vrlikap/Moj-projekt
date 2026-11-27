@@ -2420,7 +2420,8 @@ function capLayout(ctx, g) {
   let size = (sc && sc.capSize) || SIZE0, best = null;
   for (; size >= 60; size -= 2) { const ls = wrap(size, 1, MAXW); if (!best && ls.length <= 3) best = size; if (ls.length === forced) { best = size; break; } }
   size = best;
-  let big = BIG, lines = wrap(size, big, 1040);
+  const BIG_G = { 2: 2.0 };   // 'IT ISN'T.' stands alone on screen -> twice the size
+  let big = BIG_G[g] || BIG, lines = wrap(size, big, 1040);
   while (big > 1.0 && (lines.length !== forced || Math.max(...lines.map(l => l.w)) > 1040)) { big -= 0.02; lines = wrap(size, big, 1040); }
   const y0 = sc && sc.capY ? sc.capY : CAPY;
   return (capCache[g] = { size, big, lines, y0, lh: size * (1.14 + 0.6 * (big - 1)) });

@@ -166,6 +166,7 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
   4. KRAJ: samo JEDAN krug oko loga. Krug koji se iscrta mora pasti točno na zlatni rub samog loga, da se ne vide dva kruga.
   5. ISKRICE: veličina je dobra, ne mijenja se. Puni efekt (odsjaj i iskrica) dobiva 6 važnih riječi: MISTAKE, ISN'T, 4 DEGREES CELSIUS, ENOUGH, DISEASES, VET.
   6. TERMOMETAR: nova slika iste šetnje (vlasnica i dalmatinac, kamene ograde), ali u kasnoj jeseni bez snijega i leda, jer snijeg proturječi rečenici "iznad 4 °C". Ista slika ide i kao zamućena pozadina iza "TICK PROTECTION". Iz obje scene ide van snijeg koji pada.
+  7. GLAZBA: "Breaking news suspense" (Pixabay, delosound), u `tick-dalmatian/audio/song.mp3`. Kreće od početka pjesme. Stišana ispod glasa, ali za nijansu tiše nego u probnom miksu 5 (oko −3 dB). Na kraju se lagano utiša ispod loga.
 
 ## Napravljeno
 - Krpelji kad zahladi (dalmatinac): "The biggest mistake dog owners make when it gets cold?" Nalazi se u `tick-dalmatian/`. Artifact: https://claude.ai/artifact/Gyi11wbjaRBT6dAMevpGzT (zasad bez pjesme, samo glas).

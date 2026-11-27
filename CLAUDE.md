@@ -119,13 +119,13 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
 - SLIKA KRPELJA (zamijenjena): krpelj na SUHOJ zlatno-smeđoj vlati s rosom (`ref/krpelj2_9x16.jpg`), jer zelena trava izgleda kao ljeto. Koristi se u scenama "Ticks don't die" i "Ticks can pass serious diseases", kao sličica u zlatnom krugu na karticama (`ref/tick_thumb2.jpg`) i kao mali krpelj u travi u parku (`ref/tick_cut2.png`). Stara zelena slika i slika s narančastim suncem idu van.
 - Dogovorene scene (odobreni primjeri su u `tick-dalmatian/ref/`):
   1. **"Thinking tick season is over":**
-     - pozadina je dalmatinac koji trči prema kameri (prirodne boje, spori zum);
-     - kartica je crna sa zlatnim rubom, a postavljena je ispod zglobova prednjih nogu psa (y oko 1215–1455);
+     - pozadina je zamućeni i zatamnjeni dalmatinac u travi (vidi točku 5), uz spori zum;
+     - kartica je crna sa zlatnim rubom, na y oko 1215–1455;
      - u kartici: nova slika krpelja u zlatnom krugu, "TICK SEASON" crno sa zlatnim rubom, "ON"/"OVER" u zlatu sa sjajem, prekidač sa zlatnim rubom i zlatnim gumbom;
      - kartica izroni na "Thinking" s upaljenim prekidačem ("ON", zlatna staza), a na "OVER" gumb klizne lijevo i natpis postane "OVER";
      - u gornjoj rečenici zlatno je samo "OVER.";
      - prijedlozi koji još nisu odobreni: mali zlatni bljesak na prekidaču kad se ugasi; na "IT ISN'T" prekidač se vrati upaljen s natpisom "NOT OVER" i punim efektom.
-  2. **"Ticks don't die when summer ends":** nova slika krpelja na zelenoj vlati, a zlatne su riječi "DIE" i "ENDS.".
+  2. **"Ticks don't die when summer ends":** slika krpelja na suhoj vlati, a zlatne su riječi "DIE" i "ENDS.".
   3. **"Many stay active… 4 degrees Celsius. That's 40 Fahrenheit":**
      - pozadina je dalmatinac s vlasnicom u snijegu, uz pravi snijeg koji pada;
      - u rečenici je zlatno samo "4 DEGREES CELSIUS.", a u drugoj rečenici "40 FAHRENHEIT.";

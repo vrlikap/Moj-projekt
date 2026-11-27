@@ -71,6 +71,29 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
   - kraj: pitanje za komentare ("Have you ever…? Tell me in the comments.") i follow s razlogom ("And follow for more tips that keep your dog safe.").
 - Činjenice provjeri WebSearchom i navedi izvore. Nikad konkretni lijekovi ni marke, uvijek "ask your vet".
 - PASMINA (dogovoreno): svaki video ima DRUGU pasminu. Unutar jednog videa je uvijek isti pas u svim scenama. Gdje tema to traži, pasmina prati temu (npr. napuhan trbuh, odnosno GDV, kod velikih pasa dubokih prsa).
+- ZEMLJA PODRIJETLA (dogovoreno, "easter egg"): pas je uvijek u pejzažu zemlje iz koje pasmina potječe (priroda, arhitektura, svjetlo). To se u videu NIKAD ne kaže; gledatelji to otkrivaju sami.
+  - Pejzaž i dalje mora pasati uz temu (npr. alge: jezero u Kanadi za labradora).
+  - Otprilike svaki 4. video prikvačeni komentar to otkrije, npr. "Did you notice where this dog is? 👀".
+  - Engleska se ne smije ponavljati prečesto; po potrebi zamijeni pasminu radi raznolikosti.
+  - U promptovima za slike uvijek navedi zemlju i tipičan pejzaž (npr. "Dalmatian coast, olive trees, dry stone walls").
+- PRIJEDLOG IDUĆIH VIDEA (tema, pasmina, zemlja):
+  | Dan | Tema | Pasmina | Zemlja i pejzaž |
+  |---|---|---|---|
+  | Pon | Modrozelene alge | Labrador retriver | Kanada, jezero u šumi (Newfoundland) |
+  | Uto | Njuškanje | Beagle | Engleska, zelena polja i kamene ograde |
+  | Sri | Grožđe i grožđice | Francuski buldog | Francuska, provansalska kuhinja |
+  | Čet | Blijede desni | Border collie | Škotska, brda s ovcama |
+  | Pet | Vrući asfalt | Mops | Kina, gradska ulica ljeti |
+  | Sub | Otisak nosa | Sibirski haski | Sibir, snijeg i tajga |
+  | Ned | Kad odeš iz stana | Cavalier King Charles | Engleska, stan u Londonu |
+  | Pon | Sjemenke trave | Koker španijel | Španjolska ili Engleska, livada |
+  | Uto | Zijevanje | Shiba inu | Japan, vrt i hram |
+  | Sri | Ksilitol | Jack Russell terijer | Engleska, seoska kuća |
+  | Čet | Napuhan trbuh (GDV) | Njemačka doga | Njemačka, kuća i šuma |
+  | Pet | Pas u autu | Zlatni retriver | Škotska, parkiralište uz jezero |
+  | Sub | Štenci dalmatinca se rađaju bez točaka | Dalmatinac | Hrvatska, Dalmacija |
+  | Ned | Pas te prati posvuda | Njemački ovčar | Njemačka, grad i park |
+  Svaki hook i činjenicu provjeriti WebSearchom prije pisanja teksta.
 - Uz tekst odmah daj ChatGPT promptove za slike, svaki u svom code blocku, pa se šalju jedan po jedan: `Vertical 9:16 photo, … no logos, no readable text`. Na početku novog ChatGPT chata pošalji uputu: jedna slika po promptu, uspravno 9:16, bez kolaža, isti pas na svim slikama.
 
 ### Korak 2: kad pošaljem glas i slike

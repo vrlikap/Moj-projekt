@@ -158,6 +158,7 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
   3. minimalistički kraj s logom (vidi KRAJ);
   4. crvena razina baterije na ikoni "TIRED";
   5. kvačice za pregled (1–4): kad se popune, prsne mali snop zlatnih iskri; na 4. veći prasak i kratki zlatni bljesak preko sva četiri kruga.
+  6. znak "YEAR-ROUND" (štit u prstenu od 12 mjeseci): štit je na početku prazan (zlatni obris na crnom) i puni se zlatom odozdo u istom ritmu kao prsten; tek kad je 12/12 pun, kvačica se sama iscrta, prsne snop zlatnih iskri i cijeli znak kratko zasvijetli.
 
 ## Napravljeno
 - Krpelji kad zahladi (dalmatinac): "The biggest mistake dog owners make when it gets cold?" Nalazi se u `tick-dalmatian/`. Artifact: https://claude.ai/artifact/Gyi11wbjaRBT6dAMevpGzT (zasad bez pjesme, samo glas).

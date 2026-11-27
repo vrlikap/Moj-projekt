@@ -3,3 +3,6 @@ antifreeze-ad/build/
 antifreeze-ad/qa/out/
 __pycache__/
 antifreeze-ad/export/
+tick-dalmatian/build/
+tick-dalmatian/qa/out/
+tick-dalmatian/export/

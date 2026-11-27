@@ -166,7 +166,8 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
   4. KRAJ: samo JEDAN krug oko loga. Krug koji se iscrta mora pasti točno na zlatni rub samog loga, da se ne vide dva kruga.
   5. ISKRICE: veličina je dobra, ne mijenja se. Puni efekt (odsjaj i iskrica) dobiva 6 važnih riječi: MISTAKE, ISN'T, 4 DEGREES CELSIUS, ENOUGH, DISEASES, VET.
   6. TERMOMETAR: nova slika iste šetnje (vlasnica i dalmatinac, kamene ograde), ali u kasnoj jeseni bez snijega i leda, jer snijeg proturječi rečenici "iznad 4 °C". Ista slika ide i kao zamućena pozadina iza "TICK PROTECTION". Iz obje scene ide van snijeg koji pada.
-  7. GLAZBA: "Breaking news suspense" (Pixabay, delosound), u `tick-dalmatian/audio/song.mp3`. Kreće od početka pjesme. Stišana ispod glasa, ali za nijansu tiše nego u probnom miksu 5 (oko −3 dB). Na kraju se lagano utiša ispod loga.
+  7. GLAZBA: "Breaking news suspense" (Pixabay, delosound), u `tick-dalmatian/audio/song.mp3`. Kreće od početka pjesme. Stišana ispod glasa, oko −3 dB tiše nego u probnom miksu 5. Na kraju glasa ("SAFE") se utiša u 0,35 s.
+  8. ZVUK LOGA (zvučni potpis, ISTI u svim videima): "Drift / drifting logo" (Pixabay, grozashorts), u `tick-dalmatian/audio/logo_sound.mp3`. Prve 4,3 s zvuka krenu točno kad logo krene, a zadnju sekundu se utišaju. Glasnoća je ugodna, oko 3 dB tiše od dijela s glasom.
 
 ## Napravljeno
 - Krpelji kad zahladi (dalmatinac): "The biggest mistake dog owners make when it gets cold?" Nalazi se u `tick-dalmatian/`. Artifact: https://claude.ai/artifact/Gyi11wbjaRBT6dAMevpGzT (zasad bez pjesme, samo glas).

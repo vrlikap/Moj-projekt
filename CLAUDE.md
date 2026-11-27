@@ -73,7 +73,7 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
 - PASMINA (dogovoreno): svaki video ima DRUGU pasminu. Unutar jednog videa je uvijek isti pas u svim scenama. Gdje tema to traži, pasmina prati temu (npr. napuhan trbuh, odnosno GDV, kod velikih pasa dubokih prsa).
 - ZEMLJA PODRIJETLA (dogovoreno, "easter egg"): pas je uvijek u pejzažu zemlje iz koje pasmina potječe (priroda, arhitektura, svjetlo). To se u videu NIKAD ne kaže; gledatelji to otkrivaju sami.
   - Pejzaž i dalje mora pasati uz temu (npr. alge: jezero u Kanadi za labradora).
-  - Otprilike svaki 4. video prikvačeni komentar to otkrije, npr. "Did you notice where this dog is? 👀".
+  - To NE spominjemo ni u komentarima: nema pitanja tipa "Did you notice where this dog is?". Ljudi trebaju sami otkriti.
   - Engleska se ne smije ponavljati prečesto; po potrebi zamijeni pasminu radi raznolikosti.
   - U promptovima za slike uvijek navedi zemlju i tipičan pejzaž (npr. "Dalmatian coast, olive trees, dry stone walls").
 - PRIJEDLOG IDUĆIH VIDEA (tema, pasmina, zemlja):

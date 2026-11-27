@@ -152,7 +152,7 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
      - na "SEASON" se zlatom napuni područje ispod jesenskog vrha, zasvijetli zlatni okvir iza S-O-N i slova S, O, N postanu zlatna;
      - BEZ lista na vrhu (izbačen jer nije dobro izgledao).
 
-- Izmjene za iduću verziju videa o krpeljima (dogovoreno, još nije napravljeno):
+- Izmjene ugrađene u verziju 3 videa o krpeljima (napravljeno):
   1. nova slika dalmatinca u magli kao zamućena pozadina iza kartice "TICK SEASON";
   2. crveni X i zlatna ruka na prekidaču "TICK PROTECTION";
   3. minimalistički kraj s logom (vidi KRAJ);

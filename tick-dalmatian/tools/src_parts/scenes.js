@@ -13,7 +13,7 @@ const INK = '#0B0805';
 // ---- scenes ----  cam: s = zoom from->to, p = pivot (image point that stays put while zooming)
 const SC = [
   { key: 'hook',     img: 'run',        g: 0,  cam: { s: [1.00, 1.14], p: [.514, .49] } },
-  { key: 'season',   img: 'grass_blur', g: 1,  cam: { s: [1.03, 1.08], p: [.5, .5] } },
+  { key: 'season',   img: 'fog_blur', g: 1,  cam: { s: [1.03, 1.08], p: [.5, .5] } },
   { key: 'dontdie',  img: 'tick',       g: 3,  cam: { s: [1.02, 1.08], p: [.51, .52] } },
   { key: 'thermo',   img: 'snow',       g: 4,  cam: { s: [1.02, 1.07], p: [.5, .57] } },
   { key: 'graph',    img: 'run_blur',   g: 6,  cam: { s: [1.06, 1.10], p: [.5, .5] } },
@@ -269,34 +269,76 @@ FX.disease = (ctx, t, sc) => {
     ctx.save(); ctx.shadowColor = 'rgba(255,205,70,0.7)'; ctx.shadowBlur = 20; ctx.fillStyle = INK; ctx.fill(); ctx.restore(); ctx.lineJoin = 'round'; ctx.lineWidth = 7; ctx.strokeStyle = gold(-R, R); ctx.stroke();
     ctx.fillStyle = gold(-R * 0.5, R * 0.5); rr(ctx, -6, -R * 0.42, 12, R * 0.62, 5); ctx.fill(); ctx.beginPath(); ctx.arc(0, R * 0.36, 7, 0, TAU); ctx.fill(); ctx.restore(); }
 };
-// protection: tick-protection switch stays ON; on "stop" the knob is pushed but springs back
+// protection: a gold hand tries to switch tick protection OFF on "stop"; a big red X blocks it, the switch stays ON
+function goldHand(ctx, x, y, s, a, press) {
+  if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(-0.12);
+  const g = gold(-90, 90); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-14, -78 + press * 4); ctx.quadraticCurveTo(-14, -94, 0, -94); ctx.quadraticCurveTo(14, -94, 14, -78);   // index finger
+  ctx.lineTo(14, -22); ctx.quadraticCurveTo(14, -34, 28, -34); ctx.quadraticCurveTo(42, -34, 42, -20);                 // middle
+  ctx.lineTo(42, -12); ctx.quadraticCurveTo(42, -24, 56, -24); ctx.quadraticCurveTo(70, -24, 70, -10);                 // ring
+  ctx.lineTo(70, -4); ctx.quadraticCurveTo(70, -14, 82, -14); ctx.quadraticCurveTo(95, -14, 95, 0);                      // little
+  ctx.lineTo(95, 40); ctx.quadraticCurveTo(95, 92, 40, 96); ctx.lineTo(0, 96); ctx.quadraticCurveTo(-30, 94, -44, 66);  // palm
+  ctx.lineTo(-70, 22); ctx.quadraticCurveTo(-78, 6, -64, 0); ctx.quadraticCurveTo(-52, -4, -40, 12); ctx.lineTo(-14, 40);  // thumb
+  ctx.closePath();
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 24; ctx.fillStyle = INK; ctx.fill(); ctx.restore();
+  ctx.lineWidth = 6; ctx.strokeStyle = g; ctx.stroke();
+  ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(250,200,58,0.55)'; ctx.beginPath(); ctx.moveTo(14, -10); ctx.lineTo(14, 24); ctx.moveTo(42, -4); ctx.lineTo(42, 26); ctx.moveTo(70, 4); ctx.lineTo(70, 28); ctx.stroke();
+  ctx.restore();
+}
+function redX(ctx, cx, cy, r, k) {
+  if (k <= 0) return; const p1 = clamp(k * 2), p2 = clamp(k * 2 - 1);
+  ctx.save(); ctx.lineCap = 'round'; ctx.shadowColor = 'rgba(255,40,30,0.8)'; ctx.shadowBlur = 26; ctx.lineWidth = 22; ctx.strokeStyle = '#E8231A';
+  ctx.beginPath(); ctx.moveTo(cx - r, cy - r); ctx.lineTo(cx - r + 2 * r * p1, cy - r + 2 * r * p1); ctx.stroke();
+  if (p2 > 0) { ctx.beginPath(); ctx.moveTo(cx + r, cy - r); ctx.lineTo(cx + r - 2 * r * p2, cy - r + 2 * r * p2); ctx.stroke(); }
+  ctx.restore();
+}
 FX.protect = (ctx, t, sc) => {
   snowfall(ctx, t, 0.5);
   const t0 = rv(GRP[9].s) - 0.05, a = cardIn(t, t0); if (a <= 0) return; const oy = (1 - a) * 60;
-  const tp = rv(ws(9, 'STOP')), back = tp + 0.42;
-  let p = 1; if (t > tp && t < back) p = 1 - 0.42 * Math.sin(clamp((t - tp) / 0.42) * Math.PI); 
-  const x = 90, y = 1215 + oy, w = 900, h = 240, cy = y + h / 2; ctx.save(); ctx.globalAlpha *= a;
+  const tp = rv(ws(9, 'STOP')), tx = tp + 0.18, back = tp + 0.55;
+  // hand comes in before "stop", pushes the knob a little on "stop", the red X slams on, the knob springs back
+  let p = 1; if (t > tp && t < back) p = 1 - 0.38 * Math.sin(clamp((t - tp) / (back - tp)) * Math.PI);
+  const x = 90, y = 1215 + oy, w = 900, h = 240, cy = y + h / 2, sx = x + w - 230; ctx.save(); ctx.globalAlpha *= a;
   blackCard(ctx, x, y, w, h, 44);
   ctx.save(); ctx.beginPath(); ctx.arc(x + 120, cy, 74, 0, TAU); ctx.fillStyle = 'rgba(30,22,12,1)'; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = gold(cy - 74, cy + 74); ctx.stroke();
   ctx.translate(x + 120, cy); shieldPath(ctx, 42); ctx.fillStyle = gold(-42, 42); ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(-15, 2); ctx.lineTo(-3, 15); ctx.lineTo(18, -12); ctx.stroke(); ctx.restore();
   ctx.textAlign = 'left'; edgeText(ctx, 'TICK', x + 228, cy - 12, 56); edgeText(ctx, 'PROTECTION', x + 228, cy + 52, 52);
-  switchUI(ctx, x + w - 230, cy, p, t > back ? Math.exp(-(t - back) * 4) : 0);
+  const kx = switchUI(ctx, sx, cy, p, t > back ? Math.exp(-(t - back) * 4) : 0);
   ctx.restore();
+  // gold hand: slides in from below-right, its fingertip reaches the knob on "stop", then retreats after the X
+  const hin = eOut(clamp((t - (tp - 0.45)) / 0.4)), hout = eIO(clamp((t - (back + 0.1)) / 0.35));
+  const reach = hin * (1 - hout), press = t > tp && t < back ? Math.sin(clamp((t - tp) / (back - tp)) * Math.PI) : 0;
+  const hx = kx - 0 + (1 - reach) * 160 - press * 30, hy = cy + 94 + (1 - reach) * 260;
+  goldHand(ctx, hx, hy, 0.95, a * reach, press);
+  // red X over the switch
+  const xk = clamp((t - tx) / 0.22), xa = 1 - seg(t, sc.t1 - 0.25, sc.t1 - 0.05);
+  ctx.save(); ctx.globalAlpha *= xa; const xs = lerp(1.25, 1, eOut(clamp((t - tx) / 0.25))); ctx.translate(sx + 95, cy); ctx.scale(xs, xs); redX(ctx, 0, 0, 92, xk); ctx.restore();
 };
-// year-round: gold ring of 12 months fills around a shield while the vet speaks
+// year-round: 12 month segments fill around a shield; the shield fills with gold from below in the same rhythm;
+// only at 12/12 the check draws itself, a burst of gold sparks and a short glow
 FX.yearround = (ctx, t, sc) => {
-  const cx = 300, cy = 1300, R = 135, t0 = rv(ws(10, 'YEAR-ROUND')) - 0.05, t1 = rv(ws(10, 'PROTECTION')) + 0.45;
-  const a = eOut(clamp((t - (rv(GRP[10].s) + 0.15)) / 0.3)); if (a <= 0) return; const f = eIO(clamp((t - t0) / (t1 - t0)));
-  ctx.save(); ctx.globalAlpha *= a; const sc0 = lerp(0.8, 1, eBack(clamp((t - (rv(GRP[10].s) + 0.15)) / 0.35))); ctx.translate(cx, cy); ctx.scale(sc0, sc0);
+  const tin = rv(GRP[10].s) + 0.15, cx = 300, cy = 1300, R = 135, t0 = tin + 0.2, t1 = rv(ws(10, 'PROTECTION')) - 0.05;
+  const a = eOut(clamp((t - tin) / 0.3)); if (a <= 0) return; const f = eIO(clamp((t - t0) / (t1 - t0)));
+  ctx.save(); ctx.globalAlpha *= a; const sc0 = lerp(0.8, 1, eBack(clamp((t - tin) / 0.35))); ctx.translate(cx, cy); ctx.scale(sc0, sc0);
   ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 30; ctx.beginPath(); ctx.arc(0, 0, R + 30, 0, TAU); ctx.fillStyle = 'rgba(12,9,5,0.92)'; ctx.fill(); ctx.restore();
   ctx.beginPath(); ctx.arc(0, 0, R + 30, 0, TAU); ctx.lineWidth = 5; ctx.strokeStyle = gold(-R, R); ctx.stroke();
   for (let i = 0; i < 12; i++) { const a0 = -Math.PI / 2 + i * TAU / 12 + 0.05, a1 = a0 + TAU / 12 - 0.1, on = clamp(f * 12 - i);
     ctx.lineWidth = 22; ctx.lineCap = 'butt'; ctx.strokeStyle = 'rgba(250,200,58,0.16)'; ctx.beginPath(); ctx.arc(0, 0, R - 8, a0, a1); ctx.stroke();
     if (on > 0) { ctx.save(); ctx.shadowColor = 'rgba(255,205,70,0.7)'; ctx.shadowBlur = 14; ctx.strokeStyle = gold(-R, R); ctx.beginPath(); ctx.arc(0, 0, R - 8, a0, a0 + (a1 - a0) * on); ctx.stroke(); ctx.restore(); } }
-  ctx.save(); shieldPath(ctx, 62); ctx.fillStyle = gold(-62, 62); ctx.shadowColor = `rgba(255,205,70,${0.3 + 0.5 * f})`; ctx.shadowBlur = 24; ctx.fill(); ctx.restore();
-  ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(-22, 2); ctx.lineTo(-5, 20); ctx.lineTo(26, -18); ctx.stroke();
+  // shield: gold outline on black, gold rises from the bottom with f
+  const S = 62; ctx.save(); shieldPath(ctx, S); ctx.fillStyle = INK; ctx.fill(); ctx.clip();
+  const lvl = S - 2 * S * f; ctx.fillStyle = gold(-S, S); ctx.fillRect(-S * 1.2, lvl, S * 2.4, S * 2.4);
+  if (f > 0 && f < 1) { ctx.fillStyle = 'rgba(255,246,214,0.55)'; ctx.fillRect(-S * 1.2, lvl - 2, S * 2.4, 4); }
   ctx.restore();
-  if (f >= 1) { const k = t - t1; if (k < 0.6) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, cx, cy, 200 * (0.6 + k), 0.5 * (1 - k / 0.6)); ctx.restore(); } }
+  ctx.save(); shieldPath(ctx, S); ctx.lineWidth = 6; ctx.strokeStyle = gold(-S, S); if (f >= 1) { ctx.shadowColor = 'rgba(255,205,70,0.8)'; ctx.shadowBlur = 24; } ctx.stroke(); ctx.restore();
+  // check draws itself only when full
+  const ck = clamp((t - t1) / 0.3);
+  if (ck > 0) { ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(-22, 2);
+    if (ck < 0.4) ctx.lineTo(-22 + 17 * ck / 0.4, 2 + 18 * ck / 0.4); else { ctx.lineTo(-5, 20); const q = (ck - 0.4) / 0.6; ctx.lineTo(-5 + 31 * q, 20 - 38 * q); } ctx.stroke(); }
+  ctx.restore();
+  if (t > t1) { const k = t - t1; if (k < 0.7) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, cx, cy, 210 * (0.6 + k), 0.55 * (1 - k / 0.7)); ctx.restore(); }
+    sparks(ctx, cx, cy, t1, t, 18, 21, 230, 0.75); }
 };
 // checklist (after every walk): four gold circles, one fills on each body part
 const CHECK_KEYS = ['ear', 'toes', 'armpit', 'collar'], CHECK_WORDS = [[12, 'EARS'], [13, 'TOES'], [14, 'ARMPITS'], [15, 'COLLAR']];
@@ -312,6 +354,12 @@ function checklist(ctx, t) {
         if (q < 0.4) ctx.lineTo(x - 15 + 11 * q / 0.4, y + 1 + 12 * q / 0.4); else { ctx.lineTo(x - 4, y + 13); ctx.lineTo(x - 4 + 21 * (q - 0.4) / 0.6, y + 13 - 27 * (q - 0.4) / 0.6); } ctx.stroke(); } }
     else { ctx.font = `900 30px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(250,200,58,0.6)'; ctx.fillText(String(i + 1), x, y + 11); } }
   ctx.restore();
+  for (let i = 0; i < 4; i++) { const x = 540 + (i - 1.5) * gap, tc = rv(ws(...CHECK_WORDS[i])) + 0.12;
+    if (i < 3) sparks(ctx, x, y, tc, t, 9, 41 + i, 110, 0.5);
+    else { sparks(ctx, x, y, tc, t, 16, 47, 190, 0.7);
+      const k = t - tc; if (k > 0 && k < 0.45) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const al = 0.5 * Math.sin(k / 0.45 * Math.PI) * a;
+        const gg = ctx.createLinearGradient(540 - 2 * gap, 0, 540 + 2 * gap, 0); gg.addColorStop(0, 'rgba(255,205,70,0)'); gg.addColorStop(0.5, `rgba(255,220,120,${al})`); gg.addColorStop(1, 'rgba(255,205,70,0)');
+        ctx.fillStyle = gg; rr(ctx, 540 - 2.1 * gap, y - 60, 4.2 * gap, 120, 60); ctx.fill(); ctx.restore(); } } }
 }
 function lockOn(ctx, t, sc, ix, iy, g, word) { const [x, y] = camPoint(sc, t, ix, iy), lk = rv(ws(g, word)), a = eOut(clamp((t - sc.t0 - 0.05) / 0.2)) * (1 - seg(t, sc.t1 - 0.1, sc.t1));
   const u = clamp((t - sc.t0) / Math.max(0.2, lk - sc.t0)); crosshair(ctx, x + Math.sin(t * 7) * 40 * (1 - u), y + Math.cos(t * 5.5) * 40 * (1 - u), 92, eOut(clamp((t - lk + 0.04) / 0.2)), t, a); if (t > lk) ripples(ctx, x, y, lk, t, 0.8 * a, 0.6, 0.6); }
@@ -326,7 +374,8 @@ function badge(ctx, x, y, kind, label, a, t) {
   ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 22; ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fillStyle = 'rgba(12,9,5,0.94)'; ctx.fill(); ctx.restore();
   ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.lineWidth = 5; ctx.strokeStyle = gold(-r, r); ctx.stroke();
   const g = gold(-30, 30); ctx.strokeStyle = g; ctx.fillStyle = g; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  if (kind === 'battery') { rr(ctx, -28, -16, 50, 32, 6); ctx.stroke(); ctx.fillRect(24, -7, 7, 14); const lv = 0.5 + 0.5 * Math.sin(t * 5); ctx.globalAlpha *= 0.5 + 0.5 * lv; ctx.fillRect(-22, -10, 10, 20); }
+  if (kind === 'battery') { rr(ctx, -28, -16, 50, 32, 6); ctx.stroke(); ctx.fillRect(24, -7, 7, 14); const lv = 0.5 + 0.5 * Math.sin(t * 6);
+    ctx.save(); ctx.globalAlpha *= 0.35 + 0.65 * lv; ctx.shadowColor = 'rgba(255,40,30,0.9)'; ctx.shadowBlur = 12 * lv; ctx.fillStyle = '#E8231A'; ctx.fillRect(-22, -10, 11, 20); ctx.restore(); }
   if (kind === 'nofood') { ctx.beginPath(); ctx.moveTo(-28, -2); ctx.lineTo(28, -2); ctx.lineTo(20, 18); ctx.lineTo(-20, 18); ctx.closePath(); ctx.stroke(); for (const [px, py] of [[-12, -10], [0, -14], [12, -10]]) { ctx.beginPath(); ctx.arc(px, py, 5, 0, TAU); ctx.fill(); }
     ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-30, -30); ctx.lineTo(30, 30); ctx.stroke(); }
   if (kind === 'paw') { ctx.beginPath(); ctx.ellipse(0, 10, 15, 12, 0, 0, TAU); ctx.fill(); for (const [px, py] of [[-18, -8], [-7, -18], [7, -18], [18, -8]]) { ctx.beginPath(); ctx.ellipse(px, py, 6, 8, 0, 0, TAU); ctx.fill(); } }
@@ -408,31 +457,19 @@ function drawLogo(ctx, t) {
   bg.addColorStop(0, '#2A1D0D'); bg.addColorStop(0.45, '#130E07'); bg.addColorStop(1, '#070503');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); ctx.restore();
   if (lt < 0) return;
-  // rays
-  const ra = eOut(seg(lt, 0.8, 1.6));
-  if (ra > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.translate(cx, cy); ctx.rotate(lt * 0.12);
-    for (let i = 0; i < 16; i++) { const an = i / 16 * TAU; const g = ctx.createLinearGradient(0, 0, Math.cos(an) * 1100, Math.sin(an) * 1100);
-      g.addColorStop(0, `rgba(241,199,91,${0.16 * ra})`); g.addColorStop(1, 'rgba(241,199,91,0)'); ctx.fillStyle = g;
-      ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 1100, an - 0.05, an + 0.05); ctx.closePath(); ctx.fill(); }
-    ctx.restore(); }
   // dust rising
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   for (let i = 0; i < 60; i++) { const sp = 30 + 70 * hash(i * 3.1); const y = H - ((hash(i * 7.7) * H + lt * sp * 3) % H); const x = hash(i * 1.3) * W + Math.sin(lt + i) * 20;
     glowDot(ctx, x, y, 3 + 9 * hash(i * 5.5), 0.5 * eOut(seg(lt, 0.2, 1.0)) * (0.4 + 0.6 * hash(i))); }
   ctx.restore();
-  // gold line opens into a self-drawing ring
-  const lineP = eOut(seg(lt, 0.05, 0.42)), ringP = eIO(seg(lt, 0.4, 1.15));
-  ctx.save(); ctx.lineCap = 'round'; ctx.shadowColor = 'rgba(241,199,91,0.9)'; ctx.shadowBlur = 26;
-  ctx.strokeStyle = goldGrad(ctx, cx - R, cy - R, cx + R, cy + R); ctx.lineWidth = 10;
-  const la = 1 - ringP;
-  if (lineP > 0 && la > 0.01) { ctx.globalAlpha = la; ctx.beginPath(); ctx.moveTo(cx - R * lineP, cy); ctx.lineTo(cx + R * lineP, cy); ctx.stroke(); ctx.globalAlpha = 1; }
+  // one thin gold ring that draws itself (no straight line)
+  const ringP = eIO(seg(lt, 0.10, 1.05));
   if (ringP > 0) {
-    const h = ringP * Math.PI / 2;
-    ctx.beginPath(); ctx.arc(cx, cy, R, -h, h); ctx.stroke(); ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI - h, Math.PI + h); ctx.stroke();
-    ctx.lineWidth = 3; ctx.globalAlpha = eOut(seg(lt, 0.9, 1.4)); ctx.beginPath(); ctx.arc(cx, cy, R - 26, 0, TAU); ctx.stroke(); ctx.beginPath(); ctx.arc(cx, cy, R + 22, 0, TAU); ctx.stroke();
+    ctx.save(); ctx.lineCap = 'round'; ctx.shadowColor = 'rgba(241,199,91,0.7)'; ctx.shadowBlur = 18;
+    ctx.strokeStyle = goldGrad(ctx, cx - R, cy - R, cx + R, cy + R); ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + TAU * ringP); ctx.stroke(); ctx.restore();
+    if (ringP < 1) { const an = -Math.PI / 2 + TAU * ringP; glowDot(ctx, cx + Math.cos(an) * R, cy + Math.sin(an) * R, 26, 0.9); }
   }
-  ctx.restore();
-  if (ringP > 0 && ringP < 1) { for (const an of [ringP * Math.PI / 2, Math.PI + ringP * Math.PI / 2, -ringP * Math.PI / 2, Math.PI - ringP * Math.PI / 2]) glowDot(ctx, cx + Math.cos(an) * R, cy + Math.sin(an) * R, 34, 1); }
   // logo emerges from centre
   const lp = seg(lt, 0.85, 1.55);
   if (lp > 0) {
@@ -451,7 +488,6 @@ function drawLogo(ctx, t) {
   }
   sparks(ctx, cx - 20, cy - 200, LOGO_T + 1.6, t, 16, 31, 200, 0.8);
   sparks(ctx, cx - 20, cy - 200, LOGO_T + 2.7, t, 12, 37, 160, 0.8);
-  flash(ctx, cx, cy, LOGO_T + 1.0, t, 520, 0.8);
   // FOLLOW FOR MORE DOG TIPS
   const fp = seg(lt, 1.35, 1.95);
   if (fp > 0) {
@@ -461,10 +497,6 @@ function drawLogo(ctx, t) {
     ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 20;
     goldFill(ctx, 'FOLLOW FOR MORE', cx, 1330, 74, t, 0.1);
     goldFill(ctx, 'DOG TIPS', cx, 1430, 74, t, 0.5);
-    ctx.shadowBlur = 0;
-    ctx.globalAlpha = eOut(seg(lt, 1.7, 2.2)); ctx.strokeStyle = goldGrad(ctx, cx - 200, 0, cx + 200, 0); ctx.lineWidth = 3;
-    const lw = 230 * eOut(seg(lt, 1.7, 2.3));
-    ctx.beginPath(); ctx.moveTo(cx - lw, 1480); ctx.lineTo(cx + lw, 1480); ctx.stroke();
     ctx.restore();
   }
 }

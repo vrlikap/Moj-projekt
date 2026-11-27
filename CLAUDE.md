@@ -116,7 +116,7 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
 - Polazište je stari video o krpeljima (WhatsApp VID-20261120-WA0049.mp4, 35,8 s), s istim konceptom: trčanje kroz prirodu, zima, veterinar, pregled…
 - Pasmina je DALMATINAC i isti je pas u svim scenama.
 - Hook se mijenja u: "The biggest mistake dog owners make **when it gets cold**?" (umjesto "in autumn"), pa vrijedi za jesen i zimu. Za to treba nova snimka glasa u ElevenLabsu.
-- Scena "Ticks don't die when summer ends" dobiva novu sliku (krpelj na zelenoj vlati), a stara slika s narančastim suncem ide van.
+- SLIKA KRPELJA (zamijenjena): krpelj na SUHOJ zlatno-smeđoj vlati s rosom (`ref/krpelj2_9x16.jpg`), jer zelena trava izgleda kao ljeto. Koristi se u scenama "Ticks don't die" i "Ticks can pass serious diseases", kao sličica u zlatnom krugu na karticama (`ref/tick_thumb2.jpg`) i kao mali krpelj u travi u parku (`ref/tick_cut2.png`). Stara zelena slika i slika s narančastim suncem idu van.
 - Dogovorene scene (odobreni primjeri su u `tick-dalmatian/ref/`):
   1. **"Thinking tick season is over":**
      - pozadina je dalmatinac koji trči prema kameri (prirodne boje, spori zum);

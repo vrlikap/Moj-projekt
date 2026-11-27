@@ -12,7 +12,7 @@ const INK = '#0B0805';
 
 // ---- scenes ----  cam: s = zoom from->to, p = pivot (image point that stays put while zooming)
 const SC = [
-  { key: 'hook',     img: 'run',        g: 0,  cam: { s: [1.00, 1.14], p: [.514, .49] } },
+  { key: 'hook',     img: 'run',        g: 0,  cam: { s: [1.00, 1.14], p: [.505, .56] } },
   { key: 'season',   img: 'fog_blur', g: 1,  cam: { s: [1.03, 1.08], p: [.5, .5] } },
   { key: 'dontdie',  img: 'tick',       g: 3,  cam: { s: [1.02, 1.08], p: [.51, .52] } },
   { key: 'thermo',   img: 'snow',       g: 4,  cam: { s: [1.02, 1.07], p: [.5, .57] } },
@@ -98,7 +98,7 @@ function drawCaption(ctx, g, t) {
           const ph = ((t - m.r) * 0.62) % 1.25 - 0.12, sx = x - o.ww * 0.3 + ph * o.ww * 1.6;
           const sg = ctx.createLinearGradient(sx - 70, base - size, sx + 70, base + 10); sg.addColorStop(0, 'rgba(255,250,230,0)'); sg.addColorStop(0.5, 'rgba(255,252,238,0.9)'); sg.addColorStop(1, 'rgba(255,250,230,0)');
           ctx.globalCompositeOperation = 'source-atop'; ctx.fillStyle = sg; ctx.fillText(wd.t, x, base); ctx.globalCompositeOperation = 'source-over';
-          fx.push([x, o.ww, base, wd.s]);
+          { const all = GRP[g].words, j = all.indexOf(wd); if (!(all[j + 1] && all[j + 1].k === 2)) fx.push([x, o.ww, base, wd.s]); }
         }
       } else {
         ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3; ctx.lineWidth = 9; ctx.strokeStyle = gg; ctx.strokeText(wd.t, x, base); ctx.restore();
@@ -146,7 +146,7 @@ function cardIn(t, t0) { return eOut(clamp((t - t0) / 0.25)); }
 const FX = {};
 // hook: gold crosshair already searching on frame 0, locks on the dog's chest at "MISTAKE"
 FX.hook = (ctx, t, sc) => {
-  const lockT = rv(ws(0, 'MISTAKE')) + 0.04, [tx, ty] = camPoint(sc, t, 0.514, 0.515), u = clamp(t / lockT);
+  const lockT = rv(ws(0, 'MISTAKE')) + 0.04, [tx, ty] = camPoint(sc, t, 0.508, 0.625), u = clamp(t / lockT);
   const cx = lerp(330, tx, eIO(u)) + Math.sin(t * 7) * 55 * (1 - u), cy = lerp(1330, ty, eIO(u)) + Math.cos(t * 5.3) * 60 * (1 - u);
   crosshair(ctx, cx, cy, 105, eOut(clamp((t - lockT + 0.06) / 0.2)), t, 1 - seg(t, sc.t1 - 0.35, sc.t1 - 0.05));
 };
@@ -207,7 +207,6 @@ function snowfall(ctx, t, a) {
   ctx.restore();
 }
 FX.thermo = (ctx, t, sc) => {
-  snowfall(ctx, t, 1);
   const ta = eOut(clamp((t - sc.t0) / 0.3)), s4 = ws(4, '4'), r4 = rv(s4);
   thermometer(ctx, -10 + 14 * eIO(clamp((t - sc.t0 - 0.15) / (s4 - sc.t0 - 0.15))), ta);
   const la = eOut(clamp((t - (r4 - 0.06)) / 0.22)), ly = VR(4), lx0 = TX + 50, lx1 = lx0 + (440 - lx0) * la;
@@ -294,7 +293,6 @@ function redX(ctx, cx, cy, r, k) {
   ctx.restore();
 }
 FX.protect = (ctx, t, sc) => {
-  snowfall(ctx, t, 0.5);
   const t0 = rv(GRP[9].s) - 0.05, a = cardIn(t, t0); if (a <= 0) return; const oy = (1 - a) * 60;
   const tp = rv(ws(9, 'STOP')), tx = tp + 0.18, back = tp + 0.55;
   // hand comes in before "stop", pushes the knob a little on "stop", the red X slams on, the knob springs back
@@ -462,29 +460,29 @@ function drawLogo(ctx, t) {
   for (let i = 0; i < 60; i++) { const sp = 30 + 70 * hash(i * 3.1); const y = H - ((hash(i * 7.7) * H + lt * sp * 3) % H); const x = hash(i * 1.3) * W + Math.sin(lt + i) * 20;
     glowDot(ctx, x, y, 3 + 9 * hash(i * 5.5), 0.5 * eOut(seg(lt, 0.2, 1.0)) * (0.4 + 0.6 * hash(i))); }
   ctx.restore();
-  // one thin gold ring that draws itself (no straight line)
-  const ringP = eIO(seg(lt, 0.10, 1.05));
+  // one thin gold ring that draws itself exactly on the logo's own gold rim (0.97 of the logo radius) -> only ONE circle
+  const LR = R - 36, RR = LR * 0.968, ringP = eIO(seg(lt, 0.10, 1.05));
   if (ringP > 0) {
-    ctx.save(); ctx.lineCap = 'round'; ctx.shadowColor = 'rgba(241,199,91,0.7)'; ctx.shadowBlur = 18;
-    ctx.strokeStyle = goldGrad(ctx, cx - R, cy - R, cx + R, cy + R); ctx.lineWidth = 6;
-    ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + TAU * ringP); ctx.stroke(); ctx.restore();
-    if (ringP < 1) { const an = -Math.PI / 2 + TAU * ringP; glowDot(ctx, cx + Math.cos(an) * R, cy + Math.sin(an) * R, 26, 0.9); }
+    ctx.save(); ctx.lineCap = 'round'; ctx.shadowColor = 'rgba(241,199,91,0.7)'; ctx.shadowBlur = 16;
+    ctx.strokeStyle = goldGrad(ctx, cx - RR, cy - RR, cx + RR, cy + RR); ctx.lineWidth = 9;
+    ctx.beginPath(); ctx.arc(cx, cy, RR, -Math.PI / 2, -Math.PI / 2 + TAU * ringP); ctx.stroke(); ctx.restore();
+    if (ringP < 1) { const an = -Math.PI / 2 + TAU * ringP; glowDot(ctx, cx + Math.cos(an) * RR, cy + Math.sin(an) * RR, 24, 0.9); }
   }
-  // logo emerges from centre
+  // logo emerges from the centre at full size (a growing circular reveal), so its rim lands exactly on the drawn ring
   const lp = seg(lt, 0.85, 1.55);
   if (lp > 0) {
-    ctx.save(); ctx.globalAlpha = eOut(lp); const k = lerp(0.5, 1, eBack(lp));
-    ctx.translate(cx, cy); ctx.scale(k, k); ctx.translate(-cx, -cy);
-    try { ctx.filter = `blur(${(1 - eOut(lp)) * 14}px)`; } catch (e) { }
-    drawLogoMark(ctx, cx, cy, R - 36, t);
+    ctx.save(); ctx.globalAlpha = eOut(lp);
+    ctx.beginPath(); ctx.arc(cx, cy, Math.max(1, LR * eOut(lp)), 0, TAU); ctx.clip();
+    try { ctx.filter = `blur(${(1 - eOut(lp)) * 10}px)`; } catch (e) { }
+    drawLogoMark(ctx, cx, cy, LR, t);
     ctx.filter = 'none';
-    // sheen
     const sp = seg(lt, 1.55, 2.25);
-    if (sp > 0 && sp < 1) { ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R - 36, 0, TAU); ctx.clip(); ctx.globalCompositeOperation = 'lighter';
+    if (sp > 0 && sp < 1) { ctx.globalCompositeOperation = 'lighter';
       const sx = cx - R + sp * R * 2.4; const g = ctx.createLinearGradient(sx - 120, cy - R, sx + 120, cy + R);
       g.addColorStop(0, 'rgba(255,244,204,0)'); g.addColorStop(0.5, 'rgba(255,244,204,0.45)'); g.addColorStop(1, 'rgba(255,244,204,0)');
-      ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, R * 2, R * 2); ctx.restore(); }
+      ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, R * 2, R * 2); }
     ctx.restore();
+    if (ringP >= 1) { ctx.save(); ctx.lineWidth = 9; ctx.strokeStyle = goldGrad(ctx, cx - RR, cy - RR, cx + RR, cy + RR); ctx.globalAlpha = 1 - eOut(clamp((lt - 1.4) / 0.4)); ctx.beginPath(); ctx.arc(cx, cy, RR, 0, TAU); ctx.stroke(); ctx.restore(); }
   }
   sparks(ctx, cx - 20, cy - 200, LOGO_T + 1.6, t, 16, 31, 200, 0.8);
   sparks(ctx, cx - 20, cy - 200, LOGO_T + 2.7, t, 12, 37, 160, 0.8);

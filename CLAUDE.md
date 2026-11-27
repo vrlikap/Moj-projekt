@@ -160,7 +160,7 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
   5. kvačice za pregled (1–4): kad se popune, prsne mali snop zlatnih iskri; na 4. veći prasak i kratki zlatni bljesak preko sva četiri kruga.
   6. znak "YEAR-ROUND" (štit u prstenu od 12 mjeseci): štit je na početku prazan (zlatni obris na crnom) i puni se zlatom odozdo u istom ritmu kao prsten; tek kad je 12/12 pun, kvačica se sama iscrta, prsne snop zlatnih iskri i cijeli znak kratko zasvijetli.
 
-- Izmjene za verziju 4 videa o krpeljima (dogovoreno, još nije napravljeno):
+- Izmjene ugrađene u verziju 4 videa o krpeljima (napravljeno):
   1. HOOK: nova slika, dalmatinac trči prema kameri kroz suhu travu do koljena i mediteransko raslinje (more, masline, sivo nebo, bez mraza). Zlatni nišan se zaključa na mjesto gdje trava dodiruje psa (prsa i prednje noge) na "MISTAKE". Ista slika ide i kao zamućena pozadina iza grafa "TICK ACTIVITY".
   3. NIŠANI: zlatni s CRNIM rubom (kao slova), da se vide na žutoj travi i bijelom psu. Ne crveni.
   4. KRAJ: samo JEDAN krug oko loga. Krug koji se iscrta mora pasti točno na zlatni rub samog loga, da se ne vide dva kruga.
@@ -170,5 +170,5 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
   8. ZVUK LOGA (zvučni potpis, ISTI u svim videima): "Drift / drifting logo" (Pixabay, grozashorts), u `tick-dalmatian/audio/logo_sound.mp3`. Prve 4,3 s zvuka krenu točno kad logo krene, a zadnju sekundu se utišaju. Glasnoća je ugodna, oko 3 dB tiše od dijela s glasom.
 
 ## Napravljeno
-- Krpelji kad zahladi (dalmatinac): "The biggest mistake dog owners make when it gets cold?" Nalazi se u `tick-dalmatian/`. Artifact: https://claude.ai/artifact/Gyi11wbjaRBT6dAMevpGzT (zasad bez pjesme, samo glas).
+- Krpelji kad zahladi (dalmatinac): "The biggest mistake dog owners make when it gets cold?" Nalazi se u `tick-dalmatian/`. Artifact: https://claude.ai/artifact/Gyi11wbjaRBT6dAMevpGzT (verzija 4: s glazbom i zvukom loga).
 - Antifriz: objavljeni video (artifact) je obrisan na tvoj zahtjev. Kod u `antifreeze-ad/` ostaje jer je to predložak enginea.

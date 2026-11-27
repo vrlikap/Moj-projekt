@@ -5,9 +5,9 @@ import os
 from PIL import Image, ImageFilter, ImageDraw
 U = '/root/.claude/uploads/878178ae-729f-5ebc-98fa-c808c9a19d05/'
 SRC = {  # key: (file, horizontal centre of the crop in source px or None = centre)
-    'run':    ('2572eb5b-image.jpg', None),   # dalmatian running, frost
+    'run':    ('4fcb263f-image.jpg', None),   # dalmatian running through dry grass (late autumn)
     'tick':   ('209e3fd0-image.jpg', None),   # tick on dry grass blade
-    'snow':   ('2986ef00-image.jpg', 429),    # owner + dalmatian in snow (3:4)
+    'snow':   ('f7e3acf7-image.jpg', 429),    # owner + dalmatian, late autumn, NO snow (3:4)
     'grass':  ('e51c4265-image.jpg', None),   # dalmatian in grass (purple collar)
     'fog':    ('6876a7fe-image.jpg', None),   # dalmatian on a misty autumn path (behind TICK SEASON)
     'park':   ('5a8701c3-image.jpg', 500),    # dalmatian in park grass (3:4)

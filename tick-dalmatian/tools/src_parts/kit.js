@@ -39,28 +39,21 @@ function sparkle(ctx, x, y, s, a, rot = 0) {
 }
 // searching crosshair. lock 0..1 tightens it on the target
 function crosshair(ctx, x, y, r, lock, t, a = 1) {
+  // gold crosshair with a BLACK edge (like the captions) so it reads on yellow grass and on the white dog
   if (a <= 0) return;
   ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y);
-  const R = r * (1 + 0.55 * (1 - eOut(lock)));
-  ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 12;
-  ctx.strokeStyle = goldGrad(ctx, -R, -R, R, R); ctx.lineCap = 'round';
-  // rotating dashed outer ring
-  ctx.lineWidth = 5;
-  const rot = t * 1.6 * (1 - lock * 0.85);
-  for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(0, 0, R, rot + i * TAU / 4 + 0.22, rot + (i + 1) * TAU / 4 - 0.22); ctx.stroke(); }
-  // inner brackets
-  const b = R * 0.55, L = R * 0.22; ctx.lineWidth = 6;
-  for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
-    ctx.beginPath(); ctx.moveTo(sx * b, sy * (b - L)); ctx.lineTo(sx * b, sy * b); ctx.lineTo(sx * (b - L), sy * b); ctx.stroke();
-  }
-  // ticks
-  ctx.lineWidth = 4;
-  for (const an of [0, Math.PI / 2, Math.PI, Math.PI * 1.5]) {
-    ctx.beginPath(); ctx.moveTo(Math.cos(an) * (R + 10), Math.sin(an) * (R + 10)); ctx.lineTo(Math.cos(an) * (R + 34), Math.sin(an) * (R + 34)); ctx.stroke();
-  }
-  ctx.shadowBlur = 0;
+  const R = r * (1 + 0.55 * (1 - eOut(lock))), rot = t * 1.6 * (1 - lock * 0.85), b = R * 0.55, L = R * 0.22;
+  const shape = (wArc, wBr, wTick) => {
+    ctx.lineWidth = wArc; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(0, 0, R, rot + i * TAU / 4 + 0.22, rot + (i + 1) * TAU / 4 - 0.22); ctx.stroke(); }
+    ctx.lineWidth = wBr; for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { ctx.beginPath(); ctx.moveTo(sx * b, sy * (b - L)); ctx.lineTo(sx * b, sy * b); ctx.lineTo(sx * (b - L), sy * b); ctx.stroke(); }
+    ctx.lineWidth = wTick; for (const an of [0, Math.PI / 2, Math.PI, Math.PI * 1.5]) { ctx.beginPath(); ctx.moveTo(Math.cos(an) * (R + 10), Math.sin(an) * (R + 10)); ctx.lineTo(Math.cos(an) * (R + 34), Math.sin(an) * (R + 34)); ctx.stroke(); }
+  };
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 8; ctx.strokeStyle = '#0B0805'; shape(11, 12, 10); ctx.restore();   // black edge
+  ctx.strokeStyle = goldGrad(ctx, -R, -R, R, R); shape(5, 6, 4);                                                                         // gold
   glowDot(ctx, 0, 0, 16 + 14 * lock, 0.9);
-  if (lock > 0) { ctx.globalAlpha *= lock; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,244,204,0.9)'; ctx.beginPath(); ctx.arc(0, 0, R * 0.32, 0, TAU); ctx.stroke(); }
+  if (lock > 0) { ctx.globalAlpha *= lock; ctx.lineWidth = 7; ctx.strokeStyle = '#0B0805'; ctx.beginPath(); ctx.arc(0, 0, R * 0.32, 0, TAU); ctx.stroke();
+    ctx.lineWidth = 3; ctx.strokeStyle = goldGrad(ctx, -R, -R, R, R); ctx.beginPath(); ctx.arc(0, 0, R * 0.32, 0, TAU); ctx.stroke(); }
   ctx.restore();
 }
 // clock: p = 0..1 maps 0 -> 12 hours

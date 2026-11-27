@@ -17,7 +17,7 @@ const SC = [
   { key: 'dontdie',  img: 'tick',       g: 3,  cam: { s: [1.02, 1.08], p: [.51, .52] } },
   { key: 'thermo',   img: 'snow',       g: 4,  cam: { s: [1.02, 1.07], p: [.5, .57] } },
   { key: 'graph',    img: 'run_blur',   g: 6,  cam: { s: [1.06, 1.10], p: [.5, .5] } },
-  { key: 'park',     img: 'park',       g: 7,  cam: { s: [1.02, 1.10], p: [.70, .66] } },
+  { key: 'park',     img: 'fog',        g: 7,  cam: { s: [1.02, 1.10], p: [.80, .64] } },
   { key: 'disease',  img: 'tick',       g: 8,  cam: { s: [1.08, 1.13], p: [.515, .52] } },
   { key: 'protect',  img: 'snow_blur',  g: 9,  cam: { s: [1.04, 1.08], p: [.5, .5] } },
   { key: 'yearround',img: 'vet',        g: 10, cam: { s: [1.02, 1.08], p: [.55, .45] } },
@@ -240,7 +240,7 @@ FX.graph = (ctx, t, sc) => {
 };
 // park: a real tick hidden in the grass; gold crosshair searches from "in the park" and locks on it at "enough"
 FX.park = (ctx, t, sc) => {
-  const [sx, sy] = camPoint(sc, t, 865 / 1080, 1335 / 1920), s = camera(sc, t).s, im = IMG.tick_cut;
+  const [sx, sy] = camPoint(sc, t, 0.835, 0.615), s = camera(sc, t).s, im = IMG.tick_cut;
   if (im) { const w = 54 * s, h = w * im.height / im.width; ctx.save(); ctx.translate(sx, sy); ctx.rotate(-0.35); ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 3; ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore(); }
   const ap = rv(ws(7, 'IN')), lk = rv(ws(7, 'ENOUGH')) + 0.04, ca = eOut(clamp((t - ap) / 0.2));
   if (ca > 0) { const u = clamp((t - ap) / (lk - ap)); const cx = lerp(300, sx, eIO(u)) + Math.sin(t * 6.5) * 60 * (1 - u), cy = lerp(1500, sy, eIO(u)) + Math.cos(t * 5.1) * 50 * (1 - u);

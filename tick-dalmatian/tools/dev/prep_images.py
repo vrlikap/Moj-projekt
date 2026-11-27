@@ -10,7 +10,6 @@ SRC = {  # key: (file, horizontal centre of the crop in source px or None = cent
     'snow':   ('f7e3acf7-image.jpg', 429),    # owner + dalmatian, late autumn, NO snow (3:4)
     'grass':  ('e51c4265-image.jpg', None),   # dalmatian in grass (purple collar)
     'fog':    ('6876a7fe-image.jpg', None),   # dalmatian on a misty autumn path (behind TICK SEASON)
-    'park':   ('5a8701c3-image.jpg', 500),    # dalmatian in park grass (3:4)
     'vet':    ('9225087f-image.jpg', 460),    # vet + dalmatian (3:4)
     'door':   ('a99c4db8-image.jpg', None),   # dalmatian at the door with leash
     'ear':    ('53ae750c-image.jpg', None),
@@ -38,7 +37,7 @@ def blur_dark(im):
 for k, (f, cx) in SRC.items():
     im = Image.open(U + f).convert('RGB'); im.save(f'media/src/{k}.jpg', quality=95)
     out = fit(im, cx); out.save(f'media/out/{k}.jpg', quality=90, optimize=True, progressive=True)
-for k, base in [('fog_blur', 'fog'), ('grass_blur', 'grass'), ('run_blur', 'run'), ('snow_blur', 'snow'), ('park_blur', 'park')]:
+for k, base in [('fog_blur', 'fog'), ('grass_blur', 'grass'), ('run_blur', 'run'), ('snow_blur', 'snow'), ('park_blur', 'fog')]:
     blur_dark(Image.open(f'media/out/{base}.jpg')).save(f'media/out/{k}.jpg', quality=88)
 # small assets
 tk = Image.open('media/out/tick.jpg'); tk.crop((371, 815, 711, 1155)).resize((300, 300), Image.LANCZOS).save('media/out/tick_thumb.jpg', quality=92)

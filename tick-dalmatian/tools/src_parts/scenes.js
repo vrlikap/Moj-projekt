@@ -324,6 +324,12 @@ FX.yearround = (ctx, t, sc) => {
   for (let i = 0; i < 12; i++) { const a0 = -Math.PI / 2 + i * TAU / 12 + 0.05, a1 = a0 + TAU / 12 - 0.1, on = clamp(f * 12 - i);
     ctx.lineWidth = 22; ctx.lineCap = 'butt'; ctx.strokeStyle = 'rgba(250,200,58,0.16)'; ctx.beginPath(); ctx.arc(0, 0, R - 8, a0, a1); ctx.stroke();
     if (on > 0) { ctx.save(); ctx.shadowColor = 'rgba(255,205,70,0.7)'; ctx.shadowBlur = 14; ctx.strokeStyle = gold(-R, R); ctx.beginPath(); ctx.arc(0, 0, R - 8, a0, a0 + (a1 - a0) * on); ctx.stroke(); ctx.restore(); } }
+  // month initials between the ring and the shield: dim gold, each lights up in full gold as its segment fills
+  ctx.save(); ctx.font = `900 24px ${FONT}`; try { ctx.letterSpacing = '0px'; } catch (e) { } ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  'JFMAMJJASOND'.split('').forEach((ch, i) => { const an = -Math.PI / 2 + (i + 0.5) * TAU / 12, mx = Math.cos(an) * 93, my = Math.sin(an) * 93, on = clamp(f * 12 - i);
+    ctx.fillStyle = 'rgba(250,200,58,0.32)'; ctx.fillText(ch, mx, my);
+    if (on > 0) { ctx.save(); ctx.globalAlpha *= eOut(on); ctx.shadowColor = 'rgba(255,205,70,0.85)'; ctx.shadowBlur = 12; ctx.fillStyle = gold(my - 12, my + 12); ctx.fillText(ch, mx, my); ctx.restore(); } });
+  ctx.restore();
   // shield: gold outline on black, gold rises from the bottom with f
   const S = 62; ctx.save(); shieldPath(ctx, S); ctx.fillStyle = INK; ctx.fill(); ctx.clip();
   const lvl = S - 2 * S * f; ctx.fillStyle = gold(-S, S); ctx.fillRect(-S * 1.2, lvl, S * 2.4, S * 2.4);

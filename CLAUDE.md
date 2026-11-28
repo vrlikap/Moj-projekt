@@ -206,7 +206,7 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
   10. YEAR-ROUND: oko štita su zlatna slova mjeseci J F M A M J J A S O N D, između prstena i štita. Prigušena su, a svako zasvijetli u punom zlatu kad se napuni njegov dio prstena.
   9. PARK ("One warm afternoon in the park"): slika dalmatinca u magli (`fog`) umjesto stare slike iz parka. Krpelj skriven u travi desno, a nišan ga nađe na "ENOUGH". Ista slika je zamućena iza pitanja "Have you ever found a tick…". Stara slika iz parka i stara slika s ljubičastom ogrlicom više se NIGDJE ne koriste.
   7. GLAZBA: "Breaking news suspense" (Pixabay, delosound), u `tick-dalmatian/audio/song.mp3`. Kreće od početka pjesme. Stišana ispod glasa, oko −3 dB tiše nego u probnom miksu 5. Na kraju glasa ("SAFE") se utiša u 0,35 s.
-  8. ZVUK LOGA (zvučni potpis, ISTI u svim videima): "Drift / drifting logo" (Pixabay, grozashorts), u `tick-dalmatian/audio/logo_sound.mp3`. Prve 4,3 s zvuka krenu točno kad logo krene, a zadnju sekundu se utišaju. Glasnoća je ugodna, oko 3 dB tiše od dijela s glasom.
+  8. ZVUK LOGA (zvučni potpis, ISTI u svim videima): "Elegant piano logo" (Pixabay, Universfield), u `tick-dalmatian/audio/logo_sound.mp3`. Tri note klavira (2,9 s): prva na početku kruga, druga dok se krug crta, treća kad izroni logo; zatim se prirodno utiša. Krene 0,08 s nakon početka loga, oko 3 dB tiše od dijela s glasom. (Stari "Drift" je spremljen kao `logo_sound_drift_old.mp3`.)
 
 ## Napravljeno
 - Krpelji kad zahladi (dalmatinac): "The biggest mistake dog owners make when it gets cold?" Nalazi se u `tick-dalmatian/`. Artifact: https://claude.ai/artifact/Gyi11wbjaRBT6dAMevpGzT (verzija 4: s glazbom i zvukom loga).

@@ -26,7 +26,7 @@ const SC = [
   { key: 'toes',     img: 'toes',       g: 13, cam: { s: [1.02, 1.08], p: [.55, .48] } },
   { key: 'armpit',   img: 'armpit',     g: 14, cam: { s: [1.02, 1.08], p: [.31, .55] }, capY: 1250 },
   { key: 'collar',   img: 'collar',     g: 15, cam: { s: [1.02, 1.08], p: [.78, .47] }, capY: 1150 },
-  { key: 'tired',    img: 'tired',      g: 16, cam: { s: [1.02, 1.07], p: [.55, .72] } },
+  { key: 'tired',    img: 'tired',      g: 16, cam: { s: [1.02, 1.07], p: [.55, .72] }, capSize: 64 },
   { key: 'callvet',  img: 'vet',        g: 17, cam: { s: [1.10, 1.16], p: [.58, .45] } },
   { key: 'question', img: 'park_blur',  g: 18, cam: { s: [1.04, 1.08], p: [.5, .5] } },
   { key: 'follow',   img: 'door',       g: 20, cam: { s: [1.06, 1.12], p: [.53, .60] } },

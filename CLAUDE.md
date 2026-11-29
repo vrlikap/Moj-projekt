@@ -56,6 +56,43 @@ Ne objavljujemo samo opasnosti ili samo zanimljivosti. Tematike se izmjenjuju da
 
 **Cilj:** kad ljudi vide naš video, trebaju pomisliti: "Ovo nisam znao, moram zapratiti ovaj profil."
 
+### Tri serijala (strategija)
+Ne radimo samo edukativne videe. Imamo tri serijala:
+1. **Čuvaj svog psa** (privlačenje publike): opasnosti, trovanja, zdravlje, svakodnevne greške.
+2. **Razumij svog psa** (komentari i dijeljenja): ponašanje, govor tijela, emocije, komunikacija.
+3. **Tajne psećeg svijeta** (znatiželja): zanimljivosti, sposobnosti pasa, rekordi i iznenađujuće činjenice.
+
+**Naslov mora ispuniti obećanje.** Ne smijemo koristiti lažne senzacije. (Ostatak ove točke je odrezan na screenshotu; vidljiv je samo dio: "…može ubiti psa, moramo jasno objasniti koja je namirnica, koliko je opasna i što vlasnik treba…")
+
+### Banka tema (20 ideja za naslove, za iskoristiti)
+Videi su na engleskom; ovo su ideje na hrvatskom. Prije pisanja teksta svaku činjenicu treba provjeriti.
+
+**Opasnosti i zdravlje:**
+1. Daješ psu ovu namirnicu misleći da je zdrava? Može završiti kobno. (grožđe i grožđice)
+2. Ako tvoj pas pojede ovo, nemoj čekati da se pojave simptomi. (ksilitol i hitno trovanje)
+3. Puštaš psa da pije vodu iz lokve? Evo što može pokupiti.
+4. Ova svakodnevna navika može ozlijediti vrat tvog psa. (naglo povlačenje za ogrlicu)
+5. Ako je asfalt prevruć za tvoju ruku, prevruć je i za šape tvog psa.
+
+**Ponašanje: stvari koje vlasnici pogrešno tumače:**
+6. Pas okreće glavu dok ga maziš? Možda ti pokušava nešto poručiti.
+7. Vidiš bjeloočnice svog psa? Ovo može biti znak upozorenja.
+8. Tvoj pas te prati čak i na WC? Razlog možda nije ono što misliš.
+9. Ako tvoj pas ovako spava, položaj može otkriti nešto o njemu.
+10. Tvoj pas te liže po licu? To ne mora značiti da ti daje poljubac.
+
+**Svakodnevne navike vlasnika:**
+11. Puštaš psa da spava u tvom krevetu? Postoji jedna stvar na koju moraš paziti.
+12. Kažnjavaš psa kad obavi nuždu u kući? Možda upravo pogoršavaš problem.
+13. Kad se vratiš kući, pas skače po tebi? Nemoj odmah misliti da je to samo sreća.
+14. Daješ psu kosti nakon ručka? Neke mogu napraviti ozbiljan problem.
+15. Pereš psu zube samo kad osjetiš neugodan zadah? Tada je možda već kasno.
+16. Ostaviš psu ogrlicu dok je sam kod kuće? Postoji rizik o kojem mnogi ne razmišljaju.
+17. Misliš da pas maše repom samo zato što je sretan? To nije uvijek istina.
+18. Šetaš psa uvijek istom rutom? Promjena okoline može mu puno značiti.
+19. Tvoj pas jede travu? Postoji nekoliko razloga zašto to radi.
+20. Pas ti donosi igračku, ali je ne želi pustiti? Evo što ti možda pokušava reći.
+
 ## 4. Postupak za svaki video
 
 ### Korak 1: tema i naslov

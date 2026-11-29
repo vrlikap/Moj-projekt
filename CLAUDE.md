@@ -104,7 +104,7 @@ Videi su na engleskom; ovo su ideje na hrvatskom. Prije pisanja teksta svaku či
   - Koristimo istinite opće rečenice: "when it gets cold", "in autumn many ticks…", "every summer…".
   - Sezonska tema je bonus (npr. čokolada pred Božić), a ne uvjet. I takav video mora vrijediti cijelu godinu.
 - GLAS (dogovoreno): uvijek ISTI ElevenLabs glas, da se odmah prepozna Dog Imperium. To je "Dean – Clear, Patient, Engaging"; iz naziva datoteke: pvc, s50, sim75, v4. Ako u videu čujem drugi glas, javi korisniku.
-- GLAZBA (dogovoreno): korisnik mijenja melodiju po kategorijama. Glas i zvuk loga su uvijek isti. Do sada: opasnost (krpelji) = "Breaking news suspense".
+- GLAZBA (dogovoreno): korisnik mijenja melodiju po kategorijama. Glas i zvuk loga su uvijek isti. ZVUK LOGA JOŠ NIJE IZABRAN: korisnik ga tek traži. "Elegant piano logo" je privremen; kad korisnik nađe pravi, on ide u sve videe. Do sada: opasnost (krpelji) = "Breaking news suspense".
 - Kad izaberem, napiši tekst za ElevenLabs na ENGLESKOM, 35–40 s (oko 110–120 riječi):
   - prva rečenica je hook, a odmah iza nje catch (obrat ili iznenađujuća činjenica);
   - jednostavan jezik i konkretni koraci (što provjeriti, na što paziti);
@@ -247,7 +247,7 @@ Videi su na engleskom; ovo su ideje na hrvatskom. Prije pisanja teksta svaku či
   10. YEAR-ROUND: oko štita su zlatna slova mjeseci J F M A M J J A S O N D, između prstena i štita. Prigušena su, a svako zasvijetli u punom zlatu kad se napuni njegov dio prstena.
   9. PARK ("One warm afternoon in the park"): slika dalmatinca u magli (`fog`) umjesto stare slike iz parka. Krpelj skriven u travi desno, a nišan ga nađe na "ENOUGH". Ista slika je zamućena iza pitanja "Have you ever found a tick…". Stara slika iz parka i stara slika s ljubičastom ogrlicom više se NIGDJE ne koriste.
   7. GLAZBA: "Breaking news suspense" (Pixabay, delosound), u `tick-dalmatian/audio/song.mp3`. Kreće od početka pjesme. Stišana ispod glasa, oko −3 dB tiše nego u probnom miksu 5. Na kraju glasa ("SAFE") se utiša u 0,35 s.
-  8. ZVUK LOGA (zvučni potpis, ISTI u svim videima): "Elegant piano logo" (Pixabay, Universfield), u `tick-dalmatian/audio/logo_sound.mp3`. Tri note klavira (2,9 s): prva na početku kruga, druga dok se krug crta, treća kad izroni logo; zatim se prirodno utiša. Krene 0,08 s nakon početka loga, oko 3 dB tiše od dijela s glasom. (Stari "Drift" je spremljen kao `logo_sound_drift_old.mp3`.)
+  8. ZVUK LOGA (zvučni potpis, ISTI u svim videima; PRIVREMEN, korisnik još traži pravi): "Elegant piano logo" (Pixabay, Universfield), u `tick-dalmatian/audio/logo_sound.mp3`. Tri note klavira (2,9 s): prva na početku kruga, druga dok se krug crta, treća kad izroni logo; zatim se prirodno utiša. Krene 0,08 s nakon početka loga, oko 3 dB tiše od dijela s glasom. (Stari "Drift" je spremljen kao `logo_sound_drift_old.mp3`.)
 
 ## Napravljeno
 - Krpelji kad zahladi (dalmatinac): "The biggest mistake dog owners make when it gets cold?" Nalazi se u `tick-dalmatian/`. Artifact: https://claude.ai/artifact/Gyi11wbjaRBT6dAMevpGzT (verzija 4: s glazbom i zvukom loga).

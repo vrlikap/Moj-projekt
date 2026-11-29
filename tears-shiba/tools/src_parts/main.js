@@ -58,6 +58,7 @@ void main(){ vec2 uv = vec2(v.x, 1. - v.y); vec3 col = samp(ta, da, uv, ca, pa, 
     const z = document.createElement('canvas'); z.width = z.height = 1; z.getContext('2d').fillRect(0, 0, 1, 1); this.zero = mk(z, false);
     gl.viewport(0, 0, W, H);
   }
+  resize(k) { const w = Math.round(W * k), h = Math.round(H * k); if (this.canvas.width === w) return; this.canvas.width = w; this.canvas.height = h; if (this.gl) this.gl.viewport(0, 0, w, h); }
   sceneUniforms(sc, cam, which) {
     const gl = this.gl, R = new Float32Array(16), E = new Float32Array(16);
     (sc.fx || []).slice(0, 4).forEach((f, i) => { R.set([f.c[0], f.c[1], f.r[0], f.r[1]], i * 4); E.set([1, f.amp, f.k || 0, 0], i * 4); });
@@ -107,11 +108,18 @@ async function boot() {
   draw(0); setUI();
   window.__ready = true;
 }
-function draw(t) { renderFrame(vctx, photo, t); updateScrub(t); }
+// Playback renders at half resolution (4x fewer pixels: smooth on phones while effects run); a still frame, scrubbing and
+// the MP4 export always render at full 1080x1920. Shadow sizes are scaled with it so the look is the same.
+let RES = 1;
+(() => { const P = CanvasRenderingContext2D.prototype;
+  for (const k of ['shadowBlur', 'shadowOffsetX', 'shadowOffsetY']) { const d = Object.getOwnPropertyDescriptor(P, k);
+    Object.defineProperty(vctx, k, { get() { return d.get.call(this) / RES; }, set(v) { d.set.call(this, v * RES); } }); } })();
+function setRes(k) { if (RES === k) return; RES = k; window.__RES = k; view.width = Math.round(W * k); view.height = Math.round(H * k); if (photo) photo.resize(k); }
+function draw(t) { vctx.setTransform(RES, 0, 0, RES, 0, 0); renderFrame(vctx, photo, t); vctx.setTransform(1, 0, 0, 1, 0, 0); updateScrub(t); }
 function curTime() { return playing ? Math.min(T_END, audio.currentTime || (performance.now() - t0wall) / 1000) : tPlay; }
-function loop() { if (!playing) return; const t = curTime(); draw(t); if (t >= T_END - 0.01 || audio.ended) { playing = false; tPlay = 0; setUI(); return; } requestAnimationFrame(loop); }
-function play() { if (exporting) return; playing = true; if (tPlay >= T_END - 0.05) tPlay = 0; audio.currentTime = tPlay; t0wall = performance.now() - tPlay * 1000; audio.play().catch(() => { }); setUI(); requestAnimationFrame(loop); }
-function pause() { tPlay = curTime(); playing = false; audio.pause(); setUI(); }
+function loop() { if (!playing) return; const t = curTime(); draw(t); if (t >= T_END - 0.01 || audio.ended) { playing = false; tPlay = 0; setRes(1); draw(0); setUI(); return; } requestAnimationFrame(loop); }
+function play() { if (exporting) return; setRes(0.5); playing = true; if (tPlay >= T_END - 0.05) tPlay = 0; audio.currentTime = tPlay; t0wall = performance.now() - tPlay * 1000; audio.play().catch(() => { }); setUI(); requestAnimationFrame(loop); }
+function pause() { tPlay = curTime(); playing = false; audio.pause(); setRes(1); draw(tPlay); setUI(); }
 function setUI() { $('play').textContent = playing ? '❚❚ Pauza' : '▶ Pokreni'; }
 function updateScrub(t) { $('scrub').value = Math.round(t / T_END * 1000); $('time').textContent = t.toFixed(2) + ' / ' + T_END.toFixed(2) + ' s'; }
 $('play').onclick = () => playing ? pause() : play();
@@ -150,6 +158,7 @@ async function buildMp4(progress) {
   const vcfg = await pickVideoCfg(), acfg = await pickAudioCfg();
   if (!vcfg) throw new Error('Preglednik ne može kodirati H.264.');
   if (!acfg) throw new Error('Preglednik ne može kodirati zvuk (AAC/Opus).');
+  setRes(1); vctx.setTransform(1, 0, 0, 1, 0, 0);
   progress('Pripremam zvuk…', 0);
   const ab = await getAudioBuffer(48000);
   const muxer = new Mp4Muxer.Muxer({ target: new Mp4Muxer.ArrayBufferTarget(), fastStart: 'in-memory', firstTimestampBehavior: 'offset',

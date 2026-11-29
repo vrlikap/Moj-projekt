@@ -474,7 +474,7 @@ function drawLogo(ctx, t) {
   if (lp > 0) {
     ctx.save(); ctx.globalAlpha = eOut(lp);
     ctx.beginPath(); ctx.arc(cx, cy, Math.max(1, LR * eOut(lp)), 0, TAU); ctx.clip();
-    try { ctx.filter = `blur(${(1 - eOut(lp)) * 10}px)`; } catch (e) { }
+    try { ctx.filter = `blur(${(1 - eOut(lp)) * 10 * ((typeof window !== 'undefined' && window.__RES) || 1)}px)`; } catch (e) { }
     drawLogoMark(ctx, cx, cy, LR, t);
     ctx.filter = 'none';
     const sp = seg(lt, 1.55, 2.25);

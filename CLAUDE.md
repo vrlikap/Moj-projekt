@@ -103,6 +103,7 @@ Videi su na engleskom; ovo su ideje na hrvatskom. Prije pisanja teksta svaku či
   - U tekstu NE koristimo riječi vezane uz datum: "this winter", "this month", "right now", "this year", "today".
   - Koristimo istinite opće rečenice: "when it gets cold", "in autumn many ticks…", "every summer…".
   - Sezonska tema je bonus (npr. čokolada pred Božić), a ne uvjet. I takav video mora vrijediti cijelu godinu.
+- GLAS (dogovoreno): uvijek ISTI ElevenLabs glas, da se odmah prepozna Dog Imperium. To je "Dean – Clear, Patient, Engaging"; iz naziva datoteke: pvc, s50, sim75, v4. Ako u videu čujem drugi glas, javi korisniku.
 - Kad izaberem, napiši tekst za ElevenLabs na ENGLESKOM, 35–40 s (oko 110–120 riječi):
   - prva rečenica je hook, a odmah iza nje catch (obrat ili iznenađujuća činjenica);
   - jednostavan jezik i konkretni koraci (što provjeriti, na što paziti);

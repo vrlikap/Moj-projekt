@@ -62,6 +62,8 @@ Ne radimo samo edukativne videe. Imamo tri serijala:
 2. **Razumij svog psa** (komentari i dijeljenja): ponašanje, govor tijela, emocije, komunikacija.
 3. **Tajne psećeg svijeta** (znatiželja): zanimljivosti, sposobnosti pasa, rekordi i iznenađujuće činjenice.
 
+**Izmjena serijala (dogovoreno):** svaki dan je drugi serijal, redom 1 → 2 → 3 → 1… Krpelji (dalmatinac) su bili serijal 1 (opasnost), pa je idući video serijal 2 (emocije).
+
 **Naslov mora ispuniti obećanje.** Ne smijemo koristiti lažne senzacije. (Ostatak ove točke je odrezan na screenshotu; vidljiv je samo dio: "…može ubiti psa, moramo jasno objasniti koja je namirnica, koliko je opasna i što vlasnik treba…")
 
 ### Banka tema (20 ideja za naslove, za iskoristiti)

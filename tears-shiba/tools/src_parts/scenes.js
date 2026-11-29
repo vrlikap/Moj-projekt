@@ -80,6 +80,24 @@ function wordAnim(g, wd, t) {
   const r = wordReveal(g, wd), u = (t - r) / 0.16;
   return { a: eOut(clamp(u * 1.35)), dy: (1 - eOut(clamp(u))) * 22, k: wd.k ? 1 + 0.08 * (1 - eOut(clamp((t - r) / 0.34))) * (t >= r ? 1 : 0) : 1, r };
 }
+// ---- shadow/glow sprites: a blurred shadow is rendered ONCE into an offscreen canvas and then drawn as an image.
+// Same look as drawing the shadow live, but no blur has to be computed while the video plays (no stutter when effects appear).
+const SPR = {};
+function shadowSprite(key, w, h, blur, color, path, offY = 0) {
+  if (SPR[key]) return SPR[key];
+  const pad = Math.ceil(blur * 2) + 6 + Math.abs(offY), c = document.createElement('canvas'); c.width = Math.ceil(w + 2 * pad); c.height = Math.ceil(h + 2 * pad);
+  const x = c.getContext('2d'); x.shadowColor = color; x.shadowBlur = blur; x.shadowOffsetX = 20000; x.shadowOffsetY = offY;
+  x.translate(pad - 20000, pad); path(x); x.fillStyle = '#000'; x.fill();
+  return (SPR[key] = { c, pad });
+}
+function textGlowSprite(txt, fs, rgb, blur) {
+  const key = 'T|' + txt + '|' + fs + '|' + rgb + '|' + blur; if (SPR[key]) return SPR[key];
+  const m = document.createElement('canvas').getContext('2d'); m.font = `900 ${fs}px ${FONT}`; try { m.letterSpacing = '1px'; } catch (e) { }
+  const w = Math.ceil(m.measureText(txt).width) + 4, pad = Math.ceil(blur * 2) + 8, c = document.createElement('canvas'); c.width = w + 2 * pad; c.height = Math.ceil(fs * 1.25) + 2 * pad;
+  const x = c.getContext('2d'); x.font = `900 ${fs}px ${FONT}`; try { x.letterSpacing = '1px'; } catch (e) { }
+  x.shadowColor = `rgba(${rgb},1)`; x.shadowBlur = blur; x.shadowOffsetX = 20000; x.fillStyle = '#000'; x.fillText(txt, pad - 20000, pad + fs * 0.95);
+  return (SPR[key] = { c, pad, base: pad + fs * 0.95 });
+}
 function drawCaption(ctx, g, t) {
   const { tIn, tOut } = capTimes(g); if (t < tIn - 0.05 || t > tOut + 0.01) return;
   const aout = 1 - seg(t, tOut - 0.07, tOut); if (aout <= 0) return;
@@ -98,7 +116,7 @@ function drawCaption(ctx, g, t) {
         if (wd.k === 3) { fill = ctx.createLinearGradient(0, base - fs * 0.82, 0, base + fs * 0.12); fill.addColorStop(0, '#FF7A6E'); fill.addColorStop(0.4, '#F0281E'); fill.addColorStop(0.8, '#B5110E'); fill.addColorStop(1, '#D21A14'); glow = '255,40,30'; }
         if (wd.k === 4) { fill = ctx.createLinearGradient(0, base - fs * 0.82, 0, base + fs * 0.12); fill.addColorStop(0, '#9DFFB8'); fill.addColorStop(0.4, '#2FD46A'); fill.addColorStop(0.8, '#0E8F3E'); fill.addColorStop(1, '#1FB454'); glow = '40,220,110'; }
         const pulse = 0.5 + 0.5 * Math.sin((t - m.r) * 2.6 - 1.57);
-        for (const [bl, al] of [[28 + 12 * pulse, 0.28 + 0.2 * pulse], [10 + 5 * pulse, 0.42 + 0.2 * pulse]]) { ctx.save(); ctx.shadowColor = `rgba(${glow},${al})`; ctx.shadowBlur = bl; ctx.fillStyle = fill; ctx.fillText(wd.t, x, base); ctx.restore(); }
+        for (const [bl, al] of [[34, 0.28 + 0.2 * pulse], [12, 0.42 + 0.2 * pulse]]) { const sp = textGlowSprite(wd.t, fs, glow, bl); ctx.save(); ctx.globalAlpha *= al; ctx.drawImage(sp.c, x - sp.pad, base - sp.base); ctx.restore(); }
         ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.strokeText(wd.t, x, base); ctx.fillStyle = fill; ctx.fillText(wd.t, x, base);
         if (isFull(g, wd)) {   // full effect: sheen + one sparkle at the end of the run
           const ph = ((t - m.r) * 0.62) % 1.25 - 0.12, sx = x - o.ww * 0.3 + ph * o.ww * 1.6;
@@ -126,7 +144,8 @@ function wordStates(t) {
 
 // ---- shared graphics ----
 function blackCard(ctx, x, y, w, h, r = 40) {
-  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 12; rr(ctx, x, y, w, h, r); ctx.fillStyle = 'rgba(12,9,5,0.94)'; ctx.fill(); ctx.restore();
+  { const sp = shadowSprite(`card|${w}|${h}|${r}`, w, h, 40, 'rgba(0,0,0,0.6)', c => rr(c, 0, 0, w, h, r), 12); ctx.drawImage(sp.c, x - sp.pad, y - sp.pad); }
+  rr(ctx, x, y, w, h, r); ctx.fillStyle = 'rgba(12,9,5,0.94)'; ctx.fill();
   rr(ctx, x, y, w, h, r); ctx.lineWidth = 5; ctx.strokeStyle = gold(y, y + h); ctx.stroke();
   rr(ctx, x + 12, y + 12, w - 24, h - 24, Math.max(6, r - 10)); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(250,200,58,0.3)'; ctx.stroke();
 }
@@ -164,7 +183,7 @@ function heartPath(ctx, s) {
 // solid gold icon with a black edge and a breathing glow (like the gold key words)
 function goldIcon(ctx, path, x, y, s, a, k = 1, glow = 1) {
   if (a <= 0 || k <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(k, k);
-  path(ctx, s); ctx.save(); ctx.shadowColor = `rgba(255,205,70,${0.65 * glow})`; ctx.shadowBlur = 30 * glow; ctx.fillStyle = gold(-s, s); ctx.fill(); ctx.restore();
+  { const sp = shadowSprite(`icon|${path.name}|${s}`, 2.4 * s, 2.4 * s, 30, 'rgba(255,205,70,0.65)', c => { c.translate(1.2 * s, 1.2 * s); path(c, s); }); ctx.save(); ctx.globalAlpha *= glow; ctx.drawImage(sp.c, -1.2 * s - sp.pad, -1.2 * s - sp.pad); ctx.restore(); }
   path(ctx, s); ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(5, s * 0.13); ctx.strokeStyle = INK; ctx.stroke(); ctx.fillStyle = gold(-s, s); ctx.fill();
   ctx.save(); path(ctx, s); ctx.clip(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = 'rgba(255,250,225,0.35)';
   ctx.beginPath(); ctx.ellipse(-s * 0.35, -s * 0.35, s * 0.18, s * 0.34, -0.5, 0, TAU); ctx.fill(); ctx.restore();
@@ -335,7 +354,9 @@ FX.drops = (ctx, t, sc) => {
 // ---- twist: two photos of the same dog, dry eyes vs teary eyes; people want to care for the teary one (gold heart)
 function photoCard(ctx, key, x, y, w, h, a, k, hi, dim, t) {
   if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.translate(x + w / 2, y + h / 2); ctx.scale(k, k); ctx.translate(-(x + w / 2), -(y + h / 2));
-  ctx.save(); ctx.shadowColor = hi > 0 ? `rgba(255,205,70,${0.35 + 0.35 * hi})` : 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 40 + 20 * hi; rr(ctx, x, y, w, h, 26); ctx.fillStyle = 'rgba(12,9,5,0.96)'; ctx.fill(); ctx.restore();
+  { const sh = shadowSprite(`pc|${w}|${h}`, w, h, 40, 'rgba(0,0,0,0.6)', c => rr(c, 0, 0, w, h, 26)); if (hi < 1) { ctx.save(); ctx.globalAlpha *= 1 - hi; ctx.drawImage(sh.c, x - sh.pad, y - sh.pad); ctx.restore(); }
+    if (hi > 0) { const gl = shadowSprite(`pcg|${w}|${h}`, w, h, 60, 'rgba(255,205,70,0.7)', c => rr(c, 0, 0, w, h, 26)); ctx.save(); ctx.globalAlpha *= hi; ctx.drawImage(gl.c, x - gl.pad, y - gl.pad); ctx.restore(); } }
+  rr(ctx, x, y, w, h, 26); ctx.fillStyle = 'rgba(12,9,5,0.96)'; ctx.fill();
   ctx.save(); rr(ctx, x + 12, y + 12, w - 24, h - 24, 16); ctx.clip(); const im = IMG[key];
   if (im) { const s = Math.max((w - 24) / im.width, (h - 24) / im.height) * 1.75, iw = im.width * s, ih = im.height * s; ctx.drawImage(im, x + w / 2 - iw / 2, y + 12 + (h - 24) * 0.42 - ih * 0.45, iw, ih); }
   if (dim > 0) { ctx.fillStyle = `rgba(8,6,3,${0.55 * dim})`; ctx.fillRect(x, y, w, h); }

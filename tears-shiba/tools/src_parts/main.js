@@ -36,7 +36,7 @@ vec3 samp(sampler2D t, sampler2D d, vec2 uv, vec4 c, vec4 P, vec4 R[4], vec4 E[4
   }
   vec3 col;
   if (blur < 0.002) col = texture(t, q).rgb;
-  else { vec3 acc = vec3(0.); for (int i = 0; i < 14; i++){ float k = float(i) / 13.; acc += texture(t, mix(q, c.yz, k * blur)).rgb; } col = acc / 14.; }
+  else { vec3 acc = vec3(0.); for (int i = 0; i < 8; i++){ float k = float(i) / 7.; acc += texture(t, mix(q, c.yz, k * blur)).rgb; } col = acc / 8.; }
   return col + glint * vec3(1.0, 0.98, 0.9);
 }
 void main(){ vec2 uv = vec2(v.x, 1. - v.y); vec3 col = samp(ta, da, uv, ca, pa, ra, ea);
@@ -91,12 +91,19 @@ const audio = new Audio(MEDIA.mix); audio.preload = 'auto';
 
 async function boot() {
   const load = src => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
-  const imgs = {}; for (const k in MEDIA.img) imgs[k] = await load(MEDIA.img[k]);
+  // decode every image up front into GPU-ready bitmaps, so nothing decodes lazily the first time a scene or an effect shows it
+  const bmp = async im => { try { await im.decode(); } catch (e) { } try { return await createImageBitmap(im); } catch (e) { return im; } };
+  const imgs = {}; for (const k in MEDIA.img) imgs[k] = await bmp(await load(MEDIA.img[k]));
   const depths = {}; for (const k in (MEDIA.depth || {})) depths[k] = await load(MEDIA.depth[k]);
-  if (MEDIA.logo) LOGO_IMG = await load(MEDIA.logo);
+  if (MEDIA.logo) LOGO_IMG = await bmp(await load(MEDIA.logo));
   try { await Promise.all([document.fonts.load(`900 84px Montserrat`), document.fonts.load(`700 74px Cinzel`), document.fonts.load(`900 74px Cinzel`)]); } catch (e) { }
   IMG = imgs; photo = new PhotoGL(imgs, depths);
   view.width = W; view.height = H;
+  // warm-up: caption layouts, every texture, the cut blend and every scene's graphics are touched once before playback,
+  // so the first time something appears during playback it costs no more than any other frame
+  GRP.forEach((G, g) => capLayout(vctx, g));
+  const warm = []; SC.forEach(sc => { warm.push(sc.t0 + 0.02, sc.t0 + 0.6, (sc.t0 + sc.t1) / 2, sc.t1 - 0.3); }); GRP.forEach(G => G.words.forEach(w => warm.push(w.s + 0.1)));
+  for (const t of warm) renderFrame(vctx, photo, Math.max(0, Math.min(T_END - 0.01, t)));
   draw(0); setUI();
   window.__ready = true;
 }

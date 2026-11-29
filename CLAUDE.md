@@ -104,7 +104,7 @@ Videi su na engleskom; ovo su ideje na hrvatskom. Prije pisanja teksta svaku či
   - Koristimo istinite opće rečenice: "when it gets cold", "in autumn many ticks…", "every summer…".
   - Sezonska tema je bonus (npr. čokolada pred Božić), a ne uvjet. I takav video mora vrijediti cijelu godinu.
 - GLAS (dogovoreno): uvijek ISTI ElevenLabs glas, da se odmah prepozna Dog Imperium. To je "Dean – Clear, Patient, Engaging"; iz naziva datoteke: pvc, s50, sim75, v4. Ako u videu čujem drugi glas, javi korisniku.
-- GLAZBA (dogovoreno): korisnik mijenja melodiju po kategorijama. Glas i zvuk loga su uvijek isti. ZVUK LOGA JOŠ NIJE IZABRAN: korisnik ga tek traži. "Elegant piano logo" je privremen; kad korisnik nađe pravi, on ide u sve videe. Do sada: opasnost (krpelji) = "Breaking news suspense".
+- GLAZBA (dogovoreno): korisnik mijenja melodiju po kategorijama. Glas i zvuk loga su uvijek isti. ZVUK LOGA JOŠ NIJE IZABRAN: korisnik ga tek traži. "Elegant piano logo" je privremen; kad korisnik nađe pravi, on ide u sve videe. Do sada: opasnost (krpelji) = "Breaking news suspense"; emocije (suze od sreće) = "Infinity Love" (Pixabay, luminewave), pušta se od 2,0 s da prvi udarac padne na catch.
 - Kad izaberem, napiši tekst za ElevenLabs na ENGLESKOM, 35–40 s (oko 110–120 riječi):
   - prva rečenica je hook, a odmah iza nje catch (obrat ili iznenađujuća činjenica);
   - jednostavan jezik i konkretni koraci (što provjeriti, na što paziti);
@@ -250,5 +250,6 @@ Videi su na engleskom; ovo su ideje na hrvatskom. Prije pisanja teksta svaku či
   8. ZVUK LOGA (zvučni potpis, ISTI u svim videima; PRIVREMEN, korisnik još traži pravi): "Elegant piano logo" (Pixabay, Universfield), u `tick-dalmatian/audio/logo_sound.mp3`. Tri note klavira (2,9 s): prva na početku kruga, druga dok se krug crta, treća kad izroni logo; zatim se prirodno utiša. Krene 0,08 s nakon početka loga, oko 3 dB tiše od dijela s glasom. (Stari "Drift" je spremljen kao `logo_sound_drift_old.mp3`.)
 
 ## Napravljeno
+- Suze od sreće (shiba inu, Japan; serijal 2, emocije): "When you come home, your dog's eyes tear up. And it's not sadness." Nalazi se u `tears-shiba/`. Artifact: https://claude.ai/artifact/KjuCRSzKvELgYXc5bdQ1zX (verzija 1). Izvor: Murata, Kikusui i sur., Current Biology 2022. Nema crvenih riječi jer u videu nema opasnosti.
 - Krpelji kad zahladi (dalmatinac): "The biggest mistake dog owners make when it gets cold?" Nalazi se u `tick-dalmatian/`. Artifact: https://claude.ai/artifact/Gyi11wbjaRBT6dAMevpGzT (verzija 4: s glazbom i zvukom loga).
 - Antifriz: objavljeni video (artifact) je obrisan na tvoj zahtjev. Kod u `antifreeze-ad/` ostaje jer je to predložak enginea.

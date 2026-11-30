@@ -12,7 +12,7 @@ const INK = '#0B0805';
 
 // ---- scenes ----  cam: s = zoom from->to, p = pivot (image point that stays put while zooming)
 const SC = [
-  { key: 'hook',     img: 'eyes',        g: 0,  cam: { s: [1.00, 1.10], p: [.37, .50] }, capY: 205 },
+  { key: 'hook',     img: 'hook',        g: 0,  cam: { s: [1.00, 1.10], p: [.49, .40] }, capY: 205 },
   { key: 'measure',  img: 'tatami',      g: 2,  cam: { s: [1.02, 1.08], p: [.25, .70] }, capY: 200 },
   { key: 'left',     img: 'wait',        g: 3,  cam: { s: [1.02, 1.08], p: [.66, .62] } },
   { key: 'back',     img: 'reunion',     g: 4,  cam: { s: [1.02, 1.09], p: [.65, .47] } },
@@ -227,17 +227,20 @@ function tearMeter(ctx, x, top, bot, lvl, a, t, ghost = -1, ghostA = 0, sc = 1) 
 }
 // ---- hook: the gold crosshair searches from frame 0 and locks on the eye at "TEAR"; a dashed gold line runs from the
 // real tear to a badge; the gold teardrop in the badge turns into a heart on "SADNESS" (it's joy, not sadness)
-const EYE = [0.333, 0.495], TEAR = [0.406, 0.512];
+const EYE = [0.333, 0.495];                           // eye of the close-up used in the eye-drops scene
+// hook photo (owner's point of view): both eyes and the tears on them
+const H_MID = [0.491, 0.399], H_TEARS = [[0.413, 0.412], [0.578, 0.411]];
 FX.hook = (ctx, t, sc) => {
-  const [ex, ey] = camPoint(sc, t, ...EYE), [tx, ty] = camPoint(sc, t, ...TEAR), fadeOut = 1 - seg(t, sc.t1 - 0.3, sc.t1 - 0.05);
+  const [ex, ey] = camPoint(sc, t, ...H_MID), T = H_TEARS.map(p => camPoint(sc, t, ...p)), [tx, ty] = T[1], fadeOut = 1 - seg(t, sc.t1 - 0.3, sc.t1 - 0.05);
   const lockT = rv(ws(0, 'TEAR')) + 0.04, u = clamp(t / lockT);
   const cx = lerp(760, ex, eIO(u)) + Math.sin(t * 6.4) * 60 * (1 - u), cy = lerp(1380, ey, eIO(u)) + Math.cos(t * 5.1) * 55 * (1 - u);
   const bt = t - lockT; let blink = 1; if (bt > 0 && bt < 0.6) blink = Math.sin(bt / 0.6 * 3 * TAU) > -0.2 ? 1 : 0.25;
   const catchT = rv(GRP[1].s), cha = 1 - seg(t, catchT + 0.1, catchT + 0.45);   // crosshair steps back for the catch
-  crosshair(ctx, cx, cy, 92, eOut(clamp((t - lockT + 0.06) / 0.2)), t, fadeOut * blink * cha);
-  if (bt > 0) { ripples(ctx, ex, ey, lockT, t, 0.85 * fadeOut * cha, 0.55, 0.55);
-    // the real tear glints
-    const gt = t - (lockT + 0.12); if (gt > 0 && gt < 0.7) { const e = gt / 0.7; sparkle(ctx, tx + 4, ty - 6, 40 * Math.sin(e * Math.PI), Math.sin(e * Math.PI) * fadeOut, e * 1.4); } }
+  // wide, OPEN crosshair: it frames both eyes, nothing covers the eyes or the tears
+  crosshair(ctx, cx, cy, lerp(92, 195, smooth(clamp((u - 0.45) / 0.45))), eOut(clamp((t - lockT + 0.06) / 0.2)), t, fadeOut * blink * cha, true);
+  if (bt > 0) { popRings(ctx, ex, ey, lockT, t, 200, 0.7 * fadeOut * cha);   // rings go OUTWARD from the crosshair, never over the eyes
+    // the real tears glint, one after the other
+    T.forEach(([sx, sy], i) => { const gt = t - (lockT + 0.12 + i * 0.12); if (gt > 0 && gt < 0.7) { const e = gt / 0.7; sparkle(ctx, sx, sy + 4, 34 * Math.sin(e * Math.PI), Math.sin(e * Math.PI) * fadeOut, e * 1.4); } }); }
   // catch: dashed line from the tear to a badge; teardrop -> heart on "SADNESS"
   const BX = 935, BY = 1300, la = eOut(clamp((t - catchT + 0.05) / 0.3));
   if (la > 0) { ctx.save(); ctx.globalAlpha *= fadeOut; ctx.setLineDash([16, 11]); ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.strokeStyle = INK;

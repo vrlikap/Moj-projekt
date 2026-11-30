@@ -38,7 +38,7 @@ function sparkle(ctx, x, y, s, a, rot = 0) {
   ctx.closePath(); ctx.fill(); ctx.restore();
 }
 // searching crosshair. lock 0..1 tightens it on the target
-function crosshair(ctx, x, y, r, lock, t, a = 1) {
+function crosshair(ctx, x, y, r, lock, t, a = 1, open = false) {   // open: no centre dot / inner ring, so the target stays visible
   // gold crosshair with a BLACK edge (like the captions) so it reads on yellow grass and on the white dog
   if (a <= 0) return;
   ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y);
@@ -51,8 +51,8 @@ function crosshair(ctx, x, y, r, lock, t, a = 1) {
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 8; ctx.strokeStyle = '#0B0805'; shape(11, 12, 10); ctx.restore();   // black edge
   ctx.strokeStyle = goldGrad(ctx, -R, -R, R, R); shape(5, 6, 4);                                                                         // gold
-  glowDot(ctx, 0, 0, 16 + 14 * lock, 0.9);
-  if (lock > 0) { ctx.globalAlpha *= lock; ctx.lineWidth = 7; ctx.strokeStyle = '#0B0805'; ctx.beginPath(); ctx.arc(0, 0, R * 0.32, 0, TAU); ctx.stroke();
+  if (!open) glowDot(ctx, 0, 0, 16 + 14 * lock, 0.9);
+  if (lock > 0 && !open) { ctx.globalAlpha *= lock; ctx.lineWidth = 7; ctx.strokeStyle = '#0B0805'; ctx.beginPath(); ctx.arc(0, 0, R * 0.32, 0, TAU); ctx.stroke();
     ctx.lineWidth = 3; ctx.strokeStyle = goldGrad(ctx, -R, -R, R, R); ctx.beginPath(); ctx.arc(0, 0, R * 0.32, 0, TAU); ctx.stroke(); }
   ctx.restore();
 }

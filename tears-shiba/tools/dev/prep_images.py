@@ -5,7 +5,8 @@ import os
 from PIL import Image, ImageFilter
 U = '/root/.claude/uploads/878178ae-729f-5ebc-98fa-c808c9a19d05/'
 SRC = {  # key: (file, horizontal centre of the crop in source px or None = centre)
-    'eyes':     ('afcea09f-image.jpg', None),   # 1 close-up, eyes glossy, genkan lattice behind (hook + eye drops)
+    'hook':     ('d4e02bff-image.jpg', None),   # 1 NEW hook: owner's point of view in the doorway, happy dog with tears of joy, green collar
+    'eyes':     ('afcea09f-image.jpg', None),   # close-up, eyes glossy, genkan lattice behind (eye-drops scene)
     'tatami':   ('a6ec6a01-image.jpg', None),   # 2 dog lying on tatami next to the owner reading
     'wait':     ('4ec4ee41-image.jpg', None),   # 3 dog alone in the genkan, facing the closed lattice door
     'reunion':  ('eccfada1-image.jpg', None),   # 4 owner kneeling in the genkan, dog greeting her

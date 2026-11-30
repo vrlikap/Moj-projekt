@@ -328,17 +328,18 @@ FX.reason = (ctx, t, sc) => {
   goldIcon(ctx, heartPath, hx, hy, 52, fo, hk * beat, 1, true); if (t > tL) { popRings(ctx, hx, hy, tL + 0.05, t, 55, fo); burst(ctx, hx, hy, tL, t, 200, 0.45); }
 };
 // ---- drops: a gold eye dropper lets one drop fall into the eye on "DROPS"; the tear meter rises on "INCREASED"
-function dropper(ctx, x, y, s, a) {   // tip at (x, y)
+function dropper(ctx, x, y, s, a) {   // tip at (x, y). Black rubber bulb + black collar (gold edges), dark glass tube with gold edge: the GOLD drop stands out
   if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(0.14); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   const tube = () => { ctx.beginPath(); ctx.moveTo(-s * 0.17, -s * 1.2); ctx.lineTo(s * 0.17, -s * 1.2); ctx.lineTo(s * 0.06, -s * 0.04); ctx.lineTo(-s * 0.06, -s * 0.04); ctx.closePath(); };
-  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 24; tube(); ctx.fillStyle = 'rgba(14,10,5,0.88)'; ctx.fill(); ctx.restore();
-  ctx.save(); tube(); ctx.clip(); ctx.fillStyle = gold(-s * 0.6, 0); ctx.fillRect(-s, -s * 0.62, s * 2, s); ctx.restore();
-  tube(); ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 4.5; ctx.strokeStyle = gold(-s * 1.2, 0); ctx.stroke();
-  ctx.fillStyle = 'rgba(255,250,225,0.5)'; ctx.fillRect(-s * 0.09, -s * 1.1, s * 0.05, s * 0.45);
-  rr(ctx, -s * 0.28, -s * 1.38, s * 0.56, s * 0.2, s * 0.06); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke(); ctx.fillStyle = gold(-s * 1.38, -s * 1.18); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(0, -s * 1.78, s * 0.3, s * 0.42, 0, 0, TAU); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
-  ctx.save(); ctx.shadowColor = 'rgba(255,205,70,0.6)'; ctx.shadowBlur = 20; ctx.fillStyle = gold(-s * 2.2, -s * 1.38); ctx.fill(); ctx.restore();
-  ctx.fillStyle = 'rgba(255,250,225,0.45)'; ctx.beginPath(); ctx.ellipse(-s * 0.1, -s * 1.9, s * 0.07, s * 0.16, -0.3, 0, TAU); ctx.fill();
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 24; tube(); ctx.fillStyle = 'rgba(14,10,5,0.78)'; ctx.fill(); ctx.restore();
+  ctx.save(); tube(); ctx.clip(); ctx.fillStyle = gold(-s * 0.3, 0); ctx.fillRect(-s, -s * 0.3, s * 2, s); ctx.restore();       // a little gold liquid at the tip
+  tube(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 3.5; ctx.strokeStyle = gold(-s * 1.2, 0); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,250,225,0.35)'; ctx.fillRect(-s * 0.09, -s * 1.1, s * 0.04, s * 0.55);                                // glass reflection
+  rr(ctx, -s * 0.28, -s * 1.38, s * 0.56, s * 0.2, s * 0.06); ctx.fillStyle = '#17110A'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = gold(-s * 1.38, -s * 1.18); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, -s * 1.78, s * 0.3, s * 0.42, 0, 0, TAU);
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 18; const bg = ctx.createRadialGradient(-s * 0.1, -s * 1.95, s * 0.04, 0, -s * 1.78, s * 0.45); bg.addColorStop(0, '#3A2E22'); bg.addColorStop(0.55, '#14100B'); bg.addColorStop(1, '#070503'); ctx.fillStyle = bg; ctx.fill(); ctx.restore();
+  ctx.lineWidth = 4; ctx.strokeStyle = gold(-s * 2.2, -s * 1.38); ctx.stroke();                                                    // black rubber bulb, thin gold edge
+  ctx.fillStyle = 'rgba(255,245,220,0.22)'; ctx.beginPath(); ctx.ellipse(-s * 0.11, -s * 1.92, s * 0.06, s * 0.14, -0.3, 0, TAU); ctx.fill();
   ctx.restore();
 }
 FX.drops = (ctx, t, sc) => {

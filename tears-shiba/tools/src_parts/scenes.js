@@ -326,7 +326,7 @@ FX.reason = (ctx, t, sc) => {
     const x = lerp(MX + 60, hx, eIO(u)) + Math.sin(u * 6 + i) * 30 * (1 - u), y = lerp(MY - 20, hy, eIO(u)) - Math.sin(u * Math.PI) * 120;
     glowDot(ctx, x, y, 12 * (1 - u) + 4, ph * fo * 0.9 * Math.sin(u * Math.PI)); }
   const hk = eBack(clamp((t - tL) / 0.35)), beat = t > tL + 0.35 ? 1 + 0.07 * Math.max(0, Math.sin((t - tL) * 7.5)) : 1;
-  goldIcon(ctx, heartPath, hx, hy, 52, fo, hk * beat); if (t > tL) { popRings(ctx, hx, hy, tL + 0.05, t, 55, fo); burst(ctx, hx, hy, tL, t, 200, 0.45); }
+  goldIcon(ctx, heartPath, hx, hy, 52, fo, hk * beat, 1, true); if (t > tL) { popRings(ctx, hx, hy, tL + 0.05, t, 55, fo); burst(ctx, hx, hy, tL, t, 200, 0.45); }
 };
 // ---- drops: a gold eye dropper lets one drop fall into the eye on "DROPS"; the tear meter rises on "INCREASED"
 function dropper(ctx, x, y, s, a) {   // tip at (x, y)
@@ -384,9 +384,9 @@ FX.twist = (ctx, t, sc) => {
   if (t > tE) { const [gx, gy] = [R + PW / 2, Y + PH * 0.43]; sparkle(ctx, gx - 75, gy, 30 * Math.sin(clamp((t - tE) / 0.6) * Math.PI), Math.sin(clamp((t - tE) / 0.6) * Math.PI), t); sparkle(ctx, gx + 80, gy, 30 * Math.sin(clamp((t - tE - 0.1) / 0.6) * Math.PI), Math.sin(clamp((t - tE - 0.1) / 0.6) * Math.PI), t); }
   // gold heart badge on the teary photo at "CARE", then little hearts rise on "MORE"
   const hk = eBack(clamp((t - tC) / 0.35)), HX = R + PW - 30, HY = Y + 30;
-  if (hk > 0) { ringBadge(ctx, HX, HY, 64, 1, hk); goldIcon(ctx, heartPath, HX, HY + 2, 34, 1, hk * (1 + 0.06 * Math.max(0, Math.sin((t - tC) * 7.5)))); if (t > tC) { sparks(ctx, HX, HY, tC + 0.1, t, 12, 31, 170, 0.6); popRings(ctx, HX, HY, tC + 0.05, t, 64); } }
+  if (hk > 0) { ringBadge(ctx, HX, HY, 64, 1, hk); goldIcon(ctx, heartPath, HX, HY + 2, 34, 1, hk * (1 + 0.06 * Math.max(0, Math.sin((t - tC) * 7.5))), 1, true); if (t > tC) { sparks(ctx, HX, HY, tC + 0.1, t, 12, 31, 170, 0.6); popRings(ctx, HX, HY, tC + 0.05, t, 64); } }
   for (let i = 0; i < 6; i++) { const u = (t - tM - i * 0.09) / 1.1; if (u < 0 || u > 1) continue; const x = R + 60 + hash(i * 7.3) * (PW - 120) + Math.sin(u * 5 + i) * 14, y = Y + PH * 0.75 - u * PH * 0.7;
-    goldIcon(ctx, heartPath, x, y, 14 + 6 * hash(i), Math.sin(u * Math.PI), 1, 0.6); }
+    goldIcon(ctx, heartPath, x, y, 14 + 6 * hash(i), Math.sin(u * Math.PI), 1, 0.6, true); }
 };
 // ---- closer: a gold glow on the dog's eye and on the owner's face; a thin gold line joins them; heart on "CLOSER"
 FX.closer = (ctx, t, sc) => {
@@ -399,7 +399,7 @@ FX.closer = (ctx, t, sc) => {
     for (const [lw, col] of [[9, INK], [4.5, gold(Hh[1], D[1])]]) { ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(...D); for (let i = 1; i <= 40; i++) ctx.lineTo(...seg2(i / 40 * lp)); ctx.stroke(); }
     ctx.restore(); }
   const hk = eBack(clamp((t - tC) / 0.35)), beat = t > tC + 0.35 ? 1 + 0.07 * Math.max(0, Math.sin((t - tC) * 7.5)) : 1;
-  if (hk > 0) { ringBadge(ctx, Hh[0], Hh[1], 70, fo, hk); goldIcon(ctx, heartPath, Hh[0], Hh[1] + 2, 38, fo, hk * beat); }
+  if (hk > 0) { ringBadge(ctx, Hh[0], Hh[1], 70, fo, hk); goldIcon(ctx, heartPath, Hh[0], Hh[1] + 2, 38, fo, hk * beat, 1, true); }
   if (t > tC) { popRings(ctx, Hh[0], Hh[1], tC + 0.05, t, 70, fo); sparks(ctx, Hh[0], Hh[1], tC + 0.1, t, 14, 33, 190, 0.7); burst(ctx, Hh[0], Hh[1], tC, t, 220, 0.45); }
 };
 // ---- question: medallion with the teary eye and a gold "?" (on "WET"); then a comment bubble on "comments"

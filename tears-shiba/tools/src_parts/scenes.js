@@ -181,10 +181,11 @@ function heartPath(ctx, s) {
   ctx.bezierCurveTo(s * 1.12, s * 0.16, s * 0.18, s * 0.74, 0, s * 0.92); ctx.closePath();
 }
 // solid gold icon with a black edge and a breathing glow (like the gold key words)
-function goldIcon(ctx, path, x, y, s, a, k = 1, glow = 1) {
+function goldIcon(ctx, path, x, y, s, a, k = 1, glow = 1, red = false) {   // red: only for the hook heart (agreed exception)
   if (a <= 0 || k <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(k, k);
-  { const sp = shadowSprite(`icon|${path.name}|${s}`, 2.4 * s, 2.4 * s, 30, 'rgba(255,205,70,0.65)', c => { c.translate(1.2 * s, 1.2 * s); path(c, s); }); ctx.save(); ctx.globalAlpha *= glow; ctx.drawImage(sp.c, -1.2 * s - sp.pad, -1.2 * s - sp.pad); ctx.restore(); }
-  path(ctx, s); ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(5, s * 0.13); ctx.strokeStyle = INK; ctx.stroke(); ctx.fillStyle = gold(-s, s); ctx.fill();
+  { const sp = shadowSprite(`icon|${path.name}|${s}|${red}`, 2.4 * s, 2.4 * s, 30, red ? 'rgba(255,40,30,0.65)' : 'rgba(255,205,70,0.65)', c => { c.translate(1.2 * s, 1.2 * s); path(c, s); }); ctx.save(); ctx.globalAlpha *= glow; ctx.drawImage(sp.c, -1.2 * s - sp.pad, -1.2 * s - sp.pad); ctx.restore(); }
+  let fill = gold(-s, s); if (red) { fill = ctx.createLinearGradient(0, -s, 0, s); fill.addColorStop(0, '#FF7A6E'); fill.addColorStop(0.4, '#F0281E'); fill.addColorStop(0.8, '#B5110E'); fill.addColorStop(1, '#D21A14'); }
+  path(ctx, s); ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(5, s * 0.13); ctx.strokeStyle = INK; ctx.stroke(); ctx.fillStyle = fill; ctx.fill();
   ctx.save(); path(ctx, s); ctx.clip(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = 'rgba(255,250,225,0.35)';
   ctx.beginPath(); ctx.ellipse(-s * 0.35, -s * 0.35, s * 0.18, s * 0.34, -0.5, 0, TAU); ctx.fill(); ctx.restore();
   ctx.restore();
@@ -250,7 +251,7 @@ FX.hook = (ctx, t, sc) => {
   if (bk > 0) { ringBadge(ctx, BX, BY, 92, fadeOut, eBack(bk));
     const pulse = t > sadT + 0.32 ? 1 + 0.05 * Math.sin((t - sadT) * 6) : 1;
     goldIcon(ctx, teardropPath, BX, BY + 6, 40, fadeOut * (1 - eOut(m)), eBack(bk) * (1 - 0.5 * m));
-    goldIcon(ctx, heartPath, BX, BY + 4, 50, fadeOut, eBack(m) * pulse);
+    goldIcon(ctx, heartPath, BX, BY + 4, 50, fadeOut, eBack(m) * pulse, 1, true);   // RED heart (agreed)
     if (t > sadT) { popRings(ctx, BX, BY, sadT + 0.1, t, 70, fadeOut); sparks(ctx, BX, BY, sadT + 0.1, t, 14, 3, 200, 0.7); burst(ctx, BX, BY, sadT + 0.05, t, 220, 0.5); } }
 };
 // ---- measure: a tear meter appears; at "TEARS" the gold liquid fills to the normal level ("at home")

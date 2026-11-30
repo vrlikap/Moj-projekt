@@ -17,6 +17,7 @@ SRC = {  # key: (file, horizontal centre of the crop in source px or None = cent
     'dry2':     ('1a469443-image.jpg', None),   # twist: HAPPY portrait (open mouth, ears up), dry eyes
     'wet2':     ('5fe08018-image.jpg', None),   # twist: the SAME photo, only the eyes wet with tears
     'dusk':     ('8ba7b6c7-image.jpg', None),   # 9 owner walking home at dusk, dog watching from the lattice window
+    'closer':   ('1ab52cc9-image.jpg', None),   # 10 "even closer": owner sitting on a cushion on the veranda, arm around the dog, they look at each other (new, so it differs from 'reunion')
 }
 os.makedirs('media/src', exist_ok=True); os.makedirs('media/out', exist_ok=True)
 def fit(im, cx):
@@ -35,7 +36,9 @@ def blur_dark(im):
     v = 1 - 0.55 * np.clip((r - 0.25) / 0.75, 0, 1) ** 1.5
     return Image.fromarray(np.clip(a * v[..., None], 0, 255).astype(np.uint8))
 for k, (f, cx) in SRC.items():
-    im = Image.open(U + f).convert('RGB'); im.save(f'media/src/{k}.jpg', quality=95)
+    # the upload folder only exists in the session that received the photos; later sessions rebuild from media/src
+    im = Image.open(U + f).convert('RGB') if os.path.exists(U + f) else Image.open(f'media/src/{k}.jpg').convert('RGB')
+    if os.path.exists(U + f): im.save(f'media/src/{k}.jpg', quality=95)
     out = fit(im, cx); out.save(f'media/out/{k}.jpg', quality=90, optimize=True, progressive=True)
 for k, base in [('tatami_blur', 'tatami')]:
     blur_dark(Image.open(f'media/out/{base}.jpg')).save(f'media/out/{k}.jpg', quality=88)

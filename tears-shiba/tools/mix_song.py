@@ -15,6 +15,8 @@ BED_DB = -17.1                                   # linear gain (keeps the song's
 SONG_OFF = 2.0                                   # song 4.40 s (hit) -> video 2.40 s (catch)
 import os
 LOGO_DB = float(os.environ.get('LOGO_DB', '-9'))   # 'Elegant piano logo' (Universfield, Pixabay): 3 notes on ring start / ring / logo reveal
+LOGO_FILE = os.environ.get('LOGO_FILE', 'audio/logo_sound.mp3')
+OUT = os.environ.get('OUT', 'audio/mix.mp3')
 fc = (f"[1:a]atrim={SONG_OFF}:{SONG_OFF + LOGO_T},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,"
       f"volume={BED_DB}dB,afade=t=out:st={LOGO_T - 0.35:.2f}:d=0.35[bed];"
       f"[2:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={LOGO_DB}dB,"
@@ -22,6 +24,6 @@ fc = (f"[1:a]atrim={SONG_OFF}:{SONG_OFF + LOGO_T},asetpts=PTS-STARTPTS,aformat=s
       f"[0:a]aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:{T_END},asplit=2[vo][key];"
       f"[bed][key]sidechaincompress=threshold=0.04:ratio=5:attack=25:release=350[duck];"
       f"[vo][duck][logo]amix=inputs=3:normalize=0,atrim=0:{T_END},loudnorm=I=-14:TP=-1.5:LRA=11[out]")
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'audio/vo.wav', '-i', 'audio/song.mp3', '-i', 'audio/logo_sound.mp3',
-                '-filter_complex', fc, '-map', '[out]', '-ar', '48000', '-b:a', '192k', 'audio/mix.mp3'], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'audio/vo.wav', '-i', 'audio/song.mp3', '-i', LOGO_FILE,
+                '-filter_complex', fc, '-map', '[out]', '-ar', '48000', '-b:a', '192k', OUT], check=True)
 print(f'mix {T_END:.2f}s: voice + song bed (ducked) + logo sound @ {LOGO_T}s')

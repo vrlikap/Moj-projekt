@@ -57,7 +57,7 @@ function crosshair(ctx, x, y, r, lock, t, a = 1, open = false) {   // open: no c
   ctx.restore();
 }
 // clock: p = 0..1 maps 0 -> 12 hours
-function clockW(ctx, x, y, r, p, a = 1) {
+function clockW(ctx, x, y, r, p, a = 1, nums = null) {   // nums: {hi: 0..1} -> 12 / 3 / 6 / 9 instead of the major ticks, the 6 lights up with hi
   if (a <= 0) return;
   ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y);
   ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 30;
@@ -66,7 +66,14 @@ function clockW(ctx, x, y, r, p, a = 1) {
   // progress arc
   ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(241,199,91,0.95)';
   if (p > 0.001) { ctx.beginPath(); ctx.arc(0, 0, r - 22, -Math.PI / 2, -Math.PI / 2 + TAU * p); ctx.stroke(); }
+  if (nums) { ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `900 ${Math.round(r * 0.24)}px ${FONT}`; try { ctx.letterSpacing = '0px'; } catch (e) { }
+    for (const [n, i] of [['12', 0], ['3', 3], ['6', 6], ['9', 9]]) { const an = i / 12 * TAU, rr2 = r - 62, nx = Math.sin(an) * rr2, ny = -Math.cos(an) * rr2 + r * 0.01;
+      const h = n === '6' ? clamp(nums.hi) : 0;
+      ctx.fillStyle = 'rgba(241,199,91,0.55)'; ctx.fillText(n, nx, ny);
+      if (h > 0) { ctx.save(); ctx.globalAlpha *= h; ctx.shadowColor = 'rgba(255,205,70,0.95)'; ctx.shadowBlur = 22; ctx.fillStyle = goldGrad(ctx, nx, ny - r * 0.12, nx, ny + r * 0.12); ctx.fillText(n, nx, ny); ctx.restore(); } }
+    ctx.restore(); }
   for (let i = 0; i < 12; i++) {
+    if (nums && i % 3 === 0) continue;
     const an = i / 12 * TAU, r0 = r - 44, r1 = r - (i % 3 ? 54 : 64);
     ctx.lineWidth = i % 3 ? 3 : 6; ctx.strokeStyle = C.gold;
     ctx.beginPath(); ctx.moveTo(Math.sin(an) * r0, -Math.cos(an) * r0); ctx.lineTo(Math.sin(an) * r1, -Math.cos(an) * r1); ctx.stroke();

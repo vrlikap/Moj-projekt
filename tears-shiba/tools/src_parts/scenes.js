@@ -266,10 +266,10 @@ FX.measure = (ctx, t, sc) => {
 // ---- left: the clock runs 5 to 6 hours while the dog waits at the door
 FX.left = (ctx, t, sc) => {
   const t0 = rv(GRP[3].s) + 0.05, a = eOut(clamp((t - t0) / 0.3)) * (1 - seg(t, sc.t1 - 0.12, sc.t1)); if (a <= 0) return;
-  const tL = rv(ws(3, 'LEFT')), tH = rv(ws(3, 'HOURS')) + 0.25, p = 0.5 * eIO(clamp((t - tL) / (tH - tL)));
+  const tL = rv(ws(3, 'LEFT')), tH = rv(ws(3, 'HOURS')) - 0.05, p = 0.5 * eIO(clamp((t - tL) / (tH - tL)));
   const k = lerp(0.8, 1, eBack(clamp((t - t0) / 0.4))), x = 205, y = 880;   // over the left window, clear of the dog and the pagoda
-  ctx.save(); ctx.translate(x, y); ctx.scale(k, k); clockW(ctx, 0, 0, 150, p, a); ctx.restore();
-  if (t > tH) { sparks(ctx, x, y - 150, tH, t, 10, 9, 150, 0.6); popRings(ctx, x, y, tH, t, 150, a * 0.7); }
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k); clockW(ctx, 0, 0, 150, p, a, { hi: eOut(clamp((t - tH) / 0.3)) }); ctx.restore();   // 12 3 6 9; the 6 lights up when the hand gets there
+  if (t > tH) { sparks(ctx, x, y + 88 * k, tH, t, 10, 9, 120, 0.6); popRings(ctx, x, y, tH, t, 150, a * 0.7); }   // spark on the 6
 };
 // ---- back: the same meter, ghost of the "home" level; at "MORE TEARS" the liquid rises well above it
 FX.back = (ctx, t, sc) => {

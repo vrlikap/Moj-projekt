@@ -7,7 +7,7 @@ FIX: group start (first spoken word) confirmed on silencedetect of audio/vo.wav 
 import json, re
 GROUPS = [
     "WHEN YOU COME HOME, | YOUR DOG'S EYES | *TEAR *UP.",
-    "AND IT'S | *NOT *SADNESS.",
+    "AND IT'S | ^NOT ^SADNESS.",
     "SCIENTISTS MEASURED | DOGS' *TEARS WITH | THEIR OWNERS AT HOME.",
     "THEN THE OWNERS LEFT | FOR *FIVE=5 *TO *SIX=6 *HOURS.",
     "WHEN THEY CAME BACK,",

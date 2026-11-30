@@ -8,7 +8,7 @@ SRC = {  # key: (file, horizontal centre of the crop in source px or None = cent
     'hook':     ('d4e02bff-image.jpg', None),   # 1 NEW hook: owner's point of view in the doorway, happy dog with tears of joy, green collar
     'eyes':     ('afcea09f-image.jpg', None),   # close-up, eyes glossy, genkan lattice behind (eye-drops scene)
     'tatami':   ('a6ec6a01-image.jpg', None),   # 2 dog lying on tatami next to the owner reading
-    'wait':     ('4ec4ee41-image.jpg', None),   # 3 dog alone in the genkan, facing the closed lattice door
+    'wait':     ('e4b66e03-image.jpg', None),   # 3 dog lying at an open window, chin on the sill, looking down a Kyoto lane to the Yasaka pagoda (old genkan photo: 4ec4ee41)
     'reunion':  ('eccfada1-image.jpg', None),   # 4 owner kneeling in the genkan, dog greeting her
     'neighbor': ('0d4dcd23-image.jpg', None),   # 5 calm dog with an older neighbour under the vermilion torii gates of a Kyoto shrine (old moss-garden photo: edcb5873)
     'gaze':     ('492dc4af-image.jpg', None),   # 6 dog and owner looking at each other on the engawa

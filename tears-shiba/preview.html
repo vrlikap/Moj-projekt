@@ -2649,13 +2649,11 @@ function barCard(ctx, x, y, w, h, label, lvl, a, t, hi) {
 FX.only = (ctx, t, sc) => {
   const tO = rv(ws(6, 'OWNER')), tP = rv(ws(7, 'OTHER')), tN = rv(ws(7, 'NOTHING'));
   const a1 = eOut(clamp((t - sc.t0 - 0.1) / 0.3)), a2 = eOut(clamp((t - tP + 0.05) / 0.3));
-  const l1 = 0.3 + 0.55 * eIO(clamp((t - tO) / 0.6)), up = clamp((t - tO) / 0.6);
+  const l1 = 0.3 + 0.7 * eIO(clamp((t - tO) / 0.6)), up = clamp((t - tO) / 0.6);
   barCard(ctx, 70, 1365, 455, 165, 'OWNER', l1, a1, t, up);
-  if (t > tO + 0.6) sparks(ctx, 70 + 34 + (455 - 68) * 0.85, 1365 + 113, tO + 0.6, t, 10, 19, 140, 0.55);
+  if (t > tO + 0.6) sparks(ctx, 70 + 34 + (455 - 68) * 0.97, 1365 + 113, tO + 0.6, t, 10, 19, 140, 0.55);
   barCard(ctx, 555, 1365, 455, 165, 'OTHERS', 0.3, a2, t, 0);
-  // "nothing changed": an "=" stamp on the flat bar
-  const nk = eBack(clamp((t - tN) / 0.3)); if (nk > 0) { const x = 555 + 455 - 120, y = 1365 + 113; ctx.save(); ctx.translate(x, y); ctx.scale(nk, nk); ringBadge(ctx, 0, 0, 38, 1);
-    ctx.fillStyle = gold(-12, 12); rr(ctx, -18, -11, 36, 7, 3); ctx.fill(); rr(ctx, -18, 4, 36, 7, 3); ctx.fill(); ctx.restore(); }
+  // (no "=" stamp: removed at the user's request; the flat bar says "nothing changed" on its own)
 };
 // ---- reason: the oxytocin molecule draws itself (9 gold beads: a ring of 6 and a tail of 3); on "LOVE HORMONE"
 // gold particles flow from it into a heart between the dog and the owner

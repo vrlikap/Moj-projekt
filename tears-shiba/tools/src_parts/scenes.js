@@ -22,7 +22,7 @@ const SC = [
   { key: 'twist',    img: 'tatami_blur', g: 11, cam: { s: [1.03, 1.08], p: [.5, .5] } },
   { key: 'closer',   img: 'reunion',     g: 14, cam: { s: [1.10, 1.17], p: [.66, .45] } },
   { key: 'question', img: 'dusk',        g: 15, cam: { s: [1.02, 1.08], p: [.55, .60] } },
-  { key: 'follow',   img: 'wet',         g: 17, cam: { s: [1.02, 1.09], p: [.5, .50] } },
+  { key: 'follow',   img: 'wet2',        g: 17, cam: { s: [1.02, 1.09], p: [.5, .25] } },
   { key: 'logo', img: null, logo: true },
 ];
 SC.forEach((s, i) => { s.k = i; s.t0 = s.logo ? LOGO_T : (i === 0 ? 0 : cutAt(s.g)); });

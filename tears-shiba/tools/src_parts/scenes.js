@@ -490,7 +490,6 @@ function drawLogo(ctx, t) {
     if (ringP >= 1) { ctx.save(); ctx.lineWidth = 9; ctx.strokeStyle = goldGrad(ctx, cx - RR, cy - RR, cx + RR, cy + RR); ctx.globalAlpha = 1 - eOut(clamp((lt - 1.4) / 0.4)); ctx.beginPath(); ctx.arc(cx, cy, RR, 0, TAU); ctx.stroke(); ctx.restore(); }
   }
   sparks(ctx, cx - 20, cy - 200, LOGO_T + 1.6, t, 16, 31, 200, 0.8);
-  sparks(ctx, cx - 20, cy - 200, LOGO_T + 2.7, t, 12, 37, 160, 0.8);
   // FOLLOW FOR MORE DOG TIPS
   const fp = seg(lt, 1.35, 1.95);
   if (fp > 0) {

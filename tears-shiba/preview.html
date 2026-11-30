@@ -2774,7 +2774,7 @@ FX.follow = (ctx, t, sc) => {
   if (pressed < 1) { ctx.fillStyle = INK; ctx.fillText('FOLLOW', 0, 16); } else { goldText(ctx, 'FOLLOWING', 0, 16, 40); }
   ctx.restore();
   if (pressed > 0 && pressed < 1) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x, y, 160, 0.4 * (1 - pressed)); ctx.restore(); }
-  const hk = eBack(clamp((t - ts + 0.1) / 0.35)); if (hk > 0) { ringBadge(ctx, 780, 1440, 66, 1, hk); goldIcon(ctx, heartPath, 780, 1442, 34, 1, hk * (1 + 0.06 * Math.max(0, Math.sin((t - ts) * 7.5)))); }
+  const hk = eBack(clamp((t - ts + 0.1) / 0.35)); if (hk > 0) { ringBadge(ctx, 780, 1440, 66, 1, hk); goldIcon(ctx, heartPath, 780, 1442, 34, 1, hk * (1 + 0.06 * Math.max(0, Math.sin((t - ts) * 7.5))), 1, true); }
   if (t > ts + 0.15) sparks(ctx, 780, 1440, ts + 0.15, t, 12, 13, 170, 0.6);
 };
 

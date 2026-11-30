@@ -362,7 +362,7 @@ function photoCard(ctx, key, x, y, w, h, a, k, hi, dim, t) {
     if (hi > 0) { const gl = shadowSprite(`pcg|${w}|${h}`, w, h, 60, 'rgba(255,205,70,0.7)', c => rr(c, 0, 0, w, h, 26)); ctx.save(); ctx.globalAlpha *= hi; ctx.drawImage(gl.c, x - gl.pad, y - gl.pad); ctx.restore(); } }
   rr(ctx, x, y, w, h, 26); ctx.fillStyle = 'rgba(12,9,5,0.96)'; ctx.fill();
   ctx.save(); rr(ctx, x + 12, y + 12, w - 24, h - 24, 16); ctx.clip(); const im = IMG[key];
-  if (im) { const s = Math.max((w - 24) / im.width, (h - 24) / im.height) * 1.75, iw = im.width * s, ih = im.height * s; ctx.drawImage(im, x + w / 2 - iw / 2, y + 12 + (h - 24) * 0.42 - ih * 0.45, iw, ih); }
+  if (im) { const s = Math.max((w - 24) / im.width, (h - 24) / im.height) * 1.5, iw = im.width * s, ih = im.height * s; ctx.drawImage(im, x + w / 2 - iw / 2, y + 12 + (h - 24) * 0.42 - ih * 0.40, iw, ih); /* whole head incl. ears */ }
   if (dim > 0) { ctx.fillStyle = `rgba(8,6,3,${0.55 * dim})`; ctx.fillRect(x, y, w, h); }
   ctx.restore();
   rr(ctx, x, y, w, h, 26); ctx.lineWidth = 6 + 3 * hi; ctx.strokeStyle = gold(y, y + h); ctx.stroke();
@@ -375,13 +375,13 @@ FX.twist = (ctx, t, sc) => {
   const f1 = flipIn(tT - 0.05), f2 = flipIn(tT + 0.12);
   const hi = eOut(clamp((t - tE) / 0.35)), dim = hi;
   // flip in (scale x), then the teary one grows a little
-  for (const [key, x, f, isWet] of [['dry', L, f1, false], ['wet', R, f2, true]]) { if (f <= 0) continue;
+  for (const [key, x, f, isWet] of [['dry2', L, f1, false], ['wet2', R, f2, true]]) { if (f <= 0) continue;
     ctx.save(); ctx.translate(x + PW / 2, Y + PH / 2); ctx.scale(Math.max(0.02, eOut(f)), 1); ctx.translate(-(x + PW / 2), -(Y + PH / 2));
     photoCard(ctx, key, x, Y, PW, PH, eOut(clamp(f * 2)), isWet ? 1 + 0.05 * hi : 1 - 0.04 * hi, isWet ? hi : 0, isWet ? 0 : dim * 0.8, t); ctx.restore();
     // small tags under the photos
     const ta = eOut(clamp((t - tP) / 0.3)); if (ta > 0) { ctx.save(); ctx.globalAlpha *= ta * (isWet ? 1 : 1 - 0.45 * dim); ctx.textAlign = 'center';
       if (isWet) goldText(ctx, 'TEARY EYES', x + PW / 2, Y + PH + 70 + 14 * hi, 40, 0.5 + 0.3 * hi); else edgeText(ctx, 'DRY EYES', x + PW / 2, Y + PH + 70, 40, 6); ctx.restore(); } }
-  if (t > tE) { const [gx, gy] = [R + PW / 2, Y + PH * 0.43]; sparkle(ctx, gx - 75, gy, 30 * Math.sin(clamp((t - tE) / 0.6) * Math.PI), Math.sin(clamp((t - tE) / 0.6) * Math.PI), t); sparkle(ctx, gx + 80, gy, 30 * Math.sin(clamp((t - tE - 0.1) / 0.6) * Math.PI), Math.sin(clamp((t - tE - 0.1) / 0.6) * Math.PI), t); }
+  if (t > tE) { const [gx, gy] = [R + PW / 2, Y + 215]; sparkle(ctx, gx - 57, gy, 30 * Math.sin(clamp((t - tE) / 0.6) * Math.PI), Math.sin(clamp((t - tE) / 0.6) * Math.PI), t); sparkle(ctx, gx + 66, gy, 30 * Math.sin(clamp((t - tE - 0.1) / 0.6) * Math.PI), Math.sin(clamp((t - tE - 0.1) / 0.6) * Math.PI), t); }
   // gold heart badge on the teary photo at "CARE", then little hearts rise on "MORE"
   const hk = eBack(clamp((t - tC) / 0.35)), HX = R + PW - 55, HY = Y + 12;   // pinned on the photo's corner, inside the screen: badge and its rings fully visible
   if (hk > 0) { ringBadge(ctx, HX, HY, 64, 1, hk); goldIcon(ctx, heartPath, HX, HY + 2, 34, 1, hk * (1 + 0.06 * Math.max(0, Math.sin((t - tC) * 7.5))), 1, true); if (t > tC) { sparks(ctx, HX, HY, tC + 0.1, t, 12, 31, 110, 0.6); popRings(ctx, HX, HY, tC + 0.05, t, 64, 1, 50); } }

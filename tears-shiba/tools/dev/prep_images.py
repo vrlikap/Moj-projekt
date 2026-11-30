@@ -14,6 +14,8 @@ SRC = {  # key: (file, horizontal centre of the crop in source px or None = cent
     'gaze':     ('492dc4af-image.jpg', None),   # 6 dog and owner looking at each other on the engawa
     'dry':      ('285c841c-image.jpg', None),   # 7 portrait, dry eyes
     'wet':      ('046a944a-image.jpg', None),   # 8 same portrait, teary eyes
+    'dry2':     ('1a469443-image.jpg', None),   # twist: HAPPY portrait (open mouth, ears up), dry eyes
+    'wet2':     ('5fe08018-image.jpg', None),   # twist: the SAME photo, only the eyes wet with tears
     'dusk':     ('8ba7b6c7-image.jpg', None),   # 9 owner walking home at dusk, dog watching from the lattice window
 }
 os.makedirs('media/src', exist_ok=True); os.makedirs('media/out', exist_ok=True)

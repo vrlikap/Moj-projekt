@@ -10,7 +10,7 @@ SRC = {  # key: (file, horizontal centre of the crop in source px or None = cent
     'tatami':   ('a6ec6a01-image.jpg', None),   # 2 dog lying on tatami next to the owner reading
     'wait':     ('4ec4ee41-image.jpg', None),   # 3 dog alone in the genkan, facing the closed lattice door
     'reunion':  ('eccfada1-image.jpg', None),   # 4 owner kneeling in the genkan, dog greeting her
-    'neighbor': ('edcb5873-image.jpg', None),   # 5 calm dog next to an older neighbour in a moss garden
+    'neighbor': ('0d4dcd23-image.jpg', None),   # 5 calm dog with an older neighbour under the vermilion torii gates of a Kyoto shrine (old moss-garden photo: edcb5873)
     'gaze':     ('492dc4af-image.jpg', None),   # 6 dog and owner looking at each other on the engawa
     'dry':      ('285c841c-image.jpg', None),   # 7 portrait, dry eyes
     'wet':      ('046a944a-image.jpg', None),   # 8 same portrait, teary eyes

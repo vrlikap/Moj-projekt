@@ -16,7 +16,7 @@ const SC = [
   { key: 'measure',  img: 'tatami',      g: 2,  cam: { s: [1.02, 1.08], p: [.25, .70] }, capY: 200 },
   { key: 'left',     img: 'wait',        g: 3,  cam: { s: [1.02, 1.08], p: [.66, .62] } },
   { key: 'back',     img: 'reunion',     g: 4,  cam: { s: [1.02, 1.09], p: [.65, .47] } },
-  { key: 'only',     img: 'neighbor',    g: 6,  cam: { s: [1.02, 1.07], p: [.30, .55] } },
+  { key: 'only',     img: 'neighbor',    g: 6,  cam: { s: [1.02, 1.07], p: [.48, .55] } },
   { key: 'reason',   img: 'gaze',        g: 8,  cam: { s: [1.02, 1.09], p: [.52, .37] }, capY: 200 },
   { key: 'drops',    img: 'eyes',        g: 10, cam: { s: [1.12, 1.19], p: [.333, .495] }, capY: 200 },
   { key: 'twist',    img: 'tatami_blur', g: 11, cam: { s: [1.03, 1.08], p: [.5, .5] } },
@@ -297,9 +297,10 @@ FX.only = (ctx, t, sc) => {
   const tO = rv(ws(6, 'OWNER')), tP = rv(ws(7, 'OTHER')), tN = rv(ws(7, 'NOTHING'));
   const a1 = eOut(clamp((t - sc.t0 - 0.1) / 0.3)), a2 = eOut(clamp((t - tP + 0.05) / 0.3));
   const l1 = 0.3 + 0.7 * eIO(clamp((t - tO) / 0.6)), up = clamp((t - tO) / 0.6);
-  barCard(ctx, 70, 1365, 455, 165, 'OWNER', l1, a1, t, up);
-  if (t > tO + 0.6) sparks(ctx, 70 + 34 + (455 - 68) * 0.97, 1365 + 113, tO + 0.6, t, 10, 19, 140, 0.55);
-  barCard(ctx, 555, 1365, 455, 165, 'OTHERS', 0.3, a2, t, 0);
+  const CY = 1425;   // cards on the empty stone path, below the dog's paws
+  barCard(ctx, 70, CY, 455, 165, 'OWNER', l1, a1, t, up);
+  if (t > tO + 0.6) sparks(ctx, 70 + 34 + (455 - 68) * 0.97, CY + 113, tO + 0.6, t, 10, 19, 140, 0.55);
+  barCard(ctx, 555, CY, 455, 165, 'OTHERS', 0.3, a2, t, 0);
   // (no "=" stamp: removed at the user's request; the flat bar says "nothing changed" on its own)
 };
 // ---- reason: the oxytocin molecule draws itself (9 gold beads: a ring of 6 and a tail of 3); on "LOVE HORMONE"

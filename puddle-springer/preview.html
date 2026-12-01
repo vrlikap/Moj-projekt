@@ -2684,7 +2684,8 @@ FX.organs = (ctx, t, sc) => {
 function personIcon(ctx, s) { ctx.beginPath(); ctx.arc(0, -s * 0.42, s * 0.3, 0, TAU); ctx.moveTo(-s * 0.62, s * 0.62); ctx.bezierCurveTo(-s * 0.6, s * 0.05, -s * 0.25, -s * 0.05, 0, -s * 0.05); ctx.bezierCurveTo(s * 0.25, -s * 0.05, s * 0.6, s * 0.05, s * 0.62, s * 0.62); ctx.closePath(); }
 FX.people = (ctx, t, sc) => {
   // crosshair on the bare hands holding the muddy paw; first the bacteria lens (on "SPREAD", blinks), then the person badge (on "PEOPLE")
-  const sT = rv(ws(8, 'SPREAD')), pT = rv(ws(8, 'PEOPLE')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1), H = camPoint(sc, t, 0.47, 0.50);
+  // the scene lasts only ~1.3 s, so the icons come early: bacteria lens right at the start, person badge on "SPREAD"; fade only in the last 0.1 s
+  const sT = sc.t0 + 0.08, pT = rv(ws(8, 'SPREAD')), fo = 1 - seg(t, sc.t1 - 0.1, sc.t1), H = camPoint(sc, t, 0.47, 0.50);
   const ga = eOut(clamp((t - sc.t0 - 0.1) / 0.3)) * fo; if (ga > 0) crosshair(ctx, H[0], H[1], 100, 1, t, ga * 0.9, false, true);
   const LX = 225, LY = 330, BX = 225, BY = 585;
   lens(ctx, LX, LY, 100, fo * blink3(t, sT), t, 5, 23, eBack(clamp((t - sT) / 0.35))); if (t > sT) popRings(ctx, LX, LY, sT, t, 100, fo, 60);

@@ -230,6 +230,7 @@ function lens(ctx, x, y, r, a, t, n = 6, seed = 1, k = 1) {
   ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.lineWidth = 12; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 7; ctx.strokeStyle = gold(-r, r); ctx.stroke();
   ctx.restore();
 }
+function blink3(t, t0) { const bt = t - t0; return bt > 0.25 && bt < 0.95 ? (Math.sin((bt - 0.25) / 0.7 * 3 * TAU) > -0.2 ? 1 : 0.3) : 1; }
 // spirals travelling along a path p(u) (u 0..1), appearing from t0, each a little later
 function swarm(ctx, t, t0, dur, path, n, len, a = 1, seed = 3) {
   for (let i = 0; i < n; i++) { const st = t0 + i * 0.09, u = (t - st) / dur; if (u <= 0) continue; const uu = Math.min(1, eIO(clamp(u))), [x, y] = path(uu, i), [x2, y2] = path(Math.min(1, uu + 0.02), i);
@@ -259,11 +260,11 @@ FX.hook = (ctx, t, sc) => {
 };
 // ---- rat: crosshair locks on the rat; spirals leave it and drift into the puddle; the puddle ripples on "URINE"
 FX.rat = (ctx, t, sc) => {
+  // crosshair on the rat; on "BACTERIA" the same bacteria lens as in the hook appears IN the puddle and blinks 3 times
   lockAt(ctx, t, sc, 0.535, 0.585, rv(ws(2, 'RATS')) + 0.04, 100, [300, 1300]);
-  const bT = rv(ws(2, 'BACTERIA')), uT = rv(ws(2, 'URINE')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1);
-  const A = camPoint(sc, t, 0.56, 0.62), B = camPoint(sc, t, 0.24, 0.73);
-  swarm(ctx, t, bT, 1.3, (u, i) => [lerp(A[0], B[0] + (i - 3) * 30, u), lerp(A[1], B[1] + ((i * 37) % 60) - 30, u) + Math.sin(u * Math.PI) * 60], 7, 58, fo, 5);
-  if (t > uT) { ripples(ctx, B[0], B[1], uT, t, 0.9 * fo, 0.9, 0.38); }
+  const bT = rv(ws(2, 'BACTERIA')), uT = rv(ws(2, 'URINE')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1), [x, y] = camPoint(sc, t, 0.26, 0.735);
+  lens(ctx, x, y, 130, fo * blink3(t, bT), t, 6, 11, eBack(clamp((t - bT) / 0.35)));
+  if (t > bT) { popRings(ctx, x, y, bT, t, 130, fo, 80); } if (t > uT) sparks(ctx, x, y - 130, uT, t, 10, 41, 140, 0.55);
 };
 // ---- rain: soft rain over the whole frame; on "PUDDLES" the spirals are washed down the lane into a puddle
 function rainfall(ctx, t, a) {
@@ -322,16 +323,14 @@ FX.organs = (ctx, t, sc) => {
 // ---- people: the owner's bare hands hold the muddy paw; spirals jump from the paw to a gold person badge on "PEOPLE"
 function personIcon(ctx, s) { ctx.beginPath(); ctx.arc(0, -s * 0.42, s * 0.3, 0, TAU); ctx.moveTo(-s * 0.62, s * 0.62); ctx.bezierCurveTo(-s * 0.6, s * 0.05, -s * 0.25, -s * 0.05, 0, -s * 0.05); ctx.bezierCurveTo(s * 0.25, -s * 0.05, s * 0.6, s * 0.05, s * 0.62, s * 0.62); ctx.closePath(); }
 FX.people = (ctx, t, sc) => {
-  const sT = rv(ws(8, 'SPREAD')), pT = rv(ws(8, 'PEOPLE')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1), H = camPoint(sc, t, 0.47, 0.50), Bx = 270, By = 430;
-  const ga = eOut(clamp((t - sc.t0 - 0.1) / 0.3)) * fo; if (ga > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, H[0], H[1], 90 + 8 * Math.sin(t * 4), 0.3 * ga); ctx.restore();
-    crosshair(ctx, H[0], H[1], 100, 1, t, ga * 0.9, false, true); }
-  const q = u => [lerp(H[0], Bx, u), lerp(H[1], By, u) - Math.sin(u * Math.PI) * 140];
-  const la = eIO(clamp((t - sT) / 0.6)); if (la > 0) { ctx.save(); ctx.globalAlpha *= fo; ctx.setLineDash([14, 10]); ctx.lineCap = 'round';
-    for (const [lw, col] of [[9, INK], [4.5, gold(By, H[1])]]) { ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(...H); for (let i = 1; i <= 30; i++) ctx.lineTo(...q(i / 30 * la)); ctx.stroke(); } ctx.restore(); }
-  swarm(ctx, t, sT, 0.9, (u, i) => { const [x, y] = q(u); return [x + (i - 2) * 12, y + (i % 2) * 14]; }, 4, 42, fo, 21);
-  const k = eBack(clamp((t - pT) / 0.35)); if (k > 0) { ringBadge(ctx, Bx, By, 84, fo, k); ctx.save(); ctx.globalAlpha *= fo; ctx.translate(Bx, By + 6); ctx.scale(k, k);
+  // crosshair on the bare hands holding the muddy paw; first the bacteria lens (on "SPREAD", blinks), then the person badge (on "PEOPLE")
+  const sT = rv(ws(8, 'SPREAD')), pT = rv(ws(8, 'PEOPLE')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1), H = camPoint(sc, t, 0.47, 0.50);
+  const ga = eOut(clamp((t - sc.t0 - 0.1) / 0.3)) * fo; if (ga > 0) crosshair(ctx, H[0], H[1], 100, 1, t, ga * 0.9, false, true);
+  const LX = 225, LY = 330, BX = 225, BY = 585;
+  lens(ctx, LX, LY, 100, fo * blink3(t, sT), t, 5, 23, eBack(clamp((t - sT) / 0.35))); if (t > sT) popRings(ctx, LX, LY, sT, t, 100, fo, 60);
+  const k = eBack(clamp((t - pT) / 0.35)); if (k > 0) { ringBadge(ctx, BX, BY, 84, fo, k); ctx.save(); ctx.globalAlpha *= fo; ctx.translate(BX, BY + 6); ctx.scale(k, k);
     personIcon(ctx, 52); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke(); ctx.save(); ctx.shadowColor = 'rgba(255,205,70,0.7)'; ctx.shadowBlur = 18; ctx.fillStyle = gold(-52, 52); ctx.fill(); ctx.restore(); ctx.restore();
-    if (t > pT) { popRings(ctx, Bx, By, pT, t, 84, fo, 70); sparks(ctx, Bx, By, pT + 0.05, t, 12, 27, 160, 0.6); } }
+    if (t > pT) { popRings(ctx, BX, BY, pT, t, 84, fo, 70); sparks(ctx, BX, BY, pT + 0.05, t, 12, 27, 160, 0.6); } }
 };
 // ---- bowl (Bodiam): a gold water-drop badge on "FRESH WATER"; the crosshair locks on the real bowl with a check on "BOWL"
 FX.bowl = (ctx, t, sc) => {

@@ -20,7 +20,7 @@ const SC = [
   { key: 'reason',   img: 'gaze',        g: 8,  cam: { s: [1.02, 1.09], p: [.52, .37] }, capY: 200 },
   { key: 'drops',    img: 'eyes',        g: 10, cam: { s: [1.12, 1.19], p: [.333, .495] }, capY: 200 },
   { key: 'twist',    img: 'tatami_blur', g: 11, cam: { s: [1.03, 1.08], p: [.5, .5] } },
-  { key: 'closer',   img: 'reunion',     g: 14, cam: { s: [1.10, 1.17], p: [.66, .45] } },
+  { key: 'closer',   img: 'closer',      g: 14, cam: { s: [1.04, 1.12], p: [.50, .27] }, capY: 200 },
   { key: 'question', img: 'dusk',        g: 15, cam: { s: [1.02, 1.08], p: [.55, .60] } },
   { key: 'follow',   img: 'wet2',        g: 17, cam: { s: [1.02, 1.09], p: [.5, .25] } },
   { key: 'logo', img: null, logo: true },
@@ -391,7 +391,7 @@ FX.twist = (ctx, t, sc) => {
 // ---- closer: a gold glow on the dog's eye and on the owner's face; a thin gold line joins them; heart on "CLOSER"
 FX.closer = (ctx, t, sc) => {
   const tT = rv(ws(14, 'TEARS')), tB = rv(ws(14, 'BRING')), tC = rv(ws(14, 'CLOSER')), fo = 1 - seg(t, sc.t1 - 0.15, sc.t1);
-  const D = camPoint(sc, t, 0.625, 0.462), O = camPoint(sc, t, 0.735, 0.392), Hh = [585, 640];
+  const D = camPoint(sc, t, 0.556, 0.445), O = camPoint(sc, t, 0.468, 0.366), Hh = camPoint(sc, t, 0.611, 0.323);   // dog's eye, owner's smiling face, heart above and between them (new 'closer' photo)
   const ga = eOut(clamp((t - tT) / 0.3)) * fo; if (ga <= 0) return;
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, D[0], D[1], 34 + 5 * Math.sin(t * 4), 0.32 * ga); glowDot(ctx, O[0], O[1], 34 + 5 * Math.sin(t * 4 + 1), 0.32 * ga); ctx.restore();
   const lp = eIO(clamp((t - tB) / 0.6)); if (lp > 0) { ctx.save(); ctx.globalAlpha *= fo; ctx.lineCap = 'round'; ctx.setLineDash([14, 10]);

@@ -3,6 +3,7 @@
 Bark: 'Free dog bark' (Pixabay, Dragon Studio): two barks, the first is ~A4, the logo is in A major.
 Timeline of the logo outro (s after the logo starts): ring draws 0.10-1.05, logo emerges 0.85-1.55, sheen/sparks 1.55-2.7.
   A  piano logo (temporary signature) + ONE bark tuned to A4 on the 3rd note, when the logo emerges
+  D  piano logo exactly as it is, then ONE bark (A4) at 2.35 s, after the piano has faded
   B  'singing bark': warm A-major pad, a deep bark (E4) as the ring starts, the main bark (A4) + soft sub hit when the
      logo emerges, gold chimes A-C#-E on the sheen and sparks
   C  cinematic: rising shimmer while the ring draws, then sub boom + deep bark (F#4 down) + bells, long reverb tail
@@ -88,6 +89,10 @@ for f in (440, 554.37, 659.25): place(c, bell(f, 2.2), 1.08, 0.35)
 place(c, pad(2.6, [220, 277.18, 329.63, 440], 0.05, 1.8), 1.06, 0.5)
 for k, (f, tt) in enumerate([(1760, 1.6), (2217.46, 2.7)]): place(c, bell(f), tt, 0.3, (-0.3, 0.3)[k])
 out['C'] = c
+# D: the piano logo as it is, then ONE bark (tuned to A4, the logo's key) after the piano has died away
+d = np.zeros((int(3.9 * SR), 2)); place(d, piano, 0.0, 1.0)
+place(d, reverb(shift(B1, A4_FIX), 1.4, 0.22), 2.35, 0.85)
+out['D'] = d
 for k, x in out.items():
     x = lufs_norm(x, TARGET); fade = int(0.25 * SR); x[-fade:] *= np.linspace(1, 0, fade)[:, None]
     write(f'audio/logo_bark_{k}.wav', x)

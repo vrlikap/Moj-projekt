@@ -12,7 +12,7 @@ SRC = {  # key: path
     'paw':    U + '00eefa0f-image.jpg',   # paw splashing into a muddy puddle
     'tired':  U + '49125dc0-image.jpg',   # tired springer on a rug in a cottage kitchen, untouched food bowl
     'towel':  'ref/towel_clean.jpg',      # owner holding the muddy paw in bare hands (boot label removed)
-    'bodiam': U + 'b08b3802-image.jpg',   # owner + springer + travel bowl by the moat of Bodiam Castle
+    'bodiam': U + '75e19adf-image.jpg',   # dry gravel path to Bodiam Castle: owner pours fresh water from a bottle into a bowl, springer drinks (old photo with the bag in the mud: b08b3802)
     'walk':   'ref/walk_clean.jpg',       # owner walking the springer past a puddle in a Cotswolds village (boot label removed)
     'vet':    U + '7caaaa78-image.jpg',   # vet examining the springer, owner beside it
     'happy':  U + '899a0eb8-image.jpg',   # happy springer on a wet footpath, puddle, sheep, stone walls, sun breaking through

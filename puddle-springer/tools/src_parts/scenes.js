@@ -335,9 +335,9 @@ FX.people = (ctx, t, sc) => {
 };
 // ---- bowl (Bodiam): a gold water-drop badge on "FRESH WATER"; the crosshair locks on the real bowl with a check on "BOWL"
 FX.bowl = (ctx, t, sc) => {
-  const fT = rv(ws(9, 'FRESH')), bT = rv(ws(9, 'BOWL')) + 0.04, fo = 1 - seg(t, sc.t1 - 0.2, sc.t1), B = camPoint(sc, t, 0.553, 0.705);
-  const dk = eBack(clamp((t - fT) / 0.35)), DX = 860, DY = 1150; if (dk > 0) { ringBadge(ctx, DX, DY, 78, fo, dk); goldIcon(ctx, teardropPath, DX, DY + 8, 34, fo, dk); if (t > fT) sparks(ctx, DX, DY, fT + 0.1, t, 10, 31, 130, 0.55); }
-  if (t > bT - 0.6) { lockAt(ctx, t, sc, 0.553, 0.705, bT, 78, [DX, DY]); checkCircle(ctx, B[0] + 95, B[1] - 85, 36, clamp((t - bT - 0.1) / 0.5), fo); if (t > bT + 0.35) sparks(ctx, B[0] + 95, B[1] - 85, bT + 0.35, t, 10, 33, 120, 0.55); }
+  const fT = rv(ws(9, 'FRESH')), bT = rv(ws(9, 'BOWL')) + 0.04, fo = 1 - seg(t, sc.t1 - 0.2, sc.t1), B = camPoint(sc, t, 0.544, 0.781);
+  const dk = eBack(clamp((t - fT) / 0.35)), DX = 880, DY = 930; /* over the moat, clear of the castle and the dog */ if (dk > 0) { ringBadge(ctx, DX, DY, 78, fo, dk); goldIcon(ctx, teardropPath, DX, DY + 8, 34, fo, dk); if (t > fT) sparks(ctx, DX, DY, fT + 0.1, t, 10, 31, 130, 0.55); }
+  if (t > bT - 0.6) { lockAt(ctx, t, sc, 0.544, 0.781, bT, 78, [DX, DY]); checkCircle(ctx, B[0] - 120, B[1] + 95, 36, clamp((t - bT - 0.1) / 0.5), fo); if (t > bT + 0.35) sparks(ctx, B[0] - 120, B[1] + 95, bT + 0.35, t, 10, 33, 120, 0.55); }
 };
 // ---- no drinking: a gold "no" sign (ring + slash) over the puddle at the dog's feet on "PUDDLES"
 FX.nodrink = (ctx, t, sc) => {

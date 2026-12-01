@@ -978,8 +978,8 @@
     },
     {
      "t": "LEPTOSPIROSIS",
-     "k": 0,
-     "br": false,
+     "k": 4,
+     "br": true,
      "s": 26.78,
      "e": 27.5,
      "i": 105

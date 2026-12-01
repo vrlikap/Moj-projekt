@@ -22,7 +22,7 @@ const SC = [
   { key: 'bowl',    img: 'bodiam', g: 9,  cam: { s: [1.00, 1.05], p: [.50, .62] }, capY: 200, capSize: 60 },
   { key: 'nodrink', img: 'walk',   g: 10, cam: { s: [1.02, 1.08], p: [.42, .80] }, capY: 200, capSize: 62 },
   { key: 'signs',   img: 'tired',  g: 11, cam: { s: [1.12, 1.18], p: [.48, .62] } },
-  { key: 'vet',     img: 'vet',    g: 12, cam: { s: [1.02, 1.08], p: [.55, .45] }, capY: 1300, capSize: 64 },
+  { key: 'vet',     img: 'vet',    g: 12, cam: { s: [1.02, 1.08], p: [.55, .45] }, capY: 1200, capSize: 60 },
   { key: 'question',img: 'happy',  g: 14, cam: { s: [1.02, 1.08], p: [.50, .55] } },
   { key: 'follow',  img: 'happy',  g: 16, cam: { s: [1.10, 1.16], p: [.50, .45] } },
   { key: 'logo', img: null, logo: true },

@@ -27,5 +27,6 @@ for k, f in SRC.items():
     im = Image.open(f).convert('RGB'); im.save(f'media/src/{k}.jpg', quality=95)
     fit(im).save(f'media/out/{k}.jpg', quality=90, optimize=True, progressive=True)
 # small asset: the puddle under the happy dog, for the question medallion
-Image.open('media/out/happy.jpg').crop((300, 1500, 760, 1960 if False else 1920)).resize((300, 300), Image.LANCZOS).save('media/out/puddle_thumb.jpg', quality=92)
+# side of the puddle: water + muddy edge, not the dog's reflection
+Image.open('media/out/happy.jpg').crop((700, 1525, 1080, 1905)).resize((300, 300), Image.LANCZOS).save('media/out/puddle_thumb.jpg', quality=92)
 print('done:', sorted(os.listdir('media/out')))

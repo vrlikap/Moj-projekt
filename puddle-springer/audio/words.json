@@ -1,0 +1,902 @@
+{
+ "speed": 272,
+ "duration": 32.613,
+ "words": [
+  {
+   "w": "Your",
+   "tok": "Your",
+   "cost": 0.859,
+   "start": 0.01,
+   "end": 0.24
+  },
+  {
+   "w": "dog",
+   "tok": "dog",
+   "cost": 0.663,
+   "start": 0.24,
+   "end": 0.43
+  },
+  {
+   "w": "can",
+   "tok": "can",
+   "cost": 0.912,
+   "start": 0.43,
+   "end": 0.57
+  },
+  {
+   "w": "get",
+   "tok": "get",
+   "cost": 0.561,
+   "start": 0.57,
+   "end": 0.9
+  },
+  {
+   "w": "sick",
+   "tok": "sick",
+   "cost": 0.755,
+   "start": 0.9,
+   "end": 1.1
+  },
+  {
+   "w": "from",
+   "tok": "from",
+   "cost": 0.77,
+   "start": 1.1,
+   "end": 1.35
+  },
+  {
+   "w": "a",
+   "tok": "a",
+   "cost": 0.849,
+   "start": 1.35,
+   "end": 1.5
+  },
+  {
+   "w": "rat",
+   "tok": "rat",
+   "cost": 0.692,
+   "start": 1.5,
+   "end": 1.59
+  },
+  {
+   "w": "it",
+   "tok": "it",
+   "cost": 0.697,
+   "start": 1.59,
+   "end": 1.75
+  },
+  {
+   "w": "never",
+   "tok": "never",
+   "cost": 0.745,
+   "start": 1.75,
+   "end": 1.98
+  },
+  {
+   "w": "even",
+   "tok": "even",
+   "cost": 0.576,
+   "start": 1.98,
+   "end": 2.23
+  },
+  {
+   "w": "saw",
+   "tok": "saw.",
+   "cost": 0.525,
+   "start": 2.23,
+   "end": 2.58
+  },
+  {
+   "w": "The",
+   "tok": "The",
+   "cost": 0.927,
+   "start": 2.69,
+   "end": 2.78
+  },
+  {
+   "w": "danger",
+   "tok": "danger",
+   "cost": 0.737,
+   "start": 2.78,
+   "end": 2.96
+  },
+  {
+   "w": "is",
+   "tok": "is",
+   "cost": 0.613,
+   "start": 2.96,
+   "end": 3.18
+  },
+  {
+   "w": "in",
+   "tok": "in",
+   "cost": 0.705,
+   "start": 3.18,
+   "end": 3.55
+  },
+  {
+   "w": "the",
+   "tok": "the",
+   "cost": 0.613,
+   "start": 3.55,
+   "end": 3.81
+  },
+  {
+   "w": "puddle",
+   "tok": "puddle.",
+   "cost": 0.732,
+   "start": 3.81,
+   "end": 4.2
+  },
+  {
+   "w": "Rats",
+   "tok": "Rats",
+   "cost": 0.587,
+   "start": 4.29,
+   "end": 4.67
+  },
+  {
+   "w": "and",
+   "tok": "and",
+   "cost": 0.815,
+   "start": 4.67,
+   "end": 4.8
+  },
+  {
+   "w": "other",
+   "tok": "other",
+   "cost": 0.616,
+   "start": 4.8,
+   "end": 5.03
+  },
+  {
+   "w": "wild",
+   "tok": "wild",
+   "cost": 0.689,
+   "start": 5.03,
+   "end": 5.25
+  },
+  {
+   "w": "animals",
+   "tok": "animals",
+   "cost": 0.658,
+   "start": 5.25,
+   "end": 5.67
+  },
+  {
+   "w": "can",
+   "tok": "can",
+   "cost": 0.903,
+   "start": 5.67,
+   "end": 5.91
+  },
+  {
+   "w": "carry",
+   "tok": "carry",
+   "cost": 0.684,
+   "start": 5.91,
+   "end": 6.09
+  },
+  {
+   "w": "bacteria",
+   "tok": "bacteria",
+   "cost": 0.655,
+   "start": 6.09,
+   "end": 6.68
+  },
+  {
+   "w": "in",
+   "tok": "in",
+   "cost": 0.711,
+   "start": 6.68,
+   "end": 6.76
+  },
+  {
+   "w": "their",
+   "tok": "their",
+   "cost": 0.602,
+   "start": 6.76,
+   "end": 6.93
+  },
+  {
+   "w": "urine",
+   "tok": "urine.",
+   "cost": 0.656,
+   "start": 6.93,
+   "end": 7.24
+  },
+  {
+   "w": "Rain",
+   "tok": "Rain",
+   "cost": 0.586,
+   "start": 7.35,
+   "end": 7.74
+  },
+  {
+   "w": "washes",
+   "tok": "washes",
+   "cost": 0.578,
+   "start": 7.74,
+   "end": 8.18
+  },
+  {
+   "w": "it",
+   "tok": "it",
+   "cost": 0.846,
+   "start": 8.18,
+   "end": 8.21
+  },
+  {
+   "w": "into",
+   "tok": "into",
+   "cost": 0.532,
+   "start": 8.21,
+   "end": 8.43
+  },
+  {
+   "w": "puddles",
+   "tok": "puddles.",
+   "cost": 0.685,
+   "start": 8.43,
+   "end": 8.97
+  },
+  {
+   "w": "A",
+   "tok": "A",
+   "cost": 0.844,
+   "start": 9.05,
+   "end": 9.16
+  },
+  {
+   "w": "few",
+   "tok": "few",
+   "cost": 0.582,
+   "start": 9.16,
+   "end": 9.34
+  },
+  {
+   "w": "laps",
+   "tok": "laps,",
+   "cost": 0.649,
+   "start": 9.34,
+   "end": 9.77
+  },
+  {
+   "w": "or",
+   "tok": "or",
+   "cost": 0.781,
+   "start": 9.82,
+   "end": 10.0
+  },
+  {
+   "w": "a",
+   "tok": "a",
+   "cost": 0.889,
+   "start": 10.0,
+   "end": 10.01
+  },
+  {
+   "w": "small",
+   "tok": "small",
+   "cost": 0.698,
+   "start": 10.01,
+   "end": 10.32
+  },
+  {
+   "w": "cut",
+   "tok": "cut",
+   "cost": 0.769,
+   "start": 10.32,
+   "end": 10.49
+  },
+  {
+   "w": "on",
+   "tok": "on",
+   "cost": 0.809,
+   "start": 10.49,
+   "end": 10.66
+  },
+  {
+   "w": "a",
+   "tok": "a",
+   "cost": 1.063,
+   "start": 10.66,
+   "end": 10.68
+  },
+  {
+   "w": "paw",
+   "tok": "paw,",
+   "cost": 0.667,
+   "start": 10.68,
+   "end": 10.93
+  },
+  {
+   "w": "and",
+   "tok": "and",
+   "cost": 0.93,
+   "start": 11.0,
+   "end": 11.12
+  },
+  {
+   "w": "your",
+   "tok": "your",
+   "cost": 0.758,
+   "start": 11.12,
+   "end": 11.4
+  },
+  {
+   "w": "dog",
+   "tok": "dog",
+   "cost": 0.805,
+   "start": 11.4,
+   "end": 11.64
+  },
+  {
+   "w": "can",
+   "tok": "can",
+   "cost": 0.671,
+   "start": 11.64,
+   "end": 11.79
+  },
+  {
+   "w": "catch",
+   "tok": "catch",
+   "cost": 0.659,
+   "start": 11.79,
+   "end": 12.06
+  },
+  {
+   "w": "leptospirosis",
+   "tok": "leptospirosis.",
+   "cost": 0.701,
+   "start": 12.06,
+   "end": 13.1
+  },
+  {
+   "w": "It",
+   "tok": "It",
+   "cost": 0.674,
+   "start": 13.19,
+   "end": 13.34
+  },
+  {
+   "w": "attacks",
+   "tok": "attacks",
+   "cost": 0.651,
+   "start": 13.34,
+   "end": 13.7
+  },
+  {
+   "w": "the",
+   "tok": "the",
+   "cost": 0.972,
+   "start": 13.7,
+   "end": 13.73
+  },
+  {
+   "w": "kidneys",
+   "tok": "kidneys",
+   "cost": 0.628,
+   "start": 13.73,
+   "end": 14.22
+  },
+  {
+   "w": "and",
+   "tok": "and",
+   "cost": 0.775,
+   "start": 14.22,
+   "end": 14.44
+  },
+  {
+   "w": "the",
+   "tok": "the",
+   "cost": 0.823,
+   "start": 14.44,
+   "end": 14.53
+  },
+  {
+   "w": "liver",
+   "tok": "liver.",
+   "cost": 0.77,
+   "start": 14.53,
+   "end": 14.87
+  },
+  {
+   "w": "And",
+   "tok": "And",
+   "cost": 0.699,
+   "start": 14.95,
+   "end": 15.15
+  },
+  {
+   "w": "it",
+   "tok": "it",
+   "cost": 0.652,
+   "start": 15.15,
+   "end": 15.24
+  },
+  {
+   "w": "can",
+   "tok": "can",
+   "cost": 0.737,
+   "start": 15.24,
+   "end": 15.37
+  },
+  {
+   "w": "spread",
+   "tok": "spread",
+   "cost": 0.618,
+   "start": 15.37,
+   "end": 15.53
+  },
+  {
+   "w": "to",
+   "tok": "to",
+   "cost": 0.759,
+   "start": 15.53,
+   "end": 15.66
+  },
+  {
+   "w": "people",
+   "tok": "people",
+   "cost": 0.534,
+   "start": 15.66,
+   "end": 15.98
+  },
+  {
+   "w": "too",
+   "tok": "too.",
+   "cost": 0.673,
+   "start": 15.98,
+   "end": 16.32
+  },
+  {
+   "w": "So",
+   "tok": "So",
+   "cost": 0.536,
+   "start": 16.39,
+   "end": 16.75
+  },
+  {
+   "w": "on",
+   "tok": "on",
+   "cost": 0.676,
+   "start": 16.75,
+   "end": 16.96
+  },
+  {
+   "w": "every",
+   "tok": "every",
+   "cost": 0.597,
+   "start": 16.96,
+   "end": 17.26
+  },
+  {
+   "w": "walk",
+   "tok": "walk,",
+   "cost": 0.638,
+   "start": 17.26,
+   "end": 17.63
+  },
+  {
+   "w": "carry",
+   "tok": "carry",
+   "cost": 0.538,
+   "start": 17.65,
+   "end": 17.9
+  },
+  {
+   "w": "fresh",
+   "tok": "fresh",
+   "cost": 0.64,
+   "start": 17.9,
+   "end": 18.27
+  },
+  {
+   "w": "water",
+   "tok": "water",
+   "cost": 0.68,
+   "start": 18.27,
+   "end": 18.41
+  },
+  {
+   "w": "and",
+   "tok": "and",
+   "cost": 0.682,
+   "start": 18.41,
+   "end": 18.59
+  },
+  {
+   "w": "a",
+   "tok": "a",
+   "cost": 0.808,
+   "start": 18.59,
+   "end": 18.8
+  },
+  {
+   "w": "bowl",
+   "tok": "bowl.",
+   "cost": 0.605,
+   "start": 18.8,
+   "end": 19.13
+  },
+  {
+   "w": "Don't",
+   "tok": "Don't",
+   "cost": 0.78,
+   "start": 19.18,
+   "end": 19.41
+  },
+  {
+   "w": "let",
+   "tok": "let",
+   "cost": 0.75,
+   "start": 19.41,
+   "end": 19.55
+  },
+  {
+   "w": "your",
+   "tok": "your",
+   "cost": 0.705,
+   "start": 19.55,
+   "end": 19.85
+  },
+  {
+   "w": "dog",
+   "tok": "dog",
+   "cost": 0.767,
+   "start": 19.85,
+   "end": 19.92
+  },
+  {
+   "w": "drink",
+   "tok": "drink",
+   "cost": 0.623,
+   "start": 19.92,
+   "end": 20.08
+  },
+  {
+   "w": "from",
+   "tok": "from",
+   "cost": 0.671,
+   "start": 20.08,
+   "end": 20.27
+  },
+  {
+   "w": "puddles",
+   "tok": "puddles",
+   "cost": 0.713,
+   "start": 20.27,
+   "end": 20.7
+  },
+  {
+   "w": "or",
+   "tok": "or",
+   "cost": 0.687,
+   "start": 20.7,
+   "end": 20.78
+  },
+  {
+   "w": "still",
+   "tok": "still",
+   "cost": 0.589,
+   "start": 20.78,
+   "end": 21.12
+  },
+  {
+   "w": "water",
+   "tok": "water.",
+   "cost": 0.598,
+   "start": 21.12,
+   "end": 21.42
+  },
+  {
+   "w": "If",
+   "tok": "If",
+   "cost": 0.573,
+   "start": 21.53,
+   "end": 21.65
+  },
+  {
+   "w": "your",
+   "tok": "your",
+   "cost": 0.786,
+   "start": 21.65,
+   "end": 21.8
+  },
+  {
+   "w": "dog",
+   "tok": "dog",
+   "cost": 0.661,
+   "start": 21.8,
+   "end": 21.97
+  },
+  {
+   "w": "seems",
+   "tok": "seems",
+   "cost": 0.569,
+   "start": 21.97,
+   "end": 22.28
+  },
+  {
+   "w": "tired",
+   "tok": "tired,",
+   "cost": 0.652,
+   "start": 22.28,
+   "end": 22.81
+  },
+  {
+   "w": "vomits",
+   "tok": "vomits,",
+   "cost": 0.678,
+   "start": 22.91,
+   "end": 23.25
+  },
+  {
+   "w": "or",
+   "tok": "or",
+   "cost": 0.767,
+   "start": 23.4,
+   "end": 23.55
+  },
+  {
+   "w": "drinks",
+   "tok": "drinks",
+   "cost": 0.756,
+   "start": 23.55,
+   "end": 23.81
+  },
+  {
+   "w": "much",
+   "tok": "much",
+   "cost": 0.702,
+   "start": 23.81,
+   "end": 24.07
+  },
+  {
+   "w": "more",
+   "tok": "more",
+   "cost": 0.603,
+   "start": 24.07,
+   "end": 24.22
+  },
+  {
+   "w": "than",
+   "tok": "than",
+   "cost": 0.721,
+   "start": 24.22,
+   "end": 24.31
+  },
+  {
+   "w": "usual",
+   "tok": "usual,",
+   "cost": 0.533,
+   "start": 24.31,
+   "end": 24.76
+  },
+  {
+   "w": "call",
+   "tok": "call",
+   "cost": 0.74,
+   "start": 24.84,
+   "end": 25.13
+  },
+  {
+   "w": "your",
+   "tok": "your",
+   "cost": 0.864,
+   "start": 25.13,
+   "end": 25.26
+  },
+  {
+   "w": "vet",
+   "tok": "vet.",
+   "cost": 0.571,
+   "start": 25.26,
+   "end": 25.6
+  },
+  {
+   "w": "And",
+   "tok": "And",
+   "cost": 0.679,
+   "start": 25.66,
+   "end": 25.8
+  },
+  {
+   "w": "ask",
+   "tok": "ask",
+   "cost": 0.533,
+   "start": 25.8,
+   "end": 26.01
+  },
+  {
+   "w": "your",
+   "tok": "your",
+   "cost": 0.779,
+   "start": 26.01,
+   "end": 26.15
+  },
+  {
+   "w": "vet",
+   "tok": "vet",
+   "cost": 0.62,
+   "start": 26.15,
+   "end": 26.51
+  },
+  {
+   "w": "about",
+   "tok": "about",
+   "cost": 0.79,
+   "start": 26.51,
+   "end": 26.78
+  },
+  {
+   "w": "the",
+   "tok": "the",
+   "cost": 0.757,
+   "start": 26.78,
+   "end": 26.78
+  },
+  {
+   "w": "leptospirosis",
+   "tok": "leptospirosis",
+   "cost": 0.7,
+   "start": 26.78,
+   "end": 27.5
+  },
+  {
+   "w": "vaccine",
+   "tok": "vaccine.",
+   "cost": 0.597,
+   "start": 27.5,
+   "end": 27.93
+  },
+  {
+   "w": "Does",
+   "tok": "Does",
+   "cost": 0.693,
+   "start": 27.96,
+   "end": 28.17
+  },
+  {
+   "w": "your",
+   "tok": "your",
+   "cost": 0.815,
+   "start": 28.17,
+   "end": 28.3
+  },
+  {
+   "w": "dog",
+   "tok": "dog",
+   "cost": 0.764,
+   "start": 28.3,
+   "end": 28.5
+  },
+  {
+   "w": "drink",
+   "tok": "drink",
+   "cost": 0.734,
+   "start": 28.5,
+   "end": 28.64
+  },
+  {
+   "w": "from",
+   "tok": "from",
+   "cost": 0.743,
+   "start": 28.64,
+   "end": 28.8
+  },
+  {
+   "w": "puddles",
+   "tok": "puddles?",
+   "cost": 0.727,
+   "start": 28.8,
+   "end": 29.16
+  },
+  {
+   "w": "Tell",
+   "tok": "Tell",
+   "cost": 0.738,
+   "start": 29.24,
+   "end": 29.45
+  },
+  {
+   "w": "me",
+   "tok": "me",
+   "cost": 0.572,
+   "start": 29.45,
+   "end": 29.47
+  },
+  {
+   "w": "in",
+   "tok": "in",
+   "cost": 0.626,
+   "start": 29.47,
+   "end": 29.59
+  },
+  {
+   "w": "the",
+   "tok": "the",
+   "cost": 0.772,
+   "start": 29.59,
+   "end": 29.66
+  },
+  {
+   "w": "comments",
+   "tok": "comments.",
+   "cost": 0.685,
+   "start": 29.66,
+   "end": 30.18
+  },
+  {
+   "w": "And",
+   "tok": "And",
+   "cost": 0.588,
+   "start": 30.23,
+   "end": 30.46
+  },
+  {
+   "w": "follow",
+   "tok": "follow",
+   "cost": 0.769,
+   "start": 30.46,
+   "end": 30.64
+  },
+  {
+   "w": "for",
+   "tok": "for",
+   "cost": 0.787,
+   "start": 30.64,
+   "end": 30.78
+  },
+  {
+   "w": "more",
+   "tok": "more",
+   "cost": 0.76,
+   "start": 30.78,
+   "end": 31.04
+  },
+  {
+   "w": "tips",
+   "tok": "tips",
+   "cost": 0.63,
+   "start": 31.04,
+   "end": 31.36
+  },
+  {
+   "w": "that",
+   "tok": "that",
+   "cost": 0.955,
+   "start": 31.36,
+   "end": 31.59
+  },
+  {
+   "w": "keep",
+   "tok": "keep",
+   "cost": 0.529,
+   "start": 31.59,
+   "end": 31.67
+  },
+  {
+   "w": "your",
+   "tok": "your",
+   "cost": 0.824,
+   "start": 31.67,
+   "end": 31.84
+  },
+  {
+   "w": "dog",
+   "tok": "dog",
+   "cost": 0.661,
+   "start": 31.84,
+   "end": 32.06
+  },
+  {
+   "w": "safe",
+   "tok": "safe.",
+   "cost": 0.491,
+   "start": 32.06,
+   "end": 32.56
+  }
+ ]
+}

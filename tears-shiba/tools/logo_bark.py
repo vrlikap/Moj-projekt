@@ -91,7 +91,7 @@ for k, (f, tt) in enumerate([(1760, 1.6), (2217.46, 2.7)]): place(c, bell(f), tt
 out['C'] = c
 # D: the piano logo as it is, then ONE bark (tuned to A4, the logo's key) after the piano has died away
 d = np.zeros((int(3.9 * SR), 2)); place(d, piano, 0.0, 1.0)
-place(d, reverb(shift(B1, A4_FIX), 1.4, 0.22), 1.70, 0.55)   # (quieter, about -4 dB) near the end of the 3rd note, while it still rings
+place(d, reverb(shift(B1, A4_FIX), 1.4, 0.22), 1.70, 0.34)   # (quieter, about -8 dB vs the first version) near the end of the 3rd note, while it still rings
 out['D'] = d
 for k, x in out.items():
     x = lufs_norm(x, TARGET); fade = int(0.25 * SR); x[-fade:] *= np.linspace(1, 0, fade)[:, None]

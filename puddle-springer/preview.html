@@ -2611,11 +2611,8 @@ FX.hook = (ctx, t, sc) => {
   const lockT = rv(ws(0, 'RAT')) + 0.04, cT = rv(GRP[1].s), cha = 1 - seg(t, cT + 0.1, cT + 0.4);
   const [px, py] = lockAt(ctx, t, sc, 0.40, 0.665, lockT, 92, [760, 1450], cha);
   const [lx, ly] = camPoint(sc, t, 0.66, 0.80), dT = rv(ws(1, 'DANGER')), pT = rv(ws(1, 'PUDDLE')), fo = 1 - seg(t, sc.t1 - 0.3, sc.t1 - 0.05);
-  const la = eOut(clamp((t - dT) / 0.3)); if (la <= 0) return;
-  ctx.save(); ctx.globalAlpha *= fo * la; ctx.setLineDash([14, 10]); ctx.lineCap = 'round';
-  for (const [lw, col] of [[9, INK], [4.5, gold(py, ly)]]) { ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(px + 30, py + 20); ctx.lineTo(lerp(px + 30, lx - 120, la), lerp(py + 20, ly - 70, la)); ctx.stroke(); }
-  ctx.restore();
-  lens(ctx, lx, ly, 150, fo, t, 6, 2, eBack(clamp((t - dT - 0.1) / 0.35)));
+  if (t < dT - 0.05) return;   // no connecting line: only the lens over the puddle, blinking
+  lens(ctx, lx, ly, 150, fo * blink3(t, dT), t, 6, 2, eBack(clamp((t - dT) / 0.35)));
   if (t > pT) { popRings(ctx, lx, ly, pT, t, 150, fo, 90); sparks(ctx, lx, ly - 150, pT, t, 12, 4, 160, 0.6); }
 };
 // ---- rat: crosshair locks on the rat; spirals leave it and drift into the puddle; the puddle ripples on "URINE"
@@ -2635,28 +2632,23 @@ function rainfall(ctx, t, a) {
   ctx.restore();
 }
 FX.rain = (ctx, t, sc) => {
-  const fo = 1 - seg(t, sc.t1 - 0.15, sc.t1); rainfall(ctx, t, fo);
-  const wT = rv(ws(3, 'WASHES')), pT = rv(ws(3, 'PUDDLES')), A = camPoint(sc, t, 0.95, 0.50), M = camPoint(sc, t, 0.86, 0.70), B = camPoint(sc, t, 0.78, 0.90);
-  const q = u => { const v = 1 - u; return [v * v * A[0] + 2 * v * u * M[0] + u * u * B[0], v * v * A[1] + 2 * v * u * M[1] + u * u * B[1]]; };
-  const la = eIO(clamp((t - wT) / 0.8)); if (la > 0) { ctx.save(); ctx.globalAlpha *= fo; ctx.setLineDash([14, 10]); ctx.lineCap = 'round';
-    for (const [lw, col] of [[9, INK], [4.5, gold(A[1], B[1])]]) { ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(...A); for (let i = 1; i <= 30; i++) ctx.lineTo(...q(i / 30 * la)); ctx.stroke(); } ctx.restore(); }
-  swarm(ctx, t, wT + 0.1, 1.1, (u, i) => { const [x, y] = q(u); return [x + (i - 2) * 14, y + (i % 2) * 10]; }, 5, 46, fo, 9);
-  if (t > pT) { ripples(ctx, B[0], B[1], pT, t, 0.9 * fo, 0.9, 0.38); burst(ctx, B[0], B[1], pT, t, 160, 0.4); }
+  const fo = 1 - seg(t, sc.t1 - 0.12, sc.t1); rainfall(ctx, t, fo);
+  const wT = rv(ws(3, 'WASHES')), pT = rv(ws(3, 'PUDDLES')), [x, y] = camPoint(sc, t, 0.74, 0.80);
+  lens(ctx, x, y, 120, fo * blink3(t, wT), t, 5, 31, eBack(clamp((t - wT) / 0.35))); if (t > wT) popRings(ctx, x, y, wT, t, 120, fo, 70);
+  if (t > pT) ripples(ctx, x, y + 60, pT, t, 0.8 * fo, 0.9, 0.38);
 };
 // ---- laps: close on the tongue; the crosshair locks on it at "LAPS"; spirals swim to the tongue
 FX.laps = (ctx, t, sc) => {
-  const lT = rv(ws(4, 'LAPS')) + 0.04, [x, y] = lockAt(ctx, t, sc, 0.40, 0.66, lT, 88, [800, 1500]), fo = 1 - seg(t, sc.t1 - 0.15, sc.t1);
-  swarm(ctx, t, lT - 0.1, 0.7, (u, i) => { const an = i / 5 * TAU; return [x + Math.cos(an) * 260 * (1 - u), y + 60 + Math.sin(an) * 110 * (1 - u)]; }, 5, 44, fo, 13);
+  const lT = rv(ws(4, 'LAPS')) + 0.04; lockAt(ctx, t, sc, 0.40, 0.66, lT, 88, [800, 1500]); const fo = 1 - seg(t, sc.t1 - 0.12, sc.t1);
+  lens(ctx, 820, 1430, 115, fo * blink3(t, lT - 0.15), t, 5, 13, eBack(clamp((t - lT + 0.15) / 0.3)));
 };
 // ---- paw: crosshair on the paw at "CUT"; spirals climb from the water into the paw on "CATCH"; lens on "LEPTOSPIROSIS"
 FX.paw = (ctx, t, sc) => {
   const cT = rv(ws(5, 'CUT')) + 0.04, [px, py] = lockAt(ctx, t, sc, 0.465, 0.665, cT, 86, [800, 1500]);
   const fo = 1 - seg(t, sc.t1 - 0.2, sc.t1), kT = rv(ws(6, 'CATCH')), LT = rv(ws(6, 'LEPTOSPIROSIS'));
   if (t > cT) { const gt = t - cT - 0.1; if (gt > 0 && gt < 0.6) { const e = gt / 0.6; sparkle(ctx, px + 20, py - 30, 34 * Math.sin(e * Math.PI), Math.sin(e * Math.PI) * fo, e); } }
-  const W0 = camPoint(sc, t, 0.62, 0.80);
-  swarm(ctx, t, kT - 0.1, 0.9, (u, i) => [lerp(W0[0] + (i - 3) * 40, px + 10, u), lerp(W0[1] + (i % 3) * 25, py - 10, u)], 6, 46, fo, 17);
-  const [lx, ly] = camPoint(sc, t, 0.73, 0.87); lens(ctx, lx, ly, 130, fo, t, 5, 7, eBack(clamp((t - LT) / 0.35)));
-  if (t > LT) { popRings(ctx, lx, ly, LT, t, 130, fo, 80); sparks(ctx, lx, ly - 130, LT, t, 12, 19, 150, 0.6); }
+  const [lx, ly] = camPoint(sc, t, 0.73, 0.87); lens(ctx, lx, ly, 130, fo * blink3(t, kT), t, 5, 7, eBack(clamp((t - kT) / 0.35)));
+  if (t > kT) popRings(ctx, lx, ly, kT, t, 130, fo, 80); if (t > LT) sparks(ctx, lx, ly - 130, LT, t, 12, 19, 150, 0.6);
 };
 // ---- organs: kidneys crack and dim on "KIDNEYS", a liver does the same on "LIVER"
 function liverPath(ctx, s) {

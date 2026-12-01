@@ -3,7 +3,7 @@
 - bed: audio/song.mp3 ('Infinity Love', Pixabay, luminewave) from SONG_OFF s, so its first hit (4.4 s) lands on the catch 'And it's not sadness' (2.40 s);
    ducked under the voice (sidechain), ~3 dB lower than test mix 5;
   fades out in 0.35 s right after the last word ("feels").
-- logo: audio/logo_sound.mp3 (Dog Imperium sonic signature: 'Elegant piano logo', 2.9 s, natural decay),
+- logo: audio/logo_sound_bark.wav (Dog Imperium sonic signature: 'Elegant piano logo' + ONE quiet bark near the end of the last note; the plain piano is audio/logo_sound.mp3),
   starts 0.08 s after the logo begins, ~3 dB below the voice section.
 - final loudness -14 LUFS, true peak -1.5 dBTP."""
 import json, subprocess
@@ -14,8 +14,8 @@ LOGO_T = 33.58                                   # must match scenes.js
 BED_DB = -17.1                                   # linear gain (keeps the song's own build): song is -11.9 LUFS -> -20 LUFS, then -9 dB like the tick mix
 SONG_OFF = 2.0                                   # song 4.40 s (hit) -> video 2.40 s (catch)
 import os
-LOGO_DB = float(os.environ.get('LOGO_DB', '-9'))   # 'Elegant piano logo' (Universfield, Pixabay): 3 notes on ring start / ring / logo reveal
-LOGO_FILE = os.environ.get('LOGO_FILE', 'audio/logo_sound.mp3')
+LOGO_DB = float(os.environ.get('LOGO_DB', '-10.2'))   # 'Elegant piano logo' (Universfield, Pixabay): 3 notes on ring start / ring / logo reveal
+LOGO_FILE = os.environ.get('LOGO_FILE', 'audio/logo_sound_bark.wav')
 OUT = os.environ.get('OUT', 'audio/mix.mp3')
 fc = (f"[1:a]atrim={SONG_OFF}:{SONG_OFF + LOGO_T},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,"
       f"volume={BED_DB}dB,afade=t=out:st={LOGO_T - 0.35:.2f}:d=0.35[bed];"

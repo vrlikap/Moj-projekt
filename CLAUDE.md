@@ -190,6 +190,7 @@ Videi su na engleskom; ovo su ideje na hrvatskom. Prije pisanja teksta svaku či
   - naslov;
   - opis s hashtagovima (#dogsoftiktok #dogtips #dogowner …);
   - prikvačeni komentar koji tjera ljude da komentiraju;
+  - YouTube Shorts (dogovoreno: objavljujemo na TikTok i YouTube, ne na Instagram): naslov za PRETRAGU (što ljudi upisuju, + #shorts), opis od 2–3 rečenice s ključnim riječima i 3 hashtaga; uploada se čisti MP4 iz artifacta, nikad video skinut s TikToka;
   - sekundu kadra za cover;
   - iskrene rizike.
 

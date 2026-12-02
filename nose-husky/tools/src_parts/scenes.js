@@ -254,13 +254,64 @@ FX.hook = (ctx, t, sc) => {
   if (t > nT) { burst(ctx, nx, ny, nT, t, 260, 0.6); sparks(ctx, nx, ny, nT, t, 14, 3, 230, 0.7); }
 };
 // ---- no other dog on Earth: two different prints, a gold "≠" between them on "SAME"
+// gold dog NOSE PRINT (like the blue print on the paper): nose outline, two bean nostrils, the groove in the middle, and
+// gold threads inside (the cell pattern of the nose leather). seed -> a different pattern (every dog has its own)
+function nosePath(c, s) {
+  c.beginPath(); c.moveTo(0, -s * 0.74);
+  c.bezierCurveTo(s * 0.45, -s * 0.84, s * 0.98, -s * 0.72, s * 1.0, -s * 0.22);
+  c.bezierCurveTo(s * 1.02, s * 0.22, s * 0.72, s * 0.58, s * 0.32, s * 0.62);
+  c.bezierCurveTo(s * 0.14, s * 0.63, s * 0.06, s * 0.6, 0, s * 0.58);
+  c.bezierCurveTo(-s * 0.06, s * 0.6, -s * 0.14, s * 0.63, -s * 0.32, s * 0.62);
+  c.bezierCurveTo(-s * 0.72, s * 0.58, -s * 1.02, s * 0.22, -s * 1.0, -s * 0.22);
+  c.bezierCurveTo(-s * 0.98, -s * 0.72, -s * 0.45, -s * 0.84, 0, -s * 0.74); c.closePath();
+}
+function nostril(c, s, side) {   // comma-shaped nostril: round head inside, tail sweeping down and out
+  c.beginPath(); c.moveTo(side * s * 0.2, s * 0.08);
+  c.bezierCurveTo(side * s * 0.2, -s * 0.14, side * s * 0.62, -s * 0.2, side * s * 0.7, s * 0.02);
+  c.bezierCurveTo(side * s * 0.76, s * 0.18, side * s * 0.74, s * 0.32, side * s * 0.86, s * 0.42);
+  c.bezierCurveTo(side * s * 0.62, s * 0.4, side * s * 0.52, s * 0.3, side * s * 0.42, s * 0.26);
+  c.bezierCurveTo(side * s * 0.28, s * 0.24, side * s * 0.2, s * 0.2, side * s * 0.2, s * 0.08); c.closePath();
+}
+const NCELLS = {};
+function noseCells(s, seed, cell = 0.27) {   // Voronoi cells of jittered points (computed once per seed)
+  const key = s + '|' + seed + '|' + cell; if (NCELLS[key]) return NCELLS[key];
+  const P = [], st = s * cell;
+  for (let y = -s * 0.85; y <= s * 0.7; y += st) for (let x = -s * 1.05; x <= s * 1.05; x += st) { const i = P.length;
+    P.push([x + (hash(seed * 91 + i * 7) - 0.5) * st * 0.9, y + (hash(seed * 53 + i * 11) - 0.5) * st * 0.9]); }
+  const cells = P.map(([px, py], i) => {
+    let poly = [[-1.3 * s, -1.3 * s], [1.3 * s, -1.3 * s], [1.3 * s, 1.3 * s], [-1.3 * s, 1.3 * s]];
+    P.forEach(([qx, qy], j) => { if (j === i || Math.hypot(qx - px, qy - py) > st * 3) return;
+      const nx = qx - px, ny = qy - py, mx = (px + qx) / 2, my = (py + qy) / 2, f = ([x, y]) => (x - mx) * nx + (y - my) * ny, out = [];
+      poly.forEach((A, k) => { const B = poly[(k + 1) % poly.length], fa = f(A), fb = f(B);
+        if (fa <= 0) out.push(A); if ((fa <= 0) !== (fb <= 0)) { const u = fa / (fa - fb); out.push([A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u]); } });
+      poly = out; });
+    return { poly, d: Math.hypot(px, py * 1.3) };
+  }).sort((a, b) => a.d - b.d);
+  return (NCELLS[key] = cells);
+}
+function nosePrint(ctx, s, p, seed, cell = 0.27) {
+  const cells = noseCells(s, seed, cell), n = Math.ceil(clamp(p) * cells.length * 1.05);
+  ctx.save(); nosePath(ctx, s); ctx.clip(); ctx.lineJoin = 'round';
+  for (const [lw, col] of [[Math.max(4, s * 0.07), INK], [Math.max(2, s * 0.035), gold(-s, s)]]) { ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.beginPath();
+    cells.slice(0, n).forEach(({ poly }) => { poly.forEach(([x, y], k) => k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); }); ctx.stroke(); }
+  ctx.restore();
+  const a = clamp(p * 2.5); if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const [lw, col] of [[Math.max(8, s * 0.13), INK], [Math.max(4, s * 0.065), gold(-s, s)]]) { ctx.lineWidth = lw; ctx.strokeStyle = col;
+    nosePath(ctx, s); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, s * 0.58); ctx.lineTo(0, s * 0.2); ctx.stroke(); }
+  for (const side of [-1, 1]) { nostril(ctx, s, side); ctx.fillStyle = INK; ctx.fill(); ctx.lineWidth = Math.max(3, s * 0.05); ctx.strokeStyle = gold(-s, s); ctx.stroke(); }
+  ctx.restore();
+}
+function noseBadge(ctx, x, y, r, appear, draw, seed, a = 1, cell = 0.27) {
+  const k = eBack(clamp(appear)); if (k <= 0 || a <= 0) return; ringBadge(ctx, x, y, r, a, k);
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y + r * 0.04); ctx.scale(k, k); nosePrint(ctx, r * 0.66, draw, seed, cell); ctx.restore();
+}
+// ---- no other dog on Earth: two gold nose prints with clearly different patterns (no sign needed)
 FX.unique = (ctx, t, sc) => {
-  const aT = rv(ws(2, 'NO')), bT = rv(ws(2, 'DOG')), sT = rv(ws(2, 'SAME')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1), X = 205;
-  printBadge(ctx, X, 905, 112, (t - aT) / 0.35, (t - aT) / 0.6, 1, fo);
-  printBadge(ctx, X, 1345, 112, (t - bT) / 0.35, (t - bT) / 0.6, 4, fo);
-  const k = eBack(clamp((t - sT) / 0.35)); if (k > 0) { ctx.save(); ctx.globalAlpha *= fo; ctx.translate(X, 1125); ctx.scale(k, k); ctx.lineCap = 'round';
-    for (const [lw, col] of [[26, INK], [14, gold(-50, 50)]]) { ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(-44, -16); ctx.lineTo(44, -16); ctx.moveTo(-44, 16); ctx.lineTo(44, 16); ctx.moveTo(22, -46); ctx.lineTo(-22, 46); ctx.stroke(); }
-    ctx.restore(); if (t > sT) { popRings(ctx, X, 1125, sT, t, 60, fo, 70); sparks(ctx, X, 1125, sT + 0.05, t, 10, 7, 130, 0.55); } }
+  const aT = rv(ws(2, 'NO')), bT = rv(ws(2, 'DOG')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1), X = 205;
+  noseBadge(ctx, X, 930, 118, (t - aT) / 0.35, (t - aT) / 0.7, 3, fo, 0.22);
+  noseBadge(ctx, X, 1300, 118, (t - bT) / 0.35, (t - bT) / 0.7, 8, fo, 0.36);
+  if (t > aT) { popRings(ctx, X, 930, aT, t, 118, fo * 0.8, 70); sparks(ctx, X, 930, aT + 0.05, t, 10, 7, 130, 0.55); }
+  if (t > bT) { popRings(ctx, X, 1300, bT, t, 118, fo * 0.8, 70); sparks(ctx, X, 1300, bT + 0.05, t, 10, 8, 130, 0.55); }
 };
 // ---- look closely: the camera pushes in on the nose; a gold lens shows the nose texture magnified on "CLOSELY";
 // pulse on "BUMPS" / "GROOVES", gold sheen across the lens on "PATTERN", check + sparks on "UNIQUE"

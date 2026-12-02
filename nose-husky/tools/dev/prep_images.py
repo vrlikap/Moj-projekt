@@ -9,7 +9,7 @@ SRC = {
     'village': U + '5e16f692-image.jpg',   # husky standing in snow above a Chukotka village, frozen sea
     'profile': U + 'e3f3cbd6-image.jpg',   # three-quarter profile, nose texture, tundra
     'puppy':   U + '1c5b56ff-image.jpg',   # two-month-old puppy on a reindeer skin in a log house
-    'card':    'ref/card_eyefix.jpg',      # (left eye was brown -> recoloured pale blue like the right eye; original ref/card_orig_browneye.jpg) vintage card with a nose print, oil lamp, fountain pen, husky behind
+    'card':    'ref/card_eyefix.jpg',      # (left eye was brown, right one almost white -> both recoloured the same light blue as in the other scenes; original ref/card_orig_browneye.jpg) vintage card with a nose print, oil lamp, fountain pen, husky behind
     'phone':   U + '9807d789-image.jpg',   # owner photographs the nose with a phone, colourful village houses
     'dab':     U + '28941f3b-image.jpg',   # owner presses paper to the nose (blue food colouring)
     'print':   U + '92f33c15-image.jpg',   # the blue nose print held next to the happy husky

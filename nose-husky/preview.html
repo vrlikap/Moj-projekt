@@ -2694,8 +2694,8 @@ function monthRing(ctx, x, y, r, fill, a, k, hi) {
 }
 FX.puppy = (ctx, t, sc) => {
   const sT = rv(GRP[5].s), tT = rv(ws(5, 'TWO')), mT = rv(ws(5, 'MONTHS')), cT = rv(ws(6, 'CHANGE')), lT = rv(ws(6, 'LIFE')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1);
-  const X = 215, Y = 1290, fill = 2 * eIO(clamp((t - tT + 0.15) / 0.55));
-  monthRing(ctx, X, Y, 125, fill, fo, eBack(clamp((t - sT - 0.1) / 0.4)), (t - mT + 0.05) / 0.25);
+  const pT = rv(ws(5, 'PUPPY')), X = 215, Y = 1290, fill = 2 * eIO(clamp((t - pT - 0.2) / 0.6));   /* ring appears on PUPPY and fills to 2 right away (no empty black disc) */
+  monthRing(ctx, X, Y, 125, fill, fo, eBack(clamp((t - pT) / 0.35)), (t - mT + 0.05) / 0.25);
   if (t > mT) { popRings(ctx, X, Y, mT, t, 125, fo, 70); sparks(ctx, X, Y - 125, mT + 0.05, t, 10, 11, 130, 0.55); }
   padlock(ctx, 865, 1290, 78, (t - cT) / 0.35, (t - lT + 0.05) / 0.25, fo);
   if (t > lT + 0.15) { popRings(ctx, 865, 1300, lT + 0.15, t, 90, fo, 70); sparks(ctx, 865, 1290, lT + 0.2, t, 12, 15, 150, 0.6); }

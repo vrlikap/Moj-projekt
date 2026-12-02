@@ -2667,11 +2667,11 @@ function noseBadge(ctx, x, y, r, appear, draw, seed, a = 1, cell = 0.27) {
 }
 // ---- no other dog on Earth: two gold nose prints with clearly different patterns (no sign needed)
 FX.unique = (ctx, t, sc) => {
-  const aT = rv(ws(2, 'NO')), bT = rv(ws(2, 'DOG')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1), X = 205;
-  noseBadge(ctx, X, 930, 118, (t - aT) / 0.35, (t - aT) / 0.7, 3, fo, 0.22);
-  noseBadge(ctx, X, 1300, 118, (t - bT) / 0.35, (t - bT) / 0.7, 8, fo, 0.36);
-  if (t > aT) { popRings(ctx, X, 930, aT, t, 118, fo * 0.8, 70); sparks(ctx, X, 930, aT + 0.05, t, 10, 7, 130, 0.55); }
-  if (t > bT) { popRings(ctx, X, 1300, bT, t, 118, fo * 0.8, 70); sparks(ctx, X, 1300, bT + 0.05, t, 10, 8, 130, 0.55); }
+  const aT = rv(ws(2, 'NO')), bT = rv(ws(2, 'OTHER')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1), X = 205, R = 142;   /* 2nd nose on OTHER, threads drawn in 0.4 s, +20 % size: both full prints visible together ~1.5 s */
+  noseBadge(ctx, X, 920, R, (t - aT) / 0.3, (t - aT) / 0.4, 3, fo, 0.22);
+  noseBadge(ctx, X, 1310, R, (t - bT) / 0.3, (t - bT) / 0.4, 8, fo, 0.36);
+  if (t > aT) { popRings(ctx, X, 920, aT, t, R, fo * 0.8, 70); sparks(ctx, X, 920, aT + 0.05, t, 10, 7, 130, 0.55); }
+  if (t > bT) { popRings(ctx, X, 1310, bT, t, R, fo * 0.8, 70); sparks(ctx, X, 1310, bT + 0.05, t, 10, 8, 130, 0.55); }
 };
 // ---- look closely: the camera pushes in on the nose; a gold lens shows the nose texture magnified on "CLOSELY";
 // pulse on "BUMPS" / "GROOVES", gold sheen across the lens on "PATTERN", check + sparks on "UNIQUE"

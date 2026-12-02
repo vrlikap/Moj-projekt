@@ -344,7 +344,7 @@ FX.puppy = (ctx, t, sc) => {
 function idCard(ctx, x, y, w, h, appear, t, a = 1) {
   const k = eBack(clamp(appear)); if (k <= 0 || a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(k, k);
   blackCard(ctx, -w / 2, -h / 2, w, h, 26);
-  const px = -w / 2 + h / 2, R = h * 0.3; ctx.save(); ctx.translate(px, 0); ringBadge(ctx, 0, 0, R, 1, 1); fingerprint(ctx, R * 0.62, 1, 2); ctx.restore();
+  const px = -w / 2 + h / 2, R = h * 0.3; ctx.save(); ctx.translate(px, 0); ringBadge(ctx, 0, 0, R, 1, 1); ctx.translate(0, R * 0.04); nosePrint(ctx, R * 0.68, 1, 5, 0.3); ctx.restore();   /* nose print (not a finger print) on the ID card */
   ctx.lineCap = 'round'; for (const [yy, ww] of [[-h * 0.17, 0.42], [0, 0.34], [h * 0.17, 0.26]]) { ctx.lineWidth = 16; ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(px + R + 30, yy); ctx.lineTo(px + R + 30 + w * ww, yy); ctx.stroke(); ctx.lineWidth = 9; ctx.strokeStyle = gold(yy - 6, yy + 6); ctx.stroke(); }
   ctx.textAlign = 'right'; goldText(ctx, 'ID', w / 2 - 26, -h / 2 + 62, 52, 0.6);
   ctx.restore();

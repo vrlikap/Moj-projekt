@@ -2614,13 +2614,17 @@ function iconBadge(ctx, icon, x, y, r, appear, a = 1) {
 function gauge(ctx, x, y, r, p, appear, label, a = 1) {
   const k = eBack(clamp(appear)); if (k <= 0 || a <= 0) return; ringBadge(ctx, x, y, r, a, k);
   ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(k, k);
-  const A0 = Math.PI * 0.8, A1 = Math.PI * 2.2, R = r * 0.7, an = lerp(A0, A1, clamp(p) * 0.5 / 0.6);   // dial 0 .. +60 %, needle stops at +50 %
+  const A0 = Math.PI * 0.86, A1 = Math.PI * 2.14, R = r * 0.6, an = lerp(A0, A1, clamp(p) * 0.5 / 0.6);   // dial 0 .. +60 %, needle stops at +50 %
   ctx.lineCap = 'butt'; ctx.lineWidth = 12; ctx.strokeStyle = 'rgba(250,200,58,0.18)'; ctx.beginPath(); ctx.arc(0, 0, R, A0, A1); ctx.stroke();
   ctx.strokeStyle = gold(-r, r); ctx.beginPath(); ctx.arc(0, 0, R, A0, an); ctx.stroke();
   for (let i = 0; i <= 6; i++) { const q = lerp(A0, A1, i / 6); ctx.lineWidth = i % 3 ? 3 : 5; ctx.strokeStyle = 'rgba(250,200,58,0.7)'; ctx.beginPath(); ctx.moveTo(Math.cos(q) * (R - 22), Math.sin(q) * (R - 22)); ctx.lineTo(Math.cos(q) * (R - 34), Math.sin(q) * (R - 34)); ctx.stroke(); }
+  ctx.textAlign = 'center'; ctx.font = `900 ${Math.round(r * 0.15)}px ${FONT}`;   /* numbers round the dial (0 % .. 60 %), dim gold, full gold once the needle passes them */
+  for (let i = 0; i <= 3; i++) { const q = lerp(A0, A1, i / 3), on = clamp(p) * 50 >= i * 20 - 0.5, rr0 = r * 0.84;
+    ctx.save(); ctx.translate(Math.cos(q) * rr0, Math.sin(q) * rr0 + r * 0.05); ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.strokeText(i * 20 + '%', 0, 0);
+    ctx.fillStyle = on ? gold(-r * 0.12, r * 0.04) : 'rgba(250,200,58,0.42)'; ctx.fillText(i * 20 + '%', 0, 0); ctx.restore(); }
   ctx.lineCap = 'round'; for (const [lw, col] of [[13, INK], [7, gold(-r, r)]]) { ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(-Math.cos(an) * 14, -Math.sin(an) * 14); ctx.lineTo(Math.cos(an) * (R - 16), Math.sin(an) * (R - 16)); ctx.stroke(); }
   ctx.beginPath(); ctx.arc(0, 0, 13, 0, TAU); ctx.fillStyle = gold(-13, 13); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
-  if (label > 0) { ctx.globalAlpha *= clamp(label); ctx.textAlign = 'center'; goldText(ctx, '+50%', 0, r * 0.62, r * 0.36, 0.6); }
+  if (label > 0) { ctx.globalAlpha *= clamp(label); ctx.textAlign = 'center'; goldText(ctx, '+50%', 0, r * 0.82, r * 0.27, 0.6); }
   ctx.restore();
 }
 // ---- hook: the crosshair searches from frame 0 and locks on the collar on "TUG"; a short gold shock at the collar
@@ -2637,9 +2641,9 @@ FX.eyes = (ctx, t, sc) => {
   const [cx, cy] = camPoint(sc, t, 0.515, 0.683), s = camera(sc, t).s;
   traceEllipse(ctx, cx, cy, 215 * s, 50 * s, 0.04, (t - cT) / 0.5, fo);
   if (t > cT + 0.45) popRings(ctx, cx, cy, cT + 0.45, t, 60, 0.6 * fo, 160);
-  const GX = 190, GY = 720, p = eIO(clamp((t - (fT - 0.75)) / 0.75));
-  gauge(ctx, GX, GY, 118, p, (t - pT) / 0.35, (t - fT) / 0.2, fo);
-  if (t > fT) { popRings(ctx, GX, GY, fT, t, 118, fo, 80); sparks(ctx, GX, GY - 60, fT + 0.03, t, 12, 5, 160, 0.6);
+  const GX = 190, GY = 740, p = eIO(clamp((t - (fT - 0.75)) / 0.75));
+  gauge(ctx, GX, GY, 142, p, (t - pT) / 0.35, (t - fT) / 0.2, fo);
+  if (t > fT) { popRings(ctx, GX, GY, fT, t, 142, fo, 80); sparks(ctx, GX, GY - 60, fT + 0.03, t, 12, 5, 160, 0.6);
     const [x2, y2] = camPoint(sc, t, 0.385, 0.478); popRings(ctx, x2, y2, fT + 0.1, t, 50, 0.8 * fo, 110); }
 };
 // ---- neck: the crosshair locks on the neck on "NECK"; a card with 7 gold collars on "7 COLLARS";

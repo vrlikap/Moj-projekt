@@ -5,12 +5,12 @@ import os
 from PIL import Image, ImageFilter
 U = '/root/.claude/uploads/878178ae-729f-5ebc-98fa-c808c9a19d05/'
 SRC = {
-    'hook':    U + 'f9115c37-image.jpg',   # leash yanked up in a hutong lane, pug's head pulled back, eyes wide
-    'eyes':    U + '09b51bc4-image.jpg',   # close portrait, leash tight above, big eyes, collar with gold buckle
-    'pull':    U + '7cf42b55-image.jpg',   # side view, pug pulls forward on the collar, bicycle on the grey brick wall
-    'jerk':    U + 'e503efe0-image.jpg',   # owner jerks the leash, pug's front paws lift, red lanterns
+    'hook':    U + 'a1cf7414-image.jpg',   # leash yanked up on the Great Wall (Mutianyu) in autumn colours, pug's head pulled back
+    'eyes':    U + '92658234-image.jpg',   # close portrait, leash tight above, big eyes, collar with gold buckle, red lantern bokeh in a hutong
+    'pull':    U + '68c78a6b-image.jpg',   # side view, pug pulls forward on the collar along the palace moat, willows, red lanterns, corner tower
+    'jerk':    U + '30741fcb-image.jpg',   # owner jerks the leash by the red palace wall with yellow tiles, ginkgo leaves
     'harness': U + 'a310d80d-image.jpg',   # Y-harness, leash clipped on the back, park with ginkgo, willows and a pavilion
-    'tag':     U + 'afe9db42-image.jpg',   # sitting in a siheyuan courtyard, collar with a blank gold tag + harness
+    'tag':     U + 'baf8ffcd-image.jpg',   # siheyuan: red pillars, lanterns, persimmon tree, moon gate; collar with a blank gold tag + harness
     'loose':   U + '25c8b743-image.jpg',   # owner stands still, leash hangs in a loose U, pug looks up
     'sunset':  U + '7959b1f8-image.jpg',   # happy pug in the harness by the Forbidden City moat, corner tower at sunset
 }

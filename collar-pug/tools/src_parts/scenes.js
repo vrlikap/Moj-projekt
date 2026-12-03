@@ -14,10 +14,10 @@ const INK = '#0B0805';
 const SC = [
   { key: 'hook',     img: 'hook',    g: 0,  cam: { s: [1.00, 1.05], p: [.46, .52] }, capY: 205 },
   { key: 'eyes',     img: 'eyes',    g: 1,  cam: { s: [1.02, 1.14], p: [.45, .50] }, capY: 205 },
-  { key: 'pull',     img: 'pull',    g: 4,  cam: { s: [1.02, 1.10], p: [.41, .58] } },
+  { key: 'pull',     img: 'pull',    g: 4,  cam: { s: [1.02, 1.08], p: [.40, .62] } },
   { key: 'jerk',     img: 'jerk',    g: 7,  cam: { s: [1.00, 1.05], p: [.46, .52] } },
   { key: 'harness',  img: 'harness', g: 8,  cam: { s: [1.02, 1.12], p: [.56, .58] } },
-  { key: 'tag',      img: 'tag',     g: 11, cam: { s: [1.04, 1.12], p: [.48, .58] } },
+  { key: 'tag',      img: 'tag',     g: 11, cam: { s: [1.04, 1.10], p: [.43, .60] } },
   { key: 'loose',    img: 'loose',   g: 12, cam: { s: [1.02, 1.07], p: [.60, .62] } },
   { key: 'question', img: 'sunset',  g: 14, cam: { s: [1.02, 1.08], p: [.50, .55] } },
   { key: 'follow',   img: 'sunset',  g: 16, cam: { s: [1.10, 1.16], p: [.50, .50] } },
@@ -269,30 +269,30 @@ function gauge(ctx, x, y, r, p, appear, label, a = 1) {
 }
 // ---- hook: the crosshair searches from frame 0 and locks on the collar on "TUG"; a short gold shock at the collar
 FX.hook = (ctx, t, sc) => {
-  const tT = rv(ws(0, 'TUG')) + 0.04, [x, y] = lockAt(ctx, t, sc, 0.475, 0.565, tT, 96, [780, 1500], 1, -0.25);
+  const tT = rv(ws(0, 'TUG')) + 0.04, [x, y] = lockAt(ctx, t, sc, 0.505, 0.566, tT, 96, [780, 1500], 1, -0.25);
   if (t > tT) { burst(ctx, x, y, tT, t, 230, 0.55); sparks(ctx, x, y, tT, t, 12, 3, 200, 0.6); }
 };
 // ---- eyes: the crosshair locks on the eye on "EYES" (the catch); a gold ellipse draws round the collar on "COLLAR";
 // a pressure gauge pops on "PRESSURE" and its needle reaches +50 % exactly on "FIFTY"; the eye pulses
 FX.eyes = (ctx, t, sc) => {
   const eT = rv(ws(1, 'EYES')) + 0.04, cT = rv(ws(2, 'COLLAR')), pT = rv(ws(3, 'PRESSURE')), fT = rv(ws(3, '50%')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1);
-  const [ex, ey] = lockAt(ctx, t, sc, 0.385, 0.478, eT, 88, [760, 1400], 1, sc.t0, cT);
+  const [ex, ey] = lockAt(ctx, t, sc, 0.37, 0.503, eT, 88, [760, 1400], 1, sc.t0, cT);
   if (t > eT) burst(ctx, ex, ey, eT, t, 220, 0.5);
-  const [cx, cy] = camPoint(sc, t, 0.515, 0.683), s = camera(sc, t).s;
-  traceEllipse(ctx, cx, cy, 215 * s, 50 * s, 0.04, (t - cT) / 0.5, fo);
+  const [cx, cy] = camPoint(sc, t, 0.49, 0.70), s = camera(sc, t).s;
+  traceEllipse(ctx, cx, cy, 215 * s, 52 * s, -0.04, (t - cT) / 0.5, fo);
   if (t > cT + 0.45) popRings(ctx, cx, cy, cT + 0.45, t, 60, 0.6 * fo, 160);
-  const GX = 190, GY = 740, p = eIO(clamp((t - (fT - 0.75)) / 0.75));
+  const GX = 185, GY = 690, p = eIO(clamp((t - (fT - 0.75)) / 0.75));
   gauge(ctx, GX, GY, 142, p, (t - pT) / 0.35, (t - fT) / 0.2, fo);
   if (t > fT) { popRings(ctx, GX, GY, fT, t, 142, fo, 80); sparks(ctx, GX, GY - 60, fT + 0.03, t, 12, 5, 160, 0.6);
-    const [x2, y2] = camPoint(sc, t, 0.385, 0.478); popRings(ctx, x2, y2, fT + 0.1, t, 50, 0.8 * fo, 110); }
+    const [x2, y2] = camPoint(sc, t, 0.37, 0.503); popRings(ctx, x2, y2, fT + 0.1, t, 50, 0.8 * fo, 110); }
 };
 // ---- neck: the crosshair locks on the neck on "NECK"; a card with 7 gold collars on "7 COLLARS";
 // on "NONE" a gold X lands on every collar, one after another; the card pulses on "INJURY"
 FX.pull = (ctx, t, sc) => {
   const nT = rv(ws(4, 'NECK')) + 0.04, sT = rv(ws(5, '7')), oT = rv(ws(6, 'NONE')), iT = rv(ws(6, 'INJURY')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1);
-  lockAt(ctx, t, sc, 0.41, 0.585, nT, 92, [700, 1500]);
+  lockAt(ctx, t, sc, 0.405, 0.595, nT, 92, [700, 1500]);
   const k = eBack(clamp((t - sT) / 0.35)); if (k <= 0) return;
-  const X = 60, Y = 690, Wc = 960, Hc = 170;
+  const X = 60, Y = 862, Wc = 960, Hc = 150;   /* between the corner tower and the dog's head */
   ctx.save(); ctx.globalAlpha *= fo; ctx.translate(540, Y + Hc / 2); ctx.scale(k, k); ctx.translate(-540, -(Y + Hc / 2)); blackCard(ctx, X, Y, Wc, Hc, 30); ctx.restore();
   for (let i = 0; i < 7; i++) {
     const x = X + 80 + i * (Wc - 160) / 6, y = Y + Hc / 2, ap = eBack(clamp((t - sT - 0.05 - i * 0.06) / 0.3)), xT = oT + i * 0.07, xp = clamp((t - xT) / 0.18);
@@ -306,7 +306,7 @@ FX.pull = (ctx, t, sc) => {
 // ---- sudden jerk: a gold shock at the collar on "JERK"; card PULL vs JERK: the JERK bar shoots to about twice the PULL bar
 FX.jerk = (ctx, t, sc) => {
   const jT = rv(ws(7, 'JERK')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1), t0 = rv(GRP[7].s);
-  const [x, y] = camPoint(sc, t, 0.46, 0.545);
+  const [x, y] = camPoint(sc, t, 0.4625, 0.534);
   if (t > jT) { flash(ctx, x, y, jT, t, 300, 0.6); popRings(ctx, x, y, jT, t, 50, 0.9 * fo, 150); sparks(ctx, x, y, jT, t, 14, 7, 220, 0.6); }
   const k = eBack(clamp((t - t0) / 0.3)); if (k <= 0) return;
   const X = 50, Y = 1560, Wc = 440, Hc = 250;
@@ -343,8 +343,8 @@ FX.harness = (ctx, t, sc) => {
 // ---- name tag: a gold ellipse draws round the collar on "COLLAR"; the tag flashes with a sparkle on "TAG"
 FX.tag = (ctx, t, sc) => {
   const cT = rv(ws(11, 'COLLAR')), tT = rv(ws(11, 'TAG')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1), s = camera(sc, t).s;
-  const [cx, cy] = camPoint(sc, t, 0.495, 0.548), [tx, ty] = camPoint(sc, t, 0.472, 0.597);
-  traceEllipse(ctx, cx, cy, 120 * s, 40 * s, -0.12, (t - cT) / 0.4, fo);
+  const [cx, cy] = camPoint(sc, t, 0.432, 0.58), [tx, ty] = camPoint(sc, t, 0.378, 0.636);
+  traceEllipse(ctx, cx, cy, 112 * s, 36 * s, -0.1, (t - cT) / 0.4, fo);
   if (t > tT) { burst(ctx, tx, ty, tT, t, 200, 0.6); popRings(ctx, tx, ty, tT, t, 40, 0.9 * fo, 100); const e = clamp((t - tT) / 0.6); if (e < 1) sparkle(ctx, tx + 30, ty - 30, 44 * Math.sin(e * Math.PI), Math.sin(e * Math.PI) * fo, e * 1.4); sparks(ctx, tx, ty, tT, t, 12, 13, 170, 0.6); }
 };
 // ---- loose leash: two step badges on the left fill on "STOP" (pause) and "WAIT" (hourglass);

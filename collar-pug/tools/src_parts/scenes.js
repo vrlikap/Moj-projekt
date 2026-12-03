@@ -12,10 +12,10 @@ const INK = '#0B0805';
 
 // ---- scenes ----  cam: s = zoom from->to, p = pivot (image point that stays put while zooming)
 const SC = [
-  { key: 'hook',     img: 'hook',    g: 0,  cam: { s: [1.00, 1.10], p: [.46, .52] }, capY: 205 },
+  { key: 'hook',     img: 'hook',    g: 0,  cam: { s: [1.00, 1.05], p: [.46, .52] }, capY: 205 },
   { key: 'eyes',     img: 'eyes',    g: 1,  cam: { s: [1.02, 1.14], p: [.45, .50] }, capY: 205 },
   { key: 'pull',     img: 'pull',    g: 4,  cam: { s: [1.02, 1.10], p: [.41, .58] } },
-  { key: 'jerk',     img: 'jerk',    g: 7,  cam: { s: [1.00, 1.10], p: [.46, .52] } },
+  { key: 'jerk',     img: 'jerk',    g: 7,  cam: { s: [1.00, 1.05], p: [.46, .52] } },
   { key: 'harness',  img: 'harness', g: 8,  cam: { s: [1.02, 1.12], p: [.56, .58] } },
   { key: 'tag',      img: 'tag',     g: 11, cam: { s: [1.04, 1.12], p: [.48, .58] } },
   { key: 'loose',    img: 'loose',   g: 12, cam: { s: [1.02, 1.07], p: [.60, .62] } },

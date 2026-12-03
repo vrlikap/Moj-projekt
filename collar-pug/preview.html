@@ -2708,22 +2708,36 @@ FX.tag = (ctx, t, sc) => {
   if (t > tT) { burst(ctx, tx, ty, tT, t, 200, 0.6); popRings(ctx, tx, ty, tT, t, 40, 0.9 * fo, 100); const e = clamp((t - tT) / 0.6); if (e < 1) sparkle(ctx, tx + 30, ty - 30, 44 * Math.sin(e * Math.PI), Math.sin(e * Math.PI) * fo, e * 1.4); sparks(ctx, tx, ty, tT, t, 12, 13, 170, 0.6); }
 };
 // ---- loose leash: two step badges on the left fill on "STOP" (pause) and "WAIT" (hourglass);
-// on "LOOSE" a gold line runs along the slack leash and a gold check pops by the loop
+// a gold check pops by the slack leash from "GOES" (no gold line along the leash)
 function pauseIcon(ctx, s) { for (const x of [-s * 0.32, s * 0.32]) { rr(ctx, x - s * 0.17, -s * 0.55, s * 0.34, s * 1.1, s * 0.08); ctx.fillStyle = gold(-s, s); ctx.fill(); ctx.lineWidth = s * 0.1; ctx.strokeStyle = INK; ctx.stroke(); } }
-function hourglassIcon(ctx, s) { ctx.beginPath(); ctx.moveTo(-s * 0.5, -s * 0.65); ctx.lineTo(s * 0.5, -s * 0.65); ctx.lineTo(s * 0.06, 0); ctx.lineTo(s * 0.5, s * 0.65); ctx.lineTo(-s * 0.5, s * 0.65); ctx.lineTo(-s * 0.06, 0); ctx.closePath();
-  ctx.fillStyle = gold(-s, s); ctx.fill(); ctx.lineJoin = 'round'; ctx.lineWidth = s * 0.12; ctx.strokeStyle = INK; ctx.stroke(); }
+// realistic gold hourglass: top and bottom caps, two side posts, glass bulbs; the sand runs from the top bulb into the bottom one (u: 0..1)
+function hourglassIcon(ctx, s0, u = 0) {
+  const s = s0 * 1.3, glass = c => { c.beginPath(); c.moveTo(-s * 0.44, -s * 0.8);
+    c.bezierCurveTo(-s * 0.46, -s * 0.3, -s * 0.1, -s * 0.16, -s * 0.07, 0); c.bezierCurveTo(-s * 0.1, s * 0.16, -s * 0.46, s * 0.3, -s * 0.44, s * 0.8);
+    c.lineTo(s * 0.44, s * 0.8); c.bezierCurveTo(s * 0.46, s * 0.3, s * 0.1, s * 0.16, s * 0.07, 0); c.bezierCurveTo(s * 0.1, -s * 0.16, s * 0.46, -s * 0.3, s * 0.44, -s * 0.8); c.closePath(); };
+  ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  glass(ctx); ctx.fillStyle = 'rgba(255,236,190,0.10)'; ctx.fill();
+  const lv = 1 - clamp(u), gg = gold(-s, s);
+  ctx.save(); glass(ctx); ctx.clip(); ctx.fillStyle = gg;
+  if (lv > 0.02) { const ys = -s * 0.62 * lv; ctx.beginPath(); ctx.moveTo(-s, 0); ctx.lineTo(-s, ys); ctx.quadraticCurveTo(0, ys + s * 0.1 * lv, s, ys); ctx.lineTo(s, 0); ctx.closePath(); ctx.fill(); }   // top sand, dips in the middle
+  const hb = s * (0.12 + 0.46 * clamp(u)); ctx.beginPath(); ctx.moveTo(-s, s * 0.8); ctx.lineTo(-s, s * 0.8 - hb * 0.35); ctx.quadraticCurveTo(0, s * 0.8 - hb * 1.5, s, s * 0.8 - hb * 0.35); ctx.lineTo(s, s * 0.8); ctx.closePath(); ctx.fill();   // bottom mound grows
+  if (lv > 0.02) { ctx.fillRect(-s * 0.025, 0, s * 0.05, s * 0.8 - hb * 0.9); }   // thin falling stream
+  ctx.restore();
+  glass(ctx); ctx.lineWidth = s * 0.11; ctx.strokeStyle = INK; ctx.stroke(); glass(ctx); ctx.lineWidth = s * 0.05; ctx.strokeStyle = 'rgba(255,236,180,0.85)'; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-s * 0.3, -s * 0.66); ctx.quadraticCurveTo(-s * 0.32, -s * 0.36, -s * 0.16, -s * 0.2); ctx.lineWidth = s * 0.05; ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.stroke();   // glass highlight
+  for (const x of [-s * 0.6, s * 0.6]) { ctx.beginPath(); ctx.moveTo(x, -s * 0.82); ctx.lineTo(x, s * 0.82); ctx.lineWidth = s * 0.16; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = s * 0.08; ctx.strokeStyle = gg; ctx.stroke(); }   // side posts
+  for (const y of [-s * 0.92, s * 0.92]) { rr(ctx, -s * 0.74, y - s * 0.1, s * 1.48, s * 0.2, s * 0.08); ctx.fillStyle = gg; ctx.fill(); ctx.lineWidth = s * 0.07; ctx.strokeStyle = INK; ctx.stroke(); }   // caps
+  ctx.restore();
+}
 FX.loose = (ctx, t, sc) => {
   const fo = 1 - seg(t, sc.t1 - 0.1, sc.t1), t0 = rv(GRP[12].s) + 0.25, lT = rv(ws(13, 'LOOSE')), uT = rv(ws(13, 'UNTIL'));   /* badges from the start of the scene; leash traced from UNTIL, check on LOOSE */
-  [[rv(ws(13, 'STOP')), pauseIcon, 1], [rv(ws(13, 'WAIT')), hourglassIcon, 2]].forEach(([on, icon, n], i) => {
+  [[rv(ws(13, 'STOP')), pauseIcon, 1], [rv(ws(13, 'WAIT')), (c, sz) => hourglassIcon(c, sz, (t - rv(ws(13, 'WAIT'))) / 1.3), 2]].forEach(([on, icon, n], i) => {
     const x = 130, y = 760 + i * 165, ap = eOut(clamp((t - t0 + 0.25 - i * 0.08) / 0.3)); if (ap <= 0) return;
     ctx.save(); ctx.translate(-(1 - ap) * 160, 0); ringBadge(ctx, x, y, 66, fo * ap, 1); ctx.save(); ctx.globalAlpha *= fo * ap; ctx.translate(x, y);
     if (t < on) { ctx.textAlign = 'center'; ctx.font = `900 52px ${FONT}`; ctx.fillStyle = 'rgba(250,200,58,0.45)'; ctx.fillText(String(n), 0, 19); }
     else { const k = eBack(clamp((t - on) / 0.35)); ctx.scale(k, k); icon(ctx, 34); }
     ctx.restore(); ctx.restore();
     if (t > on && t < on + 0.8) { popRings(ctx, x, y, on, t, 66, fo, 50); sparks(ctx, x, y, on + 0.05, t, 10, 21 + i, 120, 0.55); } });
-  const p = eIO(clamp((t - uT) / 0.55)); if (p <= 0) return;
-  const P = IP(sc, t, [[.505, .686], [.548, .692], [.60, .688], [.635, .675], [.668, .65], [.69, .62], [.70, .60], [.715, .55], [.73, .50], [.74, .45], [.765, .405], [.79, .385]]);
-  strokeGold(ctx, () => partialPath(ctx, P, p), 7, P[11][1], P[0][1], fo);
   const gT = rv(ws(13, 'GOES')); if (t > gT) { const [x, y] = camPoint(sc, t, 0.585, 0.745); checkCircle(ctx, x, y, 50, clamp((t - gT) / 0.35), fo); if (t > lT) sparks(ctx, x, y, lT, t, 12, 17, 150, 0.6); }   /* check from GOES, sparks on LOOSE */
 };
 // ---- question: a collar medallion on "COLLAR", a harness medallion on "HARNESS"; then a comment bubble on "COMMENTS"

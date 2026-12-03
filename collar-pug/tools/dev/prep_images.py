@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
-"""Prepare every image for the nose-print video (Siberian Husky, Chukotka, Siberia) -> media/out/<key>.jpg (1080x1920).
+"""Prepare every image for the collar / leash-tug video (pug, Beijing) -> media/out/<key>.jpg (1080x1920).
 Natural colours (no grading)."""
 import os
 from PIL import Image, ImageFilter
 U = '/root/.claude/uploads/878178ae-729f-5ebc-98fa-c808c9a19d05/'
 SRC = {
-    'nose':    U + 'a6542b2e-image.jpg',   # hook: macro of the nose with snowflakes, ice-blue eyes above
-    'village': U + '5e16f692-image.jpg',   # husky standing in snow above a Chukotka village, frozen sea
-    'profile': U + 'e3f3cbd6-image.jpg',   # three-quarter profile, nose texture, tundra
-    'puppy':   U + '1c5b56ff-image.jpg',   # two-month-old puppy on a reindeer skin in a log house
-    'card':    'ref/card_eyefix.jpg',      # (left eye was brown, right one almost white -> both recoloured the same light blue as in the other scenes; original ref/card_orig_browneye.jpg) vintage card with a nose print, oil lamp, fountain pen, husky behind
-    'phone':   U + '9807d789-image.jpg',   # owner photographs the nose with a phone, colourful village houses
-    'dab':     U + '28941f3b-image.jpg',   # owner presses paper to the nose (blue food colouring)
-    'print':   U + '92f33c15-image.jpg',   # the blue nose print held next to the happy husky
-    'sunset':  U + 'e8f49fda-image.jpg',   # husky on a snowy hill above the village and frozen sea at pink sunset
+    'hook':    U + 'f9115c37-image.jpg',   # leash yanked up in a hutong lane, pug's head pulled back, eyes wide
+    'eyes':    U + '09b51bc4-image.jpg',   # close portrait, leash tight above, big eyes, collar with gold buckle
+    'pull':    U + '7cf42b55-image.jpg',   # side view, pug pulls forward on the collar, bicycle on the grey brick wall
+    'jerk':    U + 'e503efe0-image.jpg',   # owner jerks the leash, pug's front paws lift, red lanterns
+    'harness': U + 'a310d80d-image.jpg',   # Y-harness, leash clipped on the back, park with ginkgo, willows and a pavilion
+    'tag':     U + 'afe9db42-image.jpg',   # sitting in a siheyuan courtyard, collar with a blank gold tag + harness
+    'loose':   U + '25c8b743-image.jpg',   # owner stands still, leash hangs in a loose U, pug looks up
+    'sunset':  U + '7959b1f8-image.jpg',   # happy pug in the harness by the Forbidden City moat, corner tower at sunset
 }
 os.makedirs('media/src', exist_ok=True); os.makedirs('media/out', exist_ok=True)
 def fit(im):
@@ -24,6 +23,4 @@ def fit(im):
 for k, f in SRC.items():
     im = Image.open(f).convert('RGB'); im.save(f'media/src/{k}.jpg', quality=95)
     fit(im).save(f'media/out/{k}.jpg', quality=90, optimize=True, progressive=True)
-# small asset: the nose texture for the magnifier and the question medallion
-Image.open('media/out/nose.jpg').crop((300, 760, 760, 1220)).resize((400, 400), Image.LANCZOS).save('media/out/nose_thumb.jpg', quality=92)
 print('done:', sorted(os.listdir('media/out')))

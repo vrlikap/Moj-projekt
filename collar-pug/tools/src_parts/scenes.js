@@ -1,6 +1,6 @@
-// ===== scenes: Dog Imperium nose-print video (Siberian Husky, Chukotka) – timeline, camera, captions, per-sentence animations =====
+// ===== scenes: Dog Imperium collar / leash-tug video (pug, Beijing) – timeline, camera, captions, per-sentence animations =====
 const T_END = Math.round((VO_DUR + TAIL) * FPS) / FPS;
-const LOGO_T = 31.92;                               // last word "world." ends 31.90 (voice file 31.99)
+const LOGO_T = 29.54;                               // last word "safe." ends 29.52 (voice file 29.63)
 const TR = 0.10;                                    // cut transition (<= 4 frames)
 let IMG = {};                                       // filled by main.js (all loaded images by key)
 const rv = s => s - LEAD;                           // reveal time of a spoken word (never late)
@@ -12,14 +12,13 @@ const INK = '#0B0805';
 
 // ---- scenes ----  cam: s = zoom from->to, p = pivot (image point that stays put while zooming)
 const SC = [
-  { key: 'hook',     img: 'nose',    g: 0,  cam: { s: [1.00, 1.12], p: [.47, .475] }, capY: 205 },
-  { key: 'unique',   img: 'village', g: 2,  cam: { s: [1.02, 1.08], p: [.55, .55] } },
-  { key: 'look',     img: 'profile', g: 3,  cam: { s: [1.04, 1.22], p: [.27, .52] } },
-  { key: 'puppy',    img: 'puppy',   g: 5,  cam: { s: [1.10, 1.16], p: [.50, .05] }, capY: 200, capSize: 64 },
-  { key: 'card',     img: 'card',    g: 7,  cam: { s: [1.06, 1.12], p: [.62, .05] } },
-  { key: 'phone',    img: 'phone',   g: 8,  cam: { s: [1.02, 1.08], p: [.55, .49] } },
-  { key: 'dab',      img: 'dab',     g: 10, cam: { s: [1.02, 1.08], p: [.57, .46] }, capY: 1180 },
-  { key: 'print',    img: 'print',   g: 13, cam: { s: [1.02, 1.07], p: [.47, .48] }, capY: 1180 },
+  { key: 'hook',     img: 'hook',    g: 0,  cam: { s: [1.00, 1.10], p: [.46, .52] }, capY: 205 },
+  { key: 'eyes',     img: 'eyes',    g: 1,  cam: { s: [1.02, 1.14], p: [.45, .50] }, capY: 205 },
+  { key: 'pull',     img: 'pull',    g: 4,  cam: { s: [1.02, 1.10], p: [.41, .58] } },
+  { key: 'jerk',     img: 'jerk',    g: 7,  cam: { s: [1.00, 1.10], p: [.46, .52] } },
+  { key: 'harness',  img: 'harness', g: 8,  cam: { s: [1.02, 1.12], p: [.56, .58] } },
+  { key: 'tag',      img: 'tag',     g: 11, cam: { s: [1.04, 1.12], p: [.48, .58] } },
+  { key: 'loose',    img: 'loose',   g: 12, cam: { s: [1.02, 1.07], p: [.60, .62] } },
   { key: 'question', img: 'sunset',  g: 14, cam: { s: [1.02, 1.08], p: [.50, .55] } },
   { key: 'follow',   img: 'sunset',  g: 16, cam: { s: [1.10, 1.16], p: [.50, .50] } },
   { key: 'logo', img: null, logo: true },
@@ -41,7 +40,7 @@ function camPoint(sc, t, ix, iy) { const c = camera(sc, t); return [W / 2 + (ix 
 // ---- captions: black letters with gold edge, key words solid gold (glow / full effect) ----
 const SIZE0 = 74, MAXW = 980, CAPY = 250, BIG = 1.5;   // coloured words (red / green / gold) are 1.5x bigger
 // FULL effect (sheen + one sparkle with gold sparks + glow): green words always, plus these very important gold words
-const FULL = { 0: ['FINGERPRINT'], 1: ['NOSE'], 4: ['UNIQUE'], 5: ['TWO', 'MONTHS'], 7: ['ID'], 13: ['KEEPSAKE'] };
+const FULL = { 1: ['EYES'], 3: ['50%'], 6: ['INJURY'] };   // + the green words HARNESS, LOOSE, SAFE = 6 full effects
 const isFull = (g, wd) => wd.k === 4 || ((wd.k === 1 || wd.k === 3) && (FULL[g] || []).includes(wd.t.replace(/[.,:;?!]/g, '')));
 const capCache = {};
 function capLayout(ctx, g) {
@@ -214,214 +213,176 @@ function lockAt(ctx, t, sc, ix, iy, lockT, r = 92, from = [760, 1380], aMul = 1,
   if (bt > 0) popRings(ctx, x, y, lockT, t, r * 0.9, 0.7 * fo * aMul, 90);
   return [x, y];
 }
-// ===== nose-print video (Siberian Husky, Chukotka): fingerprint, nose lens, age ring, ID card, phone scan, DIY steps =====
-// gold fingerprint icon: loops that open at the bottom; seed changes the pattern (two different prints)
-function fingerprint(ctx, s, p = 1, seed = 0) {
-  const n = 6, lines = [];
-  for (let i = 0; i < n; i++) {
-    const rx = s * (0.16 + 0.15 * i) * (1 + 0.1 * Math.sin(seed * 3.1 + i)), ry = s * (0.24 + 0.15 * i), cy = s * (0.12 - 0.02 * i);
-    const g0 = 0.35 + 0.35 * hash(seed * 17 + i), a0 = Math.PI / 2 + g0, a1 = Math.PI / 2 + TAU - g0 * (0.6 + 0.8 * hash(seed * 5 + i * 3));
-    lines.push([rx, ry, cy, a0, a1, (seed % 2 ? -1 : 1) * 0.12 * hash(seed + i)]);
-  }
-  for (const [lw, col] of [[Math.max(5, s * 0.11), INK], [Math.max(2.5, s * 0.05), gold(-s, s)]]) {
-    ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.lineCap = 'round';
-    lines.forEach(([rx, ry, cy, a0, a1, rot], i) => { const q = clamp(p * n * 1.15 - i); if (q <= 0) return; ctx.beginPath(); ctx.ellipse(0, cy, rx, ry, rot, a0, a0 + (a1 - a0) * eOut(q)); ctx.stroke(); });
-  }
+// ===== collar / leash-tug video (pug, Beijing): eye-pressure gauge, 7 collars, pull vs jerk, neck -> chest, loose leash =====
+const IP = (sc, t, pts) => pts.map(([u, v]) => camPoint(sc, t, u, v));
+function strokeGold(ctx, path, lw, y0, y1, a = 1) {   // black edge + gold line, like the gold letters
+  ctx.save(); ctx.globalAlpha *= a; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  path(); ctx.lineWidth = lw + 7; ctx.strokeStyle = INK; ctx.stroke(); path(); ctx.lineWidth = lw; ctx.strokeStyle = gold(y0, y1); ctx.stroke(); ctx.restore();
 }
-// medallion: black disc + gold ring with a fingerprint drawing itself
-function printBadge(ctx, x, y, r, appear, draw, seed, a = 1) {
+function partialPath(ctx, P, p) {   // polyline drawn up to fraction p of its length
+  const L = []; let tot = 0; for (let i = 1; i < P.length; i++) { const d = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); L.push(d); tot += d; }
+  let left = tot * clamp(p); ctx.beginPath(); ctx.moveTo(...P[0]); let end = P[0];
+  for (let i = 1; i < P.length && left > 0; i++) { const q = Math.min(1, left / L[i - 1]); end = [lerp(P[i - 1][0], P[i][0], q), lerp(P[i - 1][1], P[i][1], q)]; ctx.lineTo(...end); left -= L[i - 1]; }
+  return end;
+}
+function traceEllipse(ctx, x, y, rx, ry, rot, p, a = 1) {   // gold ellipse that draws itself round an object
+  if (p <= 0 || a <= 0) return; const path = () => { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, rot, -Math.PI * 0.6, -Math.PI * 0.6 + TAU * eIO(clamp(p))); };
+  strokeGold(ctx, path, 7, y - ry, y + ry, a);
+}
+// gold collar icon: a ring seen at an angle, buckle in front, a round tag below
+function collarIcon(ctx, s) {
+  ctx.save(); ctx.lineCap = 'round';
+  for (const [lw, col] of [[s * 0.34, INK], [s * 0.22, gold(-s, s)]]) { ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.beginPath(); ctx.ellipse(0, -s * 0.1, s * 0.82, s * 0.42, 0, 0, TAU); ctx.stroke(); }
+  ctx.lineWidth = s * 0.08; ctx.strokeStyle = INK; rr(ctx, s * 0.12, s * 0.12, s * 0.34, s * 0.3, 4); ctx.fillStyle = gold(0, s * 0.5); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(-s * 0.15, s * 0.62, s * 0.2, 0, TAU); ctx.fillStyle = gold(s * 0.4, s * 0.8); ctx.fill(); ctx.lineWidth = s * 0.07; ctx.stroke();
+  ctx.restore();
+}
+// gold harness icon: neck loop and chest loop joined by the back strap, D-ring for the leash on top
+function harnessIcon(ctx, s) {
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const path = () => { ctx.beginPath(); ctx.ellipse(0, -s * 0.48, s * 0.46, s * 0.2, 0, 0, TAU); ctx.moveTo(s * 0.8, s * 0.32); ctx.ellipse(0, s * 0.32, s * 0.8, s * 0.32, 0, 0, TAU);
+    ctx.moveTo(0, -s * 0.68); ctx.lineTo(0, s * 0.0); };
+  for (const [lw, col] of [[s * 0.3, INK], [s * 0.18, gold(-s, s)]]) { ctx.lineWidth = lw; ctx.strokeStyle = col; path(); ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(0, -s * 0.2, s * 0.15, 0, TAU); ctx.lineWidth = s * 0.16; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = s * 0.08; ctx.strokeStyle = gold(-s * 0.4, 0); ctx.stroke();
+  ctx.restore();
+}
+function iconBadge(ctx, icon, x, y, r, appear, a = 1) {
   const k = eBack(clamp(appear)); if (k <= 0 || a <= 0) return; ringBadge(ctx, x, y, r, a, k);
-  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(k, k); fingerprint(ctx, r * 0.62, draw, seed); ctx.restore();
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y + r * 0.06); ctx.scale(k, k); icon(ctx, r * 0.66); ctx.restore();
 }
-// round lens showing the macro nose texture (the dog's own nose, magnified)
-function noseLens(ctx, x, y, r, a, k, t, sheen = -1) {
-  if (a <= 0 || k <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(k, k);
-  { const sp = shadowSprite(`nlens|${r}`, 2 * r, 2 * r, 34, 'rgba(0,0,0,0.6)', c => { c.beginPath(); c.arc(r, r, r, 0, TAU); }); ctx.drawImage(sp.c, -r - sp.pad, -r - sp.pad); }
-  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r - 6, 0, TAU); ctx.clip();
-  const im = IMG.nose_thumb, z = 1 + 0.04 * Math.sin(t * 0.8); if (im) ctx.drawImage(im, -r * z, -r * z, 2 * r * z, 2 * r * z);
-  if (sheen >= 0 && sheen <= 1) { const sx = -r * 1.4 + sheen * r * 2.8, g = ctx.createLinearGradient(sx - 90, -r, sx + 90, r); g.addColorStop(0, 'rgba(255,240,190,0)'); g.addColorStop(0.5, 'rgba(255,236,170,0.45)'); g.addColorStop(1, 'rgba(255,240,190,0)'); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(-r, -r, 2 * r, 2 * r); }
-  ctx.restore();
-  ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.lineWidth = 14; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 8; ctx.strokeStyle = gold(-r, r); ctx.stroke();
+// pressure gauge: black disc, gold dial; the gold needle rises to +50 %
+function gauge(ctx, x, y, r, p, appear, label, a = 1) {
+  const k = eBack(clamp(appear)); if (k <= 0 || a <= 0) return; ringBadge(ctx, x, y, r, a, k);
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(k, k);
+  const A0 = Math.PI * 0.8, A1 = Math.PI * 2.2, R = r * 0.7, an = lerp(A0, A1, clamp(p) * 0.5 / 0.6);   // dial 0 .. +60 %, needle stops at +50 %
+  ctx.lineCap = 'butt'; ctx.lineWidth = 12; ctx.strokeStyle = 'rgba(250,200,58,0.18)'; ctx.beginPath(); ctx.arc(0, 0, R, A0, A1); ctx.stroke();
+  ctx.strokeStyle = gold(-r, r); ctx.beginPath(); ctx.arc(0, 0, R, A0, an); ctx.stroke();
+  for (let i = 0; i <= 6; i++) { const q = lerp(A0, A1, i / 6); ctx.lineWidth = i % 3 ? 3 : 5; ctx.strokeStyle = 'rgba(250,200,58,0.7)'; ctx.beginPath(); ctx.moveTo(Math.cos(q) * (R - 22), Math.sin(q) * (R - 22)); ctx.lineTo(Math.cos(q) * (R - 34), Math.sin(q) * (R - 34)); ctx.stroke(); }
+  ctx.lineCap = 'round'; for (const [lw, col] of [[13, INK], [7, gold(-r, r)]]) { ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(-Math.cos(an) * 14, -Math.sin(an) * 14); ctx.lineTo(Math.cos(an) * (R - 16), Math.sin(an) * (R - 16)); ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(0, 0, 13, 0, TAU); ctx.fillStyle = gold(-13, 13); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
+  if (label > 0) { ctx.globalAlpha *= clamp(label); ctx.textAlign = 'center'; goldText(ctx, '+50%', 0, r * 0.62, r * 0.36, 0.6); }
   ctx.restore();
 }
-// ---- hook: crosshair searches from frame 0; a fingerprint badge draws itself on "FINGERPRINT", then flies into the nose
-// and the crosshair locks on the nose on "NOSE" (the catch)
+// ---- hook: the crosshair searches from frame 0 and locks on the collar on "TUG"; a short gold shock at the collar
 FX.hook = (ctx, t, sc) => {
-  const fT = rv(ws(0, 'FINGERPRINT')), nT = rv(ws(1, 'NOSE')) + 0.04, fo = 1 - seg(t, sc.t1 - 0.2, sc.t1);
-  const [nx, ny] = lockAt(ctx, t, sc, 0.47, 0.475, nT, 130, [820, 1380], 1, -0.25);   /* visible and moving from frame 0 */
-  const fly = eIO(clamp((t - (nT - 0.32)) / 0.32)), bx = lerp(220, nx, fly), by = lerp(1330, ny, fly);
-  printBadge(ctx, bx, by, 104 * (1 - 0.5 * fly), (t - fT + 0.05) / 0.35, (t - fT) / 0.55, 1, fo * (1 - seg(t, nT - 0.06, nT + 0.04)));
-  if (t > nT) { burst(ctx, nx, ny, nT, t, 260, 0.6); sparks(ctx, nx, ny, nT, t, 14, 3, 230, 0.7); }
+  const tT = rv(ws(0, 'TUG')) + 0.04, [x, y] = lockAt(ctx, t, sc, 0.475, 0.565, tT, 96, [780, 1500], 1, -0.25);
+  if (t > tT) { burst(ctx, x, y, tT, t, 230, 0.55); sparks(ctx, x, y, tT, t, 12, 3, 200, 0.6); }
 };
-// ---- no other dog on Earth: two different prints, a gold "≠" between them on "SAME"
-// gold dog NOSE PRINT (like the blue print on the paper): nose outline, two bean nostrils, the groove in the middle, and
-// gold threads inside (the cell pattern of the nose leather). seed -> a different pattern (every dog has its own)
-function nosePath(c, s) {
-  c.beginPath(); c.moveTo(0, -s * 0.74);
-  c.bezierCurveTo(s * 0.45, -s * 0.84, s * 0.98, -s * 0.72, s * 1.0, -s * 0.22);
-  c.bezierCurveTo(s * 1.02, s * 0.22, s * 0.72, s * 0.58, s * 0.32, s * 0.62);
-  c.bezierCurveTo(s * 0.14, s * 0.63, s * 0.06, s * 0.6, 0, s * 0.58);
-  c.bezierCurveTo(-s * 0.06, s * 0.6, -s * 0.14, s * 0.63, -s * 0.32, s * 0.62);
-  c.bezierCurveTo(-s * 0.72, s * 0.58, -s * 1.02, s * 0.22, -s * 1.0, -s * 0.22);
-  c.bezierCurveTo(-s * 0.98, -s * 0.72, -s * 0.45, -s * 0.84, 0, -s * 0.74); c.closePath();
-}
-function nostril(c, s, side) {   // comma-shaped nostril: round head inside, tail sweeping down and out
-  c.beginPath(); c.moveTo(side * s * 0.2, s * 0.08);
-  c.bezierCurveTo(side * s * 0.2, -s * 0.14, side * s * 0.62, -s * 0.2, side * s * 0.7, s * 0.02);
-  c.bezierCurveTo(side * s * 0.76, s * 0.18, side * s * 0.74, s * 0.32, side * s * 0.86, s * 0.42);
-  c.bezierCurveTo(side * s * 0.62, s * 0.4, side * s * 0.52, s * 0.3, side * s * 0.42, s * 0.26);
-  c.bezierCurveTo(side * s * 0.28, s * 0.24, side * s * 0.2, s * 0.2, side * s * 0.2, s * 0.08); c.closePath();
-}
-const NCELLS = {};
-function noseCells(s, seed, cell = 0.27) {   // Voronoi cells of jittered points (computed once per seed)
-  const key = s + '|' + seed + '|' + cell; if (NCELLS[key]) return NCELLS[key];
-  const P = [], st = s * cell;
-  for (let y = -s * 0.85; y <= s * 0.7; y += st) for (let x = -s * 1.05; x <= s * 1.05; x += st) { const i = P.length;
-    P.push([x + (hash(seed * 91 + i * 7) - 0.5) * st * 0.9, y + (hash(seed * 53 + i * 11) - 0.5) * st * 0.9]); }
-  const cells = P.map(([px, py], i) => {
-    let poly = [[-1.3 * s, -1.3 * s], [1.3 * s, -1.3 * s], [1.3 * s, 1.3 * s], [-1.3 * s, 1.3 * s]];
-    P.forEach(([qx, qy], j) => { if (j === i || Math.hypot(qx - px, qy - py) > st * 3) return;
-      const nx = qx - px, ny = qy - py, mx = (px + qx) / 2, my = (py + qy) / 2, f = ([x, y]) => (x - mx) * nx + (y - my) * ny, out = [];
-      poly.forEach((A, k) => { const B = poly[(k + 1) % poly.length], fa = f(A), fb = f(B);
-        if (fa <= 0) out.push(A); if ((fa <= 0) !== (fb <= 0)) { const u = fa / (fa - fb); out.push([A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u]); } });
-      poly = out; });
-    return { poly, d: Math.hypot(px, py * 1.3) };
-  }).sort((a, b) => a.d - b.d);
-  return (NCELLS[key] = cells);
-}
-function nosePrint(ctx, s, p, seed, cell = 0.27) {
-  const cells = noseCells(s, seed, cell), n = Math.ceil(clamp(p) * cells.length * 1.05);
-  ctx.save(); nosePath(ctx, s); ctx.clip(); ctx.lineJoin = 'round';
-  for (const [lw, col] of [[Math.max(4, s * 0.07), INK], [Math.max(2, s * 0.035), gold(-s, s)]]) { ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.beginPath();
-    cells.slice(0, n).forEach(({ poly }) => { poly.forEach(([x, y], k) => k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); }); ctx.stroke(); }
+// ---- eyes: the crosshair locks on the eye on "EYES" (the catch); a gold ellipse draws round the collar on "COLLAR";
+// a pressure gauge pops on "PRESSURE" and its needle reaches +50 % exactly on "FIFTY"; the eye pulses
+FX.eyes = (ctx, t, sc) => {
+  const eT = rv(ws(1, 'EYES')) + 0.04, cT = rv(ws(2, 'COLLAR')), pT = rv(ws(3, 'PRESSURE')), fT = rv(ws(3, '50%')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1);
+  const [ex, ey] = lockAt(ctx, t, sc, 0.385, 0.478, eT, 88, [760, 1400], 1, sc.t0, cT);
+  if (t > eT) burst(ctx, ex, ey, eT, t, 220, 0.5);
+  const [cx, cy] = camPoint(sc, t, 0.515, 0.683), s = camera(sc, t).s;
+  traceEllipse(ctx, cx, cy, 215 * s, 50 * s, 0.04, (t - cT) / 0.5, fo);
+  if (t > cT + 0.45) popRings(ctx, cx, cy, cT + 0.45, t, 60, 0.6 * fo, 160);
+  const GX = 190, GY = 720, p = eIO(clamp((t - (fT - 0.75)) / 0.75));
+  gauge(ctx, GX, GY, 118, p, (t - pT) / 0.35, (t - fT) / 0.2, fo);
+  if (t > fT) { popRings(ctx, GX, GY, fT, t, 118, fo, 80); sparks(ctx, GX, GY - 60, fT + 0.03, t, 12, 5, 160, 0.6);
+    const [x2, y2] = camPoint(sc, t, 0.385, 0.478); popRings(ctx, x2, y2, fT + 0.1, t, 50, 0.8 * fo, 110); }
+};
+// ---- neck: the crosshair locks on the neck on "NECK"; a card with 7 gold collars on "7 COLLARS";
+// on "NONE" a gold X lands on every collar, one after another; the card pulses on "INJURY"
+FX.pull = (ctx, t, sc) => {
+  const nT = rv(ws(4, 'NECK')) + 0.04, sT = rv(ws(5, '7')), oT = rv(ws(6, 'NONE')), iT = rv(ws(6, 'INJURY')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1);
+  lockAt(ctx, t, sc, 0.41, 0.585, nT, 92, [700, 1500]);
+  const k = eBack(clamp((t - sT) / 0.35)); if (k <= 0) return;
+  const X = 60, Y = 690, Wc = 960, Hc = 170;
+  ctx.save(); ctx.globalAlpha *= fo; ctx.translate(540, Y + Hc / 2); ctx.scale(k, k); ctx.translate(-540, -(Y + Hc / 2)); blackCard(ctx, X, Y, Wc, Hc, 30); ctx.restore();
+  for (let i = 0; i < 7; i++) {
+    const x = X + 80 + i * (Wc - 160) / 6, y = Y + Hc / 2, ap = eBack(clamp((t - sT - 0.05 - i * 0.06) / 0.3)), xT = oT + i * 0.07, xp = clamp((t - xT) / 0.18);
+    if (ap <= 0) continue; ctx.save(); ctx.globalAlpha *= fo * (1 - 0.45 * xp); ctx.translate(x, y); ctx.scale(ap, ap); collarIcon(ctx, 54); ctx.restore();
+    if (xp > 0) { ctx.save(); ctx.globalAlpha *= fo; ctx.translate(x, y); const q = eBack(xp); ctx.scale(q, q); const d = 40;
+      for (const [lw, col] of [[22, INK], [13, gold(-d, d)]]) { ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-d, -d); ctx.lineTo(d, d); ctx.moveTo(d, -d); ctx.lineTo(-d, d); ctx.stroke(); }
+      ctx.restore(); }
+  }
+  if (t > iT) { burst(ctx, 540, Y + Hc / 2, iT, t, 380, 0.4 * fo); popRings(ctx, 540, Y + Hc / 2, iT, t, 200, 0.5 * fo, 120); }
+};
+// ---- sudden jerk: a gold shock at the collar on "JERK"; card PULL vs JERK: the JERK bar shoots to about twice the PULL bar
+FX.jerk = (ctx, t, sc) => {
+  const jT = rv(ws(7, 'JERK')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1), t0 = rv(GRP[7].s);
+  const [x, y] = camPoint(sc, t, 0.46, 0.545);
+  if (t > jT) { flash(ctx, x, y, jT, t, 300, 0.6); popRings(ctx, x, y, jT, t, 50, 0.9 * fo, 150); sparks(ctx, x, y, jT, t, 14, 7, 220, 0.6); }
+  const k = eBack(clamp((t - t0) / 0.3)); if (k <= 0) return;
+  const X = 50, Y = 1560, Wc = 440, Hc = 250;
+  ctx.save(); ctx.globalAlpha *= fo; ctx.translate(X + Wc / 2, Y + Hc / 2); ctx.scale(k, k); ctx.translate(-(X + Wc / 2), -(Y + Hc / 2));
+  blackCard(ctx, X, Y, Wc, Hc, 30);
+  const bx = X + 170, bw = Wc - 205, rows = [['PULL', 0.48 * eOut(clamp((t - t0 - 0.15) / 0.4))], ['JERK', eOut(clamp((t - jT) / 0.3))]];
+  rows.forEach(([lab, p], i) => { const yy = Y + 82 + i * 95; ctx.textAlign = 'left'; edgeText(ctx, lab, X + 34, yy + 16, 44, 6);
+    rr(ctx, bx, yy - 20, bw, 40, 20); ctx.fillStyle = 'rgba(250,200,58,0.14)'; ctx.fill();
+    if (p > 0.01) { rr(ctx, bx, yy - 20, Math.max(40, bw * p), 40, 20); ctx.fillStyle = gold(yy - 20, yy + 20); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke(); } });
   ctx.restore();
-  const a = clamp(p * 2.5); if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  for (const [lw, col] of [[Math.max(8, s * 0.13), INK], [Math.max(4, s * 0.065), gold(-s, s)]]) { ctx.lineWidth = lw; ctx.strokeStyle = col;
-    nosePath(ctx, s); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, s * 0.58); ctx.lineTo(0, s * 0.2); ctx.stroke(); }
-  for (const side of [-1, 1]) { nostril(ctx, s, side); ctx.fillStyle = INK; ctx.fill(); ctx.lineWidth = Math.max(3, s * 0.05); ctx.strokeStyle = gold(-s, s); ctx.stroke(); }
-  ctx.restore();
-}
-function noseBadge(ctx, x, y, r, appear, draw, seed, a = 1, cell = 0.27) {
-  const k = eBack(clamp(appear)); if (k <= 0 || a <= 0) return; ringBadge(ctx, x, y, r, a, k);
-  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y + r * 0.04); ctx.scale(k, k); nosePrint(ctx, r * 0.66, draw, seed, cell); ctx.restore();
-}
-// ---- no other dog on Earth: two gold nose prints with clearly different patterns (no sign needed)
-FX.unique = (ctx, t, sc) => {
-  const aT = rv(ws(2, 'NO')), bT = rv(ws(2, 'OTHER')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1), X = 205, R = 142;   /* 2nd nose on OTHER, threads drawn in 0.4 s, +20 % size: both full prints visible together ~1.5 s */
-  noseBadge(ctx, X, 920, R, (t - aT) / 0.3, (t - aT) / 0.4, 3, fo, 0.22);
-  noseBadge(ctx, X, 1310, R, (t - bT) / 0.3, (t - bT) / 0.4, 8, fo, 0.36);
-  if (t > aT) { popRings(ctx, X, 920, aT, t, R, fo * 0.8, 70); sparks(ctx, X, 920, aT + 0.05, t, 10, 7, 130, 0.55); }
-  if (t > bT) { popRings(ctx, X, 1310, bT, t, R, fo * 0.8, 70); sparks(ctx, X, 1310, bT + 0.05, t, 10, 8, 130, 0.55); }
+  if (t > jT + 0.25) sparks(ctx, X + 170 + Wc - 205, Y + 177, jT + 0.25, t, 10, 9, 120, 0.5);
 };
-// ---- look closely: the camera pushes in on the nose; a gold lens shows the nose texture magnified on "CLOSELY";
-// pulse on "BUMPS" / "GROOVES", gold sheen across the lens on "PATTERN", check + sparks on "UNIQUE"
-FX.look = (ctx, t, sc) => {
-  const cT = rv(ws(3, 'CLOSELY')), bT = rv(ws(4, 'BUMPS')), gT = rv(ws(4, 'GROOVES')), pT = rv(ws(4, 'PATTERN')), uT = rv(ws(4, 'UNIQUE')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1);
-  const X = 760, Y = 1390, R = 205, k = eBack(clamp((t - cT) / 0.4)) * (1 + 0.03 * Math.max(0, Math.sin((t - bT) * 9)) * (t > bT && t < bT + 0.35 ? 1 : 0) + 0.03 * Math.max(0, Math.sin((t - gT) * 9)) * (t > gT && t < gT + 0.35 ? 1 : 0));
-  noseLens(ctx, X, Y, R, fo, k, t, (t - pT) / 0.8);
-  if (t > bT) popRings(ctx, X, Y, bT, t, R, fo * 0.8, 70); if (t > gT) popRings(ctx, X, Y, gT, t, R, fo * 0.8, 70);
-  if (t > uT - 0.1) { const cx = X + R * 0.72, cy = Y - R * 0.72; checkCircle(ctx, cx, cy, 48, clamp((t - uT + 0.1) / 0.5), fo); if (t > uT + 0.25) sparks(ctx, cx, cy, uT + 0.25, t, 12, 9, 150, 0.6); }
+// ---- harness: the crosshair searches and locks on the harness on "HARNESS"; then the pressure moves:
+// a pulsing gold point on the neck on "PRESSURE", a gold arrow draws from the neck to the chest on "ONTO", the chest glows on "CHEST"
+FX.harness = (ctx, t, sc) => {
+  const hT = rv(ws(9, 'HARNESS')) + 0.04, g10 = rv(GRP[10].s), pT = rv(ws(10, 'PRESSURE')), nT = rv(ws(10, 'NECK')), oT = rv(ws(10, 'ONTO')), cT = rv(ws(10, 'CHEST')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1);
+  const [hx, hy] = lockAt(ctx, t, sc, 0.555, 0.61, hT, 128, [300, 1450], 1, sc.t0, g10);
+  if (t > hT && t < g10) { burst(ctx, hx, hy, hT, t, 260, 0.55); sparks(ctx, hx, hy, hT, t, 14, 11, 220, 0.6); }
+  if (t < pT - 0.1) return;
+  const [nx, ny] = camPoint(sc, t, 0.588, 0.568), [qx, qy] = camPoint(sc, t, 0.545, 0.642);
+  const na = eOut(clamp((t - pT) / 0.25)) * (1 - 0.75 * eIO(clamp((t - oT) / 0.5))) * fo;   // neck point fades as the pressure leaves it
+  if (na > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, nx, ny, 70 + 12 * Math.sin(t * 9), 0.8 * na); ctx.restore();
+    ctx.save(); ctx.globalAlpha *= na; ctx.beginPath(); ctx.arc(nx, ny, 26, 0, TAU); ctx.lineWidth = 11; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 6; ctx.strokeStyle = gold(ny - 26, ny + 26); ctx.stroke(); ctx.restore();
+    if (t > nT && t < oT) popRings(ctx, nx, ny, nT, t, 30, na, 70); }
+  const ap = eIO(clamp((t - oT) / 0.45)); if (ap > 0) {
+    const P = []; for (let i = 0; i <= 20; i++) { const u = i / 20; P.push([lerp(nx, qx, u) + Math.sin(u * Math.PI) * 120, lerp(ny, qy, u)]); }
+    let end; strokeGold(ctx, () => { end = partialPath(ctx, P, ap * 0.92); }, 9, ny, qy, fo);
+    const j = Math.max(1, Math.round(ap * 0.92 * 20)), [x1, y1] = P[j], [x0, y0] = P[j - 1], an = Math.atan2(y1 - y0, x1 - x0);
+    ctx.save(); ctx.globalAlpha *= fo; ctx.translate(end[0], end[1]); ctx.rotate(an); ctx.beginPath(); ctx.moveTo(20, 0); ctx.lineTo(-14, -17); ctx.lineTo(-14, 17); ctx.closePath();
+    ctx.lineJoin = 'round'; ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke(); ctx.fillStyle = gold(-17, 17); ctx.fill(); ctx.restore(); }
+  if (t > cT) { const ca = eOut(clamp((t - cT) / 0.3)) * fo; ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, qx, qy, 150, 0.55 * ca); ctx.restore();
+    const s = camera(sc, t).s; traceEllipse(ctx, qx, qy, 120 * s, 75 * s, -0.15, (t - cT) / 0.4, fo); popRings(ctx, qx, qy, cT, t, 90, 0.7 * fo, 120); }
 };
-// ---- puppy: a 12-month ring fills two months on "TWO MONTHS" (gold "2" in the middle); a padlock shuts on "LIFE"
-function monthRing(ctx, x, y, r, fill, a, k, hi) {
-  if (a <= 0 || k <= 0) return; ringBadge(ctx, x, y, r, a, k); ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(k, k); ctx.lineCap = 'butt';
-  for (let i = 0; i < 12; i++) { const a0 = -Math.PI / 2 + i * TAU / 12 + 0.06, a1 = a0 + TAU / 12 - 0.12, f = clamp(fill - i);
-    ctx.lineWidth = 22; ctx.strokeStyle = 'rgba(250,200,58,0.16)'; ctx.beginPath(); ctx.arc(0, 0, r - 30, a0, a1); ctx.stroke();
-    if (f > 0) { ctx.strokeStyle = gold(-r, r); ctx.beginPath(); ctx.arc(0, 0, r - 30, a0, a0 + (a1 - a0) * f); ctx.stroke(); } }
-  if (hi > 0) { ctx.textAlign = 'center'; ctx.globalAlpha *= clamp(hi); goldText(ctx, '2', 0, 34, 96, 0.6);
-    ctx.font = `900 30px ${FONT}`; try { ctx.letterSpacing = '1px'; } catch (e) { } ctx.lineJoin = 'round'; ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.strokeText('MONTHS', 0, r + 46); ctx.fillStyle = gold(r + 18, r + 48); ctx.fillText('MONTHS', 0, r + 46); }
-  ctx.restore();
-}
-FX.puppy = (ctx, t, sc) => {
-  const sT = rv(GRP[5].s), tT = rv(ws(5, 'TWO')), mT = rv(ws(5, 'MONTHS')), cT = rv(ws(6, 'CHANGE')), lT = rv(ws(6, 'LIFE')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1);
-  const pT = rv(ws(5, 'PUPPY')), X = 215, Y = 1290, fill = 2 * eIO(clamp((t - pT - 0.2) / 0.6));   /* ring appears on PUPPY and fills to 2 right away (no empty black disc) */
-  monthRing(ctx, X, Y, 125, fill, fo, eBack(clamp((t - pT) / 0.35)), (t - mT + 0.05) / 0.25);
-  if (t > mT) { popRings(ctx, X, Y, mT, t, 125, fo, 70); sparks(ctx, X, Y - 125, mT + 0.05, t, 10, 11, 130, 0.55); }
-  padlock(ctx, 865, 1290, 78, (t - cT) / 0.35, (t - lT + 0.05) / 0.25, fo);
-  if (t > lT + 0.15) { popRings(ctx, 865, 1300, lT + 0.15, t, 90, fo, 70); sparks(ctx, 865, 1290, lT + 0.2, t, 12, 15, 150, 0.6); }
+// ---- name tag: a gold ellipse draws round the collar on "COLLAR"; the tag flashes with a sparkle on "TAG"
+FX.tag = (ctx, t, sc) => {
+  const cT = rv(ws(11, 'COLLAR')), tT = rv(ws(11, 'TAG')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1), s = camera(sc, t).s;
+  const [cx, cy] = camPoint(sc, t, 0.495, 0.548), [tx, ty] = camPoint(sc, t, 0.472, 0.597);
+  traceEllipse(ctx, cx, cy, 120 * s, 40 * s, -0.12, (t - cT) / 0.4, fo);
+  if (t > tT) { burst(ctx, tx, ty, tT, t, 200, 0.6); popRings(ctx, tx, ty, tT, t, 40, 0.9 * fo, 100); const e = clamp((t - tT) / 0.6); if (e < 1) sparkle(ctx, tx + 30, ty - 30, 44 * Math.sin(e * Math.PI), Math.sin(e * Math.PI) * fo, e * 1.4); sparks(ctx, tx, ty, tT, t, 12, 13, 170, 0.6); }
 };
-// ---- kennel clubs: the crosshair finds the nose print on the card on "NOSE PRINTS"; a gold ID card pops on "ID"
-function idCard(ctx, x, y, w, h, appear, t, a = 1) {
-  const k = eBack(clamp(appear)); if (k <= 0 || a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(k, k);
-  blackCard(ctx, -w / 2, -h / 2, w, h, 26);
-  const px = -w / 2 + h / 2, R = h * 0.3; ctx.save(); ctx.translate(px, 0); ringBadge(ctx, 0, 0, R, 1, 1); ctx.translate(0, R * 0.04); nosePrint(ctx, R * 0.68, 1, 5, 0.3); ctx.restore();   /* nose print (not a finger print) on the ID card */
-  ctx.lineCap = 'round'; for (const [yy, ww] of [[-h * 0.17, 0.42], [0, 0.34], [h * 0.17, 0.26]]) { ctx.lineWidth = 16; ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(px + R + 30, yy); ctx.lineTo(px + R + 30 + w * ww, yy); ctx.stroke(); ctx.lineWidth = 9; ctx.strokeStyle = gold(yy - 6, yy + 6); ctx.stroke(); }
-  ctx.textAlign = 'right'; goldText(ctx, 'ID', w / 2 - 26, -h / 2 + 62, 52, 0.6);
-  ctx.restore();
-}
-FX.card = (ctx, t, sc) => {
-  const pT = rv(ws(7, 'NOSE')) + 0.04, iT = rv(ws(7, 'ID')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1);
-  lockAt(ctx, t, sc, 0.44, 0.665, pT, 96, [300, 1500]);
-  idCard(ctx, 265, 880, 380, 200, (t - iT) / 0.35, t, fo);
-  if (t > iT) { popRings(ctx, 265, 880, iT, t, 120, fo * 0.8, 90); }
+// ---- loose leash: two step badges on the left fill on "STOP" (pause) and "WAIT" (hourglass);
+// on "LOOSE" a gold line runs along the slack leash and a gold check pops by the loop
+function pauseIcon(ctx, s) { for (const x of [-s * 0.32, s * 0.32]) { rr(ctx, x - s * 0.17, -s * 0.55, s * 0.34, s * 1.1, s * 0.08); ctx.fillStyle = gold(-s, s); ctx.fill(); ctx.lineWidth = s * 0.1; ctx.strokeStyle = INK; ctx.stroke(); } }
+function hourglassIcon(ctx, s) { ctx.beginPath(); ctx.moveTo(-s * 0.5, -s * 0.65); ctx.lineTo(s * 0.5, -s * 0.65); ctx.lineTo(s * 0.06, 0); ctx.lineTo(s * 0.5, s * 0.65); ctx.lineTo(-s * 0.5, s * 0.65); ctx.lineTo(-s * 0.06, 0); ctx.closePath();
+  ctx.fillStyle = gold(-s, s); ctx.fill(); ctx.lineJoin = 'round'; ctx.lineWidth = s * 0.12; ctx.strokeStyle = INK; ctx.stroke(); }
+FX.loose = (ctx, t, sc) => {
+  const fo = 1 - seg(t, sc.t1 - 0.1, sc.t1), t0 = rv(GRP[12].s) + 0.25, lT = rv(ws(13, 'LOOSE')), uT = rv(ws(13, 'UNTIL'));   /* badges from the start of the scene; leash traced from UNTIL, check on LOOSE */
+  [[rv(ws(13, 'STOP')), pauseIcon, 1], [rv(ws(13, 'WAIT')), hourglassIcon, 2]].forEach(([on, icon, n], i) => {
+    const x = 130, y = 760 + i * 165, ap = eOut(clamp((t - t0 + 0.25 - i * 0.08) / 0.3)); if (ap <= 0) return;
+    ctx.save(); ctx.translate(-(1 - ap) * 160, 0); ringBadge(ctx, x, y, 66, fo * ap, 1); ctx.save(); ctx.globalAlpha *= fo * ap; ctx.translate(x, y);
+    if (t < on) { ctx.textAlign = 'center'; ctx.font = `900 52px ${FONT}`; ctx.fillStyle = 'rgba(250,200,58,0.45)'; ctx.fillText(String(n), 0, 19); }
+    else { const k = eBack(clamp((t - on) / 0.35)); ctx.scale(k, k); icon(ctx, 34); }
+    ctx.restore(); ctx.restore();
+    if (t > on && t < on + 0.8) { popRings(ctx, x, y, on, t, 66, fo, 50); sparks(ctx, x, y, on + 0.05, t, 10, 21 + i, 120, 0.55); } });
+  const p = eIO(clamp((t - uT) / 0.55)); if (p <= 0) return;
+  const P = IP(sc, t, [[.505, .686], [.548, .692], [.60, .688], [.635, .675], [.668, .65], [.69, .62], [.70, .60], [.715, .55], [.73, .50], [.74, .45], [.765, .405], [.79, .385]]);
+  strokeGold(ctx, () => partialPath(ctx, P, p), 7, P[11][1], P[0][1], fo);
+  const gT = rv(ws(13, 'GOES')); if (t > gT) { const [x, y] = camPoint(sc, t, 0.585, 0.745); checkCircle(ctx, x, y, 50, clamp((t - gT) / 0.35), fo); if (t > lT) sparks(ctx, x, y, lT, t, 12, 17, 150, 0.6); }   /* check from GOES, sparks on LOOSE */
 };
-// ---- phone: a gold scan line sweeps the phone screen from "APPS"; the crosshair locks on the nose on the screen on
-// "RECOGNIZE"; a short flash on "PHOTO"; a gold check next to the dog's head on the final "NOSE" (a match)
-FX.phone = (ctx, t, sc) => {
-  const aT = rv(ws(8, 'APPS')), rT = rv(ws(9, 'RECOGNIZE')) + 0.04, pT = rv(ws(9, 'PHOTO')), nT = rv(ws(9, 'NOSE')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1);
-  const [x0, y0] = camPoint(sc, t, 0.502, 0.447), [x1, y1] = camPoint(sc, t, 0.598, 0.543);
-  const sa = eOut(clamp((t - aT) / 0.3)) * fo; if (sa > 0) { ctx.save(); ctx.globalAlpha *= sa; rr(ctx, x0, y0, x1 - x0, y1 - y0, 14); ctx.clip();
-    const u = ((t - aT) * 0.9) % 1, yy = lerp(y0 - 20, y1 + 20, eIO(u)), g = ctx.createLinearGradient(0, yy - 40, 0, yy + 6); g.addColorStop(0, 'rgba(255,220,120,0)'); g.addColorStop(1, 'rgba(255,226,140,0.55)');
-    ctx.fillStyle = g; ctx.fillRect(x0, yy - 40, x1 - x0, 46); ctx.fillStyle = 'rgba(255,236,170,0.95)'; ctx.fillRect(x0, yy, x1 - x0, 4); ctx.restore();
-    rr(ctx, x0, y0, x1 - x0, y1 - y0, 14); ctx.save(); ctx.globalAlpha *= sa; ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 5; ctx.strokeStyle = gold(y0, y1); ctx.stroke(); ctx.restore(); }
-  if (t > rT - 0.8) lockAt(ctx, t, sc, 0.55, 0.50, rT, 64, [540, 1250], 1, rT - 0.8);
-  if (t > pT) burst(ctx, (x0 + x1) / 2, (y0 + y1) / 2, pT, t, 240, 0.7);
-  if (t > nT - 0.1) { checkCircle(ctx, 905, 690, 56, clamp((t - nT + 0.1) / 0.5), fo); if (t > nT + 0.25) sparks(ctx, 905, 690, nT + 0.25, t, 12, 17, 150, 0.6); }
-};
-// ---- DIY print: three gold step badges on the right (1 food colouring, 2 paper, 3 keepsake) that fill on their words;
-// the crosshair finds the nose on "NOSE"; on the keepsake image a gold frame draws itself round the print
-function stepBadge(ctx, x, y, r, n, icon, on, a, t) {
-  if (a <= 0) return; ringBadge(ctx, x, y, r, a, 1); ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y);
-  if (on <= 0) { ctx.textAlign = 'center'; ctx.font = `900 50px ${FONT}`; ctx.fillStyle = 'rgba(250,200,58,0.45)'; ctx.fillText(String(n), 0, 18); }
-  else { const k = eBack(clamp(on)); ctx.scale(k, k);
-    if (icon === 'drop') goldIcon(ctx, teardropPath, 0, 6, 28, 1, 1, 0.7);
-    if (icon === 'paper') { ctx.save(); ctx.rotate(-0.12); rr(ctx, -26, -32, 52, 64, 6); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke(); ctx.fillStyle = gold(-32, 32); ctx.fill(); ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(-8, 2, 8, 6, 0, 0, TAU); ctx.ellipse(9, 2, 8, 6, 0, 0, TAU); ctx.fill(); ctx.restore(); }
-    if (icon === 'heart') goldIcon(ctx, heartPath, 0, 4, 30, 1, 1, 0.7);  }
-  ctx.restore();
-}
-const STEPS = () => [[rv(ws(11, 'DAB')), 'drop'], [rv(ws(12, 'PRESS')), 'paper'], [rv(ws(13, 'KEEPSAKE')), 'heart']];
-function drawSteps(ctx, t, a) {
-  const sT = rv(GRP[10].s), X = 975, Y0 = 300, D = 150;
-  STEPS().forEach(([on, icon], i) => { const ap = eOut(clamp((t - sT - i * 0.1) / 0.3)); if (ap <= 0) return;
-    ctx.save(); ctx.translate((1 - ap) * 160, 0); stepBadge(ctx, X, Y0 + i * D, 60, i + 1, icon, (t - on) / 0.35, a * ap, t); ctx.restore();
-    if (t > on && t < on + 0.8) { popRings(ctx, X, Y0 + i * D, on, t, 60, a, 50); sparks(ctx, X, Y0 + i * D, on + 0.05, t, 10, 21 + i, 120, 0.55); } });
-}
-FX.dab = (ctx, t, sc) => {
-  const fo = 1 - seg(t, sc.t1 - 0.05, sc.t1); drawSteps(ctx, t, fo);
-  const nT = rv(ws(11, 'NOSE')) + 0.04; if (t > nT - 0.7) lockAt(ctx, t, sc, 0.575, 0.455, nT, 80, [760, 1060], 1, nT - 0.7, rv(GRP[12].s) + 0.2);
-};
-FX.print = (ctx, t, sc) => {
-  drawSteps(ctx, t, 1 - seg(t, sc.t1 - 0.2, sc.t1));
-  const oT = rv(ws(13, 'ONE-OF-A-KIND')), kT = rv(ws(13, 'KEEPSAKE')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1), p = eIO(clamp((t - oT) / 0.7)); if (p <= 0) return;
-  const P = [[0.343, 0.384], [0.585, 0.384], [0.585, 0.588], [0.343, 0.588]].map(([u, v]) => camPoint(sc, t, u, v));
-  const per = P.map((q, i) => Math.hypot(P[(i + 1) % 4][0] - q[0], P[(i + 1) % 4][1] - q[1])), tot = per.reduce((s, v) => s + v, 0);
-  const path = () => { ctx.beginPath(); let left = tot * p; ctx.moveTo(...P[0]); for (let i = 0; i < 4 && left > 0; i++) { const b = P[(i + 1) % 4], q = Math.min(1, left / per[i]); ctx.lineTo(lerp(P[i][0], b[0], q), lerp(P[i][1], b[1], q)); left -= per[i]; } };
-  ctx.save(); ctx.globalAlpha *= fo; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; path(); ctx.lineWidth = 15; ctx.strokeStyle = INK; ctx.stroke(); path(); ctx.lineWidth = 8; ctx.strokeStyle = gold(P[0][1], P[2][1]); ctx.stroke(); ctx.restore();
-  if (t > kT) { const cx = (P[0][0] + P[2][0]) / 2, cy = (P[0][1] + P[2][1]) / 2; burst(ctx, cx, cy, kT, t, 300, 0.5); sparks(ctx, P[1][0], P[1][1], kT, t, 14, 25, 170, 0.7); }
-};
-// ---- question: medallion with the nose texture and a gold "?" on "NOSE"; then a comment bubble on "COMMENTS"
+// ---- question: a collar medallion on "COLLAR", a harness medallion on "HARNESS"; then a comment bubble on "COMMENTS"
 FX.question = (ctx, t, sc) => {
-  const t0 = rv(GRP[14].s), tq = rv(GRP[15].s), a = eOut(clamp((t - t0) / 0.3)) * (1 - seg(t, tq - 0.15, tq + 0.05)), cx = 230, cy = 1180;
-  if (a > 0) { const R = 104, s = lerp(0.85, 1, eBack(clamp((t - t0) / 0.4))) * (1 + 0.02 * Math.sin(t * 3)); ctx.save(); ctx.globalAlpha *= a; ctx.translate(cx, cy); ctx.scale(s, s);
-    ctx.save(); ctx.shadowColor = 'rgba(255,205,70,0.5)'; ctx.shadowBlur = 40; ctx.beginPath(); ctx.arc(0, 0, R + 12, 0, TAU); ctx.fillStyle = INK; ctx.fill(); ctx.restore(); thumbRing(ctx, 'nose_thumb', 0, 0, R, 8);
-    const qk = eBack(clamp((t - rv(ws(14, 'NOSE'))) / 0.35)); if (qk > 0) { ctx.save(); ctx.translate(R * 0.8, -R * 0.8); ctx.scale(qk, qk); ctx.beginPath(); ctx.arc(0, 0, 44, 0, TAU); ctx.fillStyle = INK; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = gold(-44, 44); ctx.stroke(); ctx.textAlign = 'center'; goldText(ctx, '?', 0, 22, 60, 0.6); ctx.restore(); }
-    ctx.restore(); }
-  const bk = clamp((t - tq) / 0.35); if (bk > 0) { bubble(ctx, cx, cy - 10, 280, 160, bk, t, 1);
-    const ck = rv(ws(15, 'COMMENTS')); if (t > ck) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, cx, cy - 10, 200, 0.35 * Math.exp(-(t - ck) * 2.5)); ctx.restore(); } }
+  const cT = rv(ws(14, 'COLLAR')), hT = rv(ws(14, 'HARNESS')), tq = rv(GRP[15].s), a = 1 - seg(t, tq - 0.15, tq + 0.05);
+  iconBadge(ctx, collarIcon, 190, 1150, 108, (t - cT) / 0.35, a); iconBadge(ctx, harnessIcon, 890, 1150, 108, (t - hT) / 0.35, a);
+  if (t > cT && t < tq) popRings(ctx, 190, 1150, cT, t, 108, a * 0.8, 70); if (t > hT && t < tq) popRings(ctx, 890, 1150, hT, t, 108, a * 0.8, 70);
+  const bk = clamp((t - tq) / 0.35); if (bk > 0) { bubble(ctx, 230, 1160, 280, 160, bk, t, 1);
+    const ck = rv(ws(15, 'COMMENTS')); if (t > ck) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, 230, 1160, 200, 0.35 * Math.exp(-(t - ck) * 2.5)); ctx.restore(); } }
 };
-// ---- follow: gold FOLLOW pill turns into FOLLOWING; a gold padlock opens on "SECRETS"
+// ---- follow: gold FOLLOW pill turns into FOLLOWING; a gold shield turns its plus into a check on "SAFE"
 FX.follow = (ctx, t, sc) => {
-  const tf = rv(ws(16, 'FOLLOW')), ts = rv(ws(16, 'SECRETS')), k = clamp((t - tf + 0.05) / 0.3); if (k <= 0) return;
-  const x = 330, y = 1470, w = 360, h = 104, pressed = clamp((t - tf - 0.35) / 0.2), s = eBack(k) * (1 - 0.06 * Math.sin(pressed * Math.PI));
+  const tf = rv(ws(16, 'FOLLOW')), ts = rv(ws(16, 'SAFE')), k = clamp((t - tf + 0.05) / 0.3); if (k <= 0) return;
+  const x = 205, y = 1250, w = 340, h = 100, pressed = clamp((t - tf - 0.35) / 0.2), s = eBack(k) * (1 - 0.06 * Math.sin(pressed * Math.PI));
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
   ctx.save(); ctx.shadowColor = 'rgba(255,205,70,0.6)'; ctx.shadowBlur = 30; rr(ctx, -w / 2, -h / 2, w, h, h / 2); ctx.fillStyle = pressed >= 1 ? 'rgba(12,9,5,0.94)' : gold(-h / 2, h / 2); ctx.fill(); ctx.restore();
   rr(ctx, -w / 2, -h / 2, w, h, h / 2); ctx.lineWidth = 5; ctx.strokeStyle = gold(-h / 2, h / 2); ctx.stroke();
-  ctx.textAlign = 'center'; ctx.font = `900 44px ${FONT}`; try { ctx.letterSpacing = '2px'; } catch (e) { }
-  if (pressed < 1) { ctx.fillStyle = INK; ctx.fillText('FOLLOW', 0, 16); } else { goldText(ctx, 'FOLLOWING', 0, 16, 40); }
+  ctx.textAlign = 'center'; ctx.font = `900 42px ${FONT}`; try { ctx.letterSpacing = '2px'; } catch (e) { }
+  if (pressed < 1) { ctx.fillStyle = INK; ctx.fillText('FOLLOW', 0, 15); } else { goldText(ctx, 'FOLLOWING', 0, 15, 38); }
   ctx.restore();
   if (pressed > 0 && pressed < 1) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x, y, 160, 0.4 * (1 - pressed)); ctx.restore(); }
-  padlock(ctx, 870, 1430, 70, (t - ts + 0.3) / 0.35, 1 - clamp((t - ts) / 0.3), 1);
-  if (t > ts + 0.1) { burst(ctx, 870, 1420, ts + 0.1, t, 220, 0.6); sparks(ctx, 870, 1410, ts + 0.1, t, 12, 13, 170, 0.6); }
+  plusShield(ctx, 890, 1250, 66, clamp((t - ts + 0.3) / 0.35), clamp((t - ts) / 0.3), t, 1);
+  if (t > ts + 0.15) sparks(ctx, 890, 1250, ts + 0.15, t, 12, 13, 170, 0.6);
 };
 
 // ---- logo outro ----

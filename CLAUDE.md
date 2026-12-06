@@ -194,6 +194,15 @@ Videi su na engleskom; ovo su ideje na hrvatskom. Prije pisanja teksta svaku či
   - sekundu kadra za cover;
   - iskrene rizike.
 
+## Sponzori (dogovoreno, za kad se jave)
+- **Proizvod na slici:** NIKAD AI crtež pakiranja (AI pokvari logo, slova i boje). Sponzor šalje prave fotografije proizvoda (packshot, najbolje PNG bez pozadine, visoka rezolucija) ili korisnik slika proizvod mobitelom u svojoj kuhinji uz dnevno svjetlo. Pravu fotku ugrađujem u engineu kao sloj (sjena, zlatni okvir/kartica, kruti pokret, odsjaj); pakiranje ostaje 100 % originalno. AI scene oko toga (pas u zemlji podrijetla, zdjela, vlasnik sipa hranu) su BEZ vidljive marke.
+- **Oznaka reklame je obavezna:** TikTok "Content disclosure / Paid partnership", YouTube "Paid promotion".
+- **Format (hrana):** "What's actually in your dog's can?": govorimo što je u konzervi (sastojci) i što pojedini sastojci daju psu (vitamini, minerali…). Video uči čitati etiketu i vrijedi i za one koji proizvod neće kupiti: prvi sastojak = najviše ga ima (redoslijed po težini); "chicken" ≠ "chicken derivatives"; "complete feed" (cjelovita) ≠ "complementary feed" (dodatak); protein, masti i vlaga u analizi.
+- **Tvrdnje:** samo ono što piše na etiketi i što je dokazano, svaka provjerena WebSearchom. Može opće (npr. omega-3 za kožu i dlaku, taurin za srce, kalcij i fosfor za kosti). Ne može: "štiti od bolesti", "pas će živjeti duže", "najzdravija hrana", "veterinari preporučuju" bez dokaza (u EU-u zabranjene tvrdnje za hranu za životinje).
+- **Loš proizvod odbijamo:** ne uljepšavamo lošu etiketu (npr. 4 % mesa, ostalo žitarice). Jedna lažna reklama ruši povjerenje u profil.
+- **Vizualno:** prava fotka konzerve, zlatni nišan se zaključa na etiketu, sastojci izlijeću kao zlatne ikone (meso, riblje ulje, kost za kalcij, srce za taurin), uz svaki kratka zlatna kartica s onim što radi; na kraju pas jede iz zdjele.
+- **Kad se sponzor javi:** korisnik prvo šalje fotku stražnje strane konzerve (sastojci i analiza) i brief (što žele reći, rok). Najprije provjerim etiketu i obećanja i kažem isplati li se suradnja, tek onda pišem tekst.
+
 ## U tijeku: novi video o krpeljima (dalmatinac)
 - Polazište je stari video o krpeljima (WhatsApp VID-20261120-WA0049.mp4, 35,8 s), s istim konceptom: trčanje kroz prirodu, zima, veterinar, pregled…
 - Pasmina je DALMATINAC i isti je pas u svim scenama.

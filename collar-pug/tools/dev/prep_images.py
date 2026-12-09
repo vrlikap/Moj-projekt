@@ -5,7 +5,7 @@ import os
 from PIL import Image, ImageFilter
 U = '/root/.claude/uploads/878178ae-729f-5ebc-98fa-c808c9a19d05/'
 SRC = {
-    'hook':    U + 'a1cf7414-image.jpg',   # leash yanked up on the Great Wall (Mutianyu) in autumn colours, pug's head pulled back
+    'hook':    U + '6f5ac95c-image.jpg',   # low, close shot on a Great Wall walkway: battlements beside the pug, one watchtower behind (subtle easter egg), leash up to the owner
     'eyes':    U + '92658234-image.jpg',   # close portrait, leash tight above, big eyes, collar with gold buckle, red lantern bokeh in a hutong
     'pull':    U + '68c78a6b-image.jpg',   # side view, pug pulls forward on the collar along the palace moat, willows, red lanterns, corner tower
     'jerk':    U + '30741fcb-image.jpg',   # owner jerks the leash by the red palace wall with yellow tiles, ginkgo leaves

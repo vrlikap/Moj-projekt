@@ -12,7 +12,7 @@ const INK = '#0B0805';
 
 // ---- scenes ----  cam: s = zoom from->to, p = pivot (image point that stays put while zooming)
 const SC = [
-  { key: 'hook',     img: 'hook',    g: 0,  cam: { s: [1.00, 1.05], p: [.46, .52] }, capY: 205 },
+  { key: 'hook',     img: 'hook',    g: 0,  cam: { s: [1.00, 1.05], p: [.52, .60] }, capY: 205 },
   { key: 'eyes',     img: 'eyes',    g: 1,  cam: { s: [1.02, 1.14], p: [.45, .50] }, capY: 205 },
   { key: 'pull',     img: 'pull',    g: 4,  cam: { s: [1.02, 1.08], p: [.40, .62] } },
   { key: 'jerk',     img: 'jerk',    g: 7,  cam: { s: [1.00, 1.05], p: [.46, .52] } },
@@ -269,7 +269,7 @@ function gauge(ctx, x, y, r, p, appear, label, a = 1) {
 }
 // ---- hook: the crosshair searches from frame 0 and locks on the collar on "TUG"; a short gold shock at the collar
 FX.hook = (ctx, t, sc) => {
-  const tT = rv(ws(0, 'TUG')) + 0.04, [x, y] = lockAt(ctx, t, sc, 0.505, 0.566, tT, 96, [780, 1500], 1, -0.25);
+  const tT = rv(ws(0, 'TUG')) + 0.04, [x, y] = lockAt(ctx, t, sc, 0.536, 0.632, tT, 96, [780, 1500], 1, -0.25);
   if (t > tT) { burst(ctx, x, y, tT, t, 230, 0.55); sparks(ctx, x, y, tT, t, 12, 3, 200, 0.6); }
 };
 // ---- eyes: the crosshair locks on the eye on "EYES" (the catch); a gold ellipse draws round the collar on "COLLAR";

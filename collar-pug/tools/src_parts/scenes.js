@@ -343,7 +343,7 @@ FX.harness = (ctx, t, sc) => {
 FX.tag = (ctx, t, sc) => {
   const cT = rv(ws(11, 'COLLAR')), tT = rv(ws(11, 'TAG')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1), s = camera(sc, t).s;
   const [cx, cy] = camPoint(sc, t, 0.432, 0.58), [tx, ty] = camPoint(sc, t, 0.378, 0.636);
-  traceEllipse(ctx, cx, cy, 112 * s, 36 * s, -0.1, (t - cT) / 0.4, fo);
+  lockAt(ctx, t, sc, 0.432, 0.58, cT + 0.04, 80, [760, 1450], 1, sc.t0, tT + 0.1);   // crosshair locks on the collar on "COLLAR" (no gold ellipse), hands over to the tag glow on "TAG"
   if (t > tT) { burst(ctx, tx, ty, tT, t, 200, 0.6); popRings(ctx, tx, ty, tT, t, 40, 0.9 * fo, 100); const e = clamp((t - tT) / 0.6); if (e < 1) sparkle(ctx, tx + 30, ty - 30, 44 * Math.sin(e * Math.PI), Math.sin(e * Math.PI) * fo, e * 1.4); sparks(ctx, tx, ty, tT, t, 12, 13, 170, 0.6); }
 };
 // ---- loose leash: two step badges on the left fill on "STOP" (pause) and "WAIT" (hourglass);

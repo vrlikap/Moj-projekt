@@ -286,17 +286,16 @@ FX.eyes = (ctx, t, sc) => {
     const [x2, y2] = camPoint(sc, t, 0.37, 0.503); popRings(ctx, x2, y2, fT + 0.1, t, 50, 0.8 * fo, 110); }
 };
 // ---- neck: the crosshair locks on the neck on "NECK";
-// medallion: gold collar + "7" on "7"; one gold slash on "NONE"; the neck lock pulses on "INJURY"
+// medallion: gold collar on "7"; one gold slash on "NONE"; the neck lock pulses on "INJURY"
 FX.pull = (ctx, t, sc) => {
   const nT = rv(ws(4, 'NECK')) + 0.04, sT = rv(ws(5, '7')), oT = rv(ws(6, 'NONE')), iT = rv(ws(6, 'INJURY')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1);
   lockAt(ctx, t, sc, 0.405, 0.595, nT, 92, [700, 1500]);
-  // one black-gold medallion (no 7-collar strip): a gold collar and a big "7" pop on "7"; on "NONE" ONE gold slash crosses it; on "INJURY" the neck lock pulses
+  // one black-gold medallion (no 7-collar strip): a gold collar pops on "7"; on "NONE" ONE gold slash crosses it; on "INJURY" the neck lock pulses
   const MX = 596, MY = 730, MR = 116, k = clamp((t - sT) / 0.35); if (k <= 0) return;
   ringBadge(ctx, MX, MY, MR, fo, eBack(k));
   ctx.save(); ctx.globalAlpha *= fo; ctx.translate(MX, MY); ctx.scale(eBack(k), eBack(k)); ctx.textAlign = 'center';
   const sl = clamp((t - oT) / 0.25); ctx.globalAlpha *= 1 - 0.35 * sl;
-  ctx.save(); ctx.translate(0, -MR * 0.42); collarIcon(ctx, MR * 0.44); ctx.restore();
-  goldText(ctx, '7', 0, MR * 0.66, Math.round(MR * 0.95), 0.5);
+  ctx.save(); ctx.translate(0, MR * 0.04); collarIcon(ctx, MR * 0.62); ctx.restore();   // only the collar, no "7" (voice and caption already say it)
   ctx.restore();
   if (sl > 0) { ctx.save(); ctx.globalAlpha *= fo; ctx.translate(MX, MY); const d = MR * 0.62, e = eOut(sl);
     for (const [lw, col] of [[22, INK], [12, gold(-d, d)]]) { ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-d, -d); ctx.lineTo(lerp(-d, d, e), lerp(-d, d, e)); ctx.stroke(); }

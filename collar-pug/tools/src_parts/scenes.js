@@ -272,15 +272,14 @@ FX.hook = (ctx, t, sc) => {
   const tT = rv(ws(0, 'TUG')) + 0.04, [x, y] = lockAt(ctx, t, sc, 0.536, 0.632, tT, 96, [780, 1500], 1, -0.25);
   if (t > tT) { burst(ctx, x, y, tT, t, 230, 0.55); sparks(ctx, x, y, tT, t, 12, 3, 200, 0.6); }
 };
-// ---- eyes: the crosshair locks on the eye on "EYES" (the catch); a gold ellipse draws round the collar on "COLLAR";
+// ---- eyes: the crosshair locks on the eye on "EYES" (the catch), then slides down and locks on the collar on "COLLAR";
 // a pressure gauge pops on "PRESSURE" and its needle reaches +50 % exactly on "FIFTY"; the eye pulses
 FX.eyes = (ctx, t, sc) => {
   const eT = rv(ws(1, 'EYES')) + 0.04, cT = rv(ws(2, 'COLLAR')), pT = rv(ws(3, 'PRESSURE')), fT = rv(ws(3, '50%')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1);
   const [ex, ey] = lockAt(ctx, t, sc, 0.37, 0.503, eT, 88, [760, 1400], 1, sc.t0, cT);
   if (t > eT) burst(ctx, ex, ey, eT, t, 220, 0.5);
-  const [cx, cy] = camPoint(sc, t, 0.49, 0.70), s = camera(sc, t).s;
-  traceEllipse(ctx, cx, cy, 215 * s, 52 * s, -0.04, (t - cT) / 0.5, fo);
-  if (t > cT + 0.45) popRings(ctx, cx, cy, cT + 0.45, t, 60, 0.6 * fo, 160);
+  // on "COLLAR" the crosshair slides down from the eye and locks on the collar (no gold ellipse)
+  if (t > cT - 0.32) lockAt(ctx, t, sc, 0.49, 0.70, cT + 0.04, 96, [ex, ey], 1, cT - 0.32);
   const GX = 185, GY = 690, p = eIO(clamp((t - (fT - 0.75)) / 0.75));
   gauge(ctx, GX, GY, 142, p, (t - pT) / 0.35, (t - fT) / 0.2, fo);
   if (t > fT) { popRings(ctx, GX, GY, fT, t, 142, fo, 80); sparks(ctx, GX, GY - 60, fT + 0.03, t, 12, 5, 160, 0.6);

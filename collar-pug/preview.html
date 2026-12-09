@@ -2645,22 +2645,23 @@ FX.eyes = (ctx, t, sc) => {
   if (t > fT) { popRings(ctx, GX, GY, fT, t, 142, fo, 80); sparks(ctx, GX, GY - 60, fT + 0.03, t, 12, 5, 160, 0.6);
     const [x2, y2] = camPoint(sc, t, 0.37, 0.503); popRings(ctx, x2, y2, fT + 0.1, t, 50, 0.8 * fo, 110); }
 };
-// ---- neck: the crosshair locks on the neck on "NECK"; a card with 7 gold collars on "7 COLLARS";
-// on "NONE" a gold X lands on every collar, one after another; the card pulses on "INJURY"
+// ---- neck: the crosshair locks on the neck on "NECK";
+// medallion: gold collar + "7" on "7"; one gold slash on "NONE"; the neck lock pulses on "INJURY"
 FX.pull = (ctx, t, sc) => {
   const nT = rv(ws(4, 'NECK')) + 0.04, sT = rv(ws(5, '7')), oT = rv(ws(6, 'NONE')), iT = rv(ws(6, 'INJURY')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1);
   lockAt(ctx, t, sc, 0.405, 0.595, nT, 92, [700, 1500]);
-  const k = eBack(clamp((t - sT) / 0.35)); if (k <= 0) return;
-  const X = 60, Y = 862, Wc = 960, Hc = 150;   /* between the corner tower and the dog's head */
-  ctx.save(); ctx.globalAlpha *= fo; ctx.translate(540, Y + Hc / 2); ctx.scale(k, k); ctx.translate(-540, -(Y + Hc / 2)); blackCard(ctx, X, Y, Wc, Hc, 30); ctx.restore();
-  for (let i = 0; i < 7; i++) {
-    const x = X + 80 + i * (Wc - 160) / 6, y = Y + Hc / 2, ap = eBack(clamp((t - sT - 0.05 - i * 0.06) / 0.3)), xT = oT + i * 0.07, xp = clamp((t - xT) / 0.18);
-    if (ap <= 0) continue; ctx.save(); ctx.globalAlpha *= fo * (1 - 0.45 * xp); ctx.translate(x, y); ctx.scale(ap, ap); collarIcon(ctx, 54); ctx.restore();
-    if (xp > 0) { ctx.save(); ctx.globalAlpha *= fo; ctx.translate(x, y); const q = eBack(xp); ctx.scale(q, q); const d = 40;
-      for (const [lw, col] of [[22, INK], [13, gold(-d, d)]]) { ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-d, -d); ctx.lineTo(d, d); ctx.moveTo(d, -d); ctx.lineTo(-d, d); ctx.stroke(); }
-      ctx.restore(); }
-  }
-  if (t > iT) { burst(ctx, 540, Y + Hc / 2, iT, t, 380, 0.4 * fo); popRings(ctx, 540, Y + Hc / 2, iT, t, 200, 0.5 * fo, 120); }
+  // one black-gold medallion (no 7-collar strip): a gold collar and a big "7" pop on "7"; on "NONE" ONE gold slash crosses it; on "INJURY" the neck lock pulses
+  const MX = 596, MY = 730, MR = 116, k = clamp((t - sT) / 0.35); if (k <= 0) return;
+  ringBadge(ctx, MX, MY, MR, fo, eBack(k));
+  ctx.save(); ctx.globalAlpha *= fo; ctx.translate(MX, MY); ctx.scale(eBack(k), eBack(k)); ctx.textAlign = 'center';
+  const sl = clamp((t - oT) / 0.25); ctx.globalAlpha *= 1 - 0.35 * sl;
+  ctx.save(); ctx.translate(0, -MR * 0.42); collarIcon(ctx, MR * 0.44); ctx.restore();
+  goldText(ctx, '7', 0, MR * 0.66, Math.round(MR * 0.95), 0.5);
+  ctx.restore();
+  if (sl > 0) { ctx.save(); ctx.globalAlpha *= fo; ctx.translate(MX, MY); const d = MR * 0.62, e = eOut(sl);
+    for (const [lw, col] of [[22, INK], [12, gold(-d, d)]]) { ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-d, -d); ctx.lineTo(lerp(-d, d, e), lerp(-d, d, e)); ctx.stroke(); }
+    ctx.restore(); if (t > oT + 0.25) popRings(ctx, MX, MY, oT + 0.25, t, MR, 0.8 * fo, 90); }
+  if (t > iT) { const [nx, ny] = camPoint(sc, t, 0.405, 0.595); popRings(ctx, nx, ny, iT, t, 60, 0.9 * fo, 130); }
 };
 // ---- sudden jerk: a gold shock at the collar on "JERK"; card PULL vs JERK: the JERK bar shoots to about twice the PULL bar
 FX.jerk = (ctx, t, sc) => {

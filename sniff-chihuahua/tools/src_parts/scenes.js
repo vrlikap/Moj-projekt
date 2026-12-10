@@ -12,7 +12,7 @@ const INK = '#0B0805';
 
 // ---- scenes ----  cam: s = zoom from->to, p = pivot (image point that stays put while zooming)
 const SC = [
-  { key: 'hook',     img: 'hook',    g: 0,  cam: { s: [1.30, 1.38], p: [.70, .62] } },   // tight on the head: the long body and tail stay out of frame
+  { key: 'hook',     img: 'hook',    g: 0,  cam: { s: [1.10, 1.18], p: [.535, .62] } },   // feet stay in frame so the dog reads Chihuahua-sized
   { key: 'pots',     img: 'pots',    g: 2,  cam: { s: [1.02, 1.10], p: [.40, .70] } },
   { key: 'heel',     img: 'heel',    g: 5,  cam: { s: [1.02, 1.08], p: [.42, .58] } },
   { key: 'bowl',     img: 'bowl',    g: 6,  cam: { s: [1.00, 1.06], p: [.62, .62] } },
@@ -315,7 +315,7 @@ function goldQuestion(ctx, x, y, size, a, k = 1) {
 const scFo = (sc, t, d = 0.2) => 1 - seg(t, sc.t1 - d, sc.t1);
 // ---- hook: the crosshair searches from frame 0 and locks on the nose on "SNIFF";
 // on "CHANGE" (the catch) gold scent waves start to flow from the nose; the nose pulses on "WORLD"
-const HOOK_NOSE = [0.68, 0.64];
+const HOOK_NOSE = [0.535, 0.635];
 FX.hook = (ctx, t, sc) => {
   const sT = rv(ws(0, 'SNIFF')) + 0.04, cT = rv(ws(1, 'CHANGE')), wT = rv(ws(1, 'WORLD')), fo = scFo(sc, t);
   const [x, y] = lockAt(ctx, t, sc, ...HOOK_NOSE, sT, 84, [760, 1450], 1, -0.25);

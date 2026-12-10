@@ -17,7 +17,7 @@ const SC = [
   { key: 'heel',     img: 'heel',    g: 5,  cam: { s: [1.02, 1.08], p: [.42, .58] } },
   { key: 'bowl',     img: 'bowl',    g: 6,  cam: { s: [1.00, 1.06], p: [.62, .62] } },
   { key: 'trot',     img: 'trot',    g: 8,  cam: { s: [1.02, 1.10], p: [.46, .55] } },
-  { key: 'jac',      img: 'jac',     g: 10, cam: { s: [1.02, 1.08], p: [.75, .70] } },
+  { key: 'jac',      img: 'jac',     g: 10, cam: { s: [1.02, 1.08], p: [.48, .68] } },
   { key: 'agave',    img: 'agave',   g: 12, cam: { s: [1.02, 1.08], p: [.62, .62] } },
   { key: 'blanket',  img: 'blanket', g: 14, cam: { s: [1.02, 1.10], p: [.45, .70] } },
   { key: 'question', img: 'roof',    g: 15, cam: { s: [1.02, 1.08], p: [.60, .55] } },
@@ -376,7 +376,7 @@ FX.jac = (ctx, t, sc) => {
     rr(c, -s * 0.14, -r - s * 0.3, s * 0.28, s * 0.2, 4); c.fillStyle = gold(-r - s * 0.3, -r); c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke();
     for (const [lw, col] of [[s * 0.14, INK], [s * 0.07, gold(-r, r)]]) { c.lineCap = 'round'; c.lineWidth = lw; c.strokeStyle = col; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.sin(ang) * r * 0.7, -Math.cos(ang) * r * 0.7); c.stroke(); }
     c.beginPath(); c.arc(0, 0, s * 0.1, 0, TAU); c.fillStyle = gold(-8, 8); c.fill(); c.restore(); }, t, (t - sc.t0 - 0.1) / 0.3, fo);
-  lockAt(ctx, t, sc, 0.77, 0.715, nT, 84, [700, 1500], 1, rv(GRP[11].s) - 0.1);
+  lockAt(ctx, t, sc, 0.589, 0.713, nT, 84, [300, 1500], 1, rv(GRP[11].s) - 0.1);
 };
 // ---- tip 2 (change your route): badge 2 with a path that forks on "ROUTE"; scent waves from the nose on "SMELL"
 FX.agave = (ctx, t, sc) => {

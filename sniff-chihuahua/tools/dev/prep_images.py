@@ -9,7 +9,7 @@ SRC = {   # originals kept in ref/img/ (ChatGPT images, 9:16)
     'heel':    'ref/img/3_heel.jpg',       # walking beside the owner on a red leash, plaza with fountain, arcades, jacarandas
     'bowl':    'ref/img/4_bowl.jpg',       # hacienda arcade, dog stands, blue-white Talavera bowl in an unclear spot
     'trot':    'ref/img/5_trot.png',       # same arcade, dog trots happily toward the bowl
-    'jac':     'ref/img/6_jacaranda.jpg',  # owner stopped, dog sniffs fallen jacaranda flowers by a red wall
+    'jac':     'ref/img/6_jacaranda.jpg',  # owner stands still, loose red leash, dog sniffs the roots of a blooming jacaranda; ochre and coral houses (3:4 source, centre-cropped; old: ref/img/old/6_jacaranda_v1_wall.jpg)
     'agave':   'ref/img/7_agave.jpg',      # new route: dirt path between agaves, white chapel in the valley
     'blanket': 'ref/img/8_blanket.jpg',    # at home: treat hidden behind a woven palm basket, the nose finds it; porch with Talavera plates, carved bench, arch with bougainvillea (old: ref/img/old/8_blanket_v1.jpg)
     'roof':    'ref/img/9_rooftop.jpg',    # rooftop at sunset, the dog sits and looks at the camera, domes and spires behind

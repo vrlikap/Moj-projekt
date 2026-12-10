@@ -12,7 +12,7 @@ const INK = '#0B0805';
 
 // ---- scenes ----  cam: s = zoom from->to, p = pivot (image point that stays put while zooming)
 const SC = [
-  { key: 'hook',     img: 'hook',    g: 0,  cam: { s: [1.10, 1.18], p: [.535, .62] } },   // feet stay in frame so the dog reads Chihuahua-sized
+  { key: 'hook',     img: 'hook',    g: 0,  cam: { s: [1.02, 1.10], p: [.47, .65] } },   // feet stay in frame so the dog reads Chihuahua-sized
   { key: 'pots',     img: 'pots',    g: 2,  cam: { s: [1.02, 1.10], p: [.40, .70] } },
   { key: 'heel',     img: 'heel',    g: 5,  cam: { s: [1.02, 1.08], p: [.42, .58] } },
   { key: 'bowl',     img: 'bowl',    g: 6,  cam: { s: [1.00, 1.06], p: [.62, .62] } },
@@ -315,7 +315,7 @@ function goldQuestion(ctx, x, y, size, a, k = 1) {
 const scFo = (sc, t, d = 0.2) => 1 - seg(t, sc.t1 - d, sc.t1);
 // ---- hook: the crosshair searches from frame 0 and locks on the nose on "SNIFF";
 // on "CHANGE" (the catch) gold scent waves start to flow from the nose; the nose pulses on "WORLD"
-const HOOK_NOSE = [0.535, 0.635];
+const HOOK_NOSE = [0.465, 0.685];
 FX.hook = (ctx, t, sc) => {
   const sT = rv(ws(0, 'SNIFF')) + 0.04, cT = rv(ws(1, 'CHANGE')), wT = rv(ws(1, 'WORLD')), fo = scFo(sc, t);
   const [x, y] = lockAt(ctx, t, sc, ...HOOK_NOSE, sT, 84, [760, 1450], 1, -0.25);
@@ -344,7 +344,7 @@ FX.heel = (ctx, t, sc) => {
   const aT = rv(ws(5, 'ANOTHER')), hT = rv(ws(5, 'HEEL')) + 0.04, fo = scFo(sc, t);
   iconBadge(ctx, pawIcon, 175, 760, 112, (t - aT) / 0.35, fo);
   if (t > aT && t < aT + 0.8) popRings(ctx, 175, 760, aT, t, 112, fo, 60);
-  lockAt(ctx, t, sc, 0.42, 0.60, hT, 96, [300, 1500]);
+  lockAt(ctx, t, sc, 0.39, 0.70, hT, 80, [300, 1500]);
 };
 // ---- the test: the crosshair locks on the bowl on "BOWL"; a gold "?" rises over the bowl on "UNCLEAR",
 // it pulses on "FOOD" and on "NOT"
@@ -396,7 +396,7 @@ FX.jac = (ctx, t, sc) => {
   const ang = t >= dT ? 0 : t >= sT ? -w0 * (dT - t) * (dT - t) / (2 * D) : -w0 * D / 2 - w0 * (sT - t);
   stopwatchDial(ctx, X, Y, R, ang, clamp((t - dT) / 0.25), (t - sc.t0 - 0.1) / 0.3, fo);
   if (t > dT && t < dT + 0.9) { popRings(ctx, X, Y, dT, t, R, fo, 60); sparks(ctx, X, Y - R * 0.68, dT, t, 10, 21, 130, 0.55); }
-  lockAt(ctx, t, sc, 0.589, 0.713, nT, 84, [300, 1500], 1, rv(GRP[11].s) - 0.1);
+  lockAt(ctx, t, sc, 0.515, 0.725, nT, 78, [300, 1500], 1, rv(GRP[11].s) - 0.1);
 };
 // ---- tip 2 (change your route): badge 2 with a path that forks on "ROUTE"; scent waves from the nose on "SMELL"
 FX.agave = (ctx, t, sc) => {

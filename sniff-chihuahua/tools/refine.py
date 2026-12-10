@@ -1,31 +1,31 @@
 #!/usr/bin/env python3
-"""Caption groups for the collar / leash-tug video (Pug, Beijing), timed from audio/words.json.
+"""Caption groups for the sniffing video (Chihuahua, Mexico), timed from audio/words.json.
 On-screen words == spoken words. Markup per token:
   !WORD  RED (warning)    ^WORD  GREEN (good / protection, sheen + sparkle)    *WORD  GOLD    -- all three: black edge, 1.5x bigger
   |      line break       A=B     spoken token A shown as B      A+B=C  two spoken tokens shown as one word C
-FIX: group start (first spoken word) confirmed on silencedetect of audio/vo.wav (end of the pause before it)."""
+FIX: group start (first spoken word). Forced-alignment starts are all 0.02-0.16 s BEFORE the silencedetect pause ends (never late), so only the hook is fixed."""
 import json, re
 GROUPS = [
-    "THAT QUICK !TUG | ON YOUR DOG'S LEASH?",
-    "ITS !EYES | FEEL IT TOO.",
-    "WHEN A DOG PULLS | AGAINST ITS *COLLAR,",
-    "THE PRESSURE INSIDE | ITS EYES CAN JUMP | BY ABOUT !FIFTY+PERCENT=50%.",
-    "AND THE *NECK?",
-    "RESEARCHERS TESTED | *SEVEN=7 *COLLARS.",
-    "!NONE COULD | RULE OUT !INJURY | WHEN A DOG PULLS.",
-    "A !SUDDEN !JERK | IS EVEN WORSE.",
-    "SO IF YOUR DOG | LOVES TO *PULL,",
-    "USE A ^HARNESS.",
-    "IT MOVES THE PRESSURE | OFF THE *NECK | AND ONTO THE *CHEST.",
-    "KEEP THE *COLLAR | FOR THE *NAME *TAG.",
-    "AND INSTEAD | OF !YANKING,",
-    "*STOP AND *WAIT | UNTIL THE LEASH | GOES ^LOOSE.",
-    "DOES YOUR DOG WALK | ON A *COLLAR | OR A *HARNESS?",
+    "LETTING YOUR DOG *SNIFF | ON WALKS ISN'T | WASTED TIME.",
+    "IT CAN *CHANGE | HOW YOUR DOG | SEES THE *WORLD.",
+    "IN ONE *STUDY, | SCIENTISTS GAVE DOGS",
+    "*TWO=2 *WEEKS OF | *SNIFFING GAMES,",
+    "SEARCHING FOR TREATS | WITH THEIR *NOSE.",
+    "ANOTHER GROUP ONLY | PRACTICED WALKING | AT *HEEL.",
+    "THEN THE DOGS WERE | TESTED WITH A *BOWL | IN AN UNCLEAR SPOT.",
+    "WAS THERE *FOOD | IN IT, OR NOT?",
+    "THE SNIFFING DOGS | WERE *QUICKER | TO CHECK.",
+    "THEY HAD BECOME | MORE ^OPTIMISTIC.",
+    "SO ON YOUR NEXT WALK, | *SLOW *DOWN.",
+    "LET YOUR DOG | *STOP AND *SNIFF.",
+    "*CHANGE YOUR *ROUTE | SOMETIMES,",
+    "SO THERE'S ALWAYS | SOMETHING *NEW | TO *SMELL.",
+    "AND AT HOME, | HIDE A FEW *TREATS | FOR ITS *NOSE | TO FIND.",
+    "DOES YOUR DOG SNIFF | EVERY SINGLE *TREE?",
     "TELL ME IN THE | *COMMENTS.",
     "AND *FOLLOW FOR | MORE TIPS THAT KEEP | YOUR DOG ^SAFE.",
 ]
-FIX = {0: 0.04, 1: 1.809, 2: 3.108, 3: 4.734, 4: 7.866, 5: 8.514, 6: 10.375, 7: 12.589, 8: 14.360, 9: 16.067,
-       10: 16.967, 11: 19.434, 12: 20.941, 13: 22.042, 14: 24.193, 15: 26.283, 16: 27.284}
+FIX = {0: 0.04}
 W = json.load(open('audio/words.json')); words = W['words']; k = 0; out = []
 norm = lambda s: re.sub(r"[^a-z0-9']", '', s.lower())
 for gi, g in enumerate(GROUPS):

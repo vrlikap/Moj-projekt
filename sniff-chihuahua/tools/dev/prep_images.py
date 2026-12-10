@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Prepare every image for the collar / leash-tug video (pug, Beijing) -> media/out/<key>.jpg (1080x1920).
+"""Prepare every image for the sniffing video (Chihuahua, Mexico) -> media/out/<key>.jpg (1080x1920).
 Natural colours (no grading)."""
 import os
 from PIL import Image, ImageFilter
-U = '/root/.claude/uploads/878178ae-729f-5ebc-98fa-c808c9a19d05/'
-SRC = {
-    'hook':    U + '6f5ac95c-image.jpg',   # low, close shot on a Great Wall walkway: battlements beside the pug, one watchtower behind (subtle easter egg), leash up to the owner
-    'eyes':    U + '92658234-image.jpg',   # close portrait, leash tight above, big eyes, collar with gold buckle, red lantern bokeh in a hutong
-    'pull':    U + '68c78a6b-image.jpg',   # side view, pug pulls forward on the collar along the palace moat, willows, red lanterns, corner tower
-    'jerk':    U + '30741fcb-image.jpg',   # owner jerks the leash by the red palace wall with yellow tiles, ginkgo leaves
-    'harness': U + 'a310d80d-image.jpg',   # Y-harness, leash clipped on the back, park with ginkgo, willows and a pavilion
-    'tag':     U + 'baf8ffcd-image.jpg',   # siheyuan: red pillars, lanterns, persimmon tree, moon gate; collar with a blank gold tag + harness
-    'loose':   U + '25c8b743-image.jpg',   # owner stands still, leash hangs in a loose U, pug looks up
-    'sunset':  U + '7959b1f8-image.jpg',   # happy pug in the harness by the Forbidden City moat, corner tower at sunset
+SRC = {   # originals kept in ref/img/ (ChatGPT images, 9:16)
+    'hook':    'ref/img/1_hook.jpg',       # Chihuahua sniffing the curb, owner's linen trousers and sandals, bougainvillea, yellow and turquoise walls
+    'pots':    'ref/img/2_pots.jpg',       # sniffing three clay pots on Talavera tiles in a hacienda courtyard (sniffing games)
+    'heel':    'ref/img/3_heel.jpg',       # walking beside the owner on a red leash, plaza with fountain, arcades, jacarandas
+    'bowl':    'ref/img/4_bowl.jpg',       # hacienda arcade, dog stands, blue-white Talavera bowl in an unclear spot
+    'trot':    'ref/img/5_trot.png',       # same arcade, dog trots happily toward the bowl
+    'jac':     'ref/img/6_jacaranda.jpg',  # owner stopped, dog sniffs fallen jacaranda flowers by a red wall
+    'agave':   'ref/img/7_agave.jpg',      # new route: dirt path between agaves, white chapel in the valley
+    'blanket': 'ref/img/8_blanket.jpg',    # at home: nose in a rolled woven blanket (hidden treats), Talavera floor
+    'roof':    'ref/img/9_rooftop.jpg',    # rooftop at sunset, the dog sits and looks at the camera, domes and spires behind
 }
 os.makedirs('media/src', exist_ok=True); os.makedirs('media/out', exist_ok=True)
 def fit(im):

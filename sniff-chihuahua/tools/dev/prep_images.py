@@ -5,7 +5,7 @@ import os
 from PIL import Image, ImageFilter
 SRC = {   # originals kept in ref/img/ (ChatGPT images, 9:16)
     'hook':    'ref/img/1_hook.jpg',       # Chihuahua sniffing the curb, owner's linen trousers and sandals, bougainvillea, yellow and turquoise walls
-    'pots':    'ref/img/2_pots.jpg',       # sniffing three clay pots on Talavera tiles in a hacienda courtyard (sniffing games)
+    'pots':    'ref/img/2_pots.jpg',       # nose game: cups tipped over with the nose, sniffs the treat; Talavera fountain, cobalt wall, nopal cactus, bougainvillea (old: ref/img/old/2_pots_v1_courtyard.jpg)
     'heel':    'ref/img/3_heel.jpg',       # walking beside the owner on a red leash, plaza with fountain, arcades, jacarandas
     'bowl':    'ref/img/4_bowl.jpg',       # hacienda arcade, dog stands, blue-white Talavera bowl in an unclear spot
     'trot':    'ref/img/5_trot.png',       # same arcade, dog trots happily toward the bowl

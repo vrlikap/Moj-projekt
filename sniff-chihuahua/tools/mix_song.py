@@ -6,12 +6,12 @@
 - logo: audio/logo_sound_bark.wav (Dog Imperium sonic signature: 'Elegant piano logo' + ONE quiet bark near the end of the last note; the plain piano is audio/logo_sound.mp3),
   starts 0.08 s after the logo begins, ~3 dB below the voice section.
 - final loudness -14 LUFS, true peak -1.5 dBTP."""
-import json, subprocess
+import json, subprocess, os
 TAIL, FPS = 4.2, 30
 VO = json.load(open('audio/cues.json'))['duration']
 T_END = round((VO + TAIL) * FPS) / FPS
-LOGO_T = 29.54                                   # must match scenes.js (last word "safe." ends 29.52)
-BED_DB = -15.7                                   # song -13.3 LUFS -> -20 LUFS, then -9 dB, like the tick mix
+LOGO_T = float(os.environ.get("LOGO_T","33.36"))
+BED_DB = float(os.environ.get("BED_DB", "-17.0"))   # song -12.0 LUFS -> -20 LUFS, then -9 dB, like the tick mix
 SONG_OFF = 0.0                                   # from the start of the song (as in the tick video)
 import os
 LOGO_DB = float(os.environ.get('LOGO_DB', '-10.2'))   # 'Elegant piano logo' (Universfield, Pixabay): 3 notes on ring start / ring / logo reveal

@@ -19,7 +19,7 @@ const SC = [
   { key: 'trot',     img: 'trot',    g: 8,  cam: { s: [1.02, 1.10], p: [.46, .55] } },
   { key: 'jac',      img: 'jac',     g: 10, cam: { s: [1.02, 1.08], p: [.75, .70] } },
   { key: 'agave',    img: 'agave',   g: 12, cam: { s: [1.02, 1.08], p: [.62, .62] } },
-  { key: 'blanket',  img: 'blanket', g: 14, cam: { s: [1.02, 1.10], p: [.68, .64] } },
+  { key: 'blanket',  img: 'blanket', g: 14, cam: { s: [1.02, 1.10], p: [.45, .70] } },
   { key: 'question', img: 'roof',    g: 15, cam: { s: [1.02, 1.08], p: [.60, .55] } },
   { key: 'follow',   img: 'roof',    g: 17, cam: { s: [1.10, 1.16], p: [.60, .55] } },
   { key: 'logo', img: null, logo: true },
@@ -389,7 +389,7 @@ FX.agave = (ctx, t, sc) => {
 FX.blanket = (ctx, t, sc) => {
   const tT = rv(ws(14, 'TREATS')), nT = rv(ws(14, 'NOSE')) + 0.04, fo = scFo(sc, t);
   tipBadge(ctx, 900, 880, 108, 3, tT, boneIcon, t, (t - sc.t0 - 0.1) / 0.3, fo);
-  const [x, y] = lockAt(ctx, t, sc, 0.68, 0.635, nT, 84, [400, 1500], 1, tT - 0.2);
+  const [x, y] = lockAt(ctx, t, sc, 0.437, 0.76, nT, 84, [800, 1500], 1, tT - 0.2);
   if (t > nT) burst(ctx, x, y, nT, t, 200, 0.5);
 };
 // ---- question: a tree medallion on "TREE"; then a comment bubble on "COMMENTS"

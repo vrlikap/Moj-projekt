@@ -11,7 +11,7 @@ SRC = {   # originals kept in ref/img/ (ChatGPT images, 9:16)
     'trot':    'ref/img/5_trot.png',       # same arcade, dog trots happily toward the bowl
     'jac':     'ref/img/6_jacaranda.jpg',  # owner stopped, dog sniffs fallen jacaranda flowers by a red wall
     'agave':   'ref/img/7_agave.jpg',      # new route: dirt path between agaves, white chapel in the valley
-    'blanket': 'ref/img/8_blanket.jpg',    # at home: nose in a rolled woven blanket (hidden treats), Talavera floor
+    'blanket': 'ref/img/8_blanket.jpg',    # at home: treat hidden behind a woven palm basket, the nose finds it; porch with Talavera plates, carved bench, arch with bougainvillea (old: ref/img/old/8_blanket_v1.jpg)
     'roof':    'ref/img/9_rooftop.jpg',    # rooftop at sunset, the dog sits and looks at the camera, domes and spires behind
 }
 os.makedirs('media/src', exist_ok=True); os.makedirs('media/out', exist_ok=True)

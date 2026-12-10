@@ -2727,15 +2727,35 @@ FX.trot = (ctx, t, sc) => {
   moodGauge(ctx, X, Y, 130, p, (t - g9 - 0.05) / 0.35, fo);
   if (t > oT + 0.4) { popRings(ctx, X, Y, oT + 0.4, t, 130, fo, 80); sparks(ctx, X + 86, Y + 23, oT + 0.4, t, 12, 9, 150, 0.6); }
 };
-// ---- tip 1 (slow down): badge 1 with a stopwatch whose hand slows down and stops on "DOWN"; the crosshair locks on the nose on "SNIFF"
+// ---- tip 1 (slow down): the whole badge is a gold stopwatch (15 / 30 / 45 / 60 in dim gold, side button, gold "1" tab on top);
+// the hand runs fast from the start of the scene, slows down from "SLOW" and stops exactly on 60 on "DOWN", the 60 lights up in full gold;
+// the crosshair locks on the nose on "SNIFF"
+function stopwatchDial(ctx, x, y, r, ang, lit, appear, a = 1) {
+  const k = eBack(clamp(appear)); if (k <= 0 || a <= 0) return;
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(k, k);
+  { const bx = Math.cos(-Math.PI / 4) * r, by = Math.sin(-Math.PI / 4) * r; ctx.save(); ctx.translate(bx, by); ctx.rotate(Math.PI / 4);   // side button
+    rr(ctx, -r * 0.09, -r * 0.2, r * 0.18, r * 0.2, 4); ctx.fillStyle = gold(-r * 0.2, 0); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore(); }
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 26; ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fillStyle = 'rgba(12,9,5,0.92)'; ctx.fill(); ctx.restore();
+  ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.lineWidth = 6; ctx.strokeStyle = gold(-r, r); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, r - 11, 0, TAU); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(250,200,58,0.3)'; ctx.stroke();
+  for (let i = 0; i < 60; i++) { if (i % 15 === 0) continue; const q = i / 60 * TAU, big = i % 5 === 0, r0 = r - 16, r1 = r - (big ? 30 : 23);
+    ctx.lineWidth = big ? 3.5 : 1.6; ctx.strokeStyle = big ? 'rgba(250,200,58,0.8)' : 'rgba(250,200,58,0.45)'; ctx.beginPath(); ctx.moveTo(Math.sin(q) * r0, -Math.cos(q) * r0); ctx.lineTo(Math.sin(q) * r1, -Math.cos(q) * r1); ctx.stroke(); }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `900 ${Math.round(r * 0.22)}px ${FONT}`; try { ctx.letterSpacing = '0px'; } catch (e) { }
+  for (const [n, i] of [['60', 0], ['15', 15], ['30', 30], ['45', 45]]) { const q = i / 60 * TAU, rn = r * 0.68, nx = Math.sin(q) * rn, ny = -Math.cos(q) * rn + r * 0.01;
+    ctx.fillStyle = 'rgba(250,200,58,0.45)'; ctx.fillText(n, nx, ny);
+    if (n === '60' && lit > 0) { ctx.save(); ctx.globalAlpha *= clamp(lit); ctx.shadowColor = 'rgba(255,205,70,0.95)'; ctx.shadowBlur = 22; ctx.fillStyle = gold(ny - r * 0.12, ny + r * 0.12); ctx.fillText(n, nx, ny); ctx.restore(); } }
+  ctx.lineCap = 'round'; for (const [lw, col] of [[11, INK], [6, gold(-r, r)]]) { ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(-Math.sin(ang) * r * 0.14, Math.cos(ang) * r * 0.14); ctx.lineTo(Math.sin(ang) * r * 0.5, -Math.cos(ang) * r * 0.5); ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(0, 0, r * 0.08, 0, TAU); ctx.fillStyle = gold(-10, 10); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, -r, r * 0.22, 0, TAU); ctx.fillStyle = gold(-r * 1.22, -r * 0.78); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();   // "1" tab
+  ctx.font = `900 ${Math.round(r * 0.28)}px ${FONT}`; ctx.fillStyle = INK; ctx.fillText('1', 0, -r + r * 0.02);
+  ctx.restore();
+}
 FX.jac = (ctx, t, sc) => {
-  const sT = rv(ws(10, 'SLOW')), dT = rv(ws(10, 'DOWN')), nT = rv(ws(11, 'SNIFF')) + 0.04, fo = scFo(sc, t), X = 175, Y = 760;
-  const ang = 2.6 * TAU * (1 - Math.exp(-Math.max(0, t - sT) * 2.2)) * (t < dT + 0.4 ? 1 : 1);
-  tipBadge(ctx, X, Y, 108, 1, sT, (c, s) => { c.save(); c.translate(0, s * 0.12); const r = s * 0.78;
-    c.beginPath(); c.arc(0, 0, r, 0, TAU); c.lineWidth = s * 0.14; c.strokeStyle = INK; c.stroke(); c.lineWidth = s * 0.08; c.strokeStyle = gold(-r, r); c.stroke();
-    rr(c, -s * 0.14, -r - s * 0.3, s * 0.28, s * 0.2, 4); c.fillStyle = gold(-r - s * 0.3, -r); c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke();
-    for (const [lw, col] of [[s * 0.14, INK], [s * 0.07, gold(-r, r)]]) { c.lineCap = 'round'; c.lineWidth = lw; c.strokeStyle = col; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.sin(ang) * r * 0.7, -Math.cos(ang) * r * 0.7); c.stroke(); }
-    c.beginPath(); c.arc(0, 0, s * 0.1, 0, TAU); c.fillStyle = gold(-8, 8); c.fill(); c.restore(); }, t, (t - sc.t0 - 0.1) / 0.3, fo);
+  const sT = rv(ws(10, 'SLOW')), dT = rv(ws(10, 'DOWN')) + 0.05, nT = rv(ws(11, 'SNIFF')) + 0.04, fo = scFo(sc, t), X = 175, Y = 760, R = 118;
+  const w0 = 2 * TAU, D = Math.max(0.3, dT - sT);   // 2 turns a second, then a smooth stop on 60 (angle 0) exactly on "DOWN"
+  const ang = t >= dT ? 0 : t >= sT ? -w0 * (dT - t) * (dT - t) / (2 * D) : -w0 * D / 2 - w0 * (sT - t);
+  stopwatchDial(ctx, X, Y, R, ang, clamp((t - dT) / 0.25), (t - sc.t0 - 0.1) / 0.3, fo);
+  if (t > dT && t < dT + 0.9) { popRings(ctx, X, Y, dT, t, R, fo, 60); sparks(ctx, X, Y - R * 0.68, dT, t, 10, 21, 130, 0.55); }
   lockAt(ctx, t, sc, 0.589, 0.713, nT, 84, [300, 1500], 1, rv(GRP[11].s) - 0.1);
 };
 // ---- tip 2 (change your route): badge 2 with a path that forks on "ROUTE"; scent waves from the nose on "SMELL"

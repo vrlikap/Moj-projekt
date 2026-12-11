@@ -18,7 +18,7 @@ const SC = [
   { key: 'bowl',     img: 'bowl',    g: 6,  cam: { s: [1.00, 1.06], p: [.62, .62] } },
   { key: 'trot',     img: 'trot',    g: 8,  cam: { s: [1.02, 1.10], p: [.40, .60] } },
   { key: 'jac',      img: 'jac',     g: 10, cam: { s: [1.02, 1.08], p: [.48, .68] } },
-  { key: 'agave',    img: 'agave',   g: 12, cam: { s: [1.02, 1.08], p: [.62, .62] } },
+  { key: 'agave',    img: 'agave',   g: 12, cam: { s: [1.02, 1.08], p: [.70, .60] } },
   { key: 'blanket',  img: 'blanket', g: 14, cam: { s: [1.02, 1.10], p: [.45, .70] } },
   { key: 'question', img: 'roof',    g: 15, cam: { s: [1.02, 1.08], p: [.60, .55] } },
   { key: 'follow',   img: 'roof',    g: 17, cam: { s: [1.10, 1.16], p: [.60, .55] } },
@@ -403,7 +403,8 @@ FX.agave = (ctx, t, sc) => {
   const rT = rv(ws(12, 'ROUTE')), nwT = rv(ws(13, 'NEW')), smT = rv(ws(13, 'SMELL')), fo = scFo(sc, t), X = 175, Y = 760;
   tipBadge(ctx, X, Y, 108, 2, rT, (c, s) => routeIcon(c, s, clamp((t - rT) / 0.6)), t, (t - sc.t0 - 0.1) / 0.3, fo);
   if (t > nwT) { burst(ctx, X, Y, nwT, t, 190, 0.5); const e = clamp((t - nwT) / 0.6); if (e < 1) sparkle(ctx, X + 70, Y - 70, 40 * Math.sin(e * Math.PI), Math.sin(e * Math.PI) * fo, e * 1.4); }
-  const [nx, ny] = camPoint(sc, t, 0.645, 0.665); scentWaves(ctx, nx + 10, ny - 20, nwT, t, -Math.PI * 0.35, fo, 190);
+  const [fx, fy] = camPoint(sc, t, 0.93, 0.50);   // scent rises from the geraniums the dog is sniffing, up over the open stairs
+  scentWaves(ctx, fx, fy, rv(GRP[13].s), t, -Math.PI * 0.72, fo, 260);
 };
 // ---- tip 3 (hide treats at home): badge 3 with a gold bone on "TREATS"; the crosshair locks on the nose in the blanket on "NOSE"
 FX.blanket = (ctx, t, sc) => {

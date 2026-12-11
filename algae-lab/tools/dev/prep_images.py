@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""Prepare every image for the sniffing video (Chihuahua, Mexico) -> media/out/<key>.jpg (1080x1920).
+"""Prepare every image for the blue-green algae video (chocolate Labrador, Newfoundland) -> media/out/<key>.jpg (1080x1920).
 Natural colours (no grading)."""
 import os
 from PIL import Image, ImageFilter
-SRC = {   # originals kept in ref/img/ (ChatGPT images, 9:16)
-    'hook':    'ref/img/1_hook.jpg',       # Chihuahua-scale dog sniffing the curb (3:4, crop shifted right to keep both shoes; old: ref/img/old/1_hook_v1_big.jpg, 1_hook_v2_9x16.jpg), owner's linen trousers and sandals, bougainvillea, yellow and turquoise walls
-    'pots':    'ref/img/2_pots.png',       # nose game, Chihuahua-scale dog: pots bigger than its head, tipped one over with the nose; Talavera fountain, cobalt wall, nopal, bougainvillea (old: ref/img/old/2_pots_v1_courtyard.jpg, 2_pots_v2_big.jpg)
-    'heel':    'ref/img/3_heel.jpg',       # small dog walking beside the owner on a red leash (old: ref/img/old/3_heel_v1_big.jpg), plaza with fountain, arcades, jacarandas
-    'bowl':    'ref/img/4_bowl.jpg',       # hacienda arcade, small dog stands away from the flower-pattern Talavera bowl (same bowl as the trot scene; old swirl bowl: ref/img/old/4_bowl_v1_swirl.jpg)
-    'trot':    'ref/img/5_trot.jpg',       # low and close, nose in a SMALLER flower-pattern Talavera bowl (same size relative to the dog as in the test scene), tail up (big-bowl version: ref/img/old/5_trot_v2_bigbowl.jpg; same-framing shot: ref/img/old/5_trot_v1_samekadar.png)
-    'jac':     'ref/img/6_jacaranda.jpg',  # owner stands still, loose red leash, dog sniffs the roots of a blooming jacaranda; ochre and coral houses (3:4 source, centre-cropped; old: ref/img/old/6_jacaranda_v1_wall.jpg, 6_jacaranda_v2_big.jpg)
-    'agave':   'ref/img/7_alley.png',      # new route: steep stone stairway alley in Guanajuato, colourful houses, the dog sniffs geraniums in a terracotta pot (old agave path with a big dog: ref/img/old/7_agave_v1_big.jpg)
-    'blanket': 'ref/img/8_blanket.jpg',    # at home: treat hidden behind a woven palm basket, the nose finds it; porch with Talavera plates, carved bench, arch with bougainvillea (old: ref/img/old/8_blanket_v1.jpg)
-    'roof':    'ref/img/9_rooftop.jpg',    # rooftop at sunset, the dog sits and looks at the camera, domes and spires behind
+SRC = {   # originals kept in ref/img/ (ChatGPT images, 9:16); old versions in ref/img/old/
+    'hook':   'ref/img/1_hook.jpg',     # dog wades into a Newfoundland lake, green algae in front, small moose on the far shore (no-moose version: old/1_hook_v1_nomoose.jpg)
+    'lick':   'ref/img/2_lick.jpg',     # wet dog on pink granite licks its front leg, green algae flecks on the fur
+    'cove':   'ref/img/3_cove.jpg',     # warm still cove, green algae swirls in front, dog on the granite behind
+    'look':   'ref/img/4_look.jpg',     # dog looks down into clear-looking water, its reflection, small loon on the far lake (no-loon version: old/4_look_v1_noloon.jpg)
+    'dock':   'ref/img/5_dock.jpg',     # owner leans over the water on an old dock, dog beside him, red cedar canoe (no-canoe version: old/5_dock_v1_nocanoe.jpg)
+    'paint':  'ref/img/6_paint.jpg',    # owner's hand holds the dog back by the collar, algae like spilled green paint, foam
+    'rinse':  'ref/img/7_rinse.jpg',    # owner rinses the wet dog with a water jug by a red clapboard cabin
+    'vet':    'ref/img/8_vet.jpg',      # vet examines the dog, St. John's jellybean row houses through the window
+    'swim':   'ref/img/9_swim.jpg',     # happy dog swims in the clear fjord of Gros Morne (Western Brook Pond)
+    'follow': 'ref/img/10_follow.jpg',  # dog sits on coastal rocks at sunset, white lighthouse with a red top
 }
-CROPX = {'hook': 465/864}   # horizontal centre of the 9:16 crop for 3:4 sources (default: middle)
+CROPX = {}   # horizontal centre of the 9:16 crop for 3:4 sources (default: middle)
 os.makedirs('media/src', exist_ok=True); os.makedirs('media/out', exist_ok=True)
 def fit(im, cx=0.5):
     W, H = 1080, 1920; s = max(W / im.width, H / im.height)

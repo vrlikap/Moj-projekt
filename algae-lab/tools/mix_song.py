@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
-"""Mix for the sniffing video (Chihuahua) -> audio/mix.mp3 (length = voice + 4.2 s logo tail).
-- bed: audio/song.mp3 ('Motivational Inspiring Piano', Pixabay, Good_B_Music) from 31.11 s, so its full-band entry (33.94 s)
-   lands on the catch "It can change..." (2.57 s); the quiet break before it sits under the hook;
-   ducked under the voice (sidechain), ~3 dB lower than test mix 5;
-  fades out in 0.35 s right after the last word ("safe").
+"""Mix for the blue-green algae video (chocolate Labrador) -> audio/mix.mp3 (length = voice + 4.2 s logo tail).
+- bed: audio/song.mp3 ('Breaking news suspense', Pixabay, delosound; the danger-series song) from its start, as in the tick, puddle and collar videos;
+   ducked under the voice (sidechain); fades out in 0.35 s right after the last word ("safe").
 - logo: audio/logo_sound_bark.wav (Dog Imperium sonic signature: 'Elegant piano logo' + ONE quiet bark near the end of the last note; the plain piano is audio/logo_sound.mp3),
   starts 0.08 s after the logo begins, ~3 dB below the voice section.
 - final loudness -14 LUFS, true peak -1.5 dBTP."""
@@ -11,9 +9,9 @@ import json, subprocess, os
 TAIL, FPS = 4.2, 30
 VO = json.load(open('audio/cues.json'))['duration']
 T_END = round((VO + TAIL) * FPS) / FPS
-LOGO_T = float(os.environ.get("LOGO_T", "36.24"))   # last word "safe." ends 36.22 (TEMPO 1.10)
-BED_DB = float(os.environ.get("BED_DB", "-25.0"))   # used part -9.0 LUFS -> -20 LUFS, -9 dB, then -6 dB more, then +1 dB "za zub" (user-tuned level)
-SONG_OFF = float(os.environ.get("SONG_OFF", "31.11"))   # full-band entry 33.94 s -> catch "It" at 2.83 s (TEMPO 1.10)
+LOGO_T = float(os.environ.get("LOGO_T", "32.00"))   # last word "safe." ends 31.98 (TEMPO 1.10); must match scenes.js
+BED_DB = float(os.environ.get("BED_DB", "-15.7"))   # same level as the tick / puddle / collar mixes
+SONG_OFF = float(os.environ.get("SONG_OFF", "0.0"))   # from the start of the song (danger series)
 import os
 LOGO_DB = float(os.environ.get('LOGO_DB', '-10.2'))   # 'Elegant piano logo' (Universfield, Pixabay): 3 notes on ring start / ring / logo reveal
 LOGO_FILE = os.environ.get('LOGO_FILE', 'audio/logo_sound_bark.wav')

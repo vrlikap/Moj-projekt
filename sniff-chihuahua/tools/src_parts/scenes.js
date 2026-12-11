@@ -16,7 +16,7 @@ const SC = [
   { key: 'pots',     img: 'pots',    g: 2,  cam: { s: [1.02, 1.10], p: [.40, .70] } },
   { key: 'heel',     img: 'heel',    g: 5,  cam: { s: [1.02, 1.08], p: [.42, .58] } },
   { key: 'bowl',     img: 'bowl',    g: 6,  cam: { s: [1.00, 1.06], p: [.62, .62] } },
-  { key: 'trot',     img: 'trot',    g: 8,  cam: { s: [1.02, 1.10], p: [.46, .55] } },
+  { key: 'trot',     img: 'trot',    g: 8,  cam: { s: [1.02, 1.10], p: [.40, .60] } },
   { key: 'jac',      img: 'jac',     g: 10, cam: { s: [1.02, 1.08], p: [.48, .68] } },
   { key: 'agave',    img: 'agave',   g: 12, cam: { s: [1.02, 1.08], p: [.62, .62] } },
   { key: 'blanket',  img: 'blanket', g: 14, cam: { s: [1.02, 1.10], p: [.45, .70] } },
@@ -360,7 +360,7 @@ FX.bowl = (ctx, t, sc) => {
 };
 // ---- quicker: a gold stopwatch with a fast hand on "QUICKER"; then a mood gauge whose needle swings to "+" on "OPTIMISTIC"
 FX.trot = (ctx, t, sc) => {
-  const qT = rv(ws(8, 'QUICKER')), g9 = rv(GRP[9].s), oT = rv(ws(9, 'OPTIMISTIC')), fo = scFo(sc, t), X = 860, Y = 760;
+  const qT = rv(ws(8, 'QUICKER')), g9 = rv(GRP[9].s), oT = rv(ws(9, 'OPTIMISTIC')), fo = scFo(sc, t), X = 800, Y = 1400;   // on the empty floor right of the bowl, clear of the dog
   const swA = clamp((t - qT) / 0.35) * (1 - seg(t, g9 - 0.1, g9 + 0.15));
   if (swA > 0) { stopwatch(ctx, X, Y, 105, (t - qT) / 0.35, t, (t - qT) * 9, fo * (1 - seg(t, g9 - 0.1, g9 + 0.15))); if (t < qT + 0.8) sparks(ctx, X, Y, qT, t, 10, 5, 140, 0.5); }
   const p = lerp(0.18, 1, eIO(clamp((t - (oT - 0.35)) / 0.75)));

@@ -8,7 +8,7 @@ SRC = {   # originals kept in ref/img/ (ChatGPT images, 9:16)
     'pots':    'ref/img/2_pots.jpg',       # nose game: cups tipped over with the nose, sniffs the treat; Talavera fountain, cobalt wall, nopal cactus, bougainvillea (old: ref/img/old/2_pots_v1_courtyard.jpg)
     'heel':    'ref/img/3_heel.jpg',       # small dog walking beside the owner on a red leash (old: ref/img/old/3_heel_v1_big.jpg), plaza with fountain, arcades, jacarandas
     'bowl':    'ref/img/4_bowl.jpg',       # hacienda arcade, dog stands, blue-white Talavera bowl in an unclear spot
-    'trot':    'ref/img/5_trot.png',       # same arcade, dog trots happily toward the bowl
+    'trot':    'ref/img/5_trot.jpg',       # new angle: low and close, the dog pushes its nose into the Talavera bowl, tail up (old same-framing shot: ref/img/old/5_trot_v1_samekadar.png)
     'jac':     'ref/img/6_jacaranda.jpg',  # owner stands still, loose red leash, dog sniffs the roots of a blooming jacaranda; ochre and coral houses (3:4 source, centre-cropped; old: ref/img/old/6_jacaranda_v1_wall.jpg, 6_jacaranda_v2_big.jpg)
     'agave':   'ref/img/7_agave.jpg',      # new route: dirt path between agaves, white chapel in the valley
     'blanket': 'ref/img/8_blanket.jpg',    # at home: treat hidden behind a woven palm basket, the nose finds it; porch with Talavera plates, carved bench, arch with bougainvillea (old: ref/img/old/8_blanket_v1.jpg)

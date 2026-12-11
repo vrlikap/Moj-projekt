@@ -12,7 +12,7 @@ TAIL, FPS = 4.2, 30
 VO = json.load(open('audio/cues.json'))['duration']
 T_END = round((VO + TAIL) * FPS) / FPS
 LOGO_T = float(os.environ.get("LOGO_T", "33.23"))   # last word "safe." ends 33.21
-BED_DB = float(os.environ.get("BED_DB", "-26.0"))   # used part -9.0 LUFS -> -20 LUFS, -9 dB, then -6 dB more (user-tuned level)
+BED_DB = float(os.environ.get("BED_DB", "-25.0"))   # used part -9.0 LUFS -> -20 LUFS, -9 dB, then -6 dB more, then +1 dB "za zub" (user-tuned level)
 SONG_OFF = float(os.environ.get('SONG_OFF', '31.37'))   # full-band entry 33.94 s -> catch 'It' at 2.57 s
 import os
 LOGO_DB = float(os.environ.get('LOGO_DB', '-10.2'))   # 'Elegant piano logo' (Universfield, Pixabay): 3 notes on ring start / ring / logo reveal

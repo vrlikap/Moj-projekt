@@ -13,7 +13,7 @@ const INK = '#0B0805';
 // ---- scenes ----  cam: s = zoom from->to, p = pivot (image point that stays put while zooming)
 const SC = [
   { key: 'hook',     img: 'hook',    g: 0,  cam: { s: [1.02, 1.10], p: [.47, .65] } },   // feet stay in frame so the dog reads Chihuahua-sized
-  { key: 'pots',     img: 'pots',    g: 2,  cam: { s: [1.02, 1.10], p: [.40, .70] } },
+  { key: 'pots',     img: 'pots',    g: 2,  cam: { s: [1.02, 1.10], p: [.55, .68] } },
   { key: 'heel',     img: 'heel',    g: 5,  cam: { s: [1.02, 1.08], p: [.42, .58] } },
   { key: 'bowl',     img: 'bowl',    g: 6,  cam: { s: [1.00, 1.06], p: [.62, .62] } },
   { key: 'trot',     img: 'trot',    g: 8,  cam: { s: [1.02, 1.10], p: [.40, .60] } },
@@ -327,7 +327,7 @@ FX.hook = (ctx, t, sc) => {
 // the crosshair locks on the nose in the pot on "NOSE"
 FX.pots = (ctx, t, sc) => {
   const sT = rv(ws(2, 'STUDY')), wT = rv(ws(3, '2')), gE = rv(GRP[3].words.at(-1).e), nT = rv(ws(4, 'NOSE')) + 0.04, fo = scFo(sc, t);
-  const X = 175, Y = 760, R = 112;
+  const X = 880, Y = 780, R = 112;   // over the fountain, clear of the tail and the ears
   iconBadge(ctx, noseIcon, X, Y, R, (t - sT) / 0.35, fo);
   if (t > sT && t < sT + 0.8) popRings(ctx, X, Y, sT, t, R, fo, 60);
   const p = eIO(clamp((t - wT) / Math.max(0.6, gE - wT)));
@@ -337,7 +337,7 @@ FX.pots = (ctx, t, sc) => {
       ctx.lineWidth = on ? 8 : 6; ctx.strokeStyle = on ? gold(Y - R - 30, Y + R + 30) : 'rgba(250,200,58,0.28)'; ctx.beginPath(); ctx.arc(X, Y, R + 24, a0, a1); ctx.stroke(); }
     ctx.restore();
     if (p >= 1) { const d = t - (wT + Math.max(0.6, gE - wT)); if (d < 0.8) { popRings(ctx, X, Y, wT + Math.max(0.6, gE - wT), t, R + 24, fo, 60); sparks(ctx, X, Y - R, wT + Math.max(0.6, gE - wT), t, 10, 7, 140, 0.55); } } }
-  if (t > rv(GRP[4].s) - 0.1) { const [x, y] = lockAt(ctx, t, sc, 0.364, 0.737, nT, 80, [760, 1500], 1, rv(GRP[4].s) - 0.1); if (t > nT) burst(ctx, x, y, nT, t, 200, 0.5); }
+  if (t > rv(GRP[4].s) - 0.1) { const [x, y] = lockAt(ctx, t, sc, 0.606, 0.682, nT, 80, [300, 1500], 1, rv(GRP[4].s) - 0.1); if (t > nT) burst(ctx, x, y, nT, t, 200, 0.5); }
 };
 // ---- heel: a paw medallion on "ANOTHER"; the crosshair locks on the dog walking at the owner's side on "HEEL"
 FX.heel = (ctx, t, sc) => {

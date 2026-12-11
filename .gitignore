@@ -21,3 +21,7 @@ collar-pug/export/
 sniff-chihuahua/build/
 sniff-chihuahua/qa/out/
 sniff-chihuahua/export/
+algae-lab/build/
+algae-lab/qa/out/
+algae-lab/export/
+algae-lab/node_modules

@@ -326,7 +326,7 @@ FX.hook = (ctx, t, sc) => {
 // ---- sniffing games: a nose medallion on "STUDY"; on "2 WEEKS" a ring of 14 days fills round it;
 // the crosshair locks on the nose in the pot on "NOSE"
 FX.pots = (ctx, t, sc) => {
-  const sT = rv(ws(2, 'STUDY')), wT = rv(ws(3, '2')), gE = rv(GRP[3].words.at(-1).e), nT = rv(ws(4, 'NOSE')) + 0.04, fo = scFo(sc, t);
+  const sT = rv(ws(2, 'STUDY')), wT = rv(ws(3, 'TWO')), gE = rv(GRP[3].words.at(-1).e), nT = rv(ws(4, 'NOSE')) + 0.04, fo = scFo(sc, t);
   const X = 880, Y = 780, R = 112;   // over the fountain, clear of the tail and the ears
   iconBadge(ctx, noseIcon, X, Y, R, (t - sT) / 0.35, fo);
   if (t > sT && t < sT + 0.8) popRings(ctx, X, Y, sT, t, R, fo, 60);

@@ -7,7 +7,7 @@ SRC = {   # originals kept in ref/img/ (ChatGPT images, 9:16)
     'hook':    'ref/img/1_hook.jpg',       # Chihuahua-scale dog sniffing the curb (3:4, crop shifted right to keep both shoes; old: ref/img/old/1_hook_v1_big.jpg, 1_hook_v2_9x16.jpg), owner's linen trousers and sandals, bougainvillea, yellow and turquoise walls
     'pots':    'ref/img/2_pots.png',       # nose game, Chihuahua-scale dog: pots bigger than its head, tipped one over with the nose; Talavera fountain, cobalt wall, nopal, bougainvillea (old: ref/img/old/2_pots_v1_courtyard.jpg, 2_pots_v2_big.jpg)
     'heel':    'ref/img/3_heel.jpg',       # small dog walking beside the owner on a red leash (old: ref/img/old/3_heel_v1_big.jpg), plaza with fountain, arcades, jacarandas
-    'bowl':    'ref/img/4_bowl.jpg',       # hacienda arcade, dog stands, blue-white Talavera bowl in an unclear spot
+    'bowl':    'ref/img/4_bowl.jpg',       # hacienda arcade, small dog stands away from the flower-pattern Talavera bowl (same bowl as the trot scene; old swirl bowl: ref/img/old/4_bowl_v1_swirl.jpg)
     'trot':    'ref/img/5_trot.jpg',       # new angle: low and close, the dog pushes its nose into the Talavera bowl, tail up (old same-framing shot: ref/img/old/5_trot_v1_samekadar.png)
     'jac':     'ref/img/6_jacaranda.jpg',  # owner stands still, loose red leash, dog sniffs the roots of a blooming jacaranda; ochre and coral houses (3:4 source, centre-cropped; old: ref/img/old/6_jacaranda_v1_wall.jpg, 6_jacaranda_v2_big.jpg)
     'agave':   'ref/img/7_alley.png',      # new route: steep stone stairway alley in Guanajuato, colourful houses, the dog sniffs geraniums in a terracotta pot (old agave path with a big dog: ref/img/old/7_agave_v1_big.jpg)

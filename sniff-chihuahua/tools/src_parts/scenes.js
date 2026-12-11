@@ -1,6 +1,6 @@
 // ===== scenes: Dog Imperium sniffing video (Chihuahua, Mexico) – timeline, camera, captions, per-sentence animations =====
 const T_END = Math.round((VO_DUR + TAIL) * FPS) / FPS;
-const LOGO_T = 33.23;                               // last word "safe." ends 33.21 (voice file 33.32)
+const LOGO_T = 36.24;                               // last word "safe." ends 36.22 (voice file 36.34, TEMPO 1.10)
 const TR = 0.10;                                    // cut transition (<= 4 frames)
 let IMG = {};                                       // filled by main.js (all loaded images by key)
 const rv = s => s - LEAD;                           // reveal time of a spoken word (never late)

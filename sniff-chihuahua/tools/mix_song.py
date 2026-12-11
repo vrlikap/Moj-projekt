@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Mix for the sniffing video (Chihuahua) -> audio/mix.mp3 (length = voice + 4.2 s logo tail).
-- bed: audio/song.mp3 ('Motivational Inspiring Piano', Pixabay, Good_B_Music) from 31.37 s, so its full-band entry (33.94 s)
+- bed: audio/song.mp3 ('Motivational Inspiring Piano', Pixabay, Good_B_Music) from 31.11 s, so its full-band entry (33.94 s)
    lands on the catch "It can change..." (2.57 s); the quiet break before it sits under the hook;
    ducked under the voice (sidechain), ~3 dB lower than test mix 5;
   fades out in 0.35 s right after the last word ("safe").
@@ -11,9 +11,9 @@ import json, subprocess, os
 TAIL, FPS = 4.2, 30
 VO = json.load(open('audio/cues.json'))['duration']
 T_END = round((VO + TAIL) * FPS) / FPS
-LOGO_T = float(os.environ.get("LOGO_T", "33.23"))   # last word "safe." ends 33.21
+LOGO_T = float(os.environ.get("LOGO_T", "36.24"))   # last word "safe." ends 36.22 (TEMPO 1.10)
 BED_DB = float(os.environ.get("BED_DB", "-25.0"))   # used part -9.0 LUFS -> -20 LUFS, -9 dB, then -6 dB more, then +1 dB "za zub" (user-tuned level)
-SONG_OFF = float(os.environ.get('SONG_OFF', '31.37'))   # full-band entry 33.94 s -> catch 'It' at 2.57 s
+SONG_OFF = float(os.environ.get("SONG_OFF", "31.11"))   # full-band entry 33.94 s -> catch "It" at 2.83 s (TEMPO 1.10)
 import os
 LOGO_DB = float(os.environ.get('LOGO_DB', '-10.2'))   # 'Elegant piano logo' (Universfield, Pixabay): 3 notes on ring start / ring / logo reveal
 LOGO_FILE = os.environ.get('LOGO_FILE', 'audio/logo_sound_bark.wav')

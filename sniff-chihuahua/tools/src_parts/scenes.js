@@ -360,7 +360,7 @@ FX.bowl = (ctx, t, sc) => {
 };
 // ---- quicker: a gold stopwatch with a fast hand on "QUICKER"; then a mood gauge whose needle swings to "+" on "OPTIMISTIC"
 FX.trot = (ctx, t, sc) => {
-  const qT = rv(ws(8, 'QUICKER')), g9 = rv(GRP[9].s), oT = rv(ws(9, 'OPTIMISTIC')), fo = scFo(sc, t), X = 800, Y = 1400;   // on the empty floor right of the bowl, clear of the dog
+  const qT = rv(ws(8, 'QUICKER')), g9 = rv(GRP[9].s), oT = rv(ws(9, 'OPTIMISTIC')), fo = scFo(sc, t), X = 790, Y = 1540;   // on the empty floor below the dog's front paws, clear of the dog and the bowl
   const swA = clamp((t - qT) / 0.35) * (1 - seg(t, g9 - 0.1, g9 + 0.15));
   if (swA > 0) { stopwatch(ctx, X, Y, 105, (t - qT) / 0.35, t, (t - qT) * 9, fo * (1 - seg(t, g9 - 0.1, g9 + 0.15))); if (t < qT + 0.8) sparks(ctx, X, Y, qT, t, 10, 5, 140, 0.5); }
   const p = lerp(0.18, 1, eIO(clamp((t - (oT - 0.35)) / 0.75)));

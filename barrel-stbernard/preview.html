@@ -2797,14 +2797,12 @@ FX.studio = (ctx, t, sc) => {
   iconBadge(ctx, (c, s) => globeIcon(c, s, spin), X, Y, R, (t - wT + 0.15) / 0.3, fo);
   if (t > bT && t < bT + 0.9) { popRings(ctx, X, Y, bT, t, R, fo, 70); sparks(ctx, X, Y, bT + 0.05, t, 12, 9, 160, 0.6); }
 };
-// ---- hospice: crosshair locks on the real dog on "REAL"; a Europe medallion draws itself and fills on "EUROPE" (no country);
+// ---- hospice (no crosshair on the dog, user): a Europe medallion draws itself and fills on "EUROPE" (no country);
 // the monk is gilded on "MONKS" (the hospice building has no gold edges, user); a scroll medallion writes itself on "WRITTEN" and gets a seal on "1707"
 const HOSPICE = [px(17, 625), px(174, 459), px(350, 497), px(425, 525), px(550, 562), px(660, 602), px(762, 680), px(750, 690), px(750, 918), px(350, 925), px(0, 915), px(0, 652)];
 const MONK = [[0.6486, 0.4521], [0.6454, 0.4521], [0.6245, 0.4727], [0.6116, 0.4930], [0.6106, 0.5052], [0.6019, 0.5086], [0.5981, 0.5135], [0.5537, 0.5284], [0.5500, 0.5310], [0.5500, 0.5359], [0.5412, 0.5456], [0.5185, 0.5880], [0.5130, 0.5924], [0.5157, 0.6078], [0.5190, 0.6120], [0.5537, 0.6380], [0.5477, 0.6609], [0.5005, 0.6570], [0.5005, 0.6599], [0.5056, 0.6625], [0.5056, 0.6654], [0.5116, 0.6698], [0.5171, 0.6784], [0.5190, 0.6891], [0.5097, 0.7036], [0.5014, 0.7094], [0.5000, 0.7315], [0.5065, 0.7391], [0.5361, 0.7393], [0.5306, 0.8031], [0.5394, 0.8078], [0.5579, 0.8104], [0.5505, 0.8424], [0.5588, 0.8396], [0.5662, 0.8130], [0.5778, 0.8130], [0.5903, 0.8172], [0.5949, 0.8292], [0.6097, 0.8339], [0.6208, 0.8349], [0.6213, 0.8438], [0.6301, 0.8487], [0.6310, 0.8536], [0.6389, 0.8589], [0.6417, 0.8589], [0.6421, 0.8565], [0.6569, 0.8557], [0.6639, 0.8531], [0.6657, 0.8464], [0.6769, 0.8458], [0.6704, 0.8383], [0.6676, 0.8380], [0.6681, 0.8331], [0.6736, 0.8292], [0.6819, 0.8289], [0.7014, 0.8359], [0.7176, 0.8354], [0.7176, 0.8339], [0.7097, 0.8336], [0.7093, 0.8214], [0.7185, 0.8211], [0.7176, 0.8182], [0.7111, 0.8143], [0.7111, 0.8102], [0.7181, 0.8073], [0.7185, 0.8026], [0.7292, 0.8021], [0.7343, 0.7935], [0.7431, 0.7919], [0.7556, 0.7448], [0.7505, 0.7005], [0.7528, 0.6909], [0.7495, 0.6870], [0.7481, 0.6773], [0.7579, 0.6771], [0.7713, 0.6724], [0.7759, 0.6633], [0.7745, 0.6547], [0.7819, 0.6531], [0.7731, 0.6268], [0.7542, 0.5906], [0.7426, 0.5560], [0.7310, 0.5370], [0.7310, 0.5289], [0.7278, 0.5263], [0.7032, 0.5177], [0.7130, 0.4979], [0.7111, 0.4839], [0.6824, 0.4648]];   // tools/dev/outline_mask.py hospice 540 860 850 1650 (GrabCut)
 FX.hospice = (ctx, t, sc) => {
-  const rT = rv(ws(4, 'REAL')) + 0.1, hT = rv(GRP[5].s), eT = rv(ws(5, 'EUROPE')), mT = rv(ws(6, 'MONKS')), g7 = rv(GRP[7].s), wT = rv(ws(7, 'WRITTEN')), yT = rv(ws(7, '1707')), fo = scFo(sc, t);
-  lockAt(ctx, t, sc, 0.50, 0.695, rT, 96, [700, 1300], 1, sc.t0, hT + 0.15);
-  if (t > rT && t < rT + 0.8) { const [x, y] = camPoint(sc, t, 0.50, 0.695); sparks(ctx, x, y, rT, t, 10, 3, 150, 0.55); }
+  const hT = rv(GRP[5].s), eT = rv(ws(5, 'EUROPE')), mT = rv(ws(6, 'MONKS')), g7 = rv(GRP[7].s), wT = rv(ws(7, 'WRITTEN')), yT = rv(ws(7, '1707')), fo = scFo(sc, t);
   const X = 185, Y = 1085, R = 118, ea = fo * (1 - seg(t, mT - 0.1, mT + 0.15));
   europeBadge(ctx, X, Y, R, (t - hT + 0.05) / 0.3, (t - hT) / Math.max(0.4, eT - hT), (t - eT) / 0.35, ea);
   if (t > eT && t < eT + 0.9) { popRings(ctx, X, Y, eT, t, R, ea, 70); sparks(ctx, X, Y, eT + 0.05, t, 12, 9, 160, 0.6); }
@@ -2813,44 +2811,34 @@ FX.hospice = (ctx, t, sc) => {
   iconBadge(ctx, (c, s) => scrollIcon(c, s, (t - wT) / 0.8, (t - yT) / 0.3), X, Y, R, (t - g7 + 0.1) / 0.3, fo);
   if (t > yT && t < yT + 0.9) { popRings(ctx, X, Y, yT, t, R, fo, 70); sparks(ctx, X, Y, yT + 0.05, t, 12, 5, 160, 0.6); }
 };
-// ---- blizzard: snow falls (thicker from "BLIZZARDS"); a barrel medallion is slashed on "NEVER"; on "WAY BACK" a gold trail draws itself
-// from the dog to the hospice, which glows on "HOSPICE"; the monk's lantern glows on "MONKS"; a compass medallion, the needle settles on "TRAVELERS"
-const TRAIL = [px(300, 1760), px(130, 1560), px(80, 1260), px(120, 960), px(250, 770), px(360, 700)], HOSP2 = px(380, 640), LANTERN = px(742, 822);
+// ---- blizzard: snow falls (thicker from "BLIZZARDS"); a barrel medallion is slashed on "NEVER"; no gold trail (user);
+// the hospice is gilded along its edges on "HOSPICE"; the monk's lantern glows on "MONKS"; a compass medallion, the needle settles on "TRAVELERS"
+const LANTERN = px(742, 822);
+const HOUSE = [px(226, 656), px(263, 631), px(276, 618), px(322, 566), px(338, 569), px(485, 592), px(535, 628), px(535, 675), px(561, 679), px(560, 698), px(520, 709), px(460, 714), px(365, 717), px(325, 712), px(317, 705), px(272, 695), px(270, 685), px(226, 681)];   // the hospice in the blizzard, traced by hand
 FX.blizzard = (ctx, t, sc) => {
   const nT = rv(ws(8, 'NEVER')), brT = rv(ws(8, 'BRANDY')), g9 = rv(GRP[9].s), bzT = rv(ws(9, 'BLIZZARDS')), wT = rv(ws(9, 'WAY')), hoT = rv(ws(9, 'HOSPICE')), g10 = rv(GRP[10].s), mT = rv(ws(10, 'MONKS')), lT = rv(ws(10, 'LOST')), trT = rv(ws(10, 'TRAVELERS')), fo = scFo(sc, t);
   snowfall(ctx, t, 0.45 + 0.5 * seg(t, bzT - 0.2, bzT + 0.4), 5, 170);
   const X = 175, Y = 1430, R = 108, ba = fo * (1 - seg(t, g9 - 0.1, g9 + 0.15));
   iconBadge(ctx, barrelIcon, X, Y, R, (t - sc.t0 - 0.05) / 0.3, ba); slash(ctx, X, Y, R, (t - nT) / 0.3, ba);
   if (t > brT && t < brT + 0.8) popRings(ctx, X, Y, brT, t, R, ba, 60);
-  const ta = fo * (1 - seg(t, g10 - 0.1, g10 + 0.2));
-  if (t > wT - 0.05 && ta > 0) { const P = TRAIL.map(q => camPoint(sc, t, ...q)), p = eIO(clamp((t - wT + 0.05) / Math.max(0.5, hoT - wT))), n = P.length - 1, m = p * n;
-    let hx = P[0][0], hy = P[0][1];
-    strokeGold(ctx, () => { ctx.beginPath(); ctx.moveTo(...P[0]); for (let i = 1; i <= Math.ceil(m); i++) { const f = Math.min(1, m - (i - 1)); hx = lerp(P[i - 1][0], P[i][0], f); hy = lerp(P[i - 1][1], P[i][1], f); ctx.lineTo(hx, hy); } }, 6, 700, 1760, ta);
-    ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, hx, hy, 26, 0.9 * ta); ctx.restore(); }
-  if (t > hoT - 0.05) { const [x, y] = camPoint(sc, t, ...HOSP2); burst(ctx, x, y, hoT, t, 220, 0.7 * ta); if (t < hoT + 0.8) sparks(ctx, x, y, hoT, t, 12, 21, 150, 0.6);
-    ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x, y, 90, 0.35 * ta * eOut(clamp((t - hoT) / 0.3))); ctx.restore(); }
+  gildObj(ctx, sc, t, HOUSE, hoT, [], fo, false, 0.7);
   if (t > mT - 0.1) { const [x, y] = camPoint(sc, t, ...LANTERN), k = eOut(clamp((t - mT + 0.1) / 0.3)) * fo, pl = 0.75 + 0.25 * Math.sin((t - mT) * 6);
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x, y, 120 * pl, 0.55 * k); glowDot(ctx, x, y, 40, 0.8 * k); ctx.restore(); }
   const swing = t < trT ? Math.sin((t - g10) * 7) * 1.1 * (1 - 0.3 * seg(t, lT, trT)) : Math.sin((t - g10) * 7) * 1.1 * 0.7 * Math.exp(-(t - trT) * 5);
   iconBadge(ctx, (c, s) => compassIcon(c, s, -0.6 + swing), X, Y, R, (t - g10 + 0.05) / 0.3, fo);
   if (t > trT && t < trT + 0.9) { popRings(ctx, X, Y, trT, t, R, fo, 60); sparks(ctx, X, Y, trT + 0.05, t, 12, 7, 150, 0.6); }
 };
-// ---- museum: Barry is gilded along his edges on "BARRY" and flares on "LEGEND"; a head medallion appears on "BODY" (the old, lighter head)
-// and is reshaped on "RESHAPED" into the heavy head; the rim flares again on "SAINT BERNARDS"
+// ---- museum: only the photo and the captions (gold outline and head medallion removed, user)
 const BARRY = [[0.3324, 0.4487], [0.3301, 0.4521], [0.3199, 0.4576], [0.3157, 0.4682], [0.3208, 0.4701], [0.3213, 0.4927], [0.3282, 0.4935], [0.3338, 0.5047], [0.3384, 0.5049], [0.3394, 0.5151], [0.3329, 0.5154], [0.3319, 0.5182], [0.3403, 0.5315], [0.3370, 0.5534], [0.3412, 0.5560], [0.3412, 0.5607], [0.3449, 0.5648], [0.3449, 0.5776], [0.3532, 0.5984], [0.3759, 0.6273], [0.3773, 0.6448], [0.3847, 0.6669], [0.3852, 0.6828], [0.3880, 0.6828], [0.3903, 0.6802], [0.4176, 0.6779], [0.4213, 0.6578], [0.4259, 0.6508], [0.4264, 0.6380], [0.4292, 0.6375], [0.4310, 0.6315], [0.4444, 0.6318], [0.4468, 0.6370], [0.4764, 0.6372], [0.4764, 0.7143], [0.4440, 0.7148], [0.4370, 0.7185], [0.4245, 0.7208], [0.4250, 0.7258], [0.4366, 0.7276], [0.4759, 0.7271], [0.4764, 0.7513], [0.5023, 0.7484], [0.5046, 0.7409], [0.5093, 0.7398], [0.5056, 0.7362], [0.5060, 0.7307], [0.5213, 0.7305], [0.5264, 0.7273], [0.5375, 0.7268], [0.5380, 0.7172], [0.5282, 0.7156], [0.5282, 0.7115], [0.5454, 0.7042], [0.5750, 0.7042], [0.5778, 0.7013], [0.5921, 0.7026], [0.5931, 0.7068], [0.5884, 0.7107], [0.5894, 0.7161], [0.5981, 0.7161], [0.6139, 0.7073], [0.6824, 0.7073], [0.6829, 0.7104], [0.7032, 0.7096], [0.7097, 0.6997], [0.7102, 0.6836], [0.7255, 0.6818], [0.7324, 0.6781], [0.7324, 0.6604], [0.7231, 0.6513], [0.7222, 0.6458], [0.7477, 0.6443], [0.7718, 0.6359], [0.7782, 0.6354], [0.7833, 0.6294], [0.7810, 0.6232], [0.7694, 0.6167], [0.7486, 0.6159], [0.7370, 0.6078], [0.7315, 0.5927], [0.7259, 0.5865], [0.7287, 0.5784], [0.7241, 0.5536], [0.7181, 0.5437], [0.6991, 0.5237], [0.6829, 0.5148], [0.6352, 0.5148], [0.6347, 0.5055], [0.5778, 0.5049], [0.5310, 0.5099], [0.5069, 0.5081], [0.4833, 0.5039], [0.4806, 0.5003], [0.4713, 0.4984], [0.4713, 0.4943], [0.4880, 0.4802], [0.4898, 0.4721], [0.4731, 0.4625], [0.4727, 0.4490], [0.4306, 0.4497], [0.4176, 0.4464], [0.3995, 0.4448], [0.3625, 0.4461], [0.3505, 0.4497]];   // tools/dev/outline_mask.py museum 305 835 860 1450 chk 4.0 686-737,483-514@790-862,483-514@1205-1460 (GrabCut; runs across the gold posts of the case)
 FX.museum = (ctx, t, sc) => {
   const bT = rv(ws(11, 'BARRY')), lT = rv(ws(11, 'LEGEND')), boT = rv(ws(12, 'BODY')), rT = rv(ws(12, 'RESHAPED')), yT = rv(ws(12, '1923')), sbT = rv(ws(13, 'SAINT')), fo = scFo(sc, t);
-  if (BARRY.length) gildObj(ctx, sc, t, BARRY, bT, [lT, sbT], fo * (1 - 0.45 * seg(t, boT - 0.1, boT + 0.3) + 0.45 * seg(t, sbT - 0.2, sbT)), true, 0.7);
-  const X = 165, Y = 1180, R = 112;
-  iconBadge(ctx, (c, s) => headIcon(c, s, eIO(clamp((t - rT) / 0.7))), X, Y, R, (t - boT + 0.1) / 0.3, fo);
-  if (t > rT + 0.7 && t < rT + 1.5) { popRings(ctx, X, Y, rT + 0.7, t, R, fo, 70); sparks(ctx, X, Y, rT + 0.7, t, 12, 9, 160, 0.6); }
-  void yT;
+  void bT, lT, boT, rT, yT, sbT, fo;   // no gold outline on Barry and no head medallion (user)
 };
-// ---- heli: the helicopter is gilded along its edges on "HELICOPTERS" and flares on "RESCUING"
+// ---- heli: only the photo and the captions (gold outline removed, user)
 const HELI = [[0.9120, 0.0818], [0.8972, 0.0786], [0.8861, 0.0802], [0.7250, 0.1615], [0.7111, 0.1651], [0.6917, 0.1651], [0.6852, 0.1667], [0.6778, 0.1729], [0.6574, 0.1714], [0.6481, 0.1729], [0.6176, 0.1724], [0.6231, 0.1745], [0.6500, 0.1760], [0.6537, 0.1781], [0.6824, 0.1786], [0.6944, 0.1823], [0.6944, 0.1875], [0.6898, 0.1896], [0.6880, 0.1979], [0.6556, 0.2042], [0.6370, 0.2104], [0.6278, 0.2276], [0.6139, 0.2302], [0.6056, 0.2339], [0.6083, 0.2396], [0.6185, 0.2406], [0.6185, 0.2448], [0.6120, 0.2479], [0.5981, 0.2505], [0.5556, 0.2641], [0.5019, 0.2781], [0.4769, 0.2802], [0.4694, 0.2719], [0.4704, 0.2646], [0.4769, 0.2604], [0.4731, 0.2536], [0.4694, 0.2547], [0.4685, 0.2599], [0.4611, 0.2599], [0.4491, 0.2443], [0.4426, 0.2453], [0.4370, 0.2505], [0.4491, 0.2755], [0.4491, 0.2807], [0.4343, 0.3016], [0.4296, 0.3047], [0.4296, 0.3094], [0.4361, 0.3120], [0.4380, 0.3057], [0.4435, 0.3005], [0.4593, 0.3021], [0.4602, 0.3297], [0.4546, 0.3344], [0.4583, 0.3349], [0.4731, 0.3260], [0.4870, 0.3260], [0.4750, 0.3240], [0.4750, 0.3161], [0.4833, 0.2990], [0.5056, 0.2958], [0.5204, 0.2964], [0.5259, 0.2938], [0.5426, 0.2922], [0.5843, 0.2943], [0.5926, 0.2922], [0.5926, 0.2870], [0.5954, 0.2859], [0.6241, 0.2849], [0.6222, 0.2911], [0.6130, 0.2938], [0.6194, 0.2979], [0.6194, 0.3036], [0.6157, 0.3083], [0.6028, 0.3135], [0.6028, 0.3156], [0.6361, 0.3120], [0.6481, 0.3073], [0.7019, 0.2974], [0.7296, 0.2974], [0.7352, 0.3078], [0.7352, 0.3135], [0.7259, 0.3161], [0.7204, 0.3203], [0.7444, 0.3187], [0.7602, 0.3161], [0.7694, 0.3120], [0.8333, 0.3016], [0.8435, 0.2974], [0.8657, 0.2844], [0.8694, 0.2797], [0.8685, 0.2771], [0.8056, 0.2875], [0.7972, 0.2875], [0.7889, 0.2833], [0.7889, 0.2901], [0.7537, 0.2969], [0.7463, 0.2969], [0.7296, 0.2932], [0.7287, 0.2870], [0.7361, 0.2839], [0.7556, 0.2828], [0.7648, 0.2807], [0.7880, 0.2823], [0.7889, 0.2766], [0.8093, 0.2766], [0.8130, 0.2724], [0.8389, 0.2656], [0.8519, 0.2661], [0.8519, 0.2615], [0.8731, 0.2531], [0.8806, 0.2474], [0.8861, 0.2370], [0.8824, 0.2297], [0.8713, 0.2245], [0.8639, 0.2245], [0.8611, 0.2167], [0.8519, 0.2161], [0.8176, 0.1990], [0.8185, 0.1943], [0.9111, 0.2047], [0.9241, 0.2036], [0.9269, 0.2016], [0.8194, 0.1875], [0.8157, 0.1839], [0.8120, 0.1854], [0.8000, 0.1854], [0.7500, 0.1792], [0.7398, 0.1760], [0.7278, 0.1750], [0.7269, 0.1703], [0.7287, 0.1667], [0.7361, 0.1620], [0.7685, 0.1557], [0.7991, 0.1411], [0.8454, 0.1161], [0.8778, 0.1016], [0.9000, 0.0880], [0.9120, 0.0833]];   // tools/dev/sky_mask.py heli 360 140 1010 660
 FX.heli = (ctx, t, sc) => {
   const hT = rv(ws(14, 'HELICOPTERS')), rT = rv(ws(14, 'RESCUING')), fo = scFo(sc, t);
-  if (HELI.length) gildObj(ctx, sc, t, HELI, hT, [rT], fo, true, 0.55);
+  void hT, rT, fo;   // no gold outline on the helicopter (user)
 };
 // ---- summer: a thermometer medallion on "SNOW" (low red level); the level climbs on "STRUGGLES" up to "HEAT"; on "COOL" it drops back down
 FX.summer = (ctx, t, sc) => {

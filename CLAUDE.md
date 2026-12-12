@@ -68,13 +68,6 @@ Ne radimo samo edukativne videe. Imamo tri serijala:
    - Mitovi o pasminama su česti (npr. faraonski pas je s Malte, ne iz Egipta): svaku tvrdnju provjeriti WebSearchom.
    - BEZ "kartice pasmine" (prijedlog odbijen).
    - Prvi kandidat: rodezijski ridžbek (južna Afrika: savana, akacije, baobab, slapovi Viktorija u daljini).
-   - BANKA PASMINA (dogovoreno ranije, spremljeno da se ne izgubi; prije teksta svaku tvrdnju ponovno provjeriti):
-     - NAPRAVLJENO: rodezijski ridžbek (lavovi), bernardinac (bačvica).
-     - Čvrsto: faraonski pas (Europa/Malta; pocrveni kad je uzbuđen, ime kaže Egipat a nije iz Egipta; za to tražiti i genetsku studiju), norveški lundehund (Europa/Norveška; NAJMANJE šest prstiju, vrat savija do kralježnice, zatvara uši; litice i ptice; AI loše crta prste, dokaz zlatnom grafikom), basenji (Afrika; "ne laje" nego jodla; tek kad Afrika nije bila zadnja, treba pravi zvuk).
-     - Srednje: bloodhound (Europa/Ardeni; trag prihvaćen na NEKIM američkim sudovima, samo uz druge dokaze).
-     - Slabo, ne raditi: kangal i gepardi (brojke od same organizacije).
-     - Druga tura (neprovjereno): border collie (Chaser, imena 1.000+ igračaka, studija), chow chow (plavo-crni jezik), hrt (najbrži pas), njufaundlender (Sjeverna Amerika; plivaće kožice, spašavanje iz vode), jazavčar (jazbine jazavaca), komondor (dreadlocksi, čuvao stada od vukova), belgijski malinoa (samo dokumentirano), xoloitzcuintli (Sjeverna Amerika; paziti na mitove).
-     - Nove ideje (12. 12. 2026.): pudlica (frizura zbog plivanja, ne mode; podrijetlo sporno AKC Njemačka / FCI Francuska), portugalski vodeni pas (tjerao ribu u mreže, nosio poruke među brodovima).
 
 **Izmjena serijala (dogovoreno):** redoslijed serijala određuje korisnik i on kaže koji ide sljedeći. Pravilo je da isti serijal (npr. opasnost) nikad ne ide dva puta zaredom. Sve mora biti dinamično, da ljudi odmah vide širu vrstu videa. Krpelji (dalmatinac) su bili serijal 1 (opasnost), a idući video je serijal 2 (emocije).
 

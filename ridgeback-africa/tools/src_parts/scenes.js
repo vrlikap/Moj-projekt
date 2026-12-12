@@ -363,6 +363,7 @@ FX.hook = (ctx, t, sc) => {
 };
 // ---- pack: catch -> gold fangs, slashed on "KILL"; on "PACKS" a gold ring pops on each dog; on "BAY" a gold ring closes around the lioness;
 // on "UNTIL" a stopwatch runs (until the hunter arrived)
+const LIONESS = [[0.7243, 0.3707], [0.7176, 0.3671], [0.7042, 0.3680], [0.7035, 0.3669], [0.6965, 0.3664], [0.6933, 0.3650], [0.6831, 0.3654], [0.6718, 0.3674], [0.6604, 0.3674], [0.6600, 0.3665], [0.6569, 0.3659], [0.6481, 0.3654], [0.6431, 0.3680], [0.6361, 0.3691], [0.6194, 0.3676], [0.6171, 0.3690], [0.6171, 0.3707], [0.6190, 0.3743], [0.6218, 0.3753], [0.6225, 0.3803], [0.6208, 0.3814], [0.6208, 0.3829], [0.6317, 0.3913], [0.6317, 0.3924], [0.6331, 0.3931], [0.6329, 0.3958], [0.6201, 0.3954], [0.6162, 0.3982], [0.6146, 0.4012], [0.6097, 0.4039], [0.6023, 0.4051], [0.6014, 0.4081], [0.6051, 0.4087], [0.6053, 0.4095], [0.6081, 0.4104], [0.6183, 0.4104], [0.6185, 0.4076], [0.6326, 0.4064], [0.6336, 0.4059], [0.6382, 0.4059], [0.6461, 0.4083], [0.6500, 0.4105], [0.6697, 0.4100], [0.6706, 0.4081], [0.6738, 0.4060], [0.6870, 0.4038], [0.6900, 0.4013], [0.6903, 0.3996], [0.6942, 0.3991], [0.7104, 0.3995], [0.7106, 0.3990], [0.7134, 0.3990], [0.7181, 0.3970], [0.7192, 0.3923], [0.7271, 0.3914], [0.7282, 0.3904], [0.7308, 0.3900], [0.7299, 0.3786], [0.7282, 0.3777], [0.7280, 0.3759], [0.7259, 0.3741], [0.7259, 0.3728], [0.7243, 0.3719]];   // outline of the crouching lioness in media/out/pack.jpg (normalised), from tools/dev/lioness_mask.py (GrabCut)
 FX.pack = (ctx, t, sc) => {
   const nT = rv(ws(1, 'NEVER')), kT = rv(ws(1, 'KILL')), g2 = rv(GRP[2].s), pT = rv(ws(2, 'PACKS')), bT = rv(ws(3, 'BAY')), g4 = rv(ws(3, 'UNTIL')), hT = rv(ws(3, 'HUNTER')), fo = scFo(sc, t);
   const X = 165, Y = 900, R = 105, fa = 1 - seg(t, g2 - 0.05, g2 + 0.2);
@@ -374,9 +375,16 @@ FX.pack = (ctx, t, sc) => {
   if (t > pT - 0.1) [[0.30, 0.56], [0.50, 0.63], [0.71, 0.56]].forEach(([ix, iy], i) => { const t0 = pT - 0.1 + i * 0.12; if (t < t0) return; const [x, y] = camPoint(sc, t, ix, iy);
     const k = eBack(clamp((t - t0) / 0.3)), a = fo * (1 - seg(t, bT + 0.6, bT + 1.0)); ctx.save(); ctx.globalAlpha *= a; ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(x, y, 34 * k, 0, TAU); ctx.stroke(); ctx.lineWidth = 5; ctx.strokeStyle = gold(y - 34, y + 34); ctx.stroke(); glowDot(ctx, x, y, 10 * k, 0.9); ctx.restore();
     if (t - t0 < 0.8) popRings(ctx, x, y, t0, t, 34, a * 0.7, 50); });
-  if (t > bT - 0.1) { const [x, y] = camPoint(sc, t, 0.665, 0.39), p = eIO(clamp((t - bT + 0.1) / 0.5)), pulse = 1 + 0.04 * Math.sin((t - bT) * 5);   // gold ring around the lioness
-    strokeGold(ctx, () => { ctx.beginPath(); ctx.ellipse(x, y, 150 * pulse, 62 * pulse, 0, -Math.PI / 2, -Math.PI / 2 + TAU * p); }, 6, y - 60, y + 60, fo);
-    if (t > bT + 0.4 && t < bT + 1.2) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x, y, 150, 0.25 * Math.sin((t - bT - 0.4) / 0.8 * Math.PI) * fo); ctx.restore(); } }
+  if (t > bT - 0.1) {   // the lioness is gilded along her edges: a gold rim traces her outline on "BAY", then glows softly (no ring)
+    const P = LIONESS.map(([ix, iy]) => camPoint(sc, t, ix, iy)), p = eIO(clamp((t - bT + 0.1) / 0.55)), n = P.length, m = Math.max(2, Math.ceil(n * p));
+    const path = () => { ctx.beginPath(); for (let i = 0; i <= m; i++) { const a0 = P[i % n], a1 = P[(i + 1) % n], mx = (a0[0] + a1[0]) / 2, my = (a0[1] + a1[1]) / 2; if (!i) ctx.moveTo(mx, my); else ctx.quadraticCurveTo(a0[0], a0[1], mx, my); } };
+    const gl = 0.6 + 0.4 * Math.sin((t - bT) * 4);
+    ctx.save(); ctx.globalAlpha *= fo; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    path(); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(11,8,5,0.35)'; ctx.stroke();
+    path(); ctx.shadowColor = `rgba(255,205,70,${0.95 * gl})`; ctx.shadowBlur = 18; ctx.lineWidth = 2.6; ctx.strokeStyle = gold(P[0][1] - 50, P[0][1] + 50); ctx.stroke(); ctx.stroke();
+    ctx.shadowBlur = 0; ctx.globalCompositeOperation = 'lighter'; path(); ctx.lineWidth = 11; ctx.strokeStyle = `rgba(250,200,58,${0.28 * gl})`; ctx.stroke();
+    ctx.restore();
+    if (t > bT + 0.45 && t < bT + 1.2) sparks(ctx, P[0][0], P[0][1], bT + 0.45, t, 10, 11, 120, 0.6); }
   if (t > g4 - 0.15) { stopwatch(ctx, X, Y, 92, (t - g4 + 0.15) / 0.3, t, (t - g4) * 4.5, fo); if (t > hT && t < hT + 0.8) sparks(ctx, X, Y, hT, t, 10, 7, 130, 0.5); }
 };
 // ---- ridge: the camera moves in on the back; crosshair on the whorls on "BACK"; on "WRONG WAY" the strip is traced in gold and

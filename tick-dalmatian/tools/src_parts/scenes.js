@@ -227,7 +227,7 @@ function snowfall(ctx, t, a) {
   ctx.restore();
 }
 FX.thermo = (ctx, t, sc) => {
-  const ta = eOut(clamp((t - sc.t0) / 0.3)), s4 = ws(4, '4'), r4 = rv(s4);
+  const ta = eOut(clamp((t - sc.t0) / 0.3)), s4 = ws(4, 'FOUR'), r4 = rv(s4);
   thermometer(ctx, -10 + 14 * eIO(clamp((t - sc.t0 - 0.15) / (s4 - sc.t0 - 0.15))), ta);
   const la = eOut(clamp((t - (r4 - 0.06)) / 0.22)), ly = VR(4), lx0 = TX + 50, lx1 = lx0 + (440 - lx0) * la;
   if (la > 0) { ctx.save(); ctx.globalAlpha *= la; ctx.setLineDash([18, 12]); ctx.lineWidth = 5; ctx.strokeStyle = gold(ly - 3, ly + 3); ctx.beginPath(); ctx.moveTo(lx0, ly); ctx.lineTo(lx1, ly); ctx.stroke(); ctx.restore(); }
@@ -235,7 +235,7 @@ FX.thermo = (ctx, t, sc) => {
   if (t >= tA) { const lit = eOut(clamp((t - tA) / 0.15)), tw = Math.exp(-(t - tA) * 2.2) + 0.15, tkx = 482, ap = eOut(clamp((t - tA) / 0.14)), pop = eBack(clamp((t - tA) / 0.3)) * (1 + 0.18 * Math.sin(clamp((t - tA) / 0.45) * Math.PI));
     ctx.save(); ctx.translate(tkx, ly); ctx.scale(pop, pop); ctx.translate(-tkx, -ly); tickIcon(ctx, tkx, ly, 40, ap, lit, tw, t); ctx.restore();
     const st = t - tA; if (st < 0.6) { const e = st / 0.6; sparkle(ctx, tkx + 30, ly - 38, 46 * Math.sin(e * Math.PI), Math.sin(e * Math.PI), e * 1.4); } sparks(ctx, tkx, ly, tA, t, 12, 7, 170, 0.6); }
-  tempCard(ctx, 225, ly - 190, 330, 150, clamp((t - rv(ws(5, '40'))) / 0.28) < 0.5 ? '4°C' : '40°F', clamp((t - rv(ws(5, '40'))) / 0.28), eOut(clamp((t - r4 - 0.05) / 0.25)));
+  tempCard(ctx, 225, ly - 190, 330, 150, clamp((t - rv(ws(5, 'FORTY'))) / 0.28) < 0.5 ? '4°C' : '40°F', clamp((t - rv(ws(5, 'FORTY'))) / 0.28), eOut(clamp((t - r4 - 0.05) / 0.25)));
 };
 // tick activity graph
 const act = m => 0.05 + 0.50 * Math.exp(-Math.pow((m - 4.0) / 1.05, 2)) + 0.88 * Math.exp(-Math.pow((m - 9.55) / 1.0, 2));

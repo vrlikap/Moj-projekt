@@ -363,15 +363,13 @@ FX.cove = (ctx, t, sc) => {
   if (t > wT + 0.6 && t < wT + 1.4) popRings(ctx, 175, 1330, wT + 0.6, t, 100, fo, 60);
   waveBadge(ctx, 175, 1580, 100, (t - sT - 0.1) / 0.7, (t - sT + 0.1) / 0.3, t, fo);
 };
-// ---- look: on "TOXINS" a gold lens over the water shows the algae and blinks 3x; on "LOOKING" a gold eye blinks next to it;
+// ---- look: on "TOXINS" a gold lens over the water shows the algae and blinks 3x (no eye on "LOOKING", removed in v4);
 // on "NO ANTIDOTE" the lens turns into a gold antidote vial and one gold slash crosses it
 FX.look = (ctx, t, sc) => {
-  const tT = rv(ws(4, 'TOXINS')), lkT = rv(ws(5, 'LOOKING')), g6 = rv(GRP[6].s), anT = rv(ws(6, 'ANTIDOTE')), fo = scFo(sc, t);
+  const tT = rv(ws(4, 'TOXINS')), g6 = rv(GRP[6].s), anT = rv(ws(6, 'ANTIDOTE')), fo = scFo(sc, t);
   const X = 860, Y = 1330, R = 132, la = 1 - seg(t, g6 - 0.1, g6 + 0.15);
   algaeLens(ctx, X, Y, R, (t - tT + 0.05) / 0.3, tT, t, fo * la, 4);
   if (t > tT && t < tT + 0.8) popRings(ctx, X, Y, tT, t, R, fo, 60);
-  const lid = t > lkT && t < lkT + 0.5 ? Math.sin((t - lkT) / 0.5 * Math.PI) : 0;
-  iconBadge(ctx, (c, s) => eyeIcon(c, s, lid), 240, 1450, 100, (t - lkT + 0.12) / 0.3, fo * la);
   if (t > g6 - 0.05) { iconBadge(ctx, vialIcon, X, Y, R, (t - g6 + 0.05) / 0.35, fo); slash(ctx, X, Y, R, (t - anT) / 0.35, fo); if (t > anT + 0.3 && t < anT + 1.1) popRings(ctx, X, Y, anT + 0.3, t, R, fo, 60); }
 };
 // ---- dock: the crosshair locks on the water the owner is looking at on "CHECK"; gold ripples spread from it on "WATER"

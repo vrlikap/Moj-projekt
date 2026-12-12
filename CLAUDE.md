@@ -62,7 +62,7 @@ Ne radimo samo edukativne videe. Imamo tri serijala:
 2. **Razumij svog psa** (komentari i dijeljenja): ponašanje, govor tijela, emocije, komunikacija.
 3. **Tajne psećeg svijeta** (znatiželja): zanimljivosti, sposobnosti pasa, rekordi i iznenađujuće činjenice.
 
-4. **Pasmine Imperija** (dogovoreno, ideja korisnika): video o JEDNOJ pasmini, po čemu je poznata, gdje je nastala, njena povijest i za što su je koristili. Ritam: nakon dva edukativna videa (serijali 1–3, i dalje se izmjenjuju) ide jedan video o pasmini.
+4. **Pasmine Imperija** (dogovoreno, ideja korisnika): video o JEDNOJ pasmini, po čemu je poznata, gdje je nastala, njena povijest i za što su je koristili. Ritam (promijenjeno, korisnik): između SVAKOG edukativnog videa ide jedan video o pasmini (klasični, pasmina, klasični, pasmina…); serijali 1–3 se i dalje izmjenjuju među klasičnima.
    - NIJE Wikipedia: počinje jednom šokantnom istinom o pasmini (npr. ridžbek: "This dog was bred to stand up to lions"), a povijest i podrijetlo objašnjavaju tu istinu. Kraj ima jednu rečenicu o tome što ta povijest znači vlasniku danas (npr. treba puno kretanja).
    - ZEMLJA SE NI TU NE KAŽE: samo KONTINENT ("Africa"), ne ni regija ("southern Africa" ne), jer gledateljima mora ostati mali misterij odakle je točno; narod (npr. Khoikhoi) smije. Easter egg ostaje u slikama. Ako ime pasmine odaje zemlju (Rhodesian, German, French…), to je u redu, to je čar; ime se ne objašnjava.
    - Mitovi o pasminama su česti (npr. faraonski pas je s Malte, ne iz Egipta): svaku tvrdnju provjeriti WebSearchom.

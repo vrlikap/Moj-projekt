@@ -322,10 +322,10 @@ FX.jerk = (ctx, t, sc) => {
 // a pulsing gold point on the neck on "PRESSURE", a gold arrow draws from the neck to the chest on "ONTO", the chest glows on "CHEST"
 FX.harness = (ctx, t, sc) => {
   const hT = rv(ws(9, 'HARNESS')) + 0.04, g10 = rv(GRP[10].s), pT = rv(ws(10, 'PRESSURE')), nT = rv(ws(10, 'NECK')), oT = rv(ws(10, 'ONTO')), cT = rv(ws(10, 'CHEST')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1);
-  const [hx, hy] = lockAt(ctx, t, sc, 0.555, 0.61, hT, 128, [300, 1450], 1, sc.t0, g10);
+  const [hx, hy] = lockAt(ctx, t, sc, 0.44, 0.655, hT, 128, [800, 1450], 1, sc.t0, g10);   /* v9: new photo, the owner holds the leash */
   if (t > hT && t < g10) { burst(ctx, hx, hy, hT, t, 260, 0.55); sparks(ctx, hx, hy, hT, t, 14, 11, 220, 0.6); }
   if (t < pT - 0.1) return;
-  const [nx, ny] = camPoint(sc, t, 0.588, 0.568), [qx, qy] = camPoint(sc, t, 0.545, 0.642);
+  const [nx, ny] = camPoint(sc, t, 0.515, 0.612), [qx, qy] = camPoint(sc, t, 0.47, 0.69);
   const na = eOut(clamp((t - pT) / 0.25)) * (1 - 0.75 * eIO(clamp((t - oT) / 0.5))) * fo;   // neck point fades as the pressure leaves it
   if (na > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, nx, ny, 70 + 12 * Math.sin(t * 9), 0.8 * na); ctx.restore();
     ctx.save(); ctx.globalAlpha *= na; ctx.beginPath(); ctx.arc(nx, ny, 26, 0, TAU); ctx.lineWidth = 11; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 6; ctx.strokeStyle = gold(ny - 26, ny + 26); ctx.stroke(); ctx.restore();

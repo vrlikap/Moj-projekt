@@ -28,7 +28,7 @@ for k, f in SRC.items():
     out = fit(im, CROPX.get(k, 0.5))
     if k == 'nobarrel':   # only the barrel area comes from image 2 (soft mask), the rest is exactly image 1 -> nothing else moves when the barrel vanishes
         hook = fit(Image.open(SRC['hook']).convert('RGB'))
-        m = Image.new('L', (1080, 1920), 0); ImageDraw.Draw(m).ellipse((500, 990, 890, 1330), fill=255); m = m.filter(ImageFilter.GaussianBlur(28))
+        m = Image.new('L', (1080, 1920), 0); ImageDraw.Draw(m).ellipse((500, 950, 890, 1330), fill=255); m = m.filter(ImageFilter.GaussianBlur(28))
         out = Image.composite(out, hook, m)
     out.save(f'media/out/{k}.jpg', quality=90, optimize=True, progressive=True)
 print('done:', sorted(os.listdir('media/out')))

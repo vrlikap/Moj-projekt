@@ -2744,7 +2744,7 @@ function waveBadge(ctx, x, y, r, calm, appear, t, a = 1) {
 // a gold clock with 12 / 3 / 6 / 9 on "HOURS"; the hand slowly moves from 12 to 3 and the 3 lights up (stays until the scene ends)
 FX.hook = (ctx, t, sc) => {
   const kT = rv(ws(0, 'KILL')) + 0.04, hT = rv(ws(0, 'HOURS')), fo = scFo(sc, t);
-  const [x, y] = lockAt(ctx, t, sc, 0.74, 0.81, kT, 92, [700, 1350], 1, -0.25);
+  const [x, y] = lockAt(ctx, t, sc, 0.74, 0.81, kT, 92, [700, 1350], 1, -0.25, hT + 0.15);   /* v9: the crosshair fades out as the clock pops in (user) */
   if (t > kT && t < kT + 0.8) sparks(ctx, x, y, kT, t, 10, 3, 170, 0.55);
   const X = 855, Y = 1170, R = 135, D = 2.0;   /* v8: lowered onto the water right of the dog, so both ears stay visible */
   if (t > hT - 0.05) { const ap = eBack(clamp((t - hT + 0.05) / 0.3)), aT = hT + 0.1 + D;

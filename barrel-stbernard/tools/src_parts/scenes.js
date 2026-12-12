@@ -421,13 +421,14 @@ FX.hook = (ctx, t, sc) => {
     // gold dust drifting up from where the barrel was
     const u = t - nT; if (u < 1.2) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 26; i++) { const ax = x + (hash(i * 3.3) - 0.5) * 220, ay = y + (hash(i * 5.1) - 0.5) * 150 - u * (60 + 120 * hash(i)); glowDot(ctx, ax, ay, 4 + 7 * hash(i * 1.7), 0.8 * Math.sin(clamp(u / 1.2) * Math.PI) * fo); } ctx.restore(); } }
 };
-// ---- studio: no gold edges on the painting or the painted barrel (user);
+// ---- studio: no gold edges on the painting (user); the painted barrel is gilded on "ADDED" and flares on "1820";
 // on "WORLD" a gold globe medallion, on "BELIEVED" it spins and pops
 const PAINTING = [px(2, 255), px(510, 312), px(545, 1045), px(18, 1068)];
 const PBARREL = [px(312, 738), px(352, 728), px(398, 730), px(410, 762), px(400, 796), px(356, 802), px(316, 798), px(306, 768)];
 FX.studio = (ctx, t, sc) => {
   const pT = rv(ws(2, 'PAINTER')), aT = rv(ws(2, 'ADDED')), yT = rv(ws(2, '1820')), wT = rv(ws(3, 'WORLD')), bT = rv(ws(3, 'BELIEVED')), fo = scFo(sc, t);
-  void pT, aT, yT;   // v7: no gold edges on the painting or the painted barrel (user)
+  void pT;   // v8: no gold edges on the painting (user); the painted barrel keeps its gold edges
+  gildObj(ctx, sc, t, PBARREL, aT, [yT], fo, true, 0.4);
   const X = 860, Y = 640, R = 110, spin = t * 0.25 + Math.max(0, t - bT) * 0.9;
   iconBadge(ctx, (c, s) => globeIcon(c, s, spin), X, Y, R, (t - wT + 0.15) / 0.3, fo);
   if (t > bT && t < bT + 0.9) { popRings(ctx, X, Y, bT, t, R, fo, 70); sparks(ctx, X, Y, bT + 0.05, t, 12, 9, 160, 0.6); }

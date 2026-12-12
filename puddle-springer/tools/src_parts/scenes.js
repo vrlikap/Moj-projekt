@@ -209,22 +209,33 @@ function burst(ctx, x, y, t0, t, R = 200, k = 0.55) {   // short warm glow
 }
 // tear meter: a tall gold-rimmed vial; gold "tear" liquid up to lvl (0..1); dashed ghost mark of an earlier level
 // ---- puddle video: leptospira (spirochete) bacteria, lens, organs, symptom badges, vet ----
-// a leptospira: a thin tightly coiled gold spiral with a hooked end, wriggling (black edge so it reads on any photo)
+// a leptospira as seen under a microscope (v11, like the new algae lens): a shaded gold tube (dark edge, light core, highlight),
+// tightly coiled along its length, both ends bent into hooks, slowly wriggling; black edge so it reads on any photo
 function lepto(ctx, x, y, len, ang, t, a = 1, ph = 0) {
-  if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(ang + 0.12 * Math.sin(t * 3 + ph));
-  const pts = []; for (let i = 0; i <= 40; i++) { const u = i / 40, xx = (u - 0.5) * len, amp = len * 0.07 * Math.sin(u * Math.PI) ** 0.4, yy = amp * Math.sin(u * 22 + t * 9 + ph); pts.push([xx, yy]); }
-  const hk = len * 0.16; pts.push([len * 0.5 + hk * 0.2, -hk * 0.6], [len * 0.5 - hk * 0.3, -hk * 0.9]);   // hooked end
+  if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(ang + 0.10 * Math.sin(t * 2.2 + ph));
+  const w = Math.max(5, len * 0.075), hk = len * 0.13, bend = Math.sin(t * 1.6 + ph) * len * 0.06, pts = [];
+  for (let i = 0; i <= 8; i++) { const v = i / 8, an = Math.PI * 0.95 * v; pts.push([-len * 0.5 - Math.sin(an) * hk * 0.55, -hk * 0.55 + Math.cos(an) * hk * 0.55]); }   // hook at the start
+  pts.reverse();
+  for (let i = 0; i <= 90; i++) { const u = i / 90, amp = len * 0.045 * Math.sin(u * Math.PI) ** 0.25;
+    pts.push([(u - 0.5) * len, amp * Math.sin(u * 40 + t * 6 + ph) + bend * Math.sin(u * Math.PI)]); }
+  for (let i = 1; i <= 8; i++) { const v = i / 8, an = Math.PI * 0.95 * v; pts.push([len * 0.5 + Math.sin(an) * hk * 0.55, hk * 0.55 - Math.cos(an) * hk * 0.55]); }   // hook at the end
+  const path = (dy = 0) => { ctx.beginPath(); pts.forEach(([px, py], i) => i ? ctx.lineTo(px, py + dy) : ctx.moveTo(px, py + dy)); };
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  for (const [lw, col] of [[Math.max(4, len * 0.07), INK], [Math.max(2, len * 0.035), gold(-len * 0.2, len * 0.2)]]) { ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.beginPath(); pts.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)); ctx.stroke(); }
+  for (const [lw, col, dy] of [[w + 5, INK, 0], [w, '#A8680F', 0], [w * 0.72, '#E3A21A', -w * 0.06], [w * 0.46, '#FAC83A', -w * 0.12], [w * 0.24, '#FFEB9C', -w * 0.2], [w * 0.09, '#FFF6D2', -w * 0.24]]) {
+    ctx.lineWidth = lw; ctx.strokeStyle = col; path(dy); ctx.stroke(); }
   ctx.restore();
 }
-// round magnifier lens: black glass, gold rim, gold spirals swimming inside
+// round magnifier lens: black glass, gold rim, microscope view of leptospira swimming inside
 function lens(ctx, x, y, r, a, t, n = 6, seed = 1, k = 1) {
   if (a <= 0 || k <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(k, k);
   ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 30; ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fillStyle = 'rgba(10,8,5,0.9)'; ctx.fill(); ctx.restore();
   ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r - 8, 0, TAU); ctx.clip();
-  for (let i = 0; i < n; i++) { const h1 = hash(seed * 13 + i), h2 = hash(seed * 7 + i * 3), sp = 0.25 + 0.3 * hash(seed + i * 11);
-    const px = Math.sin(t * sp + h1 * TAU) * r * 0.55, py = Math.cos(t * sp * 0.8 + h2 * TAU) * r * 0.5; lepto(ctx, px, py, r * (0.55 + 0.25 * hash(i * 5 + seed)), h1 * TAU + t * 0.3, t, 1, i * 1.7); }
+  { const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, 'rgba(250,200,58,0.13)'); g.addColorStop(1, 'rgba(250,200,58,0)'); ctx.fillStyle = g; ctx.fillRect(-r, -r, 2 * r, 2 * r); }   // soft microscope light
+  for (let i = 0; i < n; i++) { const h1 = hash(seed * 13 + i), h2 = hash(seed * 7 + i * 3), base = seed + i / Math.max(1, n - 1) * TAU;   // one in the middle, the rest spread around
+    const rr = i === 0 ? 0 : r * (0.42 + 0.16 * h1), bx = Math.cos(base) * rr, by = Math.sin(base) * rr;
+    const px = bx + Math.sin(t * 0.5 + h1 * TAU) * r * 0.06, py = by + Math.cos(t * 0.4 + h2 * TAU) * r * 0.06;
+    const an = i === 0 ? h1 * TAU : base + Math.PI / 2 + (h2 - 0.5) * 0.6;
+    lepto(ctx, px, py, r * (i === 0 ? 0.62 : 0.5 + 0.12 * h2), an + Math.sin(t * 0.3 + i) * 0.15, t, 1, i * 1.7); }
   ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = 'rgba(255,250,225,0.10)'; ctx.beginPath(); ctx.ellipse(-r * 0.35, -r * 0.4, r * 0.35, r * 0.18, -0.6, 0, TAU); ctx.fill();
   ctx.restore();
   ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.lineWidth = 12; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 7; ctx.strokeStyle = gold(-r, r); ctx.stroke();

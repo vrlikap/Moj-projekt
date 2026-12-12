@@ -321,14 +321,15 @@ function waveBadge(ctx, x, y, r, calm, appear, t, a = 1) {
 }
 
 // ---- hook: the crosshair searches from frame 0 and locks on the green algae in front of the dog on "KILL" (blinks 3x);
-// a gold clock on "HOURS" whose hand races a few hours; on the catch the clock turns into a gold drop ("the water it drinks")
+// a gold clock with 12 / 3 / 6 / 9 on "HOURS"; the hand slowly moves from 12 to 3 and the 3 lights up (stays until the scene ends)
 FX.hook = (ctx, t, sc) => {
-  const kT = rv(ws(0, 'KILL')) + 0.04, hT = rv(ws(0, 'HOURS')), g1 = rv(GRP[1].s), wT = rv(ws(1, 'WATER')), fo = scFo(sc, t);
+  const kT = rv(ws(0, 'KILL')) + 0.04, hT = rv(ws(0, 'HOURS')), fo = scFo(sc, t);
   const [x, y] = lockAt(ctx, t, sc, 0.74, 0.81, kT, 92, [700, 1350], 1, -0.25);
   if (t > kT && t < kT + 0.8) sparks(ctx, x, y, kT, t, 10, 3, 170, 0.55);
-  const X = 905, Y = 905, R = 108, ca = 1 - seg(t, g1 - 0.1, g1 + 0.15);
-  if (t > hT - 0.05 && ca > 0) { const ap = eBack(clamp((t - hT + 0.05) / 0.3)); ctx.save(); ctx.translate(X, Y); ctx.scale(ap, ap); clockW(ctx, 0, 0, R, 0.25 * eIO(clamp((t - hT) / 0.7)), fo * ca); ctx.restore(); }
-  if (t > g1 - 0.05) { iconBadge(ctx, (c, s) => dropIcon(c, s), X, Y, R, (t - g1 + 0.05) / 0.35, fo); if (t > wT) popRings(ctx, X, Y, wT, t, R, fo, 70); }
+  const X = 880, Y = 905, R = 135, D = 2.0;
+  if (t > hT - 0.05) { const ap = eBack(clamp((t - hT + 0.05) / 0.3)), aT = hT + 0.1 + D;
+    ctx.save(); ctx.translate(X, Y); ctx.scale(ap, ap); clockW(ctx, 0, 0, R, 0.25 * eIO(clamp((t - hT - 0.1) / D)), fo, { n: '3', hi: clamp((t - aT + 0.1) / 0.25) }); ctx.restore();
+    if (t > aT) sparks(ctx, X + (R - 62), Y, aT, t, 8, 3, 120, 0.5); }
 };
 // ---- lick: the crosshair locks on the green flecks on the leg on "LICKS"; a gold lens with algae next to the paw blinks 3x
 FX.lick = (ctx, t, sc) => {

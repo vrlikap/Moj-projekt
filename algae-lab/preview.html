@@ -2640,20 +2640,37 @@ function tipBadge(ctx, x, y, r, n, on, icon, t, appear, a = 1) {
   if (t > on && t < on + 0.8) { popRings(ctx, x, y, on, t, r, a, 60); sparks(ctx, x, y, on + 0.05, t, 10, 20 + n, 130, 0.55); }
 }
 // gold lens (black disc, gold ring) with gold algae inside: beaded filaments and small colonies; the content blinks 3x from blinkT
+function algaeCell(ctx, x, y, cr, het = false) {   // one shaded gold cell (sphere with a highlight); het = bigger heterocyst with a light core
+  ctx.beginPath(); ctx.arc(x, y, cr + 2, 0, TAU); ctx.fillStyle = INK; ctx.fill();
+  const g = ctx.createRadialGradient(x - cr * 0.35, y - cr * 0.4, cr * 0.1, x, y, cr);
+  g.addColorStop(0, '#FFF3C4'); g.addColorStop(0.35, '#FFEB9C'); g.addColorStop(0.7, '#FAC83A'); g.addColorStop(1, '#A8680F');
+  ctx.beginPath(); ctx.arc(x, y, cr, 0, TAU); ctx.fillStyle = g; ctx.fill();
+  if (het) { ctx.beginPath(); ctx.arc(x, y, cr * 0.45, 0, TAU); ctx.fillStyle = 'rgba(255,248,215,0.85)'; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(168,104,15,0.9)'; ctx.stroke(); }
+}
+function algaeChain(ctx, f, cr, hetAt = -1) {   // touching cells along the curve f(u) -> [x, y], like a string of pearls
+  const P = []; for (let i = 0; i <= 200; i++) P.push(f(i / 200));
+  const cells = []; let acc = 0, need = 0;
+  for (let i = 1; i < P.length; i++) { const d = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); acc += d;
+    if (acc >= need) { cells.push(P[i]); need = acc + cr * 1.72; } }
+  cells.forEach((c, i) => algaeCell(ctx, c[0], c[1], i === hetAt ? cr * 1.3 : cr * (0.92 + 0.08 * Math.sin(i * 2.1)), i === hetAt));
+}
+// microscope view of blue-green algae in a black-gold lens: beaded filaments (one wavy, one coiled) and a colony of tiny cells in gold slime
 function algaeLens(ctx, x, y, r, appear, blinkT, t, a = 1, seed = 1) {
   const k = eBack(clamp(appear)); if (k <= 0 || a <= 0) return; ringBadge(ctx, x, y, r, a, k);
   ctx.save(); ctx.globalAlpha *= a * blink3(t, blinkT); ctx.translate(x, y); ctx.scale(k, k);
   ctx.beginPath(); ctx.arc(0, 0, r - 14, 0, TAU); ctx.clip();
-  const sway = Math.sin(t * 1.3 + seed) * 0.04;
-  for (let c = 0; c < 4; c++) {   // beaded filaments (like Anabaena chains)
-    const y0 = (-0.5 + c * 0.33) * r, ph = hash(seed * 7 + c) * TAU, n = 9;
-    for (let i = 0; i < n; i++) { const u = i / (n - 1), bx = (-0.8 + 1.6 * u) * r, by = y0 + Math.sin(u * 5 + ph + sway * 10) * r * 0.1, br = r * (i === 4 ? 0.075 : 0.055);
-      ctx.beginPath(); ctx.arc(bx, by, br + 2.5, 0, TAU); ctx.fillStyle = INK; ctx.fill();
-      ctx.beginPath(); ctx.arc(bx, by, br, 0, TAU); ctx.fillStyle = gold(by - br, by + br); ctx.fill(); }
-  }
-  for (let i = 0; i < 6; i++) {   // small round colonies between the chains
-    const cx = (hash(seed * 13 + i) * 1.5 - 0.75) * r, cy = (hash(seed * 29 + i) * 1.4 - 0.7) * r, cr = r * (0.04 + 0.03 * hash(i + seed));
-    ctx.beginPath(); ctx.arc(cx, cy, cr, 0, TAU); ctx.fillStyle = 'rgba(250,200,58,0.55)'; ctx.fill(); }
+  ctx.rotate(Math.sin(t * 0.6 + seed) * 0.06);
+  const ph = hash(seed * 7) * TAU, w = Math.sin(t * 1.1 + seed) * 0.05;
+  // colony: tiny cells inside a soft gold gel
+  const cx = 0.36 * r, cy = 0.34 * r, gr = 0.3 * r;
+  const gel = ctx.createRadialGradient(cx, cy, 0, cx, cy, gr * 1.25); gel.addColorStop(0, 'rgba(250,200,58,0.28)'); gel.addColorStop(1, 'rgba(250,200,58,0)');
+  ctx.fillStyle = gel; ctx.beginPath(); ctx.arc(cx, cy, gr * 1.25, 0, TAU); ctx.fill();
+  for (let i = 0; i < 34; i++) { const an = i * 2.39996 + seed, rr = gr * Math.sqrt((i + 0.5) / 34) * 0.95;
+    algaeCell(ctx, cx + Math.cos(an) * rr, cy + Math.sin(an) * rr, r * 0.04); }
+  // wavy filament across the top
+  algaeChain(ctx, u => [(-0.95 + 1.75 * u) * r, -0.36 * r + Math.sin(u * TAU * 1.05 + ph + w * 6) * 0.17 * r], r * 0.075, 6);
+  // coiled filament bottom-left
+  algaeChain(ctx, u => { const an = u * TAU * 1.35 + 0.6 + w * 3, rr = (0.1 + 0.2 * u) * r; return [-0.34 * r + Math.cos(an) * rr, 0.34 * r + Math.sin(an) * rr]; }, r * 0.065, 8);
   ctx.restore();
 }
 // thermometer badge: gold tube and ticks, black inside, RED mercury (agreed exception) rising to p
@@ -2691,11 +2708,9 @@ FX.hook = (ctx, t, sc) => {
     ctx.save(); ctx.translate(X, Y); ctx.scale(ap, ap); clockW(ctx, 0, 0, R, 0.25 * eIO(clamp((t - hT - 0.1) / D)), fo, { n: '3', hi: clamp((t - aT + 0.1) / 0.25) }); ctx.restore();
     if (t > aT) sparks(ctx, X + (R - 62), Y, aT, t, 8, 3, 120, 0.5); }
 };
-// ---- lick: the crosshair locks on the green flecks on the leg on "LICKS"; a gold lens with algae next to the paw blinks 3x
+// ---- lick: no crosshair (the licking is obvious); a gold lens with algae next to the paw blinks 3x
 FX.lick = (ctx, t, sc) => {
   const lT = rv(ws(2, 'LICKS')) + 0.04, fT = rv(ws(2, 'FUR')), fo = scFo(sc, t);
-  const [x, y] = lockAt(ctx, t, sc, 0.765, 0.745, lT, 80, [400, 1500], 1, sc.t0 - 0.05);
-  if (t > lT) burst(ctx, x, y, lT, t, 200, 0.5);
   algaeLens(ctx, 300, 1640, 118, (t - sc.t0 - 0.05) / 0.3, lT, t, fo, 2);
   if (t > fT && t < fT + 0.8) popRings(ctx, 300, 1640, fT, t, 118, fo, 60);
 };

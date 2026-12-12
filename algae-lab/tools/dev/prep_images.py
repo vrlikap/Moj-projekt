@@ -13,7 +13,7 @@ SRC = {   # originals kept in ref/img/ (ChatGPT images, 9:16); old versions in r
     'rinse':  'ref/img/7_rinse.jpg',    # v5: owner kneels and rinses the dog's back with a garden hose by a red clapboard cabin
     'vet':    'ref/img/8_vet.jpg',      # vet examines the dog, St. John's jellybean row houses through the window
     'swim':   'ref/img/9_swim.jpg',     # happy dog swims in the clear fjord of Gros Morne (Western Brook Pond)
-    'follow': 'ref/img/10_follow.jpg',  # dog sits on coastal rocks at sunset, white lighthouse with a red top
+    'follow': 'ref/img/10_follow.jpg',  # dog sits on coastal rocks at sunset, white lighthouse with a red top  # v6: icebergs on the horizon (Iceberg Alley, Newfoundland)
 }
 CROPX = {}   # horizontal centre of the 9:16 crop for 3:4 sources (default: middle)
 os.makedirs('media/src', exist_ok=True); os.makedirs('media/out', exist_ok=True)

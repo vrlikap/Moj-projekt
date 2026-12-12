@@ -40,7 +40,7 @@ function camPoint(sc, t, ix, iy) { const c = camera(sc, t); return [W / 2 + (ix 
 // ---- captions: black letters with gold edge, key words solid gold (glow / full effect) ----
 const SIZE0 = 74, MAXW = 980, CAPY = 250, BIG = 1.5;   // coloured words (red / green / gold) are 1.5x bigger
 // FULL effect (sheen + one sparkle with gold sparks + glow): green words always, plus these very important gold words
-const FULL = { 1: ['EYES'], 3: ['50%'], 6: ['INJURY'] };   // + the green words HARNESS, LOOSE, SAFE = 6 full effects
+const FULL = { 1: ['EYES'], 3: ['FIFTY', 'PERCENT'], 6: ['INJURY'] };   // + the green words HARNESS, LOOSE, SAFE = 6 full effects
 const isFull = (g, wd) => wd.k === 4 || ((wd.k === 1 || wd.k === 3) && (FULL[g] || []).includes(wd.t.replace(/[.,:;?!]/g, '')));
 const capCache = {};
 function capLayout(ctx, g) {
@@ -275,7 +275,7 @@ FX.hook = (ctx, t, sc) => {
 // ---- eyes: the crosshair locks on the eye on "EYES" (the catch), then slides down and locks on the collar on "COLLAR";
 // a pressure gauge pops on "PRESSURE" and its needle reaches +50 % exactly on "FIFTY"; the eye pulses
 FX.eyes = (ctx, t, sc) => {
-  const eT = rv(ws(1, 'EYES')) + 0.04, cT = rv(ws(2, 'COLLAR')), pT = rv(ws(3, 'PRESSURE')), fT = rv(ws(3, '50%')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1);
+  const eT = rv(ws(1, 'EYES')) + 0.04, cT = rv(ws(2, 'COLLAR')), pT = rv(ws(3, 'PRESSURE')), fT = rv(ws(3, 'FIFTY')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1);
   const [ex, ey] = lockAt(ctx, t, sc, 0.37, 0.503, eT, 88, [760, 1400], 1, sc.t0, cT);
   if (t > eT) burst(ctx, ex, ey, eT, t, 220, 0.5);
   // on "COLLAR" the crosshair slides down from the eye and locks on the collar (no gold ellipse)
@@ -288,7 +288,7 @@ FX.eyes = (ctx, t, sc) => {
 // ---- neck: the crosshair locks on the neck on "NECK";
 // medallion: gold collar on "7"; one gold slash on "NONE"; the neck lock pulses on "INJURY"
 FX.pull = (ctx, t, sc) => {
-  const nT = rv(ws(4, 'NECK')) + 0.04, sT = rv(ws(5, '7')), oT = rv(ws(6, 'NONE')), iT = rv(ws(6, 'INJURY')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1);
+  const nT = rv(ws(4, 'NECK')) + 0.04, sT = rv(ws(5, 'SEVEN')), oT = rv(ws(6, 'NONE')), iT = rv(ws(6, 'INJURY')), fo = 1 - seg(t, sc.t1 - 0.2, sc.t1);
   lockAt(ctx, t, sc, 0.405, 0.595, nT, 92, [700, 1500]);
   // one black-gold medallion (no 7-collar strip): a gold collar pops on "7"; on "NONE" ONE gold slash crosses it; on "INJURY" the neck lock pulses
   const MX = 596, MY = 730, MR = 116, k = clamp((t - sT) / 0.35); if (k <= 0) return;

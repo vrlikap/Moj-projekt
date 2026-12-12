@@ -1,27 +1,27 @@
 #!/usr/bin/env python3
-"""Caption groups for the blue-green algae video (chocolate Labrador, Newfoundland), timed from audio/words.json.
+"""Caption groups for the Rhodesian Ridgeback video (Pasmine Imperija), timed from audio/words.json.
 On-screen words == spoken words. Markup per token:
   !WORD  RED (warning)    ^WORD  GREEN (good / protection, sheen + sparkle)    *WORD  GOLD    -- all three: black edge, 1.5x bigger
   |      line break       A=B     spoken token A shown as B      A+B=C  two spoken tokens shown as one word C
 FIX: group start (first spoken word). Forced-alignment starts are all 0.02-0.16 s BEFORE the silencedetect pause ends (never late), so only the hook is fixed."""
 import json, re
-GROUPS = [
-    "ONE SWIM IN THE | WRONG *LAKE CAN | !KILL YOUR DOG | WITHIN !HOURS.",
-    "AND IT'S NOT JUST | THE *WATER IT DRINKS.",
-    "IT'S WHAT IT | !LICKS OFF | ITS *FUR.",
-    "*Blue+green=BLUE-GREEN | *ALGAE CAN | GROW IN *WARM, | *STILL WATER.",
-    "SOME OF IT MAKES | !TOXINS,",
-    "AND YOU CAN'T TELL | JUST BY *LOOKING.",
-    "THERE IS | !NO !ANTIDOTE.",
-    "SO BEFORE YOUR DOG | JUMPS IN, | ^CHECK THE *WATER.",
-    "GREEN !SCUM, | !FOAM, OR WATER | THAT LOOKS LIKE | SPILLED !PAINT?",
-    "*KEEP YOUR DOG ^OUT.",
-    "IF IT ALREADY *SWAM, | ^RINSE IT WITH | *CLEAN *WATER | RIGHT AWAY.",
-    "!VOMITING, | !DROOLING OR | !STUMBLING | AFTER A SWIM?",
-    "GO TO THE ^VET | *IMMEDIATELY.",
-    "DOES YOUR DOG LOVE | *SWIMMING IN *LAKES?",
+GROUPS = [   # breed series: facts stay GOLD (no danger, no protection)
+    "THIS DOG WAS BRED | TO STAND UP TO | *LIONS.",
+    "BUT IT WAS *NEVER | MEANT TO *KILL THEM.",
+    "*RIDGEBACKS HUNTED | IN SMALL *PACKS",
+    "AND HELD A *LION | AT *BAY UNTIL | THE *HUNTER ARRIVED.",
+    "THE *PROOF IS | ON ITS *BACK:",
+    "A STRIP OF HAIR | THAT GROWS | THE *WRONG *WAY,",
+    "WITH *TWO *WHORLS | AT THE TOP.",
+    "IT CAME FROM | THE DOGS OF THE | *KHOIKHOI PEOPLE | IN *AFRICA.",
+    "THE CAUSE IS | A TINY *DUPLICATED | PIECE OF *DNA,",
+    "AND THE *SAME *MUTATION | SHOWS UP IN A | RIDGED BREED | IN *ASIA.",
+    "SOME RIDGEBACKS | ARE BORN *WITHOUT | A *RIDGE.",
+    "BUILT TO RUN | FOR *HOURS, | IT NEEDS LONG | *DAILY *EXERCISE,",
+    "NOT JUST A | QUICK WALK.",
+    "HAVE YOU EVER MET | A *RIDGEBACK?",
     "TELL ME IN THE | *COMMENTS.",
-    "AND *FOLLOW FOR MORE | TIPS THAT KEEP | YOUR DOG ^SAFE.",
+    "AND *FOLLOW | TO MEET THE | NEXT *BREED.",
 ]
 FIX = {0: 0.04}
 W = json.load(open('audio/words.json')); words = W['words']; k = 0; out = []

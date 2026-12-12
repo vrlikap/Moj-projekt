@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
-"""Prepare every image for the blue-green algae video (chocolate Labrador, Newfoundland) -> media/out/<key>.jpg (1080x1920).
+"""Prepare every image for the Rhodesian Ridgeback video (Pasmine Imperija; Zimbabwe easter egg) -> media/out/<key>.jpg (1080x1920).
 Natural colours (no grading)."""
 import os
 from PIL import Image, ImageFilter
 SRC = {   # originals kept in ref/img/ (ChatGPT images, 9:16); old versions in ref/img/old/
-    'hook':   'ref/img/1_hook.jpg',     # dog wades into a Newfoundland lake, green algae in front, small moose on the far shore (no-moose version: old/1_hook_v1_nomoose.jpg)
-    'lick':   'ref/img/2_lick.jpg',     # wet dog on pink granite licks its front leg, green algae flecks on the fur
-    'cove':   'ref/img/3_cove.jpg',     # warm still cove, green algae swirls in front, dog on the granite behind
-    'look':   'ref/img/4_look.jpg',     # dog looks down into clear-looking water, its reflection, small loon on the far lake (no-loon version: old/4_look_v1_noloon.jpg)
-    'dock':   'ref/img/5_dock.jpg',     # owner leans over the water on an old dock, dog beside him, red cedar canoe (no-canoe version: old/5_dock_v1_nocanoe.jpg)
-    'paint':  'ref/img/6_paint.jpg',    # owner's hand holds the dog back by the collar, algae like spilled green paint, foam
-    'rinse':  'ref/img/7_rinse.jpg',    # v5: owner kneels and rinses the dog's back with a garden hose by a red clapboard cabin
-    'vet':    'ref/img/8_vet.jpg',      # vet examines the dog, St. John's jellybean row houses through the window
-    'swim':   'ref/img/9_swim.jpg',     # happy dog swims in the clear fjord of Gros Morne (Western Brook Pond)
-    'follow': 'ref/img/10_follow.jpg',  # dog sits on coastal rocks at sunset, white lighthouse with a red top  # v6: icebergs on the horizon (Iceberg Alley, Newfoundland)
+    'hook':     'ref/img/1_hook.jpg',      # dog in savanna grass at dawn, looks back over its shoulder, lioness lying far behind (side-on version: old/1_hook_v1_sideon.jpg)
+    'pack':     'ref/img/2_pack.jpg',      # three Ridgebacks from behind hold a crouching lioness at bay (main dog with collar in the middle)
+    'ridge':    'ref/img/3_ridge.jpg',     # top-down: dog lies on red earth, ridge with two whorls behind the shoulders
+    'rocks':    'ref/img/4_rocks.jpg',     # dog on granite balancing rocks (Matobo) at golden hour
+    'portrait': 'ref/img/5_portrait.jpg',  # close portrait, savanna and acacias behind
+    'puppy':    'ref/img/6_puppy.jpg',     # puppy by the roots of a baobab
+    'run':      'ref/img/7_run.jpg',       # woman jogs with the dog on a red trail, Victoria Falls mist in the distance
+    'baobab':   'ref/img/8_baobab.jpg',    # dog lies under a huge baobab at golden hour
+    'sunset':   'ref/img/9_sunset.jpg',    # dog sits on a rock, savanna sunset, acacia silhouettes
 }
 CROPX = {}   # horizontal centre of the 9:16 crop for 3:4 sources (default: middle)
 os.makedirs('media/src', exist_ok=True); os.makedirs('media/out', exist_ok=True)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mix for the blue-green algae video (chocolate Labrador) -> audio/mix.mp3 (length = voice + 4.2 s logo tail).
+"""Mix for the Rhodesian Ridgeback video (Pasmine Imperija) -> audio/mix.mp3 (length = voice + 4.2 s logo tail).
 - bed: audio/song.mp3 ('Breaking news suspense', Pixabay, delosound; the danger-series song) from its start, as in the tick, puddle and collar videos;
    ducked under the voice (sidechain); fades out in 0.35 s right after the last word ("safe").
 - logo: audio/logo_sound_bark.wav (Dog Imperium sonic signature: 'Elegant piano logo' + ONE quiet bark near the end of the last note; the plain piano is audio/logo_sound.mp3),
@@ -9,7 +9,7 @@ import json, subprocess, os
 TAIL, FPS = 4.2, 30
 VO = json.load(open('audio/cues.json'))['duration']
 T_END = round((VO + TAIL) * FPS) / FPS
-LOGO_T = float(os.environ.get("LOGO_T", "32.00"))   # last word "safe." ends 31.98 (TEMPO 1.10); must match scenes.js
+LOGO_T = float(os.environ.get("LOGO_T", "31.82"))   # last word "breed." ends 31.80 (TEMPO 1.10); must match scenes.js
 BED_DB = float(os.environ.get("BED_DB", "-15.7"))   # same level as the tick / puddle / collar mixes
 SONG_OFF = float(os.environ.get("SONG_OFF", "0.0"))   # from the start of the song (danger series)
 import os

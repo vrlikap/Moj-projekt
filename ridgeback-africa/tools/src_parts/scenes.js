@@ -288,6 +288,26 @@ function fangIcon(ctx, s) {
   fillIcon(ctx, () => { ctx.beginPath(); ctx.moveTo(-s * 0.85, -s * 0.55); ctx.quadraticCurveTo(0, -s * 0.85, s * 0.85, -s * 0.55); ctx.lineTo(s * 0.85, -s * 0.3); ctx.quadraticCurveTo(0, -s * 0.55, -s * 0.85, -s * 0.3); ctx.closePath(); }, s, 0.08);
   for (const sx of [-1, 1]) fillIcon(ctx, () => { ctx.beginPath(); ctx.moveTo(sx * s * 0.62, -s * 0.38); ctx.quadraticCurveTo(sx * s * 0.6, s * 0.3, sx * s * 0.36, s * 0.78); ctx.quadraticCurveTo(sx * s * 0.34, s * 0.1, sx * s * 0.2, -s * 0.44); ctx.closePath(); }, s, 0.08);
 }
+// gold lion head seen from the front: lobed mane, rounded ears, lighter face with ink eyes, nose and muzzle
+function lionIcon(ctx, s) {
+  ctx.save(); ctx.translate(0, -s * 0.02);
+  const mane = () => { ctx.beginPath(); for (let i = 0; i <= 120; i++) { const an = i / 120 * TAU, r = s * (0.77 + 0.17 * Math.pow(0.5 + 0.5 * Math.cos(an * 11), 0.8)) * (1 + 0.1 * Math.max(0, Math.sin(an))); ctx[i ? 'lineTo' : 'moveTo'](Math.cos(an) * r, Math.sin(an) * r); } ctx.closePath(); };
+  fillIcon(ctx, mane, s, 0.08);
+  ctx.lineCap = 'round'; ctx.lineWidth = Math.max(2, s * 0.035); ctx.strokeStyle = 'rgba(11,8,5,0.55)';
+  for (let i = 0; i < 11; i++) { const an = (i + 0.5) / 11 * TAU; ctx.beginPath(); ctx.moveTo(Math.cos(an) * s * 0.6, Math.sin(an) * s * 0.6); ctx.lineTo(Math.cos(an) * s * 0.78, Math.sin(an) * s * 0.78); ctx.stroke(); }
+  for (const sx of [-1, 1]) fillIcon(ctx, () => { ctx.beginPath(); ctx.arc(sx * s * 0.31, -s * 0.42, s * 0.1, 0, TAU); }, s, 0.07);
+  const face = () => { ctx.beginPath(); ctx.moveTo(0, -s * 0.5); ctx.bezierCurveTo(s * 0.36, -s * 0.5, s * 0.5, -s * 0.22, s * 0.44, s * 0.08); ctx.bezierCurveTo(s * 0.38, s * 0.36, s * 0.18, s * 0.52, 0, s * 0.54);
+    ctx.bezierCurveTo(-s * 0.18, s * 0.52, -s * 0.38, s * 0.36, -s * 0.44, s * 0.08); ctx.bezierCurveTo(-s * 0.5, -s * 0.22, -s * 0.36, -s * 0.5, 0, -s * 0.5); ctx.closePath(); };
+  fillIcon(ctx, face, s, 0.07); face(); ctx.fillStyle = 'rgba(255,244,200,0.32)'; ctx.fill();
+  ctx.fillStyle = INK;
+  for (const sx of [-1, 1]) { ctx.save(); ctx.translate(sx * s * 0.17, -s * 0.08); ctx.rotate(sx * 0.42); ctx.beginPath(); ctx.ellipse(0, 0, s * 0.085, s * 0.045, 0, 0, TAU); ctx.fill(); ctx.restore();
+    ctx.lineWidth = Math.max(2, s * 0.03); ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(sx * s * 0.06, -s * 0.13); ctx.quadraticCurveTo(sx * s * 0.17, -s * 0.24, sx * s * 0.3, -s * 0.22); ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(-s * 0.12, s * 0.12); ctx.quadraticCurveTo(0, s * 0.08, s * 0.12, s * 0.12); ctx.quadraticCurveTo(s * 0.06, s * 0.24, 0, s * 0.26); ctx.quadraticCurveTo(-s * 0.06, s * 0.24, -s * 0.12, s * 0.12); ctx.closePath(); ctx.fill();
+  ctx.lineWidth = Math.max(2.5, s * 0.035); ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(0, s * 0.26); ctx.lineTo(0, s * 0.33);
+  ctx.moveTo(-s * 0.15, s * 0.36); ctx.quadraticCurveTo(-s * 0.07, s * 0.42, 0, s * 0.33); ctx.quadraticCurveTo(s * 0.07, s * 0.42, s * 0.15, s * 0.36); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,250,225,0.4)'; ctx.beginPath(); ctx.ellipse(-s * 0.5, -s * 0.35, s * 0.06, s * 0.18, 0.6, 0, TAU); ctx.fill();
+  ctx.restore();
+}
 // gold ridge symbol seen from above: tapered strip with two whorls (same shape as the traced ridge); off 0..1 fades it to an empty outline
 function ridgeIcon(ctx, s, off = 0) {
   const path = () => { ctx.beginPath(); ctx.moveTo(-s * 0.42, -s * 0.78); ctx.bezierCurveTo(-s * 0.5, -s * 0.2, -s * 0.18, s * 0.5, 0, s * 0.95); ctx.bezierCurveTo(s * 0.18, s * 0.5, s * 0.5, -s * 0.2, s * 0.42, -s * 0.78); ctx.quadraticCurveTo(0, -s * 0.95, -s * 0.42, -s * 0.78); ctx.closePath(); };
@@ -346,7 +366,7 @@ FX.hook = (ctx, t, sc) => {
 FX.pack = (ctx, t, sc) => {
   const nT = rv(ws(1, 'NEVER')), kT = rv(ws(1, 'KILL')), g2 = rv(GRP[2].s), pT = rv(ws(2, 'PACKS')), bT = rv(ws(3, 'BAY')), g4 = rv(ws(3, 'UNTIL')), hT = rv(ws(3, 'HUNTER')), fo = scFo(sc, t);
   const X = 165, Y = 900, R = 105, fa = 1 - seg(t, g2 - 0.05, g2 + 0.2);
-  iconBadge(ctx, fangIcon, X, Y, R, (t - nT + 0.1) / 0.3, fo * fa); slash(ctx, X, Y, R, (t - kT) / 0.35, fo * fa);
+  iconBadge(ctx, lionIcon, X, Y, R, (t - nT + 0.1) / 0.3, fo * fa); slash(ctx, X, Y, R, (t - kT) / 0.35, fo * fa);
   if (t > kT + 0.3 && t < kT + 1.1) popRings(ctx, X, Y, kT + 0.3, t, R, fo * fa, 60);
   if (t > pT - 0.1) [[0.30, 0.56], [0.50, 0.63], [0.71, 0.56]].forEach(([ix, iy], i) => { const t0 = pT - 0.1 + i * 0.12; if (t < t0) return; const [x, y] = camPoint(sc, t, ix, iy);
     const k = eBack(clamp((t - t0) / 0.3)), a = fo * (1 - seg(t, bT + 0.6, bT + 1.0)); ctx.save(); ctx.globalAlpha *= a; ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(x, y, 34 * k, 0, TAU); ctx.stroke(); ctx.lineWidth = 5; ctx.strokeStyle = gold(y - 34, y + 34); ctx.stroke(); glowDot(ctx, x, y, 10 * k, 0.9); ctx.restore();

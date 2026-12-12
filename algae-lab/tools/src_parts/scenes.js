@@ -450,7 +450,7 @@ FX.vet = (ctx, t, sc) => {
   const T = ['VOMITING', 'DROOLING', 'STUMBLING'].map(w => rv(ws(11, w))), g12 = rv(GRP[12].s), vT = rv(ws(12, 'VET')), iT = rv(ws(12, 'IMMEDIATELY')), fo = scFo(sc, t);
   const ba = 1 - seg(t, g12 - 0.1, g12 + 0.15), Y = 1560;
   const IC = [vomitIcon, droolIcon, dizzyIcon];   /* v5: real symptom icons instead of three '!' */
-  [560, 760, 960].forEach((x, i) => tipBadge(ctx, x - 40, Y, 82, i + 1, T[i], (c, sz) => { c.save(); c.scale(1.15, 1.15); IC[i](c, sz, t); c.restore(); }, t, (t - sc.t0 - 0.05 - i * 0.08) / 0.3, fo * ba));
+  [575, 745, 915].forEach((x, i) => tipBadge(ctx, x, Y, 82,   /* v7: shifted right, clear of the dog's front paws */ i + 1, T[i], (c, sz) => { c.save(); c.scale(1.15, 1.15); IC[i](c, sz, t); c.restore(); }, t, (t - sc.t0 - 0.05 - i * 0.08) / 0.3, fo * ba));
   if (t > vT - 0.1) { vetButton(ctx, 720, Y, 105, (t - vT + 0.1) / 0.3, clamp((t - iT) / 0.3), t, fo); if (t > vT && t < vT + 0.8) sparks(ctx, 720, Y, vT, t, 12, 17, 160, 0.6); }
 };
 // ---- question: gold ripples spread around the swimming dog on "SWIMMING"; a comment bubble on "COMMENTS"

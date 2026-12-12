@@ -196,7 +196,7 @@ async function exportMp4() {
     status(`Gotovo: ${(blob.size / 1e6).toFixed(1)} MB. Spremam…`);
     const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
     if (!dl) { status('Spremanje nije dostupno u ovom prikazu. Otvori artifact na claude.ai.'); return; }
-    try { await dl.save({ filename: 'dog-imperium-ridgeback.mp4', data: blob }); status('Spremljeno: dog-imperium-ridgeback.mp4'); }
+    try { await dl.save({ filename: 'dog-imperium-stbernard.mp4', data: blob }); status('Spremljeno: dog-imperium-stbernard.mp4'); }
     catch (e) { status(e && e.code === 'declined' ? 'Spremanje otkazano.' : e && e.code === 'rate_limited' ? 'Pričekaj trenutak pa probaj ponovo.' : 'Spremanje nije uspjelo: ' + (e && (e.message || e.code))); }
   } catch (e) { status('Greška: ' + (e.message || e)); console.error(e); }
   finally { exporting = false; $('export').disabled = false; draw(tPlay); }

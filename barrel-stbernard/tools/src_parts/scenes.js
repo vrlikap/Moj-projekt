@@ -1,6 +1,6 @@
-// ===== scenes: Dog Imperium breed video: Rhodesian Ridgeback (Pasmine Imperija; Africa, Zimbabwe easter egg) – timeline, camera, captions, per-sentence animations =====
+// ===== scenes: Dog Imperium breed video: Saint Bernard (Pasmine Imperija; Europe, Switzerland easter egg) – timeline, camera, captions, per-sentence animations =====
 const T_END = Math.round((VO_DUR + TAIL) * FPS) / FPS;
-const LOGO_T = 31.82;                               // last word "breed." ends 31.80 (voice file 31.88, TEMPO 1.10)
+const LOGO_T = 38.74;                               // last word "breed." ends 38.72 (voice file 38.85, TEMPO 1.10)
 const TR = 0.10;                                    // cut transition (<= 4 frames)
 let IMG = {};                                       // filled by main.js (all loaded images by key)
 const rv = s => s - LEAD;                           // reveal time of a spoken word (never late)
@@ -12,15 +12,14 @@ const INK = '#0B0805';
 
 // ---- scenes ----  cam: s = zoom from->to, p = pivot (image point that stays put while zooming)
 const SC = [
-  { key: 'hook',     img: 'hook',     g: 0,  cam: { s: [1.02, 1.08], p: [.45, .25] }, capY: 200, capSize: 60 },   // text above the lioness
-  { key: 'pack',     img: 'pack',     g: 1,  cam: { s: [1.00, 1.08], p: [.55, .45] } },
-  { key: 'ridge',    img: 'ridge',    g: 4,  cam: { s: [1.06, 1.30], p: [.43, .56] } },   // the camera moves in on the ridge
-  { key: 'rocks',    img: 'rocks',    g: 7,  cam: { s: [1.02, 1.08], p: [.40, .50] } },
-  { key: 'portrait', img: 'portrait', g: 8,  cam: { s: [1.00, 1.06], p: [.55, .45] } },
-  { key: 'puppy',    img: 'puppy',    g: 10, cam: { s: [1.02, 1.10], p: [.60, .62] } },
-  { key: 'run',      img: 'run',      g: 11, cam: { s: [1.00, 1.08], p: [.50, .55] } },
-  { key: 'baobab',   img: 'baobab',   g: 13, cam: { s: [1.02, 1.08], p: [.45, .65] } },
-  { key: 'sunset',   img: 'sunset',   g: 15, cam: { s: [1.02, 1.08], p: [.40, .50] } },
+  { key: 'hook',     img: 'hook',     g: 0,  cam: { s: [1.00, 1.07], p: [.60, .50] }, capY: 200, capSize: 66 },
+  { key: 'studio',   img: 'studio',   g: 2,  cam: { s: [1.02, 1.08], p: [.30, .27] }, capY: 190, capSize: 62 },
+  { key: 'hospice',  img: 'hospice',  g: 4,  cam: { s: [1.00, 1.08], p: [.45, .26] }, capY: 190, capSize: 62 },
+  { key: 'blizzard', img: 'blizzard', g: 8,  cam: { s: [1.02, 1.10], p: [.50, .30] }, capY: 200, capSize: 64 },
+  { key: 'museum',   img: 'museum',   g: 11, cam: { s: [1.00, 1.08], p: [.50, .40] }, capY: 190, capSize: 60 },
+  { key: 'heli',     img: 'heli',     g: 14, cam: { s: [1.00, 1.06], p: [.60, .40] }, capY: 650, capSize: 62 },   // text between the helicopter and the dog
+  { key: 'summer',   img: 'summer',   g: 15, cam: { s: [1.02, 1.08], p: [.35, .65] }, capY: 190, capSize: 60 },
+  { key: 'sunset',   img: 'sunset',   g: 17, cam: { s: [1.02, 1.08], p: [.47, .32] }, capY: 200, capSize: 64 },
   { key: 'logo', img: null, logo: true },
 ];
 SC.forEach((s, i) => { s.k = i; s.t0 = s.logo ? LOGO_T : (i === 0 ? 0 : cutAt(s.g)); });
@@ -40,7 +39,7 @@ function camPoint(sc, t, ix, iy) { const c = camera(sc, t); return [W / 2 + (ix 
 // ---- captions: black letters with gold edge, key words solid gold (glow / full effect) ----
 const SIZE0 = 74, MAXW = 980, CAPY = 250, BIG = 1.5;   // coloured words (red / green / gold) are 1.5x bigger
 // FULL effect (sheen + one sparkle with gold sparks + glow): green words always, plus these very important gold words
-const FULL = { 0: ['LIONS'], 1: ['NEVER'], 3: ['BAY'], 5: ['WRONG'], 9: ['ASIA'], 10: ['WITHOUT'] };   // 6 full effects (no green words in a breed video)
+const FULL = { 0: ['BARREL'], 1: ['EXISTED'], 4: ['REAL', 'STORY'], 8: ['NEVER'], 12: ['RESHAPED'] };   // 6 full effects with the green COOL
 const isFull = (g, wd) => wd.k === 4 || ((wd.k === 1 || wd.k === 3) && (FULL[g] || []).includes(wd.t.replace(/[.,:;?!]/g, '')));
 const capCache = {};
 function capLayout(ctx, g) {
@@ -266,197 +265,259 @@ function slash(ctx, x, y, r, p, a = 1) {
   if (p <= 0 || a <= 0) return; const e = eOut(clamp(p)), x0 = x - r * 0.62, y0 = y + r * 0.62, x1 = lerp(x0, x + r * 0.62, e), y1 = lerp(y0, y - r * 0.62, e);
   strokeGold(ctx, () => { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); }, r * 0.12, y - r, y + r, a);
 }
-// ===== Rhodesian Ridgeback video (Pasmine Imperija): helpers =====
-// gold outline of Africa (no country marked: the exact place stays a mystery), height ~2s
-const AFRICA = [[-0.55,-0.95],[-0.2,-1.0],[0.15,-0.94],[0.38,-0.9],[0.46,-0.64],[0.62,-0.36],[0.95,-0.22],[0.72,0.02],[0.56,0.3],[0.5,0.56],[0.3,0.84],[0.08,0.98],[-0.06,0.9],[-0.15,0.6],[-0.2,0.3],[-0.14,0.05],[-0.26,-0.1],[-0.55,-0.12],[-0.84,-0.26],[-0.98,-0.46],[-0.86,-0.76]];
-function africaPath(ctx, s) {
-  const P = AFRICA.map(([x, y]) => [x * s, y * s]), n = P.length; ctx.beginPath();
-  for (let i = 0; i < n; i++) { const a = P[i], b = P[(i + 1) % n], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (!i) ctx.moveTo(m[0], m[1]); else ctx.quadraticCurveTo(a[0], a[1], m[0], m[1]); }
-  const a = P[0], b = P[1]; ctx.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); ctx.closePath();
-  ctx.moveTo(s * 0.8, s * 0.5); ctx.ellipse(s * 0.74, s * 0.6, s * 0.06, s * 0.15, 0.35, 0, TAU);   // Madagascar
+// ===== Saint Bernard video (Pasmine Imperija): helpers =====
+// gild an object along its edges (agreed: objects are never circled): thin ink line + gold line with glow, drawn on by length (p 0..1)
+function gildPts(ctx, P, p, gl, a, smoothQ = true) {
+  if (a <= 0 || p <= 0) return; const n = P.length;
+  const path = () => { ctx.beginPath();
+    if (smoothQ) { for (let i = 0; i <= n; i++) { const a0 = P[i % n], a1 = P[(i + 1) % n], mx = (a0[0] + a1[0]) / 2, my = (a0[1] + a1[1]) / 2; if (!i) ctx.moveTo(mx, my); else ctx.quadraticCurveTo(a0[0], a0[1], mx, my); } }
+    else { ctx.moveTo(...P[0]); for (let i = 1; i <= n; i++) ctx.lineTo(...P[i % n]); } };
+  let L = 0; for (let i = 0; i < n; i++) { const a0 = P[i], a1 = P[(i + 1) % n]; L += Math.hypot(a1[0] - a0[0], a1[1] - a0[1]); }
+  const ys = P.map(q => q[1]), y0 = Math.min(...ys), y1 = Math.max(...ys), pe = clamp(p);
+  ctx.save(); ctx.globalAlpha *= a; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; if (pe < 1) ctx.setLineDash([L * 1.06 * pe, L * 1.2]);
+  path(); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(11,8,5,0.35)'; ctx.stroke();
+  path(); ctx.shadowColor = `rgba(255,205,70,${Math.min(1, 0.95 * gl)})`; ctx.shadowBlur = 18; ctx.lineWidth = 2.8; ctx.strokeStyle = gold(y0, y1); ctx.stroke(); ctx.stroke();
+  ctx.shadowBlur = 0; ctx.globalCompositeOperation = 'lighter'; path(); ctx.lineWidth = 11; ctx.strokeStyle = `rgba(250,200,58,${0.28 * gl})`; ctx.stroke();
+  ctx.restore();
 }
-// Africa medallion: outline draws itself (p), then fills with gold (fill)
-function africaBadge(ctx, x, y, r, appear, p, fill, t, a = 1) {
+// gilded object in a scene: outline (normalised image points) draws on from t0, breathes, flares on each time in flares[] with sparks
+function gildObj(ctx, sc, t, N, t0, flares, a, smoothQ = true, dur = 0.6) {
+  if (t < t0 - 0.1 || a <= 0) return; const P = N.map(([ix, iy]) => camPoint(sc, t, ix, iy)), n = P.length;
+  let fl = 0; for (const f of flares) if (t > f) fl = Math.max(fl, Math.exp(-(t - f) * 2.5));
+  const gl = Math.min(1.6, 0.6 + 0.4 * Math.sin((t - t0) * 4) + fl);
+  gildPts(ctx, P, eIO(clamp((t - t0 + 0.1) / dur)), gl, a, smoothQ);
+  for (const f of flares) if (t > f && t < f + 0.8) [0, 0.33, 0.66].forEach((q, i) => { const pp = P[Math.floor(q * n)]; sparks(ctx, pp[0], pp[1], f, t, 7, 11 + i, 110, 0.6); });
+}
+// gold barrel: bulging staves, two black hoops
+function barrelIcon(ctx, s) {
+  const body = () => { ctx.beginPath(); ctx.moveTo(-s * 0.62, -s * 0.5); ctx.quadraticCurveTo(-s * 0.85, 0, -s * 0.62, s * 0.5); ctx.lineTo(s * 0.62, s * 0.5); ctx.quadraticCurveTo(s * 0.85, 0, s * 0.62, -s * 0.5); ctx.closePath(); };
+  fillIcon(ctx, body, s);
+  ctx.save(); body(); ctx.clip(); ctx.lineCap = 'round';
+  ctx.strokeStyle = 'rgba(11,8,5,0.45)'; ctx.lineWidth = Math.max(2, s * 0.035);
+  for (const y of [-0.3, -0.1, 0.1, 0.3]) { ctx.beginPath(); ctx.moveTo(-s, y * s); ctx.quadraticCurveTo(0, y * s * 1.15, s, y * s); ctx.stroke(); }
+  ctx.strokeStyle = INK; ctx.lineWidth = Math.max(4, s * 0.09);
+  for (const x of [-0.38, 0.38]) { ctx.beginPath(); ctx.moveTo(x * s, -s * 0.6); ctx.quadraticCurveTo(x * s * 1.18, 0, x * s, s * 0.6); ctx.stroke(); }
+  ctx.fillStyle = 'rgba(255,250,225,0.35)'; ctx.beginPath(); ctx.ellipse(0, -s * 0.28, s * 0.5, s * 0.06, 0, 0, TAU); ctx.fill();
+  ctx.restore();
+}
+// gold globe; meridians turn with time (spin 0..)
+function globeIcon(ctx, s, spin) {
+  fillIcon(ctx, () => { ctx.beginPath(); ctx.arc(0, 0, s * 0.82, 0, TAU); }, s);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, s * 0.82, 0, TAU); ctx.clip(); ctx.strokeStyle = 'rgba(11,8,5,0.7)'; ctx.lineWidth = Math.max(2.5, s * 0.045);
+  for (const y of [-0.45, 0, 0.45]) { ctx.beginPath(); ctx.ellipse(0, y * s, s * 0.82 * Math.sqrt(1 - y * y), s * 0.08, 0, 0, TAU); ctx.stroke(); }
+  for (let i = 0; i < 4; i++) { const ph = ((spin + i / 4) % 1), rx = Math.abs(Math.cos(ph * Math.PI)) * s * 0.82; ctx.beginPath(); ctx.ellipse(0, 0, Math.max(1, rx), s * 0.82, 0, 0, TAU); ctx.stroke(); }
+  ctx.fillStyle = 'rgba(255,250,225,0.35)'; ctx.beginPath(); ctx.ellipse(-s * 0.36, -s * 0.36, s * 0.14, s * 0.26, -0.6, 0, TAU); ctx.fill();
+  ctx.restore();
+}
+// gold parchment scroll; lines of writing appear (w 0..1), a gold seal (seal 0..1)
+function scrollIcon(ctx, s, w, seal) {
+  fillIcon(ctx, () => { rr(ctx, -s * 0.55, -s * 0.72, s * 1.1, s * 1.44, s * 0.05); }, s);
+  for (const y of [-0.78, 0.78]) fillIcon(ctx, () => { ctx.beginPath(); ctx.ellipse(0, y * s, s * 0.68, s * 0.14, 0, 0, TAU); }, s);
+  ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = INK; ctx.lineWidth = Math.max(3, s * 0.06);
+  [-0.42, -0.2, 0.02, 0.24].forEach((y, i) => { const k = clamp(w * 4 - i); if (k <= 0) return; const L = i === 3 ? 0.5 : 0.8; ctx.beginPath(); ctx.moveTo(-s * 0.4, y * s); ctx.lineTo(-s * 0.4 + s * L * k, y * s); ctx.stroke(); });
+  ctx.restore();
+  if (seal > 0) { const k = eBack(clamp(seal)); ctx.save(); ctx.translate(s * 0.28, s * 0.46); ctx.scale(k, k); fillIcon(ctx, () => { ctx.beginPath(); for (let i = 0; i <= 24; i++) { const an = i / 24 * TAU, r = s * (0.2 + 0.025 * Math.cos(an * 12)); ctx[i ? 'lineTo' : 'moveTo'](Math.cos(an) * r, Math.sin(an) * r); } ctx.closePath(); }, s * 0.5); ctx.restore(); }
+}
+// gold compass rose; the needle points at angle ang
+function compassIcon(ctx, s, ang) {
+  fillIcon(ctx, () => { ctx.beginPath(); ctx.arc(0, 0, s * 0.82, 0, TAU); }, s);
+  ctx.save(); ctx.fillStyle = 'rgba(11,8,5,0.92)'; ctx.beginPath(); ctx.arc(0, 0, s * 0.66, 0, TAU); ctx.fill();
+  ctx.fillStyle = 'rgba(241,199,91,0.55)';
+  for (let i = 0; i < 4; i++) { ctx.save(); ctx.rotate(i * Math.PI / 2); ctx.beginPath(); ctx.moveTo(0, -s * 0.6); ctx.lineTo(s * 0.08, -s * 0.08); ctx.lineTo(-s * 0.08, -s * 0.08); ctx.closePath(); ctx.fill(); ctx.restore(); }
+  ctx.rotate(ang);
+  ctx.beginPath(); ctx.moveTo(0, -s * 0.56); ctx.lineTo(s * 0.12, 0); ctx.lineTo(0, s * 0.56); ctx.lineTo(-s * 0.12, 0); ctx.closePath(); ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.fillStyle = gold(-s * 0.56, s * 0.56); ctx.beginPath(); ctx.moveTo(0, -s * 0.56); ctx.lineTo(s * 0.12, 0); ctx.lineTo(-s * 0.12, 0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(241,199,91,0.35)'; ctx.beginPath(); ctx.moveTo(0, s * 0.56); ctx.lineTo(s * 0.12, 0); ctx.lineTo(-s * 0.12, 0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = gold(-s * 0.1, s * 0.1); ctx.beginPath(); ctx.arc(0, 0, s * 0.08, 0, TAU); ctx.fill();
+  ctx.restore();
+}
+// gold dog head in profile (facing right); m 0 = the lighter head with a long muzzle (Barry's time), 1 = the heavy head: high dome, steep stop, short deep muzzle, heavy flews (1923)
+const HEAD_OLD = [[-0.55, 0.95], [-0.6, 0.4], [-0.5, -0.15], [-0.25, -0.42], [0.05, -0.42], [0.22, -0.3], [0.75, -0.22], [0.92, -0.15], [0.9, 0.0], [0.78, 0.06], [0.45, 0.12], [0.4, 0.2], [0.1, 0.3], [0.0, 0.95]];
+const HEAD_NEW = [[-0.6, 0.95], [-0.72, 0.35], [-0.66, -0.3], [-0.4, -0.72], [0.0, -0.8], [0.28, -0.64], [0.38, -0.36], [0.7, -0.3], [0.86, -0.22], [0.86, -0.04], [0.8, 0.24], [0.5, 0.36], [0.15, 0.42], [0.02, 0.95]];
+function crPath(ctx, P) {   // smooth closed Catmull-Rom curve through the points (keeps corners where they are)
+  const n = P.length; ctx.beginPath(); ctx.moveTo(...P[0]);
+  for (let i = 0; i < n; i++) { const p0 = P[(i - 1 + n) % n], p1 = P[i], p2 = P[(i + 1) % n], p3 = P[(i + 2) % n], k = 1 / 6 * 0.9;
+    ctx.bezierCurveTo(p1[0] + (p2[0] - p0[0]) * k, p1[1] + (p2[1] - p0[1]) * k, p2[0] - (p3[0] - p1[0]) * k, p2[1] - (p3[1] - p1[1]) * k, p2[0], p2[1]); }
+  ctx.closePath();
+}
+function headIcon(ctx, s, m) {
+  const pts = mm => HEAD_OLD.map((q, i) => [lerp(q[0], HEAD_NEW[i][0], mm) * s, lerp(q[1], HEAD_NEW[i][1], mm) * s]);
+  ctx.save(); ctx.translate(-s * 0.08, -s * 0.02);
+  if (m > 0) { ctx.save(); ctx.globalAlpha *= 0.55 * clamp(m * 2); crPath(ctx, pts(0)); ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(250,200,58,0.9)'; ctx.stroke(); ctx.restore(); }   // the old head stays as a thin gold line behind
+  const P = pts(m), L = (a, b) => lerp(a, b, m);
+  fillIcon(ctx, () => crPath(ctx, P), s, 0.08);
+  ctx.save(); crPath(ctx, P); ctx.clip();
+  ctx.fillStyle = 'rgba(11,8,5,0.5)'; ctx.save(); ctx.translate(L(-0.24, -0.3) * s, L(-0.12, -0.2) * s); ctx.rotate(0.25);   // hanging ear
+  ctx.beginPath(); ctx.moveTo(0, -s * 0.16); ctx.quadraticCurveTo(s * 0.2, s * 0.05, s * 0.1, L(0.32, 0.42) * s); ctx.quadraticCurveTo(-s * 0.08, L(0.36, 0.46) * s, -s * 0.14, s * 0.1); ctx.quadraticCurveTo(-s * 0.12, -s * 0.12, 0, -s * 0.16); ctx.fill(); ctx.restore();
+  ctx.strokeStyle = INK; ctx.lineCap = 'round'; ctx.lineWidth = Math.max(2.5, s * 0.04);
+  ctx.beginPath(); ctx.moveTo(L(0.86, 0.82) * s, L(0.02, 0.02) * s); ctx.quadraticCurveTo(L(0.7, 0.72) * s, L(0.08, 0.2) * s, L(0.46, 0.52) * s, L(0.12, 0.3) * s); ctx.stroke();   // mouth / flews line
+  ctx.restore();
+  ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(L(0.14, 0.2) * s, L(-0.27, -0.46) * s, s * 0.055, s * 0.045, 0, 0, TAU); ctx.fill();   // eye
+  ctx.beginPath(); ctx.ellipse(L(0.88, 0.83) * s, L(-0.12, -0.15) * s, s * 0.075, s * 0.065, 0, 0, TAU); ctx.fill();   // nose
+  ctx.restore();
+}
+// Europe outline (lon/lat, simplified; no country marked), projected and fitted to height ~2s
+const EU_LL = [[-9, 43.5], [-9.3, 39], [-8.8, 37], [-6, 36.5], [-2, 36.7], [0, 38.7], [3.2, 42], [4.5, 43.4], [7.5, 43.7], [8.8, 44.4], [10.5, 43], [12.5, 41.5], [15.6, 40], [16, 38], [17, 39], [18.5, 40.2], [16, 41.5], [13.5, 43.6], [12.3, 45.3], [13.7, 45.7], [15, 44.5], [17, 43], [19.5, 41.8], [19.4, 40.3], [21, 38], [22.5, 36.5], [23, 38], [24, 40], [26, 40.8], [29, 41.2], [28, 43], [29.7, 45.3], [31, 46.6], [33.5, 44.5], [36.5, 45.3], [38, 47], [42, 47], [42, 66.3], [38, 68], [33, 69.4], [28, 71], [23, 70.7], [18, 69.8], [14, 68], [12, 65.5], [10, 63.5], [5.3, 62], [5, 60], [5.8, 58.2], [7, 58], [8.5, 58.2], [10.5, 59.3], [11.5, 58.4], [12.6, 56], [14, 55.5], [16, 56.2], [18, 59], [17.5, 62.5], [21.5, 65], [25, 65.7], [22, 63], [21.3, 61], [22.5, 60], [25, 60.3], [29, 60.5], [28, 59.5], [24, 59.4], [23.5, 58.3], [21.5, 57], [21, 55.5], [19.5, 54.5], [14.5, 54], [11, 54], [10, 55.5], [8.6, 57], [8.2, 55], [8.6, 53.5], [7, 53.4], [4.5, 52], [3, 51.3], [1.6, 50.9], [1.5, 50], [-1.5, 49.7], [-1.9, 48.7], [-4.7, 48.4], [-2.3, 47.1], [-1.2, 46], [-1.5, 44], [-1.8, 43.4], [-4, 43.5], [-8, 43.7]];
+const GB_LL = [[-5.7, 50], [1.4, 51.2], [1.7, 52.7], [0, 53.5], [-1.6, 55.6], [-2, 57.6], [-3.4, 58.6], [-5, 58.6], [-6.2, 57.5], [-5.6, 56], [-4.8, 54.8], [-3.2, 54.2], [-3, 53.3], [-4.6, 53.3], [-4.1, 52.3], [-5.2, 51.8], [-3, 51.4], [-4, 51.2]];
+const IE_LL = [[-6, 52.2], [-6, 54], [-7.3, 55.3], [-8.3, 55], [-10, 53.5], [-10.2, 52], [-8.5, 51.6]];
+const EU_PROJ = (() => { const pr = ([lo, la]) => [(lo - 16) * 0.62, -(la - 53.5)]; const all = [...EU_LL, ...GB_LL, ...IE_LL].map(pr), xs = all.map(q => q[0]), ys = all.map(q => q[1]);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2, k = 2 / Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+  const f = L => L.map(q => { const [x, y] = pr(q); return [(x - cx) * k, (y - cy) * k]; }); return [f(EU_LL), f(GB_LL), f(IE_LL)]; })();
+function europePath(ctx, s) { ctx.beginPath(); for (const L of EU_PROJ) { L.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo'](x * s, y * s)); ctx.closePath(); } }
+function europeBadge(ctx, x, y, r, appear, p, fill, a = 1) {
   const k = eBack(clamp(appear)); if (k <= 0 || a <= 0) return; ringBadge(ctx, x, y, r, a, k);
-  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y + r * 0.02); ctx.scale(k, k); const s = r * 0.6;
-  if (fill > 0) { ctx.save(); ctx.globalAlpha *= eOut(clamp(fill)); ctx.shadowColor = 'rgba(255,205,70,0.8)'; ctx.shadowBlur = 24; africaPath(ctx, s); ctx.fillStyle = gold(-s, s); ctx.fill(); ctx.restore(); }
-  ctx.save(); africaPath(ctx, s); ctx.setLineDash([s * 9 * clamp(p), s * 9]); ctx.lineJoin = 'round'; ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 4; ctx.strokeStyle = gold(-s, s); ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(k, k); const s = r * 0.68;
+  if (fill > 0) { ctx.save(); ctx.globalAlpha *= eOut(clamp(fill)); ctx.shadowColor = 'rgba(255,205,70,0.8)'; ctx.shadowBlur = 24; europePath(ctx, s); ctx.fillStyle = gold(-s, s); ctx.fill(); ctx.restore(); }
+  ctx.save(); europePath(ctx, s); ctx.setLineDash([s * 14 * clamp(p), s * 14]); ctx.lineJoin = 'round'; ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 3; ctx.strokeStyle = gold(-s, s); ctx.stroke(); ctx.restore();
   ctx.restore();
 }
-// gold fangs (catch: "never meant to KILL them" -> slash)
-function fangIcon(ctx, s) {
-  fillIcon(ctx, () => { ctx.beginPath(); ctx.moveTo(-s * 0.85, -s * 0.55); ctx.quadraticCurveTo(0, -s * 0.85, s * 0.85, -s * 0.55); ctx.lineTo(s * 0.85, -s * 0.3); ctx.quadraticCurveTo(0, -s * 0.55, -s * 0.85, -s * 0.3); ctx.closePath(); }, s, 0.08);
-  for (const sx of [-1, 1]) fillIcon(ctx, () => { ctx.beginPath(); ctx.moveTo(sx * s * 0.62, -s * 0.38); ctx.quadraticCurveTo(sx * s * 0.6, s * 0.3, sx * s * 0.36, s * 0.78); ctx.quadraticCurveTo(sx * s * 0.34, s * 0.1, sx * s * 0.2, -s * 0.44); ctx.closePath(); }, s, 0.08);
-}
-// gold lion head seen from the front: lobed mane, rounded ears, lighter face with ink eyes, nose and muzzle
-function lionIcon(ctx, s) {
-  ctx.save(); ctx.translate(0, -s * 0.02);
-  const mane = () => { ctx.beginPath(); for (let i = 0; i <= 120; i++) { const an = i / 120 * TAU, r = s * (0.77 + 0.17 * Math.pow(0.5 + 0.5 * Math.cos(an * 11), 0.8)) * (1 + 0.1 * Math.max(0, Math.sin(an))); ctx[i ? 'lineTo' : 'moveTo'](Math.cos(an) * r, Math.sin(an) * r); } ctx.closePath(); };
-  fillIcon(ctx, mane, s, 0.08);
-  ctx.lineCap = 'round'; ctx.lineWidth = Math.max(2, s * 0.035); ctx.strokeStyle = 'rgba(11,8,5,0.55)';
-  for (let i = 0; i < 11; i++) { const an = (i + 0.5) / 11 * TAU; ctx.beginPath(); ctx.moveTo(Math.cos(an) * s * 0.6, Math.sin(an) * s * 0.6); ctx.lineTo(Math.cos(an) * s * 0.78, Math.sin(an) * s * 0.78); ctx.stroke(); }
-  for (const sx of [-1, 1]) fillIcon(ctx, () => { ctx.beginPath(); ctx.arc(sx * s * 0.31, -s * 0.42, s * 0.1, 0, TAU); }, s, 0.07);
-  const face = () => { ctx.beginPath(); ctx.moveTo(0, -s * 0.5); ctx.bezierCurveTo(s * 0.36, -s * 0.5, s * 0.5, -s * 0.22, s * 0.44, s * 0.08); ctx.bezierCurveTo(s * 0.38, s * 0.36, s * 0.18, s * 0.52, 0, s * 0.54);
-    ctx.bezierCurveTo(-s * 0.18, s * 0.52, -s * 0.38, s * 0.36, -s * 0.44, s * 0.08); ctx.bezierCurveTo(-s * 0.5, -s * 0.22, -s * 0.36, -s * 0.5, 0, -s * 0.5); ctx.closePath(); };
-  fillIcon(ctx, face, s, 0.07); face(); ctx.fillStyle = 'rgba(255,244,200,0.32)'; ctx.fill();
-  ctx.fillStyle = INK;
-  for (const sx of [-1, 1]) { ctx.save(); ctx.translate(sx * s * 0.17, -s * 0.08); ctx.rotate(sx * 0.42); ctx.beginPath(); ctx.ellipse(0, 0, s * 0.085, s * 0.045, 0, 0, TAU); ctx.fill(); ctx.restore();
-    ctx.lineWidth = Math.max(2, s * 0.03); ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(sx * s * 0.06, -s * 0.13); ctx.quadraticCurveTo(sx * s * 0.17, -s * 0.24, sx * s * 0.3, -s * 0.22); ctx.stroke(); }
-  ctx.beginPath(); ctx.moveTo(-s * 0.12, s * 0.12); ctx.quadraticCurveTo(0, s * 0.08, s * 0.12, s * 0.12); ctx.quadraticCurveTo(s * 0.06, s * 0.24, 0, s * 0.26); ctx.quadraticCurveTo(-s * 0.06, s * 0.24, -s * 0.12, s * 0.12); ctx.closePath(); ctx.fill();
-  ctx.lineWidth = Math.max(2.5, s * 0.035); ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(0, s * 0.26); ctx.lineTo(0, s * 0.33);
-  ctx.moveTo(-s * 0.15, s * 0.36); ctx.quadraticCurveTo(-s * 0.07, s * 0.42, 0, s * 0.33); ctx.quadraticCurveTo(s * 0.07, s * 0.42, s * 0.15, s * 0.36); ctx.stroke();
-  ctx.fillStyle = 'rgba(255,250,225,0.4)'; ctx.beginPath(); ctx.ellipse(-s * 0.5, -s * 0.35, s * 0.06, s * 0.18, 0.6, 0, TAU); ctx.fill();
+// falling snow (natural white flakes, never on the dog's shape: just particles in the air); k = density 0..1
+function snowfall(ctx, t, k, seed = 5, wind = 140) {
+  if (k <= 0) return; ctx.save();
+  for (let i = 0; i < 150; i++) { if (hash(i * 9.1 + seed) > k) continue;
+    const z = 0.35 + 0.65 * hash(i * 2.7 + seed), vy = 160 + 380 * z, vx = wind * z;
+    const x = ((hash(i * 1.9 + seed) * (W + 300) + t * vx + Math.sin(t * 1.3 + i) * 25) % (W + 300)) - 150, y = ((hash(i * 4.3 + seed) * (H + 100) + t * vy) % (H + 100)) - 50, r = 1.5 + 4.5 * z;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r * 1.6); g.addColorStop(0, `rgba(255,255,255,${0.85 * z})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(x - r * 1.6, y - r * 1.6, r * 3.2, r * 3.2); }
   ctx.restore();
 }
-// gold ridge symbol seen from above: tapered strip with two whorls (same shape as the traced ridge); off 0..1 fades it to an empty outline
-function ridgeIcon(ctx, s, off = 0) {
-  const path = () => { ctx.beginPath(); ctx.moveTo(-s * 0.42, -s * 0.78); ctx.bezierCurveTo(-s * 0.5, -s * 0.2, -s * 0.18, s * 0.5, 0, s * 0.95); ctx.bezierCurveTo(s * 0.18, s * 0.5, s * 0.5, -s * 0.2, s * 0.42, -s * 0.78); ctx.quadraticCurveTo(0, -s * 0.95, -s * 0.42, -s * 0.78); ctx.closePath(); };
-  ctx.save(); path(); ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(4, s * 0.1); ctx.strokeStyle = INK; ctx.stroke();
-  ctx.globalAlpha *= 1 - 0.85 * clamp(off); ctx.fillStyle = gold(-s, s); ctx.fill(); ctx.restore();
-  if (off > 0) { ctx.save(); path(); ctx.lineWidth = 3; ctx.strokeStyle = `rgba(250,200,58,${0.8 * clamp(off)})`; ctx.stroke(); ctx.restore(); }
-  for (const sx of [-1, 1]) { ctx.save(); ctx.translate(sx * s * 0.2, -s * 0.55); ctx.globalAlpha *= 1 - 0.8 * clamp(off); ctx.lineWidth = Math.max(2.5, s * 0.05); ctx.strokeStyle = INK; ctx.beginPath();
-    for (let i = 0; i <= 26; i++) { const an = sx * i / 26 * TAU * 1.6, rr2 = s * 0.15 * i / 26; ctx[i ? 'lineTo' : 'moveTo'](Math.cos(an) * rr2, Math.sin(an) * rr2); } ctx.stroke(); ctx.restore(); }
-  ctx.fillStyle = 'rgba(255,250,225,0.35)'; ctx.globalAlpha *= 1 - clamp(off); ctx.beginPath(); ctx.ellipse(-s * 0.2, -s * 0.1, s * 0.06, s * 0.3, 0.2, 0, TAU); ctx.fill();
-}
-// gold DNA double helix in a black-gold ring; hi = highlighted band (0..1), dup = the band duplicates (a copy slides down next to it)
-function dnaBadge(ctx, x, y, r, appear, hi, dup, t, a = 1) {
+// thermometer badge: gold tube and ticks, black inside, RED mercury (agreed exception) at level p
+function thermoBadge(ctx, x, y, r, p, appear, a = 1) {
   const k = eBack(clamp(appear)); if (k <= 0 || a <= 0) return; ringBadge(ctx, x, y, r, a, k);
   ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(k, k);
-  ctx.beginPath(); ctx.arc(0, 0, r - 14, 0, TAU); ctx.clip(); ctx.rotate(-0.35);
-  const H2 = r * 0.95, A = r * 0.34, ph = t * 2.2, N = 9, band = [3, 4], d = eOut(clamp(dup));
-  const sx = (yy, side) => Math.sin(yy / H2 * Math.PI * 2.2 + ph + side * Math.PI) * A;
-  for (let i = 0; i < N; i++) { const yy = -H2 + (i + 0.5) * 2 * H2 / N, inBand = band.includes(i);
-    const x0 = sx(yy, 0), x1 = sx(yy, 1), lit = inBand ? clamp(hi) : 0;
-    ctx.lineCap = 'round'; ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x1, yy); ctx.stroke();
-    ctx.lineWidth = 5; ctx.strokeStyle = lit > 0 ? `rgba(255,240,190,${0.55 + 0.45 * lit})` : 'rgba(250,200,58,0.6)'; ctx.stroke();
-    if (lit > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, (x0 + x1) / 2, yy, 26, 0.35 * lit); ctx.restore(); } }
-  if (d > 0) { const dy = 2 * H2 / N * 2 * d; for (const i of band) { const yy = -H2 + (i + 0.5) * 2 * H2 / N + dy;   // the duplicated copy
-      ctx.save(); ctx.globalAlpha *= d; const x0 = sx(yy, 0), x1 = sx(yy, 1); ctx.lineCap = 'round'; ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x1, yy); ctx.stroke();
-      ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,240,190,1)'; ctx.stroke(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, (x0 + x1) / 2, yy, 26, 0.35); ctx.restore(); } }
-  for (const side of [0, 1]) strokeGold(ctx, () => { ctx.beginPath(); for (let j = 0; j <= 60; j++) { const yy = -H2 + j / 60 * 2 * H2; ctx[j ? 'lineTo' : 'moveTo'](sx(yy, side), yy); } }, 6, -H2, H2);
+  const tw = r * 0.2, top = -r * 0.62, bot = r * 0.32, br = r * 0.2, by = r * 0.48;
+  const tube = () => { ctx.beginPath(); ctx.moveTo(-tw / 2, bot); ctx.lineTo(-tw / 2, top); ctx.arc(0, top, tw / 2, Math.PI, 0); ctx.lineTo(tw / 2, bot); ctx.arc(0, by, br, -Math.PI / 2 + 0.6, Math.PI * 1.5 - 0.6); ctx.closePath(); };
+  tube(); ctx.fillStyle = 'rgba(12,9,5,1)'; ctx.fill();
+  const red = ctx.createLinearGradient(0, top, 0, by + br); red.addColorStop(0, '#FF7A6E'); red.addColorStop(0.5, '#F0281E'); red.addColorStop(1, '#B5110E');
+  ctx.fillStyle = red; ctx.beginPath(); ctx.arc(0, by, br * 0.7, 0, TAU); ctx.fill();
+  const lv = lerp(bot, top + tw * 0.2, clamp(p)); ctx.fillRect(-tw * 0.28, lv, tw * 0.56, by - lv);
+  tube(); ctx.lineWidth = 5; ctx.strokeStyle = gold(top, by + br); ctx.stroke();
+  for (let i = 0; i <= 5; i++) { const ty = lerp(bot - 6, top + 8, i / 5); ctx.lineWidth = i % 5 === 0 ? 4 : 2.5; ctx.strokeStyle = 'rgba(250,200,58,0.85)'; ctx.beginPath(); ctx.moveTo(tw * 0.75, ty); ctx.lineTo(tw * (i % 5 === 0 ? 1.9 : 1.4), ty); ctx.stroke(); }
   ctx.restore();
 }
-// ring of the 7 days (M T W T F S S, dim) that light up one by one; gold paw in the centre
-function dayRing(ctx, x, y, r, appear, p, t, a = 1) {
-  const k = eBack(clamp(appear)); if (k <= 0 || a <= 0) return; ringBadge(ctx, x, y, r, a, k);
-  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(k, k);
-  ctx.lineCap = 'round'; ctx.lineWidth = 12; ctx.strokeStyle = 'rgba(241,199,91,0.95)';
-  if (p > 0.001) { ctx.beginPath(); ctx.arc(0, 0, r - 24, -Math.PI / 2, -Math.PI / 2 + TAU * clamp(p)); ctx.stroke(); }
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `900 ${Math.round(r * 0.2)}px ${FONT}`; try { ctx.letterSpacing = '0px'; } catch (e) { }
-  'MTWTFSS'.split('').forEach((L, i) => { const an = (i + 0.5) / 7 * TAU, rr2 = r - 54, lx = Math.sin(an) * rr2, ly = -Math.cos(an) * rr2, on = clamp((p * 7 - i - 0.5) * 3);
-    ctx.fillStyle = 'rgba(241,199,91,0.4)'; ctx.fillText(L, lx, ly);
-    if (on > 0) { ctx.save(); ctx.globalAlpha *= on; ctx.shadowColor = 'rgba(255,205,70,0.95)'; ctx.shadowBlur = 16; ctx.fillStyle = gold(ly - 14, ly + 14); ctx.fillText(L, lx, ly); ctx.restore(); } });
-  ctx.save(); ctx.scale(0.42, 0.42); ctx.translate(0, r * 0.08); pawIcon(ctx, r * 0.62); ctx.restore();
-  ctx.restore();
-}
-// gold chevron arrow (points up when dir = -1, down when dir = 1)
-function chevron(ctx, x, y, s, dir, a) {
-  if (a <= 0) return; strokeGold(ctx, () => { ctx.beginPath(); ctx.moveTo(x - s, y - dir * s * 0.55); ctx.lineTo(x, y + dir * s * 0.45); ctx.lineTo(x + s, y - dir * s * 0.55); }, Math.max(4, s * 0.32), y - s, y + s, a);
+// gold snowflake (6 arms with side twigs)
+function flakeIcon(ctx, s) {
+  ctx.save(); ctx.lineCap = 'round';
+  const arms = () => { ctx.beginPath(); for (let i = 0; i < 6; i++) { const an = i / 6 * TAU, c = Math.cos(an), sn = Math.sin(an);
+    ctx.moveTo(0, 0); ctx.lineTo(c * s, sn * s);
+    for (const d of [0.45, 0.7]) { const bx = c * s * d, by = sn * s * d, L = s * 0.25; ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(an + 0.8) * L, by + Math.sin(an + 0.8) * L); ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(an - 0.8) * L, by + Math.sin(an - 0.8) * L); } } };
+  arms(); ctx.lineWidth = s * 0.2; ctx.strokeStyle = INK; ctx.stroke(); arms(); ctx.lineWidth = s * 0.1; ctx.strokeStyle = gold(-s, s); ctx.stroke(); ctx.restore();
 }
 function qIcon(ctx, s) { ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `900 ${Math.round(s * 1.9)}px ${FONT}`; ctx.lineJoin = 'round'; ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.strokeText('?', 0, s * 0.08); ctx.shadowColor = 'rgba(255,205,70,0.8)'; ctx.shadowBlur = 18; ctx.fillStyle = gold(-s, s); ctx.fillText('?', 0, s * 0.08); ctx.restore(); }
+const px = (x, y) => [x / W, y / H];   // pixel position in media/out/<key>.jpg -> normalised image point
 
-// ---- hook: the crosshair searches from frame 0 and locks on the lioness in the grass on "LIONS" (blinks 3x)
+// ---- hook: the crosshair searches from frame 0 and locks on the barrel on "BARREL" (blinks 3x);
+// on "NEVER" the crosshair bursts into sparks and the barrel dissolves in gold dust (crossfade to the same photo without it, image 2)
+const BARREL = [0.643, 0.617];
+const HOOK_SWAP = () => rv(ws(1, 'NEVER')) + 0.55;          // from here the photo layer shows image 2 (no barrel)
 FX.hook = (ctx, t, sc) => {
-  const lT = rv(ws(0, 'LIONS')) + 0.04;
-  const [x, y] = lockAt(ctx, t, sc, 0.62, 0.278, lT, 78, [760, 1250], 1, -0.25);
-  if (t > lT && t < lT + 0.8) sparks(ctx, x, y, lT, t, 10, 3, 150, 0.55);
+  const bT = rv(ws(0, 'BARREL')) + 0.22, nT = rv(ws(1, 'NEVER')), fo = scFo(sc, t), ca = 1 - seg(t, nT, nT + 0.12);
+  const va = eIO(clamp((t - nT - 0.05) / 0.45));
+  if (va > 0 && t < HOOK_SWAP() && IMG.nobarrel) { const c = camera(sc, t); ctx.save(); ctx.globalAlpha = va; ctx.translate(W / 2, H / 2); ctx.scale(c.s, c.s); ctx.translate(-c.fx * W, -c.fy * H); ctx.drawImage(IMG.nobarrel, 0, 0, W, H); ctx.restore(); }
+  const [x, y] = ca > 0 ? lockAt(ctx, t, sc, BARREL[0], BARREL[1], bT, 112, [560, 820], ca, -0.25) : camPoint(sc, t, ...BARREL);
+  if (t > bT && t < bT + 0.8) sparks(ctx, x, y, bT, t, 10, 3, 170, 0.55);
+  if (t > nT) { burst(ctx, x, y, nT, t, 260, 0.7); sparks(ctx, x, y, nT, t, 26, 17, 260, 0.9);
+    [[1, 0], [0, 1], [-1, 0], [0, -1]].forEach(([dx, dy], i) => sparks(ctx, x + dx * 112, y + dy * 112, nT, t, 6, 30 + i, 120, 0.6));
+    // gold dust drifting up from where the barrel was
+    const u = t - nT; if (u < 1.2) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 26; i++) { const ax = x + (hash(i * 3.3) - 0.5) * 220, ay = y + (hash(i * 5.1) - 0.5) * 150 - u * (60 + 120 * hash(i)); glowDot(ctx, ax, ay, 4 + 7 * hash(i * 1.7), 0.8 * Math.sin(clamp(u / 1.2) * Math.PI) * fo); } ctx.restore(); } }
 };
-// ---- pack: catch -> gold fangs, slashed on "KILL"; on "PACKS" a gold ring pops on each dog; on "BAY" a gold ring closes around the lioness;
-// on "UNTIL" a stopwatch runs (until the hunter arrived)
-const LIONESS = [[0.7243, 0.3707], [0.7176, 0.3671], [0.7042, 0.3680], [0.7035, 0.3669], [0.6965, 0.3664], [0.6933, 0.3650], [0.6831, 0.3654], [0.6718, 0.3674], [0.6604, 0.3674], [0.6600, 0.3665], [0.6569, 0.3659], [0.6481, 0.3654], [0.6431, 0.3680], [0.6361, 0.3691], [0.6194, 0.3676], [0.6171, 0.3690], [0.6171, 0.3707], [0.6190, 0.3743], [0.6218, 0.3753], [0.6225, 0.3803], [0.6208, 0.3814], [0.6208, 0.3829], [0.6317, 0.3913], [0.6317, 0.3924], [0.6331, 0.3931], [0.6329, 0.3958], [0.6201, 0.3954], [0.6162, 0.3982], [0.6146, 0.4012], [0.6097, 0.4039], [0.6023, 0.4051], [0.6014, 0.4081], [0.6051, 0.4087], [0.6053, 0.4095], [0.6081, 0.4104], [0.6183, 0.4104], [0.6185, 0.4076], [0.6326, 0.4064], [0.6336, 0.4059], [0.6382, 0.4059], [0.6461, 0.4083], [0.6500, 0.4105], [0.6697, 0.4100], [0.6706, 0.4081], [0.6738, 0.4060], [0.6870, 0.4038], [0.6900, 0.4013], [0.6903, 0.3996], [0.6942, 0.3991], [0.7104, 0.3995], [0.7106, 0.3990], [0.7134, 0.3990], [0.7181, 0.3970], [0.7192, 0.3923], [0.7271, 0.3914], [0.7282, 0.3904], [0.7308, 0.3900], [0.7299, 0.3786], [0.7282, 0.3777], [0.7280, 0.3759], [0.7259, 0.3741], [0.7259, 0.3728], [0.7243, 0.3719]];   // outline of the crouching lioness in media/out/pack.jpg (normalised), from tools/dev/lioness_mask.py (GrabCut)
-FX.pack = (ctx, t, sc) => {
-  const nT = rv(ws(1, 'NEVER')), kT = rv(ws(1, 'KILL')), g2 = rv(GRP[2].s), pT = rv(ws(2, 'PACKS')), bT = rv(ws(3, 'BAY')), g4 = rv(ws(3, 'UNTIL')), hT = rv(ws(3, 'HUNTER')), fo = scFo(sc, t);
-  const X = 165, Y = 900, R = 105, fa = 1 - seg(t, g2 - 0.05, g2 + 0.2);
-  if (t > pT - 0.1) [[0.30, 0.56], [0.50, 0.63], [0.71, 0.56]].forEach(([ix, iy], i) => { const t0 = pT - 0.1 + i * 0.12; if (t < t0) return; const [x, y] = camPoint(sc, t, ix, iy);
-    const k = eBack(clamp((t - t0) / 0.3)), a = fo * (1 - seg(t, bT + 0.6, bT + 1.0)); ctx.save(); ctx.globalAlpha *= a; ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(x, y, 34 * k, 0, TAU); ctx.stroke(); ctx.lineWidth = 5; ctx.strokeStyle = gold(y - 34, y + 34); ctx.stroke(); glowDot(ctx, x, y, 10 * k, 0.9); ctx.restore();
-    if (t - t0 < 0.8) popRings(ctx, x, y, t0, t, 34, a * 0.7, 50); });
-  if (t > nT - 0.1) {   // the lioness is gilded along her edges from "NEVER" (no badge, no ring); on "BAY" the rim flares and sparks
-    const P = LIONESS.map(([ix, iy]) => camPoint(sc, t, ix, iy)), p = eIO(clamp((t - nT + 0.1) / 0.6)), n = P.length, m = Math.max(2, Math.ceil(n * p));
-    const path = () => { ctx.beginPath(); for (let i = 0; i <= m; i++) { const a0 = P[i % n], a1 = P[(i + 1) % n], mx = (a0[0] + a1[0]) / 2, my = (a0[1] + a1[1]) / 2; if (!i) ctx.moveTo(mx, my); else ctx.quadraticCurveTo(a0[0], a0[1], mx, my); } };
-    const fl = t > bT ? Math.exp(-(t - bT) * 2.5) : 0, gl = Math.min(1.6, 0.6 + 0.4 * Math.sin((t - nT) * 4) + fl);
-    ctx.save(); ctx.globalAlpha *= fo; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    path(); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(11,8,5,0.35)'; ctx.stroke();
-    path(); ctx.shadowColor = `rgba(255,205,70,${0.95 * gl})`; ctx.shadowBlur = 18; ctx.lineWidth = 2.6; ctx.strokeStyle = gold(P[0][1] - 50, P[0][1] + 50); ctx.stroke(); ctx.stroke();
-    ctx.shadowBlur = 0; ctx.globalCompositeOperation = 'lighter'; path(); ctx.lineWidth = 11; ctx.strokeStyle = `rgba(250,200,58,${0.28 * gl})`; ctx.stroke();
-    ctx.restore();
-    if (t > bT && t < bT + 0.8) [0, 0.33, 0.66].forEach((q, i) => { const pp = P[Math.floor(q * n)]; sparks(ctx, pp[0], pp[1], bT, t, 7, 11 + i, 110, 0.6); }); }
-  if (t > g4 - 0.15) { stopwatch(ctx, X, Y, 92, (t - g4 + 0.15) / 0.3, t, (t - g4) * 4.5, fo); if (t > hT && t < hT + 0.8) sparks(ctx, X, Y, hT, t, 10, 7, 130, 0.5); }
+// ---- studio: on "PAINTER" the canvas is gilded along its edges; on "ADDED" the painted barrel is gilded; the canvas flares on "1820";
+// on "WORLD" a gold globe medallion, on "BELIEVED" it spins and pops
+const PAINTING = [px(2, 255), px(510, 312), px(545, 1045), px(18, 1068)];
+const PBARREL = [px(312, 738), px(352, 728), px(398, 730), px(410, 762), px(400, 796), px(356, 802), px(316, 798), px(306, 768)];
+FX.studio = (ctx, t, sc) => {
+  const pT = rv(ws(2, 'PAINTER')), aT = rv(ws(2, 'ADDED')), yT = rv(ws(2, '1820')), wT = rv(ws(3, 'WORLD')), bT = rv(ws(3, 'BELIEVED')), fo = scFo(sc, t);
+  gildObj(ctx, sc, t, PAINTING, pT, [yT], fo * (1 - 0.5 * seg(t, wT - 0.1, wT + 0.3)), false, 0.7);
+  gildObj(ctx, sc, t, PBARREL, aT, [yT], fo, true, 0.4);
+  const X = 860, Y = 640, R = 110, spin = t * 0.25 + Math.max(0, t - bT) * 0.9;
+  iconBadge(ctx, (c, s) => globeIcon(c, s, spin), X, Y, R, (t - wT + 0.15) / 0.3, fo);
+  if (t > bT && t < bT + 0.9) { popRings(ctx, X, Y, bT, t, R, fo, 70); sparks(ctx, X, Y, bT + 0.05, t, 12, 9, 160, 0.6); }
 };
-// ---- ridge: the camera moves in on the back; crosshair on the whorls on "BACK"; on "WRONG WAY" the strip is traced in gold and
-// gold arrows show the hair inside pointing UP (toward the head) and outside pointing DOWN; on "TWO WHORLS" two gold spirals light up on the whorls
-const RIDGE_L = [[0.353, 0.446], [0.370, 0.511], [0.406, 0.590], [0.440, 0.660], [0.472, 0.719]], RIDGE_R = [[0.507, 0.437], [0.503, 0.511], [0.499, 0.590], [0.489, 0.660], [0.480, 0.719]], RIDGE_TIP = [0.476, 0.729], WHORLS = [[0.384, 0.443], [0.475, 0.4375]];
-FX.ridge = (ctx, t, sc) => {
-  const bT = rv(ws(4, 'BACK')) + 0.04, wT = rv(ws(5, 'WRONG')), twT = rv(ws(6, 'TWO')), whT = rv(ws(6, 'WHORLS')), fo = scFo(sc, t);
-  const cp = ([ix, iy]) => camPoint(sc, t, ix, iy), ca = 1 - seg(t, wT - 0.2, wT + 0.1);
-  lockAt(ctx, t, sc, 0.43, 0.44, bT, 80, [540, 1300], ca);
-  if (t > wT - 0.05) { const p = eIO(clamp((t - wT + 0.05) / 0.6));   // trace both edges from the whorls down to the tip
-    for (const E of [RIDGE_L, RIDGE_R]) { const pts = [...E, RIDGE_TIP].map(cp), n = pts.length - 1;
-      strokeGold(ctx, () => { ctx.beginPath(); ctx.moveTo(...pts[0]); const m = p * n; for (let i = 1; i <= Math.ceil(m); i++) { const f = Math.min(1, m - (i - 1)); ctx.lineTo(lerp(pts[i - 1][0], pts[i][0], f), lerp(pts[i - 1][1], pts[i][1], f)); } }, 5, 700, 1500, fo); }
-    const aa = fo * eOut(clamp((t - wT - 0.3) / 0.3)) * (1 - 0.6 * seg(t, twT - 0.2, twT + 0.2));
-    for (const v of [0.18, 0.42, 0.66]) { const L = cp([lerp(RIDGE_L[0][0], RIDGE_TIP[0], v), lerp(RIDGE_L[0][1], RIDGE_TIP[1], v)]), Rr = cp([lerp(RIDGE_R[0][0], RIDGE_TIP[0], v), lerp(RIDGE_R[0][1], RIDGE_TIP[1], v)]);
-      const mx = (L[0] + Rr[0]) / 2, my = (L[1] + Rr[1]) / 2, bob = Math.sin(t * 4 + v * 6) * 5;
-      chevron(ctx, mx, my - bob, 17, -1, aa);   // inside the ridge: hair grows UP
-      chevron(ctx, L[0] - 70, L[1] + bob, 15, 1, aa * 0.85); chevron(ctx, Rr[0] + 70, Rr[1] + bob, 15, 1, aa * 0.85); } }   // the rest of the coat: DOWN
-  WHORLS.forEach((w, i) => { const t0 = (i ? whT : twT); if (t < t0 - 0.05) return; const [x, y] = cp(w), k = eBack(clamp((t - t0 + 0.05) / 0.3));
-    ctx.save(); ctx.translate(x, y); ctx.rotate((i ? -1 : 1) * t * 1.2); ctx.scale(k, k); ctx.lineCap = 'round';
-    const sp = () => { ctx.beginPath(); for (let j = 0; j <= 40; j++) { const an = (i ? -1 : 1) * j / 40 * TAU * 2, rr2 = 30 * j / 40; ctx[j ? 'lineTo' : 'moveTo'](Math.cos(an) * rr2, Math.sin(an) * rr2); } };
-    sp(); ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.globalAlpha *= fo; ctx.stroke(); sp(); ctx.lineWidth = 5; ctx.strokeStyle = gold(-30, 30); ctx.stroke(); ctx.restore();
-    if (t - t0 < 0.8) popRings(ctx, x, y, t0, t, 32, fo, 45); });
+// ---- hospice: crosshair locks on the real dog on "REAL"; a Europe medallion draws itself and fills on "EUROPE" (no country);
+// the monk is gilded on "MONKS", the hospice on "HOSPICE"; a scroll medallion writes itself on "WRITTEN" and gets a seal on "1707"
+const HOSPICE = [px(17, 625), px(174, 459), px(350, 497), px(425, 525), px(550, 562), px(660, 602), px(762, 680), px(750, 690), px(750, 918), px(350, 925), px(0, 915), px(0, 652)];
+const MONK = [[0.6486, 0.4521], [0.6454, 0.4521], [0.6245, 0.4727], [0.6116, 0.4930], [0.6106, 0.5052], [0.6019, 0.5086], [0.5981, 0.5135], [0.5537, 0.5284], [0.5500, 0.5310], [0.5500, 0.5359], [0.5412, 0.5456], [0.5185, 0.5880], [0.5130, 0.5924], [0.5157, 0.6078], [0.5190, 0.6120], [0.5537, 0.6380], [0.5477, 0.6609], [0.5005, 0.6570], [0.5005, 0.6599], [0.5056, 0.6625], [0.5056, 0.6654], [0.5116, 0.6698], [0.5171, 0.6784], [0.5190, 0.6891], [0.5097, 0.7036], [0.5014, 0.7094], [0.5000, 0.7315], [0.5065, 0.7391], [0.5361, 0.7393], [0.5306, 0.8031], [0.5394, 0.8078], [0.5579, 0.8104], [0.5505, 0.8424], [0.5588, 0.8396], [0.5662, 0.8130], [0.5778, 0.8130], [0.5903, 0.8172], [0.5949, 0.8292], [0.6097, 0.8339], [0.6208, 0.8349], [0.6213, 0.8438], [0.6301, 0.8487], [0.6310, 0.8536], [0.6389, 0.8589], [0.6417, 0.8589], [0.6421, 0.8565], [0.6569, 0.8557], [0.6639, 0.8531], [0.6657, 0.8464], [0.6769, 0.8458], [0.6704, 0.8383], [0.6676, 0.8380], [0.6681, 0.8331], [0.6736, 0.8292], [0.6819, 0.8289], [0.7014, 0.8359], [0.7176, 0.8354], [0.7176, 0.8339], [0.7097, 0.8336], [0.7093, 0.8214], [0.7185, 0.8211], [0.7176, 0.8182], [0.7111, 0.8143], [0.7111, 0.8102], [0.7181, 0.8073], [0.7185, 0.8026], [0.7292, 0.8021], [0.7343, 0.7935], [0.7431, 0.7919], [0.7556, 0.7448], [0.7505, 0.7005], [0.7528, 0.6909], [0.7495, 0.6870], [0.7481, 0.6773], [0.7579, 0.6771], [0.7713, 0.6724], [0.7759, 0.6633], [0.7745, 0.6547], [0.7819, 0.6531], [0.7731, 0.6268], [0.7542, 0.5906], [0.7426, 0.5560], [0.7310, 0.5370], [0.7310, 0.5289], [0.7278, 0.5263], [0.7032, 0.5177], [0.7130, 0.4979], [0.7111, 0.4839], [0.6824, 0.4648]];   // tools/dev/outline_mask.py hospice 540 860 850 1650 (GrabCut)
+FX.hospice = (ctx, t, sc) => {
+  const rT = rv(ws(4, 'REAL')) + 0.1, hT = rv(GRP[5].s), eT = rv(ws(5, 'EUROPE')), mT = rv(ws(6, 'MONKS')), hoT = rv(ws(6, 'HOSPICE')), g7 = rv(GRP[7].s), wT = rv(ws(7, 'WRITTEN')), yT = rv(ws(7, '1707')), fo = scFo(sc, t);
+  lockAt(ctx, t, sc, 0.50, 0.695, rT, 96, [700, 1300], 1, sc.t0, hT + 0.15);
+  if (t > rT && t < rT + 0.8) { const [x, y] = camPoint(sc, t, 0.50, 0.695); sparks(ctx, x, y, rT, t, 10, 3, 150, 0.55); }
+  const X = 185, Y = 1085, R = 118, ea = fo * (1 - seg(t, mT - 0.1, mT + 0.15));
+  europeBadge(ctx, X, Y, R, (t - hT + 0.05) / 0.3, (t - hT) / Math.max(0.4, eT - hT), (t - eT) / 0.35, ea);
+  if (t > eT && t < eT + 0.9) { popRings(ctx, X, Y, eT, t, R, ea, 70); sparks(ctx, X, Y, eT + 0.05, t, 12, 9, 160, 0.6); }
+  const ga = fo * (1 - 0.65 * seg(t, g7 - 0.1, g7 + 0.3));
+  if (MONK.length) gildObj(ctx, sc, t, MONK, mT, [], ga, true, 0.6);
+  gildObj(ctx, sc, t, HOSPICE, hoT, [], ga, false, 0.7);
+  iconBadge(ctx, (c, s) => scrollIcon(c, s, (t - wT) / 0.8, (t - yT) / 0.3), X, Y, R, (t - g7 + 0.1) / 0.3, fo);
+  if (t > yT && t < yT + 0.9) { popRings(ctx, X, Y, yT, t, R, fo, 70); sparks(ctx, X, Y, yT + 0.05, t, 12, 5, 160, 0.6); }
 };
-// ---- rocks: an Africa medallion draws its outline from "CAME FROM" and fills with gold on "AFRICA" (no country marked)
-FX.rocks = (ctx, t, sc) => {
-  const kT = rv(ws(7, 'KHOIKHOI')), aT = rv(ws(7, 'AFRICA')), fo = scFo(sc, t), X = 205, Y = 1360, R = 128;
-  africaBadge(ctx, X, Y, R, (t - sc.t0 - 0.1) / 0.3, (t - sc.t0) / (aT - sc.t0), (t - aT) / 0.35, t, fo);
-  if (t > aT && t < aT + 0.9) { popRings(ctx, X, Y, aT, t, R, fo, 70); sparks(ctx, X, Y, aT + 0.05, t, 12, 9, 160, 0.6); }
-  void kT;
+// ---- blizzard: snow falls (thicker from "BLIZZARDS"); a barrel medallion is slashed on "NEVER"; on "WAY BACK" a gold trail draws itself
+// from the dog to the hospice, which glows on "HOSPICE"; the monk's lantern glows on "MONKS"; a compass medallion, the needle settles on "TRAVELERS"
+const TRAIL = [px(300, 1760), px(130, 1560), px(80, 1260), px(120, 960), px(250, 770), px(360, 700)], HOSP2 = px(380, 640), LANTERN = px(742, 822);
+FX.blizzard = (ctx, t, sc) => {
+  const nT = rv(ws(8, 'NEVER')), brT = rv(ws(8, 'BRANDY')), g9 = rv(GRP[9].s), bzT = rv(ws(9, 'BLIZZARDS')), wT = rv(ws(9, 'WAY')), hoT = rv(ws(9, 'HOSPICE')), g10 = rv(GRP[10].s), mT = rv(ws(10, 'MONKS')), lT = rv(ws(10, 'LOST')), trT = rv(ws(10, 'TRAVELERS')), fo = scFo(sc, t);
+  snowfall(ctx, t, 0.45 + 0.5 * seg(t, bzT - 0.2, bzT + 0.4), 5, 170);
+  const X = 175, Y = 1430, R = 108, ba = fo * (1 - seg(t, g9 - 0.1, g9 + 0.15));
+  iconBadge(ctx, barrelIcon, X, Y, R, (t - sc.t0 - 0.05) / 0.3, ba); slash(ctx, X, Y, R, (t - nT) / 0.3, ba);
+  if (t > brT && t < brT + 0.8) popRings(ctx, X, Y, brT, t, R, ba, 60);
+  const ta = fo * (1 - seg(t, g10 - 0.1, g10 + 0.2));
+  if (t > wT - 0.05 && ta > 0) { const P = TRAIL.map(q => camPoint(sc, t, ...q)), p = eIO(clamp((t - wT + 0.05) / Math.max(0.5, hoT - wT))), n = P.length - 1, m = p * n;
+    let hx = P[0][0], hy = P[0][1];
+    strokeGold(ctx, () => { ctx.beginPath(); ctx.moveTo(...P[0]); for (let i = 1; i <= Math.ceil(m); i++) { const f = Math.min(1, m - (i - 1)); hx = lerp(P[i - 1][0], P[i][0], f); hy = lerp(P[i - 1][1], P[i][1], f); ctx.lineTo(hx, hy); } }, 6, 700, 1760, ta);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, hx, hy, 26, 0.9 * ta); ctx.restore(); }
+  if (t > hoT - 0.05) { const [x, y] = camPoint(sc, t, ...HOSP2); burst(ctx, x, y, hoT, t, 220, 0.7 * ta); if (t < hoT + 0.8) sparks(ctx, x, y, hoT, t, 12, 21, 150, 0.6);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x, y, 90, 0.35 * ta * eOut(clamp((t - hoT) / 0.3))); ctx.restore(); }
+  if (t > mT - 0.1) { const [x, y] = camPoint(sc, t, ...LANTERN), k = eOut(clamp((t - mT + 0.1) / 0.3)) * fo, pl = 0.75 + 0.25 * Math.sin((t - mT) * 6);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x, y, 120 * pl, 0.55 * k); glowDot(ctx, x, y, 40, 0.8 * k); ctx.restore(); }
+  const swing = t < trT ? Math.sin((t - g10) * 7) * 1.1 * (1 - 0.3 * seg(t, lT, trT)) : Math.sin((t - g10) * 7) * 1.1 * 0.7 * Math.exp(-(t - trT) * 5);
+  iconBadge(ctx, (c, s) => compassIcon(c, s, -0.6 + swing), X, Y, R, (t - g10 + 0.05) / 0.3, fo);
+  if (t > trT && t < trT + 0.9) { popRings(ctx, X, Y, trT, t, R, fo, 60); sparks(ctx, X, Y, trT + 0.05, t, 12, 7, 150, 0.6); }
 };
-// ---- portrait: a DNA badge on "TINY"; on "DUPLICATED" a gold band of the helix copies itself; on "SAME MUTATION" a second, identical
-// DNA badge appears below (the breed in Asia) and both bands glow together on "ASIA"
-FX.portrait = (ctx, t, sc) => {
-  const tT = rv(ws(8, 'TINY')), dT = rv(ws(8, 'DUPLICATED')), dnaT = rv(ws(8, 'DNA')), sT = rv(ws(9, 'SAME')), asT = rv(ws(9, 'ASIA')), fo = scFo(sc, t);
-  const X = 135, Y1 = 1430, Y2 = 1690, R = 96;
-  dnaBadge(ctx, X, Y1, R, (t - tT + 0.1) / 0.3, (t - dT + 0.1) / 0.25, (t - dT - 0.15) / 0.5, t, fo);
-  if (t > dnaT && t < dnaT + 0.8) popRings(ctx, X, Y1, dnaT, t, R, fo, 60);
-  if (t > sT - 0.1) { const lk = eIO(clamp((t - sT + 0.1) / 0.35)); strokeGold(ctx, () => { ctx.beginPath(); ctx.moveTo(X, Y1 + R); ctx.lineTo(X, Y1 + R + (Y2 - Y1 - 2 * R) * lk); }, 5, Y1, Y2, fo);
-    dnaBadge(ctx, X, Y2, R, (t - sT - 0.15) / 0.3, 1, 1, t, fo); }
-  if (t > asT && t < asT + 0.9) { for (const y of [Y1, Y2]) { popRings(ctx, X, y, asT, t, R, fo, 60); } sparks(ctx, X, Y2, asT + 0.05, t, 12, 5, 150, 0.6); }
+// ---- museum: Barry is gilded along his edges on "BARRY" and flares on "LEGEND"; a head medallion appears on "BODY" (the old, lighter head)
+// and is reshaped on "RESHAPED" into the heavy head; the rim flares again on "SAINT BERNARDS"
+const BARRY = [[0.3796, 0.3969], [0.3792, 0.4023], [0.3681, 0.4081], [0.3681, 0.4109], [0.3593, 0.4156], [0.3593, 0.4172], [0.3634, 0.4180], [0.3606, 0.4318], [0.3565, 0.4341], [0.3565, 0.4414], [0.3676, 0.4487], [0.3653, 0.4599], [0.3731, 0.4581], [0.3773, 0.4549], [0.3986, 0.4552], [0.3986, 0.4635], [0.3917, 0.4706], [0.3847, 0.4740], [0.3833, 0.4807], [0.3782, 0.4833], [0.3773, 0.4898], [0.3718, 0.4977], [0.3741, 0.5068], [0.3727, 0.5169], [0.3819, 0.5224], [0.3870, 0.5474], [0.3958, 0.5586], [0.3991, 0.5677], [0.4065, 0.5714], [0.4231, 0.6174], [0.4264, 0.6404], [0.4245, 0.6630], [0.4157, 0.6750], [0.3949, 0.6862], [0.3972, 0.6966], [0.4032, 0.6982], [0.4306, 0.6969], [0.4315, 0.6948], [0.4481, 0.6943], [0.4495, 0.6891], [0.4528, 0.6872], [0.4741, 0.6875], [0.4782, 0.6865], [0.4787, 0.6839], [0.4944, 0.6839], [0.5093, 0.6807], [0.5236, 0.6815], [0.5236, 0.6854], [0.5171, 0.6909], [0.5162, 0.6948], [0.5222, 0.6953], [0.5227, 0.6977], [0.5292, 0.6997], [0.5514, 0.7003], [0.5556, 0.6984], [0.5625, 0.6984], [0.5644, 0.6997], [0.5907, 0.7000], [0.6028, 0.6987], [0.6088, 0.6958], [0.6269, 0.6958], [0.6333, 0.6906], [0.6338, 0.6854], [0.6481, 0.6870], [0.6611, 0.6859], [0.6657, 0.6891], [0.6755, 0.6880], [0.6778, 0.6862], [0.6782, 0.5995], [0.6722, 0.5659], [0.6778, 0.5656], [0.6782, 0.5586], [0.6778, 0.4669], [0.6616, 0.4570], [0.6509, 0.4529], [0.6407, 0.4523], [0.6380, 0.4508], [0.6153, 0.4503], [0.6125, 0.4487], [0.5986, 0.4479], [0.5579, 0.4523], [0.5551, 0.4495], [0.5468, 0.4487], [0.5454, 0.4437], [0.5500, 0.4417], [0.5519, 0.4307], [0.5565, 0.4255], [0.5653, 0.4255], [0.5620, 0.4174], [0.5472, 0.4128], [0.5204, 0.3966], [0.5051, 0.3961], [0.5005, 0.3935], [0.4889, 0.3930], [0.4750, 0.3896], [0.4370, 0.3891]];   // tools/dev/outline_mask.py museum 385 730 733 1345 (GrabCut; right edge stops at the case post)
+FX.museum = (ctx, t, sc) => {
+  const bT = rv(ws(11, 'BARRY')), lT = rv(ws(11, 'LEGEND')), boT = rv(ws(12, 'BODY')), rT = rv(ws(12, 'RESHAPED')), yT = rv(ws(12, '1923')), sbT = rv(ws(13, 'SAINT')), fo = scFo(sc, t);
+  if (BARRY.length) gildObj(ctx, sc, t, BARRY, bT, [lT, sbT], fo * (1 - 0.45 * seg(t, boT - 0.1, boT + 0.3) + 0.45 * seg(t, sbT - 0.2, sbT)), true, 0.7);
+  const X = 165, Y = 1180, R = 112;
+  iconBadge(ctx, (c, s) => headIcon(c, s, eIO(clamp((t - rT) / 0.7))), X, Y, R, (t - boT + 0.1) / 0.3, fo);
+  if (t > rT + 0.7 && t < rT + 1.5) { popRings(ctx, X, Y, rT + 0.7, t, R, fo, 70); sparks(ctx, X, Y, rT + 0.7, t, 12, 9, 160, 0.6); }
+  void yT;
 };
-// ---- puppy: a gold ridge symbol (same shape as the traced ridge); on "WITHOUT" it empties to an outline and is slashed
-FX.puppy = (ctx, t, sc) => {
-  const wT = rv(ws(10, 'WITHOUT')), rT = rv(ws(10, 'RIDGE')), fo = scFo(sc, t), X = 205, Y = 1170, R = 112;
-  iconBadge(ctx, (c, s) => ridgeIcon(c, s, (t - wT) / 0.35), X, Y, R, (t - sc.t0 - 0.1) / 0.3, fo);
-  slash(ctx, X, Y, R, (t - wT - 0.2) / 0.35, fo);
-  if (t > rT && t < rT + 0.8) popRings(ctx, X, Y, rT, t, R, fo, 60);
+// ---- heli: the helicopter is gilded along its edges on "HELICOPTERS" and flares on "RESCUING"
+const HELI = [[0.9120, 0.0818], [0.8972, 0.0786], [0.8861, 0.0802], [0.7250, 0.1615], [0.7111, 0.1651], [0.6917, 0.1651], [0.6852, 0.1667], [0.6778, 0.1729], [0.6574, 0.1714], [0.6481, 0.1729], [0.6176, 0.1724], [0.6231, 0.1745], [0.6500, 0.1760], [0.6537, 0.1781], [0.6824, 0.1786], [0.6944, 0.1823], [0.6944, 0.1875], [0.6898, 0.1896], [0.6880, 0.1979], [0.6556, 0.2042], [0.6370, 0.2104], [0.6278, 0.2276], [0.6139, 0.2302], [0.6056, 0.2339], [0.6083, 0.2396], [0.6185, 0.2406], [0.6185, 0.2448], [0.6120, 0.2479], [0.5981, 0.2505], [0.5556, 0.2641], [0.5019, 0.2781], [0.4769, 0.2802], [0.4694, 0.2719], [0.4704, 0.2646], [0.4769, 0.2604], [0.4731, 0.2536], [0.4694, 0.2547], [0.4685, 0.2599], [0.4611, 0.2599], [0.4491, 0.2443], [0.4426, 0.2453], [0.4370, 0.2505], [0.4491, 0.2755], [0.4491, 0.2807], [0.4343, 0.3016], [0.4296, 0.3047], [0.4296, 0.3094], [0.4361, 0.3120], [0.4380, 0.3057], [0.4435, 0.3005], [0.4593, 0.3021], [0.4602, 0.3297], [0.4546, 0.3344], [0.4583, 0.3349], [0.4731, 0.3260], [0.4870, 0.3260], [0.4750, 0.3240], [0.4750, 0.3161], [0.4833, 0.2990], [0.5056, 0.2958], [0.5204, 0.2964], [0.5259, 0.2938], [0.5426, 0.2922], [0.5843, 0.2943], [0.5926, 0.2922], [0.5926, 0.2870], [0.5954, 0.2859], [0.6241, 0.2849], [0.6222, 0.2911], [0.6130, 0.2938], [0.6194, 0.2979], [0.6194, 0.3036], [0.6157, 0.3083], [0.6028, 0.3135], [0.6028, 0.3156], [0.6361, 0.3120], [0.6481, 0.3073], [0.7019, 0.2974], [0.7296, 0.2974], [0.7352, 0.3078], [0.7352, 0.3135], [0.7259, 0.3161], [0.7204, 0.3203], [0.7444, 0.3187], [0.7602, 0.3161], [0.7694, 0.3120], [0.8333, 0.3016], [0.8435, 0.2974], [0.8657, 0.2844], [0.8694, 0.2797], [0.8685, 0.2771], [0.8056, 0.2875], [0.7972, 0.2875], [0.7889, 0.2833], [0.7889, 0.2901], [0.7537, 0.2969], [0.7463, 0.2969], [0.7296, 0.2932], [0.7287, 0.2870], [0.7361, 0.2839], [0.7556, 0.2828], [0.7648, 0.2807], [0.7880, 0.2823], [0.7889, 0.2766], [0.8093, 0.2766], [0.8130, 0.2724], [0.8389, 0.2656], [0.8519, 0.2661], [0.8519, 0.2615], [0.8731, 0.2531], [0.8806, 0.2474], [0.8861, 0.2370], [0.8824, 0.2297], [0.8713, 0.2245], [0.8639, 0.2245], [0.8611, 0.2167], [0.8519, 0.2161], [0.8176, 0.1990], [0.8185, 0.1943], [0.9111, 0.2047], [0.9241, 0.2036], [0.9269, 0.2016], [0.8194, 0.1875], [0.8157, 0.1839], [0.8120, 0.1854], [0.8000, 0.1854], [0.7500, 0.1792], [0.7398, 0.1760], [0.7278, 0.1750], [0.7269, 0.1703], [0.7287, 0.1667], [0.7361, 0.1620], [0.7685, 0.1557], [0.7991, 0.1411], [0.8454, 0.1161], [0.8778, 0.1016], [0.9000, 0.0880], [0.9120, 0.0833]];   // tools/dev/sky_mask.py heli 360 140 1010 660
+FX.heli = (ctx, t, sc) => {
+  const hT = rv(ws(14, 'HELICOPTERS')), rT = rv(ws(14, 'RESCUING')), fo = scFo(sc, t);
+  if (HELI.length) gildObj(ctx, sc, t, HELI, hT, [rT], fo, true, 0.55);
 };
-// ---- run: a gold clock with 12 / 3 / 6 / 9 on "HOURS" (the hand moves 12 -> 3, the 3 lights up); on "DAILY" it turns into a ring of the
-// 7 days that light up one by one around a gold paw
-FX.run = (ctx, t, sc) => {
-  const hT = rv(ws(11, 'HOURS')), dT = rv(ws(11, 'DAILY')), fo = scFo(sc, t), X = 835, Y = 930, R = 118, D = 1.0;
-  const ca = 1 - seg(t, dT - 0.15, dT + 0.1), aT = hT + 0.05 + D;
-  if (t > hT - 0.1 && ca > 0) { const ap = eBack(clamp((t - hT + 0.1) / 0.3)); ctx.save(); ctx.translate(X, Y); ctx.scale(ap, ap); clockW(ctx, 0, 0, R, 0.25 * eIO(clamp((t - hT - 0.05) / D)), fo * ca, { n: '3', hi: clamp((t - aT + 0.1) / 0.25) }); ctx.restore(); }
-  if (t > dT - 0.05) { dayRing(ctx, X, Y, R, (t - dT + 0.05) / 0.3, eIO(clamp((t - dT) / 1.6)), t, fo); const full = dT + 1.6; if (t > full && t < full + 0.8) { popRings(ctx, X, Y, full, t, R, fo, 60); sparks(ctx, X, Y, full, t, 12, 4, 150, 0.6); } }
+// ---- summer: a thermometer medallion on "SNOW" (low red level); the level climbs on "STRUGGLES" up to "HEAT"; on "COOL" it drops back down
+FX.summer = (ctx, t, sc) => {
+  const sT = rv(ws(15, 'SNOW')), stT = rv(ws(15, 'STRUGGLES')), hT = rv(ws(15, 'HEAT')), cT = rv(ws(16, 'COOL')), fo = scFo(sc, t), X = 795, Y = 900, R = 118;
+  const lv = 0.12 + 0.83 * eIO(clamp((t - stT) / Math.max(0.4, hT - stT + 0.1))) - 0.6 * eIO(clamp((t - cT) / 0.5));
+  thermoBadge(ctx, X, Y, R, lv, (t - sT + 0.1) / 0.3, fo);
+  if (t > sT - 0.1) { const k = eBack(clamp((t - sT + 0.1) / 0.3)) * (1 - seg(t, stT - 0.1, stT + 0.2)); if (k > 0) { ctx.save(); ctx.globalAlpha *= fo; ctx.translate(X - R * 0.95, Y - R * 0.6); ctx.scale(k, k); ctx.rotate(t * 0.6); flakeIcon(ctx, 34); ctx.restore(); } }
+  if (t > hT && t < hT + 0.8) { const [x, y] = [X, Y - R * 0.5]; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.restore(); burst(ctx, x, y, hT, t, 200, 0.5 * fo); }
+  if (t > cT) { const k = eBack(clamp((t - cT) / 0.3)); ctx.save(); ctx.globalAlpha *= fo; ctx.translate(X - R * 0.95, Y - R * 0.6); ctx.scale(k, k); ctx.rotate(t * 0.6); flakeIcon(ctx, 34); ctx.restore();
+    if (t < cT + 0.9) { popRings(ctx, X, Y, cT, t, R, fo, 70); sparks(ctx, X, Y, cT + 0.1, t, 12, 9, 150, 0.6); } }
 };
-// ---- baobab: a gold ring pulse on the dog on "RIDGEBACK"; a comment bubble on "COMMENTS"
-FX.baobab = (ctx, t, sc) => {
-  const rT = rv(ws(13, 'RIDGEBACK')), tq = rv(GRP[14].s), ck = rv(ws(14, 'COMMENTS')), fo = scFo(sc, t);
-  if (t > rT && t < rT + 1.0) { const [x, y] = camPoint(sc, t, 0.5, 0.7); popRings(ctx, x, y, rT, t, 120, fo * 0.8, 120); }
-  const bk = clamp((t - tq) / 0.35); if (bk > 0) { bubble(ctx, 215, 1020, 280, 160, bk, t, fo);
-    if (t > ck) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, 215, 1020, 200, 0.35 * Math.exp(-(t - ck) * 2.5)); ctx.restore(); } }
-};
-// ---- sunset: gold FOLLOW pill turns into FOLLOWING; a gold "?" medallion (the next breed) on "BREED"
+// ---- sunset: a barrel medallion with a gold "?" on "BARREL"; a comment bubble on "COMMENTS"; the FOLLOW pill turns into FOLLOWING
 FX.sunset = (ctx, t, sc) => {
-  const tf = rv(ws(15, 'FOLLOW')), tb = rv(ws(15, 'BREED')), fo = scFo(sc, t, 0.12);
+  const bT = rv(ws(17, 'BARREL')), g18 = rv(GRP[18].s), ck = rv(ws(18, 'COMMENTS')), g19 = rv(GRP[19].s), tf = rv(ws(19, 'FOLLOW')), tb = rv(ws(19, 'BREED')), fo = scFo(sc, t, 0.12);
+  const X = 790, Y = 1000, R = 100, ba = 1 - seg(t, g18 - 0.1, g18 + 0.15);
+  iconBadge(ctx, barrelIcon, X, Y, R, (t - sc.t0 - 0.05) / 0.3, fo * ba);
+  iconBadge(ctx, qIcon, X + R * 0.78, Y - R * 0.78, 46, (t - bT) / 0.3, fo * ba);
+  if (t > bT && t < bT + 0.8) sparks(ctx, X + R * 0.78, Y - R * 0.78, bT, t, 10, 13, 130, 0.6);
+  const bk = clamp((t - g18 + 0.05) / 0.35) * (1 - seg(t, g19 - 0.1, g19 + 0.12)); if (bk > 0) { bubble(ctx, 770, 1000, 270, 150, bk, t, fo);
+    if (t > ck) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, 770, 1000, 200, 0.35 * Math.exp(-(t - ck) * 2.5)); ctx.restore(); } }
   const k = clamp((t - tf + 0.05) / 0.3);
-  if (k > 0) { const x = 185, y = 1240, w = 320, h = 96, pressed = clamp((t - tf - 0.35) / 0.2), s = eBack(k) * (1 - 0.06 * Math.sin(pressed * Math.PI));
+  if (k > 0) { const x = 760, y = 1000, w = 300, h = 92, pressed = clamp((t - tf - 0.35) / 0.2), s = eBack(k) * (1 - 0.06 * Math.sin(pressed * Math.PI));
     ctx.save(); ctx.globalAlpha *= fo; ctx.translate(x, y); ctx.scale(s, s);
     ctx.save(); ctx.shadowColor = 'rgba(255,205,70,0.6)'; ctx.shadowBlur = 30; rr(ctx, -w / 2, -h / 2, w, h, h / 2); ctx.fillStyle = pressed >= 1 ? 'rgba(12,9,5,0.94)' : gold(-h / 2, h / 2); ctx.fill(); ctx.restore();
     rr(ctx, -w / 2, -h / 2, w, h, h / 2); ctx.lineWidth = 5; ctx.strokeStyle = gold(-h / 2, h / 2); ctx.stroke();
-    ctx.textAlign = 'center'; ctx.font = `900 42px ${FONT}`; try { ctx.letterSpacing = '2px'; } catch (e) { }
-    if (pressed < 1) { ctx.fillStyle = INK; ctx.fillText('FOLLOW', 0, 15); } else { goldText(ctx, 'FOLLOWING', 0, 15, 38); }
+    ctx.textAlign = 'center'; ctx.font = `900 40px ${FONT}`; try { ctx.letterSpacing = '2px'; } catch (e) { }
+    if (pressed < 1) { ctx.fillStyle = INK; ctx.fillText('FOLLOW', 0, 14); } else { goldText(ctx, 'FOLLOWING', 0, 14, 36); }
     ctx.restore();
-    if (pressed > 0 && pressed < 1) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x, y, 160, 0.4 * (1 - pressed)); ctx.restore(); } }
-  iconBadge(ctx, qIcon, 790, 760, 82, (t - tb + 0.25) / 0.3, fo);
-  if (t > tb && t < tb + 0.8) sparks(ctx, 790, 760, tb, t, 12, 13, 160, 0.6);
+    if (pressed > 0 && pressed < 1) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x, y, 160, 0.4 * (1 - pressed)); ctx.restore(); }
+    if (t > tb && t < tb + 0.8) sparks(ctx, x, y, tb, t, 12, 13, 170, 0.6); }
 };
 // ---- logo outro ----
 let LOGO_IMG = null;
@@ -544,6 +605,7 @@ function transitionState(t) {
 }
 function renderFrame(ctx, photo, t) {
   _ctx = ctx; t = clamp(t, 0, T_END - 1e-4);
+  SC[0].img = t >= HOOK_SWAP() ? 'nobarrel' : 'hook';   // after the barrel has dissolved the hook shows image 2 (same frame, no barrel)
   const st = transitionState(t), A = SC[st.a].logo ? SC[st.a - 1] : SC[st.a];
   const lt = t - LOGO_T, logoBlur = lt > -0.07 ? Math.sin(clamp((lt + 0.07) / 0.14) * Math.PI / 2) * 0.09 : 0;
   photo.draw(A, camera(A, t), st.b >= 0 ? SC[st.b] : null, st.b >= 0 ? camera(SC[st.b], t) : null, st.m, Math.max(st.blur, logoBlur), t);

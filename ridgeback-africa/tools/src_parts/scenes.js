@@ -366,8 +366,11 @@ FX.hook = (ctx, t, sc) => {
 FX.pack = (ctx, t, sc) => {
   const nT = rv(ws(1, 'NEVER')), kT = rv(ws(1, 'KILL')), g2 = rv(GRP[2].s), pT = rv(ws(2, 'PACKS')), bT = rv(ws(3, 'BAY')), g4 = rv(ws(3, 'UNTIL')), hT = rv(ws(3, 'HUNTER')), fo = scFo(sc, t);
   const X = 165, Y = 900, R = 105, fa = 1 - seg(t, g2 - 0.05, g2 + 0.2);
-  iconBadge(ctx, lionIcon, X, Y, R, (t - nT + 0.1) / 0.3, fo * fa); slash(ctx, X, Y, R, (t - kT) / 0.35, fo * fa);
-  if (t > kT + 0.3 && t < kT + 1.1) popRings(ctx, X, Y, kT + 0.3, t, R, fo * fa, 60);
+  iconBadge(ctx, lionIcon, X, Y, R, (t - nT + 0.1) / 0.3, fo * fa);
+  // the lion was never the target: a gold crosshair settles over it on "NEVER" and bursts into sparks on "KILL"; the lion stays untouched
+  if (t > nT && t < kT + 0.3) { const ap = eOut(clamp((t - nT) / 0.3)), bu = clamp((t - kT) / 0.25);
+    crosshair(ctx, X, Y, R * 0.78 * (1.25 - 0.25 * ap) * (1 + 0.45 * eOut(bu)), clamp((t - nT) / 0.4), t, fo * fa * ap * (1 - bu), true, true); }
+  if (t > kT && t < kT + 0.9) { [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(([dx, dy], i) => sparks(ctx, X + dx * R * 0.95, Y + dy * R * 0.95, kT, t, 6, 3 + i, 130, 0.6)); popRings(ctx, X, Y, kT, t, R, fo * fa, 60); }
   if (t > pT - 0.1) [[0.30, 0.56], [0.50, 0.63], [0.71, 0.56]].forEach(([ix, iy], i) => { const t0 = pT - 0.1 + i * 0.12; if (t < t0) return; const [x, y] = camPoint(sc, t, ix, iy);
     const k = eBack(clamp((t - t0) / 0.3)), a = fo * (1 - seg(t, bT + 0.6, bT + 1.0)); ctx.save(); ctx.globalAlpha *= a; ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(x, y, 34 * k, 0, TAU); ctx.stroke(); ctx.lineWidth = 5; ctx.strokeStyle = gold(y - 34, y + 34); ctx.stroke(); glowDot(ctx, x, y, 10 * k, 0.9); ctx.restore();
     if (t - t0 < 0.8) popRings(ctx, x, y, t0, t, 34, a * 0.7, 50); });

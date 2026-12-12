@@ -10,7 +10,7 @@ const depth = {};
 for (const f of fs.readdirSync('media/out').filter(f => /^\d\d_d\.png$/.test(f)).sort()) depth[f.slice(0, 2)] = b64('media/out/' + f, 'image/png');
 const logo = fs.existsSync('media/out/logo.png') ? b64('media/out/logo.png', 'image/png') : null;
 const MEDIA = { img, depth, logo, mix: b64('audio/mix.mp3', 'audio/mpeg') };
-const html = `<title>Sniff Walk</title>
+const html = `<title>Lion Dog</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 @font-face{font-family:Montserrat;font-weight:900;src:url(${font('montserrat/files/montserrat-latin-900-normal.woff2')}) format('woff2')}
@@ -40,7 +40,7 @@ input[type=range]{flex:1;min-width:140px;accent-color:var(--gold)}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style>
 <div class="wrap">
-<header><div class="eyebrow">Dog Imperium · TikTok</div><h1>Sniff Walk</h1><div class="meta" id="meta"></div></header>
+<header><div class="eyebrow">Dog Imperium · TikTok</div><h1>Lion Dog</h1><div class="meta" id="meta"></div></header>
 <div class="stage"><canvas id="view" width="1080" height="1920" aria-label="Video preview"></canvas></div>
 <div class="row"><button id="play" type="button">▶ Pokreni</button><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Vrijeme"><span id="time"></span></div>
 <div class="row"><button id="export" type="button">⬇ Izvezi MP4</button></div>

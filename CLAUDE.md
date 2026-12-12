@@ -62,6 +62,13 @@ Ne radimo samo edukativne videe. Imamo tri serijala:
 2. **Razumij svog psa** (komentari i dijeljenja): ponašanje, govor tijela, emocije, komunikacija.
 3. **Tajne psećeg svijeta** (znatiželja): zanimljivosti, sposobnosti pasa, rekordi i iznenađujuće činjenice.
 
+4. **Pasmine Imperija** (dogovoreno, ideja korisnika): video o JEDNOJ pasmini, po čemu je poznata, gdje je nastala, njena povijest i za što su je koristili. Ritam: nakon dva edukativna videa (serijali 1–3, i dalje se izmjenjuju) ide jedan video o pasmini.
+   - NIJE Wikipedia: počinje jednom šokantnom istinom o pasmini (npr. ridžbek: "This dog was bred to stand up to lions"), a povijest i podrijetlo objašnjavaju tu istinu. Kraj ima jednu rečenicu o tome što ta povijest znači vlasniku danas (npr. treba puno kretanja).
+   - ZEMLJA SE NI TU NE KAŽE: samo kontinent ili krajolik ("southern Africa", "the African savanna"); narod (npr. Khoikhoi) smije. Easter egg ostaje u slikama. Ako ime pasmine odaje zemlju (Rhodesian, German, French…), to je u redu, to je čar; ime se ne objašnjava.
+   - Mitovi o pasminama su česti (npr. faraonski pas je s Malte, ne iz Egipta): svaku tvrdnju provjeriti WebSearchom.
+   - Prijedlog zaštitnog znaka (nije još odobren): zlatna "kartica pasmine" (ime, podrijetlo samo kao kontinent, za što je stvorena, visina/težina).
+   - Prvi kandidat: rodezijski ridžbek (južna Afrika: savana, akacije, baobab, slapovi Viktorija u daljini).
+
 **Izmjena serijala (dogovoreno):** redoslijed serijala određuje korisnik i on kaže koji ide sljedeći. Pravilo je da isti serijal (npr. opasnost) nikad ne ide dva puta zaredom. Sve mora biti dinamično, da ljudi odmah vide širu vrstu videa. Krpelji (dalmatinac) su bili serijal 1 (opasnost), a idući video je serijal 2 (emocije).
 
 **Naslov mora ispuniti obećanje.** Ne smijemo koristiti lažne senzacije. (Ostatak ove točke je odrezan na screenshotu; vidljiv je samo dio: "…može ubiti psa, moramo jasno objasniti koja je namirnica, koliko je opasna i što vlasnik treba…")

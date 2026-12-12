@@ -386,7 +386,7 @@ FX.hook = (ctx, t, sc) => {
   const kT = rv(ws(0, 'KILL')) + 0.04, hT = rv(ws(0, 'HOURS')), fo = scFo(sc, t);
   const [x, y] = lockAt(ctx, t, sc, 0.74, 0.81, kT, 92, [700, 1350], 1, -0.25);
   if (t > kT && t < kT + 0.8) sparks(ctx, x, y, kT, t, 10, 3, 170, 0.55);
-  const X = 880, Y = 905, R = 135, D = 2.0;
+  const X = 855, Y = 1170, R = 135, D = 2.0;   /* v8: lowered onto the water right of the dog, so both ears stay visible */
   if (t > hT - 0.05) { const ap = eBack(clamp((t - hT + 0.05) / 0.3)), aT = hT + 0.1 + D;
     ctx.save(); ctx.translate(X, Y); ctx.scale(ap, ap); clockW(ctx, 0, 0, R, 0.25 * eIO(clamp((t - hT - 0.1) / D)), fo, { n: '3', hi: clamp((t - aT + 0.1) / 0.25) }); ctx.restore();
     if (t > aT) sparks(ctx, X + (R - 62), Y, aT, t, 8, 3, 120, 0.5); }

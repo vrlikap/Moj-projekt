@@ -269,6 +269,49 @@ function slash(ctx, x, y, r, p, a = 1) {
   strokeGold(ctx, () => { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); }, r * 0.12, y - r, y + r, a);
 }
 // numbered badge: dim number until its word, then the icon pops in; small gold number tab on top
+// gold dog head in profile (facing right), black edge; open = mouth open; spiral = dizzy spiral instead of the eye
+function dogHead(ctx, s, open = false, spiral = 0) {
+  const P = (x, y) => [x * s, y * s];
+  fillIcon(ctx, () => { ctx.beginPath(); ctx.moveTo(...P(-0.62, 0.55)); ctx.lineTo(...P(-0.62, -0.2));
+    ctx.quadraticCurveTo(...P(-0.6, -0.74), ...P(-0.1, -0.72)); ctx.quadraticCurveTo(...P(0.12, -0.7), ...P(0.22, -0.46));
+    ctx.lineTo(...P(0.62, -0.37)); ctx.quadraticCurveTo(...P(0.82, -0.33), ...P(0.77, -0.14));
+    if (open) { ctx.lineTo(...P(0.3, -0.06)); ctx.lineTo(...P(0.64, 0.16)); ctx.quadraticCurveTo(...P(0.5, 0.32), ...P(0.18, 0.24)); }
+    else { ctx.quadraticCurveTo(...P(0.7, 0.02), ...P(0.45, 0.04)); ctx.quadraticCurveTo(...P(0.3, 0.17), ...P(0.15, 0.17)); }
+    ctx.quadraticCurveTo(...P(0.0, 0.22), ...P(-0.05, 0.55)); ctx.closePath(); }, s, 0.09);
+  // drooping ear
+  ctx.save(); ctx.beginPath(); ctx.moveTo(...P(-0.08, -0.62)); ctx.bezierCurveTo(...P(0.06, -0.4), ...P(0.08, 0.1), ...P(-0.2, 0.14));
+  ctx.bezierCurveTo(...P(-0.44, 0.17), ...P(-0.5, -0.2), ...P(-0.4, -0.6)); ctx.quadraticCurveTo(...P(-0.24, -0.7), ...P(-0.08, -0.62)); ctx.closePath(); ctx.fillStyle = '#C98A1C'; ctx.fill(); ctx.lineWidth = Math.max(3, s * 0.06); ctx.strokeStyle = INK; ctx.stroke(); ctx.restore();
+  ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(...P(0.72, -0.27), s * 0.08, 0, TAU); ctx.fill();   // nose
+  if (open) { ctx.beginPath(); ctx.moveTo(...P(0.74, -0.12)); ctx.lineTo(...P(0.32, -0.04)); ctx.lineTo(...P(0.6, 0.13)); ctx.closePath(); ctx.fill(); }
+  if (!spiral) { ctx.beginPath(); ctx.arc(...P(0.12, -0.44), s * 0.075, 0, TAU); ctx.fill(); }
+  else { ctx.save(); ctx.translate(...P(0.12, -0.44)); ctx.rotate(spiral); ctx.lineWidth = Math.max(2.5, s * 0.04); ctx.strokeStyle = INK; ctx.beginPath();
+    for (let i = 0; i <= 30; i++) { const a = i / 30 * TAU * 2, rr = s * 0.13 * i / 30; ctx[i ? 'lineTo' : 'moveTo'](Math.cos(a) * rr, Math.sin(a) * rr); } ctx.stroke(); ctx.restore(); }
+}
+function starPath(ctx, x, y, r) { ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.closePath(); }
+// VOMITING: head with open mouth, a gold stream pours out into a puddle
+function vomitIcon(ctx, s, t) {
+  ctx.save(); ctx.translate(-s * 0.28, -s * 0.2); dogHead(ctx, s * 0.82, true); ctx.restore();
+  const p = u => [lerp(s * 0.2, s * 0.58, u) + Math.sin(u * Math.PI) * s * 0.2, lerp(-s * 0.08, s * 0.62, u * u)];
+  fillIcon(ctx, () => { ctx.beginPath(); ctx.ellipse(s * 0.55, s * 0.72, s * 0.36, s * 0.11, 0, 0, TAU); }, s, 0.07);
+  strokeGold(ctx, () => { ctx.beginPath(); for (let i = 0; i <= 16; i++) { const [x, y] = p(i / 16); ctx[i ? 'lineTo' : 'moveTo'](x, y); } }, s * 0.13, -s * 0.1, s * 0.7);
+  for (let k = 0; k < 3; k++) { const u = (t * 1.4 + k / 3) % 1, [x, y] = p(u); ctx.beginPath(); ctx.arc(x, y, s * 0.075, 0, TAU); ctx.fillStyle = 'rgba(255,245,205,0.85)'; ctx.fill(); }
+}
+// DROOLING: head with closed mouth, two strands of drool stretch and a drop falls
+function droolIcon(ctx, s, t) {
+  ctx.save(); ctx.translate(-s * 0.2, -s * 0.22); dogHead(ctx, s * 0.85, false);
+  for (const [x0, ph, L] of [[0.3, 0, 0.62], [0.48, 0.45, 0.48]]) { const u = (t * 0.9 + ph) % 1, len = s * L * (0.55 + 0.45 * eIO(clamp(u / 0.7))), x = s * 0.85 * x0, y0 = s * 0.85 * 0.12;
+    strokeGold(ctx, () => { ctx.beginPath(); ctx.moveTo(x, y0); ctx.quadraticCurveTo(x + s * 0.04, y0 + len * 0.5, x, y0 + len); }, s * 0.06, y0, y0 + len);
+    const fall = u > 0.7 ? (u - 0.7) / 0.3 : 0, dy = y0 + len + fall * fall * s * 0.5;
+    ctx.save(); ctx.globalAlpha *= 1 - fall; ctx.translate(x, dy + s * 0.08); fillIcon(ctx, () => teardropPath(ctx, s * 0.13), s * 0.5, 0.12); ctx.restore(); }
+  ctx.restore();
+}
+// STUMBLING: the head wobbles, dizzy spiral eye, gold stars circle above it
+function dizzyIcon(ctx, s, t) {
+  ctx.save(); ctx.translate(-s * 0.1, s * 0.12); ctx.rotate(Math.sin(t * 3.2) * 0.14); dogHead(ctx, s * 0.82, false, t * 5); ctx.restore();
+  const cx = -s * 0.1, cy = -s * 0.62;
+  for (let k = 0; k < 3; k++) { const a = t * 2.6 + k * TAU / 3, x = cx + Math.cos(a) * s * 0.55, y = cy + Math.sin(a) * s * 0.16, sc = 0.75 + 0.25 * Math.sin(a);
+    fillIcon(ctx, () => starPath(ctx, x, y, s * 0.17 * sc), s * 0.6, 0.1); }
+}
 function tipBadge(ctx, x, y, r, n, on, icon, t, appear, a = 1) {
   const k = eBack(clamp(appear)); if (k <= 0 || a <= 0) return; ringBadge(ctx, x, y, r, a, k);
   ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(k, k); ctx.textAlign = 'center';
@@ -396,17 +439,18 @@ FX.paint = (ctx, t, sc) => {
 };
 // ---- rinse: a sparkle runs down the stream of clean water on "RINSE"; a gold drop badge gets a check on "CLEAN"
 FX.rinse = (ctx, t, sc) => {
-  const rT = rv(ws(10, 'RINSE')), cT = rv(ws(10, 'CLEAN')), fo = scFo(sc, t), X = 170, Y = 880, R = 105;
+  const rT = rv(ws(10, 'RINSE')), cT = rv(ws(10, 'CLEAN')), fo = scFo(sc, t), X = 860, Y = 690, R = 100;   // v5: in the sky right of the owner, clear of the text, tap and hose
   iconBadge(ctx, (c, s) => dropIcon(c, s, clamp((t - cT) / 0.4)), X, Y, R, (t - rT + 0.1) / 0.3, fo);
   if (t > cT + 0.35 && t < cT + 1.1) { popRings(ctx, X, Y, cT + 0.35, t, R, fo, 60); sparks(ctx, X, Y, cT + 0.35, t, 10, 11, 130, 0.55); }
-  if (t > rT) { const u = ((t - rT) * 0.9) % 1, [sx, sy] = camPoint(sc, t, 0.545, lerp(0.47, 0.62, u)); sparkle(ctx, sx, sy, 34, Math.sin(u * Math.PI) * fo, u * 2); }
+  if (t > rT) { const u = ((t - rT) * 0.9) % 1, [sx, sy] = camPoint(sc, t, lerp(0.452, 0.51, u), lerp(0.535, 0.585, u));   /* hose nozzle -> dog's back */ sparkle(ctx, sx, sy, 34, Math.sin(u * Math.PI) * fo, u * 2); }
 };
-// ---- vet: three numbered warning badges (dim 1 2 3), the gold "!" pops on VOMITING / DROOLING / STUMBLING;
+// ---- vet: three numbered badges (dim 1 2 3); a gold dog-head icon pops on VOMITING (stream out of the mouth) / DROOLING (drool drops) / STUMBLING (dizzy, stars);
 // on "VET" they give way to the pulsing gold vet button
 FX.vet = (ctx, t, sc) => {
   const T = ['VOMITING', 'DROOLING', 'STUMBLING'].map(w => rv(ws(11, w))), g12 = rv(GRP[12].s), vT = rv(ws(12, 'VET')), iT = rv(ws(12, 'IMMEDIATELY')), fo = scFo(sc, t);
   const ba = 1 - seg(t, g12 - 0.1, g12 + 0.15), Y = 1560;
-  [560, 760, 960].forEach((x, i) => tipBadge(ctx, x - 40, Y, 82, i + 1, T[i], bangIcon, t, (t - sc.t0 - 0.05 - i * 0.08) / 0.3, fo * ba));
+  const IC = [vomitIcon, droolIcon, dizzyIcon];   /* v5: real symptom icons instead of three '!' */
+  [560, 760, 960].forEach((x, i) => tipBadge(ctx, x - 40, Y, 82, i + 1, T[i], (c, sz) => { c.save(); c.scale(1.15, 1.15); IC[i](c, sz, t); c.restore(); }, t, (t - sc.t0 - 0.05 - i * 0.08) / 0.3, fo * ba));
   if (t > vT - 0.1) { vetButton(ctx, 720, Y, 105, (t - vT + 0.1) / 0.3, clamp((t - iT) / 0.3), t, fo); if (t > vT && t < vT + 0.8) sparks(ctx, 720, Y, vT, t, 12, 17, 160, 0.6); }
 };
 // ---- question: gold ripples spread around the swimming dog on "SWIMMING"; a comment bubble on "COMMENTS"

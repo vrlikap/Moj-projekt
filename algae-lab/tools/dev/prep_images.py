@@ -10,7 +10,7 @@ SRC = {   # originals kept in ref/img/ (ChatGPT images, 9:16); old versions in r
     'look':   'ref/img/4_look.jpg',     # dog looks down into clear-looking water, its reflection, small loon on the far lake (no-loon version: old/4_look_v1_noloon.jpg)
     'dock':   'ref/img/5_dock.jpg',     # owner leans over the water on an old dock, dog beside him, red cedar canoe (no-canoe version: old/5_dock_v1_nocanoe.jpg)
     'paint':  'ref/img/6_paint.jpg',    # owner's hand holds the dog back by the collar, algae like spilled green paint, foam
-    'rinse':  'ref/img/7_rinse.jpg',    # owner rinses the wet dog with a water jug by a red clapboard cabin
+    'rinse':  'ref/img/7_rinse.jpg',    # v5: owner kneels and rinses the dog's back with a garden hose by a red clapboard cabin
     'vet':    'ref/img/8_vet.jpg',      # vet examines the dog, St. John's jellybean row houses through the window
     'swim':   'ref/img/9_swim.jpg',     # happy dog swims in the clear fjord of Gros Morne (Western Brook Pond)
     'follow': 'ref/img/10_follow.jpg',  # dog sits on coastal rocks at sunset, white lighthouse with a red top

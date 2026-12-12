@@ -2628,8 +2628,8 @@ function nosePath(c, s) {
 function nostril(c, s, side) {   // comma-shaped nostril: round head inside, tail sweeping down and out
   c.beginPath(); c.moveTo(side * s * 0.2, s * 0.08);
   c.bezierCurveTo(side * s * 0.2, -s * 0.14, side * s * 0.62, -s * 0.2, side * s * 0.7, s * 0.02);
-  c.bezierCurveTo(side * s * 0.76, s * 0.18, side * s * 0.74, s * 0.32, side * s * 0.86, s * 0.42);
-  c.bezierCurveTo(side * s * 0.62, s * 0.4, side * s * 0.52, s * 0.3, side * s * 0.42, s * 0.26);
+  c.bezierCurveTo(side * s * 0.74, s * 0.14, side * s * 0.72, s * 0.26, side * s * 0.68, s * 0.36);   // tail tip stays inside the nose outline (user)
+  c.bezierCurveTo(side * s * 0.58, s * 0.36, side * s * 0.5, s * 0.3, side * s * 0.42, s * 0.26);
   c.bezierCurveTo(side * s * 0.28, s * 0.24, side * s * 0.2, s * 0.2, side * s * 0.2, s * 0.08); c.closePath();
 }
 const NCELLS = {};

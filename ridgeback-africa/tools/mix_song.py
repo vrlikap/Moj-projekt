@@ -10,8 +10,8 @@ TAIL, FPS = 4.2, 30
 VO = json.load(open('audio/cues.json'))['duration']
 T_END = round((VO + TAIL) * FPS) / FPS
 LOGO_T = float(os.environ.get("LOGO_T", "31.82"))   # last word "breed." ends 31.80 (TEMPO 1.10); must match scenes.js
-BED_DB = float(os.environ.get("BED_DB", "-15.7"))   # same level as the tick / puddle / collar mixes
-SONG_OFF = float(os.environ.get("SONG_OFF", "0.0"))   # from the start of the song (danger series)
+BED_DB = float(os.environ.get("BED_DB", "-16.5"))   # Target Lock is ~0.8 LU louder than Breaking news; same felt level as the danger mixes
+SONG_OFF = float(os.environ.get("SONG_OFF", "12.64"))   # "Target Lock" (BreakzStudios): bass drop at 15.11 s lands on the catch "But" (2.47 s)
 import os
 LOGO_DB = float(os.environ.get('LOGO_DB', '-10.2'))   # 'Elegant piano logo' (Universfield, Pixabay): 3 notes on ring start / ring / logo reveal
 LOGO_FILE = os.environ.get('LOGO_FILE', 'audio/logo_sound_bark.wav')

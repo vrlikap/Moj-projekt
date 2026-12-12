@@ -1,6 +1,6 @@
-// ===== scenes: Dog Imperium breed video: Saint Bernard (Pasmine Imperija; Europe, Switzerland easter egg) – timeline, camera, captions, per-sentence animations =====
+// ===== scenes: Dog Imperium breed video: Norwegian Lundehund (Pasmine Imperija; Europe, Norway / Lofoten easter egg) – timeline, camera, captions, per-sentence animations =====
 const T_END = Math.round((VO_DUR + TAIL) * FPS) / FPS;
-const LOGO_T = 38.74;                               // last word "breed." ends 38.72 (voice file 38.85, TEMPO 1.10)
+const LOGO_T = 41.36;                               // last word "breed." ends 41.34 (voice file 41.42, TEMPO 1.10)
 const TR = 0.10;                                    // cut transition (<= 4 frames)
 let IMG = {};                                       // filled by main.js (all loaded images by key)
 const rv = s => s - LEAD;                           // reveal time of a spoken word (never late)
@@ -12,14 +12,17 @@ const INK = '#0B0805';
 
 // ---- scenes ----  cam: s = zoom from->to, p = pivot (image point that stays put while zooming)
 const SC = [
-  { key: 'hook',     img: 'hook',     g: 0,  cam: { s: [1.00, 1.07], p: [.60, .50] }, capY: 200, capSize: 66 },
-  { key: 'studio',   img: 'studio',   g: 2,  cam: { s: [1.02, 1.08], p: [.30, .27] }, capY: 190, capSize: 62 },
-  { key: 'hospice',  img: 'hospice',  g: 4,  cam: { s: [1.00, 1.08], p: [.45, .26] }, capY: 190, capSize: 62 },
-  { key: 'blizzard', img: 'blizzard', g: 8,  cam: { s: [1.02, 1.10], p: [.50, .30] }, capY: 200, capSize: 64 },
-  { key: 'museum',   img: 'museum',   g: 11, cam: { s: [1.00, 1.08], p: [.50, .40] }, capY: 190, capSize: 60 },
-  { key: 'heli',     img: 'heli',     g: 14, cam: { s: [1.00, 1.06], p: [.60, .40] }, capY: 650, capSize: 62 },   // text between the helicopter and the dog
-  { key: 'summer',   img: 'summer',   g: 15, cam: { s: [1.02, 1.08], p: [.35, .65] }, capY: 190, capSize: 60 },
-  { key: 'sunset',   img: 'sunset',   g: 17, cam: { s: [1.02, 1.08], p: [.47, .32] }, capY: 200, capSize: 64 },
+  { key: 'hook',    img: 'hook',    g: 0,  cam: { s: [1.00, 1.07], p: [.55, .55] }, capY: 200, capSize: 66 },
+  { key: 'cliff',   img: 'cliff',   g: 2,  cam: { s: [1.02, 1.10], p: [.33, .53] }, capY: 200, capSize: 64 },
+  { key: 'crack',   img: 'crack',   g: 4,  cam: { s: [1.00, 1.07], p: [.72, .66] }, capY: 200, capSize: 62 },
+  { key: 'paws',    img: 'paws',    g: 7,  cam: { s: [1.02, 1.08], p: [.50, .70] }, capY: 210, capSize: 64 },
+  { key: 'flat',    img: 'flat',    g: 8,  cam: { s: [1.00, 1.07], p: [.30, .58] }, capY: 200, capSize: 62 },
+  { key: 'ears',    img: 'ears',    g: 9,  cam: { s: [1.00, 1.06], p: [.50, .40] }, capY: 1250, capSize: 62 },   // text low over the chest: the ears stay free
+  { key: 'hamlet',  img: 'hamlet',  g: 10, cam: { s: [1.00, 1.07], p: [.70, .55] }, capY: 190, capSize: 60 },
+  { key: 'nets',    img: 'nets',    g: 11, cam: { s: [1.00, 1.07], p: [.45, .50] }, capY: 190, capSize: 62 },
+  { key: 'vet',     img: 'vet',     g: 14, cam: { s: [1.00, 1.06], p: [.30, .50] }, capY: 190, capSize: 60 },
+  { key: 'puffins', img: 'puffins', g: 17, cam: { s: [1.00, 1.07], p: [.50, .45] }, capY: 200, capSize: 64 },
+  { key: 'sunset',  img: 'sunset',  g: 19, cam: { s: [1.02, 1.08], p: [.45, .50] }, capY: 200, capSize: 64 },
   { key: 'logo', img: null, logo: true },
 ];
 SC.forEach((s, i) => { s.k = i; s.t0 = s.logo ? LOGO_T : (i === 0 ? 0 : cutAt(s.g)); });
@@ -39,7 +42,7 @@ function camPoint(sc, t, ix, iy) { const c = camera(sc, t); return [W / 2 + (ix 
 // ---- captions: black letters with gold edge, key words solid gold (glow / full effect) ----
 const SIZE0 = 74, MAXW = 980, CAPY = 250, BIG = 1.5;   // coloured words (red / green / gold) are 1.5x bigger
 // FULL effect (sheen + one sparkle with gold sparks + glow): green words always, plus these very important gold words
-const FULL = { 0: ['BARREL'], 1: ['EXISTED'], 4: ['REAL', 'STORY'], 8: ['NEVER'], 12: ['RESHAPED'] };   // 6 full effects with the green COOL
+const FULL = { 0: ['SIX', 'TOES'], 2: ['DEFECT'], 7: ['EXTRA', 'TOES'], 9: ['FOLD', 'SHUT'], 13: ['DISAPPEARED'] };   // 6 full effects with the green VET CHECKS
 const isFull = (g, wd) => wd.k === 4 || ((wd.k === 1 || wd.k === 3) && (FULL[g] || []).includes(wd.t.replace(/[.,:;?!]/g, '')));
 const capCache = {};
 function capLayout(ctx, g) {
@@ -265,7 +268,7 @@ function slash(ctx, x, y, r, p, a = 1) {
   if (p <= 0 || a <= 0) return; const e = eOut(clamp(p)), x0 = x - r * 0.62, y0 = y + r * 0.62, x1 = lerp(x0, x + r * 0.62, e), y1 = lerp(y0, y - r * 0.62, e);
   strokeGold(ctx, () => { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); }, r * 0.12, y - r, y + r, a);
 }
-// ===== Saint Bernard video (Pasmine Imperija): helpers =====
+// ===== breed-video helpers =====
 // gild an object along its edges (agreed: objects are never circled): thin ink line + gold line with glow, drawn on by length (p 0..1)
 function gildPts(ctx, P, p, gl, a, smoothQ = true) {
   if (a <= 0 || p <= 0) return; const n = P.length;
@@ -288,27 +291,6 @@ function gildObj(ctx, sc, t, N, t0, flares, a, smoothQ = true, dur = 0.6) {
   gildPts(ctx, P, eIO(clamp((t - t0 + 0.1) / dur)), gl, a, smoothQ);
   for (const f of flares) if (t > f && t < f + 0.8) [0, 0.33, 0.66].forEach((q, i) => { const pp = P[Math.floor(q * n)]; sparks(ctx, pp[0], pp[1], f, t, 7, 11 + i, 110, 0.6); });
 }
-// gold barrel: bulging staves, two black hoops
-function barrelIcon(ctx, s) {
-  const body = () => { ctx.beginPath(); ctx.moveTo(-s * 0.62, -s * 0.5); ctx.quadraticCurveTo(-s * 0.85, 0, -s * 0.62, s * 0.5); ctx.lineTo(s * 0.62, s * 0.5); ctx.quadraticCurveTo(s * 0.85, 0, s * 0.62, -s * 0.5); ctx.closePath(); };
-  fillIcon(ctx, body, s);
-  ctx.save(); body(); ctx.clip(); ctx.lineCap = 'round';
-  ctx.strokeStyle = 'rgba(11,8,5,0.45)'; ctx.lineWidth = Math.max(2, s * 0.035);
-  for (const y of [-0.3, -0.1, 0.1, 0.3]) { ctx.beginPath(); ctx.moveTo(-s, y * s); ctx.quadraticCurveTo(0, y * s * 1.15, s, y * s); ctx.stroke(); }
-  ctx.strokeStyle = INK; ctx.lineWidth = Math.max(4, s * 0.09);
-  for (const x of [-0.38, 0.38]) { ctx.beginPath(); ctx.moveTo(x * s, -s * 0.6); ctx.quadraticCurveTo(x * s * 1.18, 0, x * s, s * 0.6); ctx.stroke(); }
-  ctx.fillStyle = 'rgba(255,250,225,0.35)'; ctx.beginPath(); ctx.ellipse(0, -s * 0.28, s * 0.5, s * 0.06, 0, 0, TAU); ctx.fill();
-  ctx.restore();
-}
-// gold globe; meridians turn with time (spin 0..)
-function globeIcon(ctx, s, spin) {
-  fillIcon(ctx, () => { ctx.beginPath(); ctx.arc(0, 0, s * 0.82, 0, TAU); }, s);
-  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, s * 0.82, 0, TAU); ctx.clip(); ctx.strokeStyle = 'rgba(11,8,5,0.7)'; ctx.lineWidth = Math.max(2.5, s * 0.045);
-  for (const y of [-0.45, 0, 0.45]) { ctx.beginPath(); ctx.ellipse(0, y * s, s * 0.82 * Math.sqrt(1 - y * y), s * 0.08, 0, 0, TAU); ctx.stroke(); }
-  for (let i = 0; i < 4; i++) { const ph = ((spin + i / 4) % 1), rx = Math.abs(Math.cos(ph * Math.PI)) * s * 0.82; ctx.beginPath(); ctx.ellipse(0, 0, Math.max(1, rx), s * 0.82, 0, 0, TAU); ctx.stroke(); }
-  ctx.fillStyle = 'rgba(255,250,225,0.35)'; ctx.beginPath(); ctx.ellipse(-s * 0.36, -s * 0.36, s * 0.14, s * 0.26, -0.6, 0, TAU); ctx.fill();
-  ctx.restore();
-}
 // gold parchment scroll; lines of writing appear (w 0..1), a gold seal (seal 0..1)
 function scrollIcon(ctx, s, w, seal) {
   fillIcon(ctx, () => { rr(ctx, -s * 0.55, -s * 0.72, s * 1.1, s * 1.44, s * 0.05); }, s);
@@ -317,44 +299,6 @@ function scrollIcon(ctx, s, w, seal) {
   [-0.42, -0.2, 0.02, 0.24].forEach((y, i) => { const k = clamp(w * 4 - i); if (k <= 0) return; const L = i === 3 ? 0.5 : 0.8; ctx.beginPath(); ctx.moveTo(-s * 0.4, y * s); ctx.lineTo(-s * 0.4 + s * L * k, y * s); ctx.stroke(); });
   ctx.restore();
   if (seal > 0) { const k = eBack(clamp(seal)); ctx.save(); ctx.translate(s * 0.28, s * 0.46); ctx.scale(k, k); fillIcon(ctx, () => { ctx.beginPath(); for (let i = 0; i <= 24; i++) { const an = i / 24 * TAU, r = s * (0.2 + 0.025 * Math.cos(an * 12)); ctx[i ? 'lineTo' : 'moveTo'](Math.cos(an) * r, Math.sin(an) * r); } ctx.closePath(); }, s * 0.5); ctx.restore(); }
-}
-// gold compass rose; the needle points at angle ang
-function compassIcon(ctx, s, ang) {
-  fillIcon(ctx, () => { ctx.beginPath(); ctx.arc(0, 0, s * 0.82, 0, TAU); }, s);
-  ctx.save(); ctx.fillStyle = 'rgba(11,8,5,0.92)'; ctx.beginPath(); ctx.arc(0, 0, s * 0.66, 0, TAU); ctx.fill();
-  ctx.fillStyle = 'rgba(241,199,91,0.55)';
-  for (let i = 0; i < 4; i++) { ctx.save(); ctx.rotate(i * Math.PI / 2); ctx.beginPath(); ctx.moveTo(0, -s * 0.6); ctx.lineTo(s * 0.08, -s * 0.08); ctx.lineTo(-s * 0.08, -s * 0.08); ctx.closePath(); ctx.fill(); ctx.restore(); }
-  ctx.rotate(ang);
-  ctx.beginPath(); ctx.moveTo(0, -s * 0.56); ctx.lineTo(s * 0.12, 0); ctx.lineTo(0, s * 0.56); ctx.lineTo(-s * 0.12, 0); ctx.closePath(); ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
-  ctx.fillStyle = gold(-s * 0.56, s * 0.56); ctx.beginPath(); ctx.moveTo(0, -s * 0.56); ctx.lineTo(s * 0.12, 0); ctx.lineTo(-s * 0.12, 0); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = 'rgba(241,199,91,0.35)'; ctx.beginPath(); ctx.moveTo(0, s * 0.56); ctx.lineTo(s * 0.12, 0); ctx.lineTo(-s * 0.12, 0); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = gold(-s * 0.1, s * 0.1); ctx.beginPath(); ctx.arc(0, 0, s * 0.08, 0, TAU); ctx.fill();
-  ctx.restore();
-}
-// gold dog head in profile (facing right); m 0 = the lighter head with a long muzzle (Barry's time), 1 = the heavy head: high dome, steep stop, short deep muzzle, heavy flews (1923)
-const HEAD_OLD = [[-0.55, 0.95], [-0.6, 0.4], [-0.5, -0.15], [-0.25, -0.42], [0.05, -0.42], [0.22, -0.3], [0.75, -0.22], [0.92, -0.15], [0.9, 0.0], [0.78, 0.06], [0.45, 0.12], [0.4, 0.2], [0.1, 0.3], [0.0, 0.95]];
-const HEAD_NEW = [[-0.6, 0.95], [-0.72, 0.35], [-0.66, -0.3], [-0.4, -0.72], [0.0, -0.8], [0.28, -0.64], [0.38, -0.36], [0.7, -0.3], [0.86, -0.22], [0.86, -0.04], [0.8, 0.24], [0.5, 0.36], [0.15, 0.42], [0.02, 0.95]];
-function crPath(ctx, P) {   // smooth closed Catmull-Rom curve through the points (keeps corners where they are)
-  const n = P.length; ctx.beginPath(); ctx.moveTo(...P[0]);
-  for (let i = 0; i < n; i++) { const p0 = P[(i - 1 + n) % n], p1 = P[i], p2 = P[(i + 1) % n], p3 = P[(i + 2) % n], k = 1 / 6 * 0.9;
-    ctx.bezierCurveTo(p1[0] + (p2[0] - p0[0]) * k, p1[1] + (p2[1] - p0[1]) * k, p2[0] - (p3[0] - p1[0]) * k, p2[1] - (p3[1] - p1[1]) * k, p2[0], p2[1]); }
-  ctx.closePath();
-}
-function headIcon(ctx, s, m) {
-  const pts = mm => HEAD_OLD.map((q, i) => [lerp(q[0], HEAD_NEW[i][0], mm) * s, lerp(q[1], HEAD_NEW[i][1], mm) * s]);
-  ctx.save(); ctx.translate(-s * 0.08, -s * 0.02);
-  if (m > 0) { ctx.save(); ctx.globalAlpha *= 0.55 * clamp(m * 2); crPath(ctx, pts(0)); ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(250,200,58,0.9)'; ctx.stroke(); ctx.restore(); }   // the old head stays as a thin gold line behind
-  const P = pts(m), L = (a, b) => lerp(a, b, m);
-  fillIcon(ctx, () => crPath(ctx, P), s, 0.08);
-  ctx.save(); crPath(ctx, P); ctx.clip();
-  ctx.fillStyle = 'rgba(11,8,5,0.5)'; ctx.save(); ctx.translate(L(-0.24, -0.3) * s, L(-0.12, -0.2) * s); ctx.rotate(0.25);   // hanging ear
-  ctx.beginPath(); ctx.moveTo(0, -s * 0.16); ctx.quadraticCurveTo(s * 0.2, s * 0.05, s * 0.1, L(0.32, 0.42) * s); ctx.quadraticCurveTo(-s * 0.08, L(0.36, 0.46) * s, -s * 0.14, s * 0.1); ctx.quadraticCurveTo(-s * 0.12, -s * 0.12, 0, -s * 0.16); ctx.fill(); ctx.restore();
-  ctx.strokeStyle = INK; ctx.lineCap = 'round'; ctx.lineWidth = Math.max(2.5, s * 0.04);
-  ctx.beginPath(); ctx.moveTo(L(0.86, 0.82) * s, L(0.02, 0.02) * s); ctx.quadraticCurveTo(L(0.7, 0.72) * s, L(0.08, 0.2) * s, L(0.46, 0.52) * s, L(0.12, 0.3) * s); ctx.stroke();   // mouth / flews line
-  ctx.restore();
-  ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(L(0.14, 0.2) * s, L(-0.27, -0.46) * s, s * 0.055, s * 0.045, 0, 0, TAU); ctx.fill();   // eye
-  ctx.beginPath(); ctx.ellipse(L(0.88, 0.83) * s, L(-0.12, -0.15) * s, s * 0.075, s * 0.065, 0, 0, TAU); ctx.fill();   // nose
-  ctx.restore();
 }
 // Europe outline (lon/lat, simplified; no country marked), projected and fitted to height ~2s
 const EU_LL = [[-9, 43.5], [-9.3, 39], [-8.8, 37], [-6, 36.5], [-2, 36.7], [0, 38.7], [3.2, 42], [4.5, 43.4], [7.5, 43.7], [8.8, 44.4], [10.5, 43], [12.5, 41.5], [15.6, 40], [16, 38], [17, 39], [18.5, 40.2], [16, 41.5], [13.5, 43.6], [12.3, 45.3], [13.7, 45.7], [15, 44.5], [17, 43], [19.5, 41.8], [19.4, 40.3], [21, 38], [22.5, 36.5], [23, 38], [24, 40], [26, 40.8], [29, 41.2], [28, 43], [29.7, 45.3], [31, 46.6], [33.5, 44.5], [36.5, 45.3], [38, 47], [42, 47], [42, 66.3], [38, 68], [33, 69.4], [28, 71], [23, 70.7], [18, 69.8], [14, 68], [12, 65.5], [10, 63.5], [5.3, 62], [5, 60], [5.8, 58.2], [7, 58], [8.5, 58.2], [10.5, 59.3], [11.5, 58.4], [12.6, 56], [14, 55.5], [16, 56.2], [18, 59], [17.5, 62.5], [21.5, 65], [25, 65.7], [22, 63], [21.3, 61], [22.5, 60], [25, 60.3], [29, 60.5], [28, 59.5], [24, 59.4], [23.5, 58.3], [21.5, 57], [21, 55.5], [19.5, 54.5], [14.5, 54], [11, 54], [10, 55.5], [8.6, 57], [8.2, 55], [8.6, 53.5], [7, 53.4], [4.5, 52], [3, 51.3], [1.6, 50.9], [1.5, 50], [-1.5, 49.7], [-1.9, 48.7], [-4.7, 48.4], [-2.3, 47.1], [-1.2, 46], [-1.5, 44], [-1.8, 43.4], [-4, 43.5], [-8, 43.7]];
@@ -371,140 +315,197 @@ function europeBadge(ctx, x, y, r, appear, p, fill, a = 1) {
   ctx.save(); europePath(ctx, s); ctx.setLineDash([s * 14 * clamp(p), s * 14]); ctx.lineJoin = 'round'; ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 3; ctx.strokeStyle = gold(-s, s); ctx.stroke(); ctx.restore();
   ctx.restore();
 }
-// falling snow (natural white flakes, never on the dog's shape: just particles in the air); k = density 0..1
-function snowfall(ctx, t, k, seed = 5, wind = 140) {
-  if (k <= 0) return; ctx.save();
-  for (let i = 0; i < 150; i++) { if (hash(i * 9.1 + seed) > k) continue;
-    const z = 0.35 + 0.65 * hash(i * 2.7 + seed), vy = 160 + 380 * z, vx = wind * z;
-    const x = ((hash(i * 1.9 + seed) * (W + 300) + t * vx + Math.sin(t * 1.3 + i) * 25) % (W + 300)) - 150, y = ((hash(i * 4.3 + seed) * (H + 100) + t * vy) % (H + 100)) - 50, r = 1.5 + 4.5 * z;
-    const g = ctx.createRadialGradient(x, y, 0, x, y, r * 1.6); g.addColorStop(0, `rgba(255,255,255,${0.85 * z})`); g.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = g; ctx.fillRect(x - r * 1.6, y - r * 1.6, r * 3.2, r * 3.2); }
-  ctx.restore();
-}
-// thermometer badge: gold tube and ticks, black inside, RED mercury (agreed exception) at level p
-function thermoBadge(ctx, x, y, r, p, appear, a = 1) {
-  const k = eBack(clamp(appear)); if (k <= 0 || a <= 0) return; ringBadge(ctx, x, y, r, a, k);
-  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(k, k);
-  const tw = r * 0.2, top = -r * 0.62, bot = r * 0.32, br = r * 0.2, by = r * 0.48;
-  const tube = () => { ctx.beginPath(); ctx.moveTo(-tw / 2, bot); ctx.lineTo(-tw / 2, top); ctx.arc(0, top, tw / 2, Math.PI, 0); ctx.lineTo(tw / 2, bot); ctx.arc(0, by, br, -Math.PI / 2 + 0.6, Math.PI * 1.5 - 0.6); ctx.closePath(); };
-  tube(); ctx.fillStyle = 'rgba(12,9,5,1)'; ctx.fill();
-  const red = ctx.createLinearGradient(0, top, 0, by + br); red.addColorStop(0, '#FF7A6E'); red.addColorStop(0.5, '#F0281E'); red.addColorStop(1, '#B5110E');
-  ctx.fillStyle = red; ctx.beginPath(); ctx.arc(0, by, br * 0.7, 0, TAU); ctx.fill();
-  const lv = lerp(bot, top + tw * 0.2, clamp(p)); ctx.fillRect(-tw * 0.28, lv, tw * 0.56, by - lv);
-  tube(); ctx.lineWidth = 5; ctx.strokeStyle = gold(top, by + br); ctx.stroke();
-  for (let i = 0; i <= 5; i++) { const ty = lerp(bot - 6, top + 8, i / 5); ctx.lineWidth = i % 5 === 0 ? 4 : 2.5; ctx.strokeStyle = 'rgba(250,200,58,0.85)'; ctx.beginPath(); ctx.moveTo(tw * 0.75, ty); ctx.lineTo(tw * (i % 5 === 0 ? 1.9 : 1.4), ty); ctx.stroke(); }
-  ctx.restore();
-}
-// gold snowflake (6 arms with side twigs)
-function flakeIcon(ctx, s) {
-  ctx.save(); ctx.lineCap = 'round';
-  const arms = () => { ctx.beginPath(); for (let i = 0; i < 6; i++) { const an = i / 6 * TAU, c = Math.cos(an), sn = Math.sin(an);
-    ctx.moveTo(0, 0); ctx.lineTo(c * s, sn * s);
-    for (const d of [0.45, 0.7]) { const bx = c * s * d, by = sn * s * d, L = s * 0.25; ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(an + 0.8) * L, by + Math.sin(an + 0.8) * L); ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(an - 0.8) * L, by + Math.sin(an - 0.8) * L); } } };
-  arms(); ctx.lineWidth = s * 0.2; ctx.strokeStyle = INK; ctx.stroke(); arms(); ctx.lineWidth = s * 0.1; ctx.strokeStyle = gold(-s, s); ctx.stroke(); ctx.restore();
-}
 function qIcon(ctx, s) { ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `900 ${Math.round(s * 1.9)}px ${FONT}`; ctx.lineJoin = 'round'; ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.strokeText('?', 0, s * 0.08); ctx.shadowColor = 'rgba(255,205,70,0.8)'; ctx.shadowBlur = 18; ctx.fillStyle = gold(-s, s); ctx.fillText('?', 0, s * 0.08); ctx.restore(); }
+// ===== Norwegian Lundehund video (Pasmine Imperija; Europe, Norway / Lofoten easter egg): icons =====
+// gold paw with SIX toes: four normal toes + two extra toes on the inner side; lit 0..6 = toes turned gold so far, ex 0..1 = the extra toes glow
+const TOES6 = [[-0.62, -0.18, 0.2], [-0.24, -0.6, 0.22], [0.24, -0.6, 0.22], [0.62, -0.18, 0.2], [-0.92, 0.22, 0.17], [-0.84, 0.64, 0.16]];
+function sixPawIcon(ctx, s, lit, ex = 0) {
+  ctx.save(); ctx.translate(s * 0.14, -s * 0.02);
+  fillIcon(ctx, () => { ctx.beginPath(); ctx.ellipse(0, s * 0.36, s * 0.5, s * 0.4, 0, 0, TAU); }, s);
+  TOES6.forEach(([x, y, r], i) => {
+    const path = () => { ctx.beginPath(); ctx.ellipse(x * s, y * s, r * s, r * s * 1.25, x * 0.5, 0, TAU); }, k = clamp(lit - i);
+    if (k < 1) { path(); ctx.lineWidth = Math.max(3, s * 0.05); ctx.strokeStyle = 'rgba(250,200,58,0.6)'; ctx.stroke(); }   // not yet counted: thin gold outline
+    if (k > 0) { ctx.save(); ctx.globalAlpha *= k; ctx.translate(x * s, y * s); const q = 1 + 0.3 * (1 - k); ctx.scale(q, q); ctx.translate(-x * s, -y * s); fillIcon(ctx, path, s); ctx.restore(); }
+    if (i >= 4 && ex > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x * s, y * s, s * 0.42, 0.7 * ex); ctx.restore(); }
+  });
+  ctx.restore();
+}
+// gold dog in profile; its head bends back until it touches its spine (b 0..1)
+const DOG_BODY = [[-0.62, -0.16], [0.34, -0.2], [0.46, -0.02], [0.44, 0.16], [0.46, 0.62], [0.34, 0.62], [0.3, 0.22], [-0.36, 0.22], [-0.38, 0.62], [-0.5, 0.62], [-0.56, 0.2], [-0.68, 0.04]];
+function flexDogIcon(ctx, s, b) {
+  ctx.save(); ctx.translate(-s * 0.04, s * 0.16);
+  strokeGold(ctx, () => { ctx.beginPath(); ctx.moveTo(-0.6 * s, -0.14 * s); ctx.bezierCurveTo(-0.92 * s, -0.42 * s, -0.62 * s, -0.7 * s, -0.46 * s, -0.44 * s); }, s * 0.12, -s, s);   // curled tail
+  fillIcon(ctx, () => { ctx.beginPath(); DOG_BODY.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo'](x * s, y * s)); ctx.closePath(); }, s, 0.08);
+  const an = lerp(-1.05, -2.8, eIO(clamp(b)));
+  ctx.save(); ctx.translate(0.32 * s, -0.12 * s); ctx.rotate(an);
+  fillIcon(ctx, () => { rr(ctx, -0.04 * s, -0.11 * s, 0.5 * s, 0.22 * s, 0.1 * s); }, s, 0.08);   // neck
+  ctx.translate(0.48 * s, 0); ctx.rotate(1.1);
+  fillIcon(ctx, () => { ctx.beginPath(); ctx.moveTo(-0.16 * s, -0.14 * s); ctx.lineTo(-0.1 * s, -0.42 * s); ctx.lineTo(0.04 * s, -0.17 * s); ctx.lineTo(0.18 * s, -0.12 * s); ctx.lineTo(0.42 * s, -0.02 * s); ctx.lineTo(0.42 * s, 0.08 * s); ctx.lineTo(0.12 * s, 0.16 * s); ctx.lineTo(-0.16 * s, 0.12 * s); ctx.closePath(); }, s, 0.08);   // head: pointed ear, muzzle
+  ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(0.1 * s, -0.04 * s, 0.035 * s, 0, TAU); ctx.fill();
+  ctx.restore(); ctx.restore();
+}
+// gold dog front view; the front legs swing out flat to the side (sp 0..1)
+function frontLegsIcon(ctx, s, sp) {
+  const a = lerp(0.1, 1.45, eIO(clamp(sp)));
+  ctx.save(); ctx.translate(0, s * 0.02);
+  for (const sd of [-1, 1]) { const x0 = sd * 0.18 * s, y0 = 0.1 * s, L = 0.66 * s, x1 = x0 + sd * Math.sin(a) * L, y1 = y0 + Math.cos(a) * L;
+    strokeGold(ctx, () => { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); }, s * 0.2, -s, s);
+    fillIcon(ctx, () => { ctx.beginPath(); ctx.ellipse(x1 + sd * Math.sin(a) * 0.05 * s, y1 + Math.cos(a) * 0.05 * s, 0.13 * s, 0.1 * s, 0, 0, TAU); }, s, 0.08); }
+  fillIcon(ctx, () => { ctx.beginPath(); ctx.ellipse(0, 0, 0.34 * s, 0.3 * s, 0, 0, TAU); }, s, 0.08);   // chest
+  fillIcon(ctx, () => { ctx.beginPath(); ctx.moveTo(-0.26 * s, -0.4 * s); ctx.lineTo(-0.32 * s, -0.86 * s); ctx.lineTo(-0.1 * s, -0.62 * s); ctx.lineTo(0.1 * s, -0.62 * s); ctx.lineTo(0.32 * s, -0.86 * s); ctx.lineTo(0.26 * s, -0.4 * s);
+    ctx.quadraticCurveTo(0.2 * s, -0.18 * s, 0, -0.12 * s); ctx.quadraticCurveTo(-0.2 * s, -0.18 * s, -0.26 * s, -0.4 * s); ctx.closePath(); }, s, 0.08);   // head with pointed ears
+  ctx.fillStyle = INK; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(sd * 0.11 * s, -0.42 * s, 0.035 * s, 0, TAU); ctx.fill(); }
+  ctx.beginPath(); ctx.arc(0, -0.22 * s, 0.055 * s, 0, TAU); ctx.fill();
+  ctx.restore();
+}
+// gold upright ear; fold 0..1 = a gold flap closes the opening from the top; after dropT three gold drops bounce off
+function earIcon(ctx, s, fold, t, dropT) {
+  const outer = () => { ctx.beginPath(); ctx.moveTo(-0.56 * s, 0.78 * s); ctx.quadraticCurveTo(-0.5 * s, -0.2 * s, 0, -0.92 * s); ctx.quadraticCurveTo(0.5 * s, -0.2 * s, 0.56 * s, 0.78 * s); ctx.closePath(); };
+  const inner = () => { ctx.beginPath(); ctx.moveTo(-0.32 * s, 0.64 * s); ctx.quadraticCurveTo(-0.28 * s, -0.06 * s, 0, -0.6 * s); ctx.quadraticCurveTo(0.28 * s, -0.06 * s, 0.32 * s, 0.64 * s); ctx.closePath(); };
+  // fold 0..1: the ear closes like a lid, the black opening narrows to a thin seam (no hole left)
+  const f = eIO(clamp(fold));
+  ctx.save(); ctx.scale(1 - 0.16 * f, 1); fillIcon(ctx, outer, s, 0.09); ctx.restore();
+  ctx.save(); ctx.scale(Math.max(0.03, 1 - f), 1); inner(); ctx.fillStyle = INK; ctx.fill(); ctx.restore();
+  if (f > 0.85) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, 0, 0, s * 0.6, 0.35 * (f - 0.85) / 0.15); ctx.restore(); }
+  for (let i = 0; i < 3; i++) { const u = t - dropT - i * 0.16; if (u < 0 || u > 0.75) continue;
+    const x0 = [-0.22, 0.06, 0.3][i] * s, side = i === 1 ? 1 : Math.sign(x0), hitY = -0.62 * s + Math.abs(x0) * 1.2;
+    let x = x0, y; if (u < 0.22) y = lerp(-1.25 * s, hitY, (u / 0.22) ** 2); else { const v = (u - 0.22) / 0.53; x = x0 + side * v * 0.7 * s; y = hitY - Math.sin(v * Math.PI) * 0.35 * s + v * v * 0.5 * s; }
+    const a = u < 0.22 ? 1 : 1 - (u - 0.22) / 0.53; ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); fillIcon(ctx, () => teardropPath(ctx, s * 0.1), s * 0.5); ctx.restore(); }
+}
+// gold gut: one winding tube
+function gutIcon(ctx, s) {
+  strokeGold(ctx, () => { ctx.beginPath(); ctx.moveTo(-0.5 * s, -0.7 * s); ctx.lineTo(0.34 * s, -0.7 * s); ctx.arc(0.34 * s, -0.48 * s, 0.22 * s, -Math.PI / 2, Math.PI / 2); ctx.lineTo(-0.34 * s, -0.26 * s);
+    ctx.arc(-0.34 * s, -0.04 * s, 0.22 * s, -Math.PI / 2, Math.PI / 2, true); ctx.lineTo(0.34 * s, 0.18 * s); ctx.arc(0.34 * s, 0.4 * s, 0.22 * s, -Math.PI / 2, Math.PI / 2); ctx.lineTo(-0.2 * s, 0.62 * s); ctx.lineTo(-0.2 * s, 0.86 * s); }, s * 0.19, -s, s);
+}
+// small gold dog silhouette (side view, pointed ears, curled tail)
+const DOG_SIL = [[-0.62, -0.12], [-0.74, -0.32], [-0.64, -0.52], [-0.46, -0.54], [-0.38, -0.4], [-0.5, -0.36], [-0.48, -0.2], [0.28, -0.2], [0.38, -0.44], [0.4, -0.74], [0.5, -0.57], [0.56, -0.54], [0.8, -0.42], [0.82, -0.33], [0.6, -0.27], [0.52, -0.08], [0.5, 0.14], [0.48, 0.64], [0.36, 0.64], [0.34, 0.22], [-0.36, 0.22], [-0.4, 0.64], [-0.52, 0.64], [-0.6, 0.16]];
+function dogSil(ctx, s) { fillIcon(ctx, () => { ctx.beginPath(); DOG_SIL.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo'](x * s, y * s)); ctx.closePath(); }, s, 0.08); }
+// a group of dogs; n = how many, alive[i] 0..1 (0 = gone: only a faint gold outline stays)
+function dogsIcon(ctx, s, pos, alive) {
+  pos.forEach(([x, y], i) => { const k = alive ? alive[i] : 1; ctx.save(); ctx.translate(x * s, y * s);
+    if (k < 1) { ctx.beginPath(); DOG_SIL.forEach(([qx, qy], j) => ctx[j ? 'lineTo' : 'moveTo'](qx * s * 0.42, qy * s * 0.42)); ctx.closePath(); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(250,200,58,0.35)'; ctx.stroke(); }
+    if (k > 0) { ctx.globalAlpha *= k; dogSil(ctx, s * 0.42); }
+    ctx.restore(); });
+}
+// gold height scale (image points, drawn upward 0..1): base bar, ticks, arrow head
+function heightScale(ctx, x, yb, yt, p, a) {
+  if (p <= 0 || a <= 0) return; const e = eIO(clamp(p)), y1 = lerp(yb, yt, e);
+  strokeGold(ctx, () => { ctx.beginPath(); ctx.moveTo(x - 34, yb); ctx.lineTo(x + 34, yb); ctx.moveTo(x, yb); ctx.lineTo(x, y1); }, 10, yt, yb, a);
+  for (let i = 1; ; i++) { const y = yb - i * 64; if (y < y1 + 30) break; const big = i % 3 === 0; strokeGold(ctx, () => { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - (big ? 46 : 26), y); }, 6, yt, yb, a); }
+  strokeGold(ctx, () => { ctx.beginPath(); ctx.moveTo(x - 30, y1 + 32); ctx.lineTo(x, y1); ctx.lineTo(x + 30, y1 + 32); }, 10, yt, yb, a);
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x, y1, 60, 0.5 * a); ctx.restore();
+}
+// gold arrow pointing in direction d (+1 = right, -1 = left), tip at (x, y)
+function sideArrow(ctx, x, y, d, a) {
+  strokeGold(ctx, () => { ctx.beginPath(); ctx.moveTo(x - d * 110, y); ctx.lineTo(x - d * 6, y); ctx.moveTo(x - d * 42, y - 36); ctx.lineTo(x, y); ctx.lineTo(x - d * 42, y + 36); }, 14, y - 40, y + 40, a);
+}
 const px = (x, y) => [x / W, y / H];   // pixel position in media/out/<key>.jpg -> normalised image point
+const pop = (ctx, X, Y, R, T, t, a, seed = 9) => { if (t > T && t < T + 0.9) { popRings(ctx, X, Y, T, t, R, a, 70); sparks(ctx, X, Y, T + 0.05, t, 12, seed, 160, 0.6); } };
 
-// ---- hook: the crosshair searches from frame 0 and locks on the barrel on "BARREL" (blinks 3x);
-// on "NEVER" the crosshair bursts into sparks and the barrel dissolves in gold dust (crossfade to the same photo without it, image 2)
-const BARREL = [0.643, 0.617];
-const HOOK_SWAP = () => rv(ws(1, 'NEVER')) + 0.55;          // from here the photo layer shows image 2 (no barrel)
+// ---- hook: the crosshair searches from frame 0 and locks on the front paw on "SIX" (blinks 3x); a paw medallion counts six toes;
+// sentence 2: the medallion turns into a gold dog whose head bends back until it touches its spine on "SPINE"
 FX.hook = (ctx, t, sc) => {
-  const bT = rv(ws(0, 'BARREL')) + 0.22, nT = rv(ws(1, 'NEVER')), fo = scFo(sc, t), ca = 1 - seg(t, nT, nT + 0.12);
-  const va = eIO(clamp((t - nT - 0.05) / 0.45));
-  if (va > 0 && t < HOOK_SWAP() && IMG.nobarrel) { const c = camera(sc, t); ctx.save(); ctx.globalAlpha = va; ctx.translate(W / 2, H / 2); ctx.scale(c.s, c.s); ctx.translate(-c.fx * W, -c.fy * H); ctx.drawImage(IMG.nobarrel, 0, 0, W, H); ctx.restore(); }
-  const [x, y] = ca > 0 ? lockAt(ctx, t, sc, BARREL[0], BARREL[1], bT, 112, [560, 820], ca, -0.25) : camPoint(sc, t, ...BARREL);
-  if (t > bT && t < bT + 0.8) sparks(ctx, x, y, bT, t, 10, 3, 170, 0.55);
-  if (t > nT) { burst(ctx, x, y, nT, t, 260, 0.7); sparks(ctx, x, y, nT, t, 26, 17, 260, 0.9);
-    [[1, 0], [0, 1], [-1, 0], [0, -1]].forEach(([dx, dy], i) => sparks(ctx, x + dx * 112, y + dy * 112, nT, t, 6, 30 + i, 120, 0.6));
-    // gold dust drifting up from where the barrel was
-    const u = t - nT; if (u < 1.2) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 26; i++) { const ax = x + (hash(i * 3.3) - 0.5) * 220, ay = y + (hash(i * 5.1) - 0.5) * 150 - u * (60 + 120 * hash(i)); glowDot(ctx, ax, ay, 4 + 7 * hash(i * 1.7), 0.8 * Math.sin(clamp(u / 1.2) * Math.PI) * fo); } ctx.restore(); } }
+  const sT = rv(ws(0, 'SIX')), tT = rv(ws(0, 'TOES')), g1 = rv(GRP[1].s), bT = rv(ws(1, 'BEND')), spT = rv(ws(1, 'SPINE')), fo = scFo(sc, t);
+  const ca = 1 - seg(t, g1 + 0.1, g1 + 0.35);
+  if (ca > 0) { const [x, y] = lockAt(ctx, t, sc, ...px(652, 1362), sT + 0.12, 84, [560, 900], ca, -0.25); if (t > sT + 0.12 && t < sT + 0.9) sparks(ctx, x, y, sT + 0.12, t, 10, 3, 150, 0.55); }
+  const X = 885, Y = 830, R = 100, sw = seg(t, g1 - 0.05, g1 + 0.2);
+  if (sw < 1) iconBadge(ctx, (c, s) => sixPawIcon(c, s, 6 * eOut(clamp((t - sT) / Math.max(0.4, tT - sT + 0.25))), 0), X, Y, R, (t - sT + 0.12) / 0.3, fo * (1 - sw));
+  if (sw > 0) iconBadge(ctx, (c, s) => flexDogIcon(c, s, (t - bT) / Math.max(0.5, spT - bT + 0.1)), X, Y, R, 0.6 + 0.4 * sw, fo * sw);
+  pop(ctx, X, Y, R, tT + 0.1, t, fo, 5); pop(ctx, X, Y, R, spT + 0.05, t, fo, 7);
 };
-// ---- studio: no gold edges on the painting (user); the painted barrel is gilded on "ADDED" and flares on "1820";
-// on "WORLD" a gold globe medallion, on "BELIEVED" it spins and pops
-const PAINTING = [px(2, 255), px(510, 312), px(545, 1045), px(18, 1068)];
-const PBARREL = [px(312, 738), px(352, 728), px(398, 730), px(410, 762), px(400, 796), px(356, 802), px(316, 798), px(306, 768)];
-FX.studio = (ctx, t, sc) => {
-  const pT = rv(ws(2, 'PAINTER')), aT = rv(ws(2, 'ADDED')), yT = rv(ws(2, 'EIGHTEEN')), wT = rv(ws(3, 'WORLD')), bT = rv(ws(3, 'BELIEVED')), fo = scFo(sc, t);
-  void pT;   // v8: no gold edges on the painting (user); the painted barrel keeps its gold edges
-  gildObj(ctx, sc, t, PBARREL, aT, [yT], fo, true, 0.4);
-  const X = 860, Y = 640, R = 110, spin = t * 0.25 + Math.max(0, t - bT) * 0.9;
-  iconBadge(ctx, (c, s) => globeIcon(c, s, spin), X, Y, R, (t - wT + 0.15) / 0.3, fo);
-  if (t > bT && t < bT + 0.9) { popRings(ctx, X, Y, bT, t, R, fo, 70); sparks(ctx, X, Y, bT + 0.05, t, 12, 9, 160, 0.6); }
+// ---- cliff: the crosshair locks on the tiny dog on the ledge on "DEFECT"; a gold height scale climbs from the sea up to the ledge on "BUILT ... CLIFFS"
+FX.cliff = (ctx, t, sc) => {
+  const dT = rv(ws(2, 'DEFECT')), g3 = rv(GRP[3].s), bT = rv(ws(3, 'BUILT')), cT = rv(ws(3, 'CLIFFS')), fo = scFo(sc, t);
+  lockAt(ctx, t, sc, ...px(362, 1012), dT + 0.08, 80, [700, 1300], 1, sc.t0, g3 + 0.35);
+  const [x, yb] = camPoint(sc, t, ...px(600, 1790)), [, yt] = camPoint(sc, t, ...px(600, 1110));
+  heightScale(ctx, x, yb, yt, (t - g3 - 0.1) / Math.max(0.6, cT - g3 + 0.05), fo);
+  if (t > cT && t < cT + 0.8) { burst(ctx, x, yt, cT, t, 200, 0.55 * fo); sparks(ctx, x, yt, cT, t, 12, 11, 150, 0.6); }
+  void bT;
 };
-// ---- hospice (no crosshair on the dog, user): a Europe medallion draws itself and fills on "EUROPE" (no country);
-// the monk is gilded on "MONKS" (the hospice building has no gold edges, user); a scroll medallion writes itself on "WRITTEN" and gets a seal on "1707"
-const HOSPICE = [px(17, 625), px(174, 459), px(350, 497), px(425, 525), px(550, 562), px(660, 602), px(762, 680), px(750, 690), px(750, 918), px(350, 925), px(0, 915), px(0, 652)];
-const MONK = [[0.6486, 0.4521], [0.6454, 0.4521], [0.6245, 0.4727], [0.6116, 0.4930], [0.6106, 0.5052], [0.6019, 0.5086], [0.5981, 0.5135], [0.5537, 0.5284], [0.5500, 0.5310], [0.5500, 0.5359], [0.5412, 0.5456], [0.5185, 0.5880], [0.5130, 0.5924], [0.5157, 0.6078], [0.5190, 0.6120], [0.5537, 0.6380], [0.5477, 0.6609], [0.5556, 0.6641], [0.5648, 0.6771], [0.5694, 0.6910], [0.5648, 0.7031], [0.5571, 0.7101], [0.5571, 0.7222], [0.5525, 0.7327], [0.5447, 0.7387], [0.5361, 0.7393], [0.5306, 0.8031], [0.5394, 0.8078], [0.5579, 0.8104], [0.5505, 0.8424], [0.5588, 0.8396], [0.5662, 0.8130], [0.5778, 0.8130], [0.5903, 0.8172], [0.5949, 0.8292], [0.6097, 0.8339], [0.6208, 0.8349], [0.6213, 0.8438], [0.6301, 0.8487], [0.6310, 0.8536], [0.6389, 0.8589], [0.6417, 0.8589], [0.6421, 0.8565], [0.6569, 0.8557], [0.6639, 0.8531], [0.6657, 0.8464], [0.6769, 0.8458], [0.6704, 0.8383], [0.6676, 0.8380], [0.6681, 0.8331], [0.6736, 0.8292], [0.6819, 0.8289], [0.7014, 0.8359], [0.7176, 0.8354], [0.7176, 0.8339], [0.7097, 0.8336], [0.7093, 0.8214], [0.7185, 0.8211], [0.7176, 0.8182], [0.7111, 0.8143], [0.7111, 0.8102], [0.7181, 0.8073], [0.7185, 0.8026], [0.7292, 0.8021], [0.7343, 0.7935], [0.7431, 0.7919], [0.7556, 0.7448], [0.7505, 0.7005], [0.7528, 0.6909], [0.7495, 0.6870], [0.7481, 0.6773], [0.7579, 0.6771], [0.7713, 0.6724], [0.7759, 0.6633], [0.7745, 0.6547], [0.7819, 0.6531], [0.7731, 0.6268], [0.7542, 0.5906], [0.7426, 0.5560], [0.7310, 0.5370], [0.7310, 0.5289], [0.7278, 0.5263], [0.7032, 0.5177], [0.7130, 0.4979], [0.7111, 0.4839], [0.6824, 0.4648]];   // tools/dev/outline_mask.py hospice 540 860 850 1650 (GrabCut); points 17-24 traced by hand along the dog's head, so the outline does not cross the dog (user)
-FX.hospice = (ctx, t, sc) => {
-  const hT = rv(GRP[5].s), eT = rv(ws(5, 'EUROPE')), mT = rv(ws(6, 'MONKS')), g7 = rv(GRP[7].s), wT = rv(ws(7, 'WRITTEN')), yT = rv(ws(7, 'SEVENTEEN')), fo = scFo(sc, t);
-  const X = 185, Y = 1085, R = 118, ea = fo * (1 - seg(t, mT - 0.1, mT + 0.15));
-  europeBadge(ctx, X, Y, R, (t - hT + 0.05) / 0.3, (t - hT) / Math.max(0.4, eT - hT), (t - eT) / 0.35, ea);
-  if (t > eT && t < eT + 0.9) { popRings(ctx, X, Y, eT, t, R, ea, 70); sparks(ctx, X, Y, eT + 0.05, t, 12, 9, 160, 0.6); }
-  const ga = fo * (1 - 0.65 * seg(t, g7 - 0.1, g7 + 0.3));
-  if (MONK.length) gildObj(ctx, sc, t, MONK, mT, [], ga, true, 0.6);
-  iconBadge(ctx, (c, s) => scrollIcon(c, s, (t - wT) / 0.8, (t - yT) / 0.3), X, Y, R, (t - g7 + 0.1) / 0.3, fo);
-  if (t > yT && t < yT + 0.9) { popRings(ctx, X, Y, yT, t, R, fo, 70); sparks(ctx, X, Y, yT + 0.05, t, 12, 5, 160, 0.6); }
+// ---- crack: a Europe medallion draws itself and fills on "EUROPE" (no country); the crosshair flies from it and locks on a puffin on "PUFFINS";
+// two gold arrows squeeze in on both sides of the narrow crack under the dog's head on "SQUEEZE ... CRACKS"
+FX.crack = (ctx, t, sc) => {
+  const eT = rv(ws(4, 'EUROPE')), g5 = rv(GRP[5].s), pT = rv(ws(5, 'PUFFINS')), g6 = rv(GRP[6].s), sqT = rv(ws(6, 'SQUEEZE')), cT = rv(ws(6, 'CRACKS')), fo = scFo(sc, t);
+  const X = 245, Y = 1560, R = 118, ea = fo * (1 - seg(t, g5 - 0.05, g5 + 0.2));
+  europeBadge(ctx, X, Y, R, (t - sc.t0 + 0.05) / 0.3, (t - sc.t0) / Math.max(0.4, eT - sc.t0), (t - eT) / 0.35, ea);
+  pop(ctx, X, Y, R, eT, t, ea);
+  if (t > g5 - 0.2) lockAt(ctx, t, sc, ...px(826, 602), pT + 0.1, 78, [X, Y], 1, g5 - 0.2, g6 + 0.3);
+  const k = eOut(clamp((t - sqT + 0.1) / Math.max(0.5, cT - sqT))), a = fo * clamp((t - sqT + 0.1) / 0.2);
+  if (a > 0) { const [cx, cy] = camPoint(sc, t, ...px(792, 1525)), gap = lerp(260, 95, k); sideArrow(ctx, cx - gap, cy, 1, a); sideArrow(ctx, cx + gap, cy, -1, a);
+    if (t > cT && t < cT + 0.8) { burst(ctx, cx, cy, cT, t, 180, 0.5 * fo); sparks(ctx, cx, cy, cT, t, 12, 13, 150, 0.6); } }
 };
-// ---- blizzard: snow falls (thicker from "BLIZZARDS"); a barrel medallion is slashed on "NEVER"; no gold trail (user);
-// the hospice is gilded along its edges on "HOSPICE"; the monk's lantern glows on "MONKS"; a compass medallion, the needle settles on "TRAVELERS"
-const LANTERN = px(742, 822);
-const HOUSE = [px(226, 656), px(263, 631), px(276, 618), px(322, 566), px(338, 569), px(485, 592), px(535, 628), px(535, 675), px(561, 679), px(560, 698), px(520, 709), px(460, 714), px(365, 717), px(325, 712), px(317, 705), px(272, 695), px(270, 685), px(226, 681)];   // the hospice in the blizzard, traced by hand
-FX.blizzard = (ctx, t, sc) => {
-  const nT = rv(ws(8, 'NEVER')), brT = rv(ws(8, 'BRANDY')), g9 = rv(GRP[9].s), bzT = rv(ws(9, 'BLIZZARDS')), wT = rv(ws(9, 'WAY')), hoT = rv(ws(9, 'HOSPICE')), g10 = rv(GRP[10].s), mT = rv(ws(10, 'MONKS')), lT = rv(ws(10, 'LOST')), trT = rv(ws(10, 'TRAVELERS')), fo = scFo(sc, t);
-  snowfall(ctx, t, 0.45 + 0.5 * seg(t, bzT - 0.2, bzT + 0.4), 5, 170);
-  const X = 175, Y = 1430, R = 108, ba = fo * (1 - seg(t, g9 - 0.1, g9 + 0.15));
-  iconBadge(ctx, barrelIcon, X, Y, R, (t - sc.t0 - 0.05) / 0.3, ba); slash(ctx, X, Y, R, (t - nT) / 0.3, ba);
-  if (t > brT && t < brT + 0.8) popRings(ctx, X, Y, brT, t, R, ba, 60);
-  gildObj(ctx, sc, t, HOUSE, hoT, [], fo, false, 0.7);
-  if (t > mT - 0.1) { const [x, y] = camPoint(sc, t, ...LANTERN), k = eOut(clamp((t - mT + 0.1) / 0.3)) * fo, pl = 0.75 + 0.25 * Math.sin((t - mT) * 6);
-    ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x, y, 120 * pl, 0.55 * k); glowDot(ctx, x, y, 40, 0.8 * k); ctx.restore(); }
-  const swing = t < trT ? Math.sin((t - g10) * 7) * 1.1 * (1 - 0.3 * seg(t, lT, trT)) : Math.sin((t - g10) * 7) * 1.1 * 0.7 * Math.exp(-(t - trT) * 5);
-  iconBadge(ctx, (c, s) => compassIcon(c, s, -0.6 + swing), X, Y, R, (t - g10 + 0.05) / 0.3, fo);
-  if (t > trT && t < trT + 0.9) { popRings(ctx, X, Y, trT, t, R, fo, 60); sparks(ctx, X, Y, trT + 0.05, t, 12, 7, 150, 0.6); }
+// ---- paws: a six-toe paw medallion; the two extra toes light up and glow on "EXTRA TOES"; sparks under the real toes on "GRIP"
+FX.paws = (ctx, t, sc) => {
+  const eT = rv(ws(7, 'EXTRA')), tT = rv(ws(7, 'TOES')), gT = rv(ws(7, 'GRIP')), fo = scFo(sc, t), X = 150, Y = 705, R = 100;
+  iconBadge(ctx, (c, s) => sixPawIcon(c, s, 4 + 2 * eOut(clamp((t - eT) / Math.max(0.3, tT - eT + 0.15))), clamp((t - eT) / 0.3)), X, Y, R, (t - sc.t0 - 0.02) / 0.3, fo);
+  pop(ctx, X, Y, R, tT + 0.05, t, fo, 5);
+  for (const [ix, iy, sd] of [[262, 1282, 21], [805, 1478, 23]]) { const [x, y] = camPoint(sc, t, ...px(ix, iy)); sparks(ctx, x, y, gT, t, 9, sd, 120, 0.6); }
 };
-// ---- museum: only the photo and the captions (gold outline and head medallion removed, user)
-const BARRY = [[0.3324, 0.4487], [0.3301, 0.4521], [0.3199, 0.4576], [0.3157, 0.4682], [0.3208, 0.4701], [0.3213, 0.4927], [0.3282, 0.4935], [0.3338, 0.5047], [0.3384, 0.5049], [0.3394, 0.5151], [0.3329, 0.5154], [0.3319, 0.5182], [0.3403, 0.5315], [0.3370, 0.5534], [0.3412, 0.5560], [0.3412, 0.5607], [0.3449, 0.5648], [0.3449, 0.5776], [0.3532, 0.5984], [0.3759, 0.6273], [0.3773, 0.6448], [0.3847, 0.6669], [0.3852, 0.6828], [0.3880, 0.6828], [0.3903, 0.6802], [0.4176, 0.6779], [0.4213, 0.6578], [0.4259, 0.6508], [0.4264, 0.6380], [0.4292, 0.6375], [0.4310, 0.6315], [0.4444, 0.6318], [0.4468, 0.6370], [0.4764, 0.6372], [0.4764, 0.7143], [0.4440, 0.7148], [0.4370, 0.7185], [0.4245, 0.7208], [0.4250, 0.7258], [0.4366, 0.7276], [0.4759, 0.7271], [0.4764, 0.7513], [0.5023, 0.7484], [0.5046, 0.7409], [0.5093, 0.7398], [0.5056, 0.7362], [0.5060, 0.7307], [0.5213, 0.7305], [0.5264, 0.7273], [0.5375, 0.7268], [0.5380, 0.7172], [0.5282, 0.7156], [0.5282, 0.7115], [0.5454, 0.7042], [0.5750, 0.7042], [0.5778, 0.7013], [0.5921, 0.7026], [0.5931, 0.7068], [0.5884, 0.7107], [0.5894, 0.7161], [0.5981, 0.7161], [0.6139, 0.7073], [0.6824, 0.7073], [0.6829, 0.7104], [0.7032, 0.7096], [0.7097, 0.6997], [0.7102, 0.6836], [0.7255, 0.6818], [0.7324, 0.6781], [0.7324, 0.6604], [0.7231, 0.6513], [0.7222, 0.6458], [0.7477, 0.6443], [0.7718, 0.6359], [0.7782, 0.6354], [0.7833, 0.6294], [0.7810, 0.6232], [0.7694, 0.6167], [0.7486, 0.6159], [0.7370, 0.6078], [0.7315, 0.5927], [0.7259, 0.5865], [0.7287, 0.5784], [0.7241, 0.5536], [0.7181, 0.5437], [0.6991, 0.5237], [0.6829, 0.5148], [0.6352, 0.5148], [0.6347, 0.5055], [0.5778, 0.5049], [0.5310, 0.5099], [0.5069, 0.5081], [0.4833, 0.5039], [0.4806, 0.5003], [0.4713, 0.4984], [0.4713, 0.4943], [0.4880, 0.4802], [0.4898, 0.4721], [0.4731, 0.4625], [0.4727, 0.4490], [0.4306, 0.4497], [0.4176, 0.4464], [0.3995, 0.4448], [0.3625, 0.4461], [0.3505, 0.4497]];   // tools/dev/outline_mask.py museum 305 835 860 1450 chk 4.0 686-737,483-514@790-862,483-514@1205-1460 (GrabCut; runs across the gold posts of the case)
-FX.museum = (ctx, t, sc) => {
-  const bT = rv(ws(11, 'BARRY')), lT = rv(ws(11, 'LEGEND')), boT = rv(ws(12, 'BODY')), rT = rv(ws(12, 'RESHAPED')), yT = rv(ws(12, 'NINETEEN')), sbT = rv(ws(13, 'SAINT')), fo = scFo(sc, t);
-  void bT, lT, boT, rT, yT, sbT, fo;   // no gold outline on Barry and no head medallion (user)
+// ---- flat: a front-view medallion; the gold legs swing out flat to the side on "STRETCH ... FLAT"; on "HUG" it flares
+FX.flat = (ctx, t, sc) => {
+  const sT = rv(ws(8, 'STRETCH')), fT = rv(ws(8, 'FLAT')), hT = rv(ws(8, 'HUG')), fo = scFo(sc, t), X = 175, Y = 640, R = 104;
+  iconBadge(ctx, (c, s) => frontLegsIcon(c, s, (t - sT) / Math.max(0.4, fT - sT + 0.2)), X, Y, R, (t - sc.t0 - 0.02) / 0.3, fo);
+  pop(ctx, X, Y, R, fT + 0.1, t, fo, 5); if (t > hT && t < hT + 0.7) burst(ctx, X, Y, hT, t, 200, 0.5 * fo);
 };
-// ---- heli: only the photo and the captions (gold outline removed, user)
-const HELI = [[0.9120, 0.0818], [0.8972, 0.0786], [0.8861, 0.0802], [0.7250, 0.1615], [0.7111, 0.1651], [0.6917, 0.1651], [0.6852, 0.1667], [0.6778, 0.1729], [0.6574, 0.1714], [0.6481, 0.1729], [0.6176, 0.1724], [0.6231, 0.1745], [0.6500, 0.1760], [0.6537, 0.1781], [0.6824, 0.1786], [0.6944, 0.1823], [0.6944, 0.1875], [0.6898, 0.1896], [0.6880, 0.1979], [0.6556, 0.2042], [0.6370, 0.2104], [0.6278, 0.2276], [0.6139, 0.2302], [0.6056, 0.2339], [0.6083, 0.2396], [0.6185, 0.2406], [0.6185, 0.2448], [0.6120, 0.2479], [0.5981, 0.2505], [0.5556, 0.2641], [0.5019, 0.2781], [0.4769, 0.2802], [0.4694, 0.2719], [0.4704, 0.2646], [0.4769, 0.2604], [0.4731, 0.2536], [0.4694, 0.2547], [0.4685, 0.2599], [0.4611, 0.2599], [0.4491, 0.2443], [0.4426, 0.2453], [0.4370, 0.2505], [0.4491, 0.2755], [0.4491, 0.2807], [0.4343, 0.3016], [0.4296, 0.3047], [0.4296, 0.3094], [0.4361, 0.3120], [0.4380, 0.3057], [0.4435, 0.3005], [0.4593, 0.3021], [0.4602, 0.3297], [0.4546, 0.3344], [0.4583, 0.3349], [0.4731, 0.3260], [0.4870, 0.3260], [0.4750, 0.3240], [0.4750, 0.3161], [0.4833, 0.2990], [0.5056, 0.2958], [0.5204, 0.2964], [0.5259, 0.2938], [0.5426, 0.2922], [0.5843, 0.2943], [0.5926, 0.2922], [0.5926, 0.2870], [0.5954, 0.2859], [0.6241, 0.2849], [0.6222, 0.2911], [0.6130, 0.2938], [0.6194, 0.2979], [0.6194, 0.3036], [0.6157, 0.3083], [0.6028, 0.3135], [0.6028, 0.3156], [0.6361, 0.3120], [0.6481, 0.3073], [0.7019, 0.2974], [0.7296, 0.2974], [0.7352, 0.3078], [0.7352, 0.3135], [0.7259, 0.3161], [0.7204, 0.3203], [0.7444, 0.3187], [0.7602, 0.3161], [0.7694, 0.3120], [0.8333, 0.3016], [0.8435, 0.2974], [0.8657, 0.2844], [0.8694, 0.2797], [0.8685, 0.2771], [0.8056, 0.2875], [0.7972, 0.2875], [0.7889, 0.2833], [0.7889, 0.2901], [0.7537, 0.2969], [0.7463, 0.2969], [0.7296, 0.2932], [0.7287, 0.2870], [0.7361, 0.2839], [0.7556, 0.2828], [0.7648, 0.2807], [0.7880, 0.2823], [0.7889, 0.2766], [0.8093, 0.2766], [0.8130, 0.2724], [0.8389, 0.2656], [0.8519, 0.2661], [0.8519, 0.2615], [0.8731, 0.2531], [0.8806, 0.2474], [0.8861, 0.2370], [0.8824, 0.2297], [0.8713, 0.2245], [0.8639, 0.2245], [0.8611, 0.2167], [0.8519, 0.2161], [0.8176, 0.1990], [0.8185, 0.1943], [0.9111, 0.2047], [0.9241, 0.2036], [0.9269, 0.2016], [0.8194, 0.1875], [0.8157, 0.1839], [0.8120, 0.1854], [0.8000, 0.1854], [0.7500, 0.1792], [0.7398, 0.1760], [0.7278, 0.1750], [0.7269, 0.1703], [0.7287, 0.1667], [0.7361, 0.1620], [0.7685, 0.1557], [0.7991, 0.1411], [0.8454, 0.1161], [0.8778, 0.1016], [0.9000, 0.0880], [0.9120, 0.0833]];   // tools/dev/sky_mask.py heli 360 140 1010 660
-FX.heli = (ctx, t, sc) => {
-  const hT = rv(ws(14, 'HELICOPTERS')), rT = rv(ws(14, 'RESCUING')), fo = scFo(sc, t);
-  void hT, rT, fo;   // no gold outline on the helicopter (user)
+// ---- ears: caption low; an ear medallion between the ears; the ear folds shut on "FOLD SHUT", gold drops bounce off on "WATER"
+FX.ears = (ctx, t, sc) => {
+  const eT = rv(ws(9, 'EARS')), fT = rv(ws(9, 'FOLD')), sT = rv(ws(9, 'SHUT')), wT = rv(ws(9, 'WATER')), fo = scFo(sc, t), X = 560, Y = 300, R = 96;
+  iconBadge(ctx, (c, s) => earIcon(c, s, (t - fT) / Math.max(0.3, sT - fT + 0.2), t, wT - 0.3), X, Y, R, (t - eT + 0.12) / 0.3, fo);
+  pop(ctx, X, Y, R, sT + 0.1, t, fo, 5);
 };
-// ---- summer: a thermometer medallion on "SNOW" (low red level); the level climbs on "STRUGGLES" up to "HEAT"; on "COOL" it drops back down
-FX.summer = (ctx, t, sc) => {
-  const sT = rv(ws(15, 'SNOW')), stT = rv(ws(15, 'STRUGGLES')), hT = rv(ws(15, 'HEAT')), cT = rv(ws(16, 'COOL')), fo = scFo(sc, t), X = 795, Y = 900, R = 118;
-  const lv = 0.12 + 0.83 * eIO(clamp((t - stT) / Math.max(0.4, hT - stT + 0.1))) - 0.6 * eIO(clamp((t - cT) / 0.5));
-  thermoBadge(ctx, X, Y, R, lv, (t - sT + 0.1) / 0.3, fo);
-  if (t > sT - 0.1) { const k = eBack(clamp((t - sT + 0.1) / 0.3)) * (1 - seg(t, stT - 0.1, stT + 0.2)); if (k > 0) { ctx.save(); ctx.globalAlpha *= fo; ctx.translate(X - R * 0.95, Y - R * 0.6); ctx.scale(k, k); ctx.rotate(t * 0.6); flakeIcon(ctx, 34); ctx.restore(); } }
-  if (t > hT && t < hT + 0.8) { const [x, y] = [X, Y - R * 0.5]; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.restore(); burst(ctx, x, y, hT, t, 200, 0.5 * fo); }
-  if (t > cT) { const k = eBack(clamp((t - cT) / 0.3)); ctx.save(); ctx.globalAlpha *= fo; ctx.translate(X - R * 0.95, Y - R * 0.6); ctx.scale(k, k); ctx.rotate(t * 0.6); flakeIcon(ctx, 34); ctx.restore();
-    if (t < cT + 0.9) { popRings(ctx, X, Y, cT, t, R, fo, 70); sparks(ctx, X, Y, cT + 0.1, t, 12, 9, 150, 0.6); } }
+// ---- hamlet: a scroll medallion writes itself on "WRITTEN" and gets a gold seal on "FIFTEEN"; low right, away from the stockfish racks
+FX.hamlet = (ctx, t, sc) => {
+  const wT = rv(ws(10, 'WRITTEN')), yT = rv(ws(10, 'FIFTEEN')), nT = rv(ws(10, 'NINETY-ONE')), fo = scFo(sc, t), X = 175, Y = 1520, R = 100;
+  iconBadge(ctx, (c, s) => scrollIcon(c, s, (t - wT) / 0.8, (t - yT) / 0.3), X, Y, R, (t - sc.t0 - 0.02) / 0.3, fo);
+  pop(ctx, X, Y, R, yT, t, fo, 5); pop(ctx, X, Y, R, nT, t, fo, 7);
 };
-// ---- sunset: a barrel medallion with a gold "?" on "BARREL"; a comment bubble on "COMMENTS"; the FOLLOW pill turns into FOLLOWING
+// ---- nets: the crosshair locks on the drying net on "NETS"; a paw medallion loses its gold on "JOB";
+// "DISAPPEARED": the medallion shows six gold dogs and five of them fade away one by one (one is left)
+const DOGS6 = [[-0.62, -0.36], [0, -0.36], [0.62, -0.36], [-0.62, 0.42], [0, 0.42], [0.62, 0.42]];
+FX.nets = (ctx, t, sc) => {
+  const nT = rv(ws(11, 'NETS')), g12 = rv(GRP[12].s), jT = rv(ws(12, 'JOB')), g13 = rv(GRP[13].s), aT = rv(ws(13, 'ALMOST')), dT = rv(ws(13, 'DISAPPEARED')), fo = scFo(sc, t), X = 190, Y = 1250, R = 118;
+  lockAt(ctx, t, sc, ...px(700, 560), nT + 0.1, 86, [560, 1100], 1, sc.t0, g12 + 0.3);
+  const sw = seg(t, g13 - 0.05, g13 + 0.2), dr = eIO(clamp((t - jT) / 0.5));
+  if (sw < 1) iconBadge(ctx, (c, s) => { c.save(); c.globalAlpha *= 1 - 0.72 * dr; c.scale(1 - 0.12 * dr, 1 - 0.12 * dr); pawIcon(c, s); c.restore(); }, X, Y, R, (t - g12 + 0.1) / 0.3, fo * (1 - sw));
+  if (t > jT && t < jT + 0.6) burst(ctx, X, Y, jT, t, 160, 0.35 * fo);
+  const order = [5, 0, 3, 2, 4], alive = DOGS6.map((_, i) => { const j = order.indexOf(i); return j < 0 ? 1 : 1 - eIO(clamp((t - aT - j * Math.max(0.12, (dT - aT + 0.35) / 5)) / 0.25)); });
+  if (sw > 0) iconBadge(ctx, (c, s) => dogsIcon(c, s, DOGS6, alive), X, Y, R, 0.6 + 0.4 * sw, fo * sw);
+  pop(ctx, X, Y, R, dT + 0.45, t, fo, 7);
+};
+// ---- vet: a medallion with two dogs on "FEW DOGS"; it turns into a gold gut on "SERIOUS GUT"; a gold vet button on "VET", the medallion becomes a check on "CHECKS"
+FX.vet = (ctx, t, sc) => {
+  const fT = rv(ws(14, 'FEW')), sT = rv(ws(15, 'SERIOUS')), gT = rv(ws(15, 'GUT')), vT = rv(ws(16, 'VET')), cT = rv(ws(16, 'CHECKS')), fo = scFo(sc, t), X = 175, Y = 1590, R = 104;
+  const s1 = seg(t, sT - 0.05, sT + 0.2), s2 = seg(t, cT - 0.05, cT + 0.15);
+  if (s1 < 1) iconBadge(ctx, (c, s) => dogsIcon(c, s * 1.3, [[-0.34, 0.1], [0.34, 0.1]]), X, Y, R, (t - fT + 0.1) / 0.3, fo * (1 - s1));
+  if (s1 > 0 && s2 < 1) iconBadge(ctx, gutIcon, X, Y, R, 0.6 + 0.4 * s1, fo * s1 * (1 - s2));
+  pop(ctx, X, Y, R, gT + 0.05, t, fo, 5);
+  if (s2 > 0) checkCircle(ctx, X, Y, R * 0.92, clamp((t - cT + 0.05) / 0.45), fo);
+  pop(ctx, X, Y, R, cT + 0.3, t, fo, 7);
+  vetButton(ctx, 590, 1640, 90, (t - vT + 0.1) / 0.3, clamp((t - vT) / 0.3), t, fo);
+  if (t > vT && t < vT + 0.8) sparks(ctx, 590, 1640, vT, t, 12, 13, 150, 0.6);
+};
+// ---- puffins: a gold "?" medallion on the question; it becomes a comment bubble on "COMMENTS"
+FX.puffins = (ctx, t, sc) => {
+  const g18 = rv(GRP[18].s), ck = rv(ws(18, 'COMMENTS')), fo = scFo(sc, t, 0.12), X = 200, Y = 1450;
+  const sw = seg(t, g18 - 0.05, g18 + 0.2);
+  iconBadge(ctx, qIcon, X, Y, 84, (t - sc.t0 - 0.05) / 0.3, fo * (1 - sw));
+  if (sw > 0) { bubble(ctx, X, Y, 250, 140, 0.5 + 0.5 * sw, t, fo * sw);
+    if (t > ck) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, X, Y, 190, 0.35 * Math.exp(-(t - ck) * 2.5) * fo); ctx.restore(); } }
+};
+// ---- sunset: the FOLLOW pill turns into FOLLOWING; a gold "?" pops above it on "BREED" (which breed is next?)
 FX.sunset = (ctx, t, sc) => {
-  const bT = rv(ws(17, 'BARREL')), g18 = rv(GRP[18].s), ck = rv(ws(18, 'COMMENTS')), g19 = rv(GRP[19].s), tf = rv(ws(19, 'FOLLOW')), tb = rv(ws(19, 'BREED')), fo = scFo(sc, t, 0.12);
-  const X = 790, Y = 1000, R = 100, ba = 1 - seg(t, g18 - 0.1, g18 + 0.15);
-  iconBadge(ctx, barrelIcon, X, Y, R, (t - sc.t0 - 0.05) / 0.3, fo * ba);
-  iconBadge(ctx, qIcon, X + R * 0.78, Y - R * 0.78, 46, (t - bT) / 0.3, fo * ba);
-  if (t > bT && t < bT + 0.8) sparks(ctx, X + R * 0.78, Y - R * 0.78, bT, t, 10, 13, 130, 0.6);
-  const bk = clamp((t - g18 + 0.05) / 0.35) * (1 - seg(t, g19 - 0.1, g19 + 0.12)); if (bk > 0) { bubble(ctx, 770, 1000, 270, 150, bk, t, fo);
-    if (t > ck) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, 770, 1000, 200, 0.35 * Math.exp(-(t - ck) * 2.5)); ctx.restore(); } }
-  const k = clamp((t - tf + 0.05) / 0.3);
-  if (k > 0) { const x = 760, y = 1000, w = 300, h = 92, pressed = clamp((t - tf - 0.35) / 0.2), s = eBack(k) * (1 - 0.06 * Math.sin(pressed * Math.PI));
+  const tf = rv(ws(19, 'FOLLOW')), tb = rv(ws(19, 'BREED')), fo = scFo(sc, t, 0.12);
+  const k = clamp((t - tf + 0.05) / 0.3), x = 840, y = 700;
+  if (k > 0) { const w = 300, h = 92, pressed = clamp((t - tf - 0.35) / 0.2), s = eBack(k) * (1 - 0.06 * Math.sin(pressed * Math.PI));
     ctx.save(); ctx.globalAlpha *= fo; ctx.translate(x, y); ctx.scale(s, s);
     ctx.save(); ctx.shadowColor = 'rgba(255,205,70,0.6)'; ctx.shadowBlur = 30; rr(ctx, -w / 2, -h / 2, w, h, h / 2); ctx.fillStyle = pressed >= 1 ? 'rgba(12,9,5,0.94)' : gold(-h / 2, h / 2); ctx.fill(); ctx.restore();
     rr(ctx, -w / 2, -h / 2, w, h, h / 2); ctx.lineWidth = 5; ctx.strokeStyle = gold(-h / 2, h / 2); ctx.stroke();
     ctx.textAlign = 'center'; ctx.font = `900 40px ${FONT}`; try { ctx.letterSpacing = '2px'; } catch (e) { }
     if (pressed < 1) { ctx.fillStyle = INK; ctx.fillText('FOLLOW', 0, 14); } else { goldText(ctx, 'FOLLOWING', 0, 14, 36); }
     ctx.restore();
-    if (pressed > 0 && pressed < 1) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x, y, 160, 0.4 * (1 - pressed)); ctx.restore(); }
-    if (t > tb && t < tb + 0.8) sparks(ctx, x, y, tb, t, 12, 13, 170, 0.6); }
+    if (pressed > 0 && pressed < 1) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x, y, 160, 0.4 * (1 - pressed)); ctx.restore(); } }
+  iconBadge(ctx, qIcon, x, y - 118, 48, (t - tb + 0.05) / 0.3, fo);
+  if (t > tb && t < tb + 0.8) sparks(ctx, x, y - 118, tb, t, 12, 13, 150, 0.6);
 };
 // ---- logo outro ----
 let LOGO_IMG = null;
@@ -592,7 +593,6 @@ function transitionState(t) {
 }
 function renderFrame(ctx, photo, t) {
   _ctx = ctx; t = clamp(t, 0, T_END - 1e-4);
-  SC[0].img = t >= HOOK_SWAP() ? 'nobarrel' : 'hook';   // after the barrel has dissolved the hook shows image 2 (same frame, no barrel)
   const st = transitionState(t), A = SC[st.a].logo ? SC[st.a - 1] : SC[st.a];
   const lt = t - LOGO_T, logoBlur = lt > -0.07 ? Math.sin(clamp((lt + 0.07) / 0.14) * Math.PI / 2) * 0.09 : 0;
   photo.draw(A, camera(A, t), st.b >= 0 ? SC[st.b] : null, st.b >= 0 ? camera(SC[st.b], t) : null, st.m, Math.max(st.blur, logoBlur), t);

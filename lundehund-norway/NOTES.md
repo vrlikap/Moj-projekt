@@ -32,4 +32,4 @@
 - QA: cues isti kao v3; smooth 0 zamrznutih, bez skokova.
 
 ## Verzija 5 (crijeva kao prava)
-- Korisnik: crijevo u medaljonu veterinara (na "SERIOUS GUT") bilo od ravnih crta → nacrtano kao pravo crijevo: debelo crijevo je deblja zlatna cijev s tamnim prstenovima (nabori), uokviruje tanko crijevo koje vijuga u valovitim petljama. Ništa drugo nije mijenjano.
+- Korisnik: crijevo u medaljonu veterinara (na "SERIOUS GUT") bilo od ravnih crta → nacrtano kao pravo tanko crijevo: zlatna cijev koja vijuga u valovitim petljama kao zmija. Debelo crijevo okolo (okvir s naborima) korisnik nije htio, izbačeno. Ništa drugo nije mijenjano.

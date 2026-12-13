@@ -382,18 +382,10 @@ function wavyPath(ctx, pts, amp, wl, s) {   // pts in icon units; sideways sine 
     const w = amp * Math.sin(d / wl * TAU), x = (pts[i][0] - dy / L * w) * s, y = (pts[i][1] + dx / L * w) * s;
     i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
 }
-const GUT_LARGE = [[0.08, 0.86], [0.40, 0.86], [0.72, 0.64], [0.72, -0.70], [-0.72, -0.70], [-0.72, 0.64], [-0.52, 0.78]];
 const GUT_SMALL = [[-0.40, -0.40], [0.40, -0.40], [0.48, -0.26], [0.40, -0.12], [-0.40, -0.12], [-0.48, 0.02], [-0.40, 0.16], [0.40, 0.16], [0.48, 0.30], [0.40, 0.44], [-0.22, 0.44], [-0.22, 0.62]];
-function gutIcon(ctx, s) {
-  // large intestine: a thick smooth tube with dark rings across it (the bulges of a real colon)
-  strokeGold(ctx, () => wavyPath(ctx, GUT_LARGE, 0, 1, s), s * 0.2, -s, s);
-  let pts = smoothPts(GUT_LARGE), d = 0, next = 0.07; ctx.save(); ctx.strokeStyle = INK; ctx.lineWidth = s * 0.035; ctx.lineCap = 'round';
-  for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], L = Math.hypot(x1 - x0, y1 - y0); d += L;
-    if (d >= next && d < 3.9) { next += 0.15; const nx = -(y1 - y0) / L, ny = (x1 - x0) / L, h = 0.075;
-      ctx.beginPath(); ctx.moveTo((x1 - nx * h) * s, (y1 - ny * h) * s); ctx.quadraticCurveTo((x1 + (x1 - x0) / L * 0.03) * s, (y1 + (y1 - y0) / L * 0.03) * s, (x1 + nx * h) * s, (y1 + ny * h) * s); ctx.stroke(); } }
-  ctx.restore();
-  // small intestine: soft wavy loops inside
-  strokeGold(ctx, () => wavyPath(ctx, GUT_SMALL, 0.03, 0.26, s), s * 0.1, -s, s);
+function gutIcon(ctx, s) {   // only the small intestine: soft wavy loops like a snake (no frame around it)
+  const pts = GUT_SMALL.map(([x, y]) => [x * 1.3, (y - 0.11) * 1.3]);
+  strokeGold(ctx, () => wavyPath(ctx, pts, 0.035, 0.3, s), s * 0.13, -s, s);
 }
 // small gold dog silhouette (side view, pointed ears, curled tail)
 const DOG_SIL = [[-0.62, -0.12], [-0.74, -0.32], [-0.64, -0.52], [-0.46, -0.54], [-0.38, -0.4], [-0.5, -0.36], [-0.48, -0.2], [0.28, -0.2], [0.38, -0.44], [0.4, -0.74], [0.5, -0.57], [0.56, -0.54], [0.8, -0.42], [0.82, -0.33], [0.6, -0.27], [0.52, -0.08], [0.5, 0.14], [0.48, 0.64], [0.36, 0.64], [0.34, 0.22], [-0.36, 0.22], [-0.4, 0.64], [-0.52, 0.64], [-0.6, 0.16]];

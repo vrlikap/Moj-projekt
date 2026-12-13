@@ -22,7 +22,7 @@ const SC = [
   { key: 'nets',    img: 'nets',    g: 12, cam: { s: [1.00, 1.07], p: [.55, .50] }, capY: 185, capSize: 62 },
   { key: 'vet',     img: 'vet',     g: 14, cam: { s: [1.00, 1.06], p: [.40, .40] }, capY: 1080, capSize: 60 },   // text over the legs: head, hands and paws stay free
   { key: 'puffins', img: 'puffins', g: 17, cam: { s: [1.00, 1.08], p: [.45, .45] }, capY: 200, capSize: 64 },
-  { key: 'follow',  img: 'follow',  g: 19, cam: { s: [1.00, 1.05], p: [.50, .30] }, capY: 900, capSize: 64 },    // ending: text over the chest, head, ears and paws stay free
+  { key: 'follow',  img: 'follow',  g: 19, cam: { s: [1.00, 1.05], p: [.65, .45] }, capY: 190, capSize: 62 },    // ending: trots toward the camera; text over the sky, rorbu, head and paws stay free
   { key: 'logo', img: null, logo: true },
 ];
 SC.forEach((s, i) => { s.k = i; s.t0 = s.logo ? LOGO_T : (i === 0 ? 0 : cutAt(s.g)); });
@@ -494,9 +494,9 @@ FX.puffins = (ctx, t, sc) => {
   if (sw > 0) { bubble(ctx, X, Y, 250, 140, 0.5 + 0.5 * sw, t, fo * sw);
     if (t > ck) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, X, Y, 190, 0.35 * Math.exp(-(t - ck) * 2.5) * fo); ctx.restore(); } }
 };
-// ---- follow (ending): the FOLLOW pill (top right, over the mountain, beside the ear) turns into FOLLOWING; a gold "?" pops above it on "BREED" (which breed is next?)
+// ---- follow (ending): the FOLLOW pill (right, over the water above the ear) turns into FOLLOWING; a gold "?" pops above it on "BREED" (which breed is next?)
 FX.follow = (ctx, t, sc) => {
-  const tf = rv(ws(19, 'FOLLOW')), tb = rv(ws(19, 'BREED')), fo = scFo(sc, t, 0.12), x = 905, y = 400;
+  const tf = rv(ws(19, 'FOLLOW')), tb = rv(ws(19, 'BREED')), fo = scFo(sc, t, 0.12), x = 880, y = 645;
   const k = clamp((t - tf + 0.05) / 0.3);
   if (k > 0) { const w = 280, h = 88, pressed = clamp((t - tf - 0.35) / 0.2), s = eBack(k) * (1 - 0.06 * Math.sin(pressed * Math.PI));
     ctx.save(); ctx.globalAlpha *= fo; ctx.translate(x, y); ctx.scale(s, s);

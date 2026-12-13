@@ -2850,23 +2850,37 @@ FX.nets = (ctx, t, sc) => {
   iconBadge(ctx, (c, s) => dogsIcon(c, s, DOGS6, alive), X, Y, R, (t - g13 + 0.1) / 0.3, fo);
   pop(ctx, X, Y, R, dT + 0.45, t, fo, 7);
 };
-// ---- kin (v7, replaces the vet scene): a family tree in the medallion (top right, over the mountain): a row of six small gold dogs
-// appears (one by one) up to "ALIVE"; on "COMES FROM" gold lines grow up from them and meet in four bigger dogs, the handful (pop on "HANDFUL")
-const KIN_LOW = [-0.85, -0.51, -0.17, 0.17, 0.51, 0.85].map(x => [x, 0.62]), KIN_TOP = [-0.84, -0.28, 0.28, 0.84].map(x => [x, -0.55]);
-function kinIcon(ctx, s, low, ln, top) {
-  KIN_LOW.forEach(([x, y], i) => { const lp = clamp(ln * 1.15 - i * 0.03); if (lp <= 0) return; const [tx, ty] = KIN_TOP[Math.round(i * 3 / 5)];
-    const x0 = x * s, y0 = (y - 0.2) * s, x1 = tx * s, y1 = (ty + 0.3) * s, e = eIO(lp);
-    ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = gold(-s, s); ctx.lineWidth = Math.max(3, s * 0.055); ctx.beginPath(); ctx.moveTo(x0, y0);
-    const N = 24; for (let k = 1; k <= Math.round(N * e); k++) { const u = k / N, mx = x0 + (x1 - x0) * (u * u * (3 - 2 * u)), my = y0 + (y1 - y0) * u; ctx.lineTo(mx, my); }
-    ctx.stroke(); ctx.restore(); });
-  KIN_LOW.forEach(([x, y], i) => { const k = clamp(low * 6 - i); if (k <= 0) return; ctx.save(); ctx.globalAlpha *= k; ctx.translate(x * s, y * s); dogSil(ctx, s * 0.2); ctx.restore(); });
-  KIN_TOP.forEach(([x, y], i) => { const k = eBack(clamp(top * 1.6 - i * 0.2)); if (k <= 0) return; ctx.save(); ctx.translate(x * s, y * s); ctx.scale(k, k); dogSil(ctx, s * 0.34); ctx.restore(); });
+// ---- kin (v7, replaces the vet scene): medallion top right (over the mountain).
+// KIN_MODE 'count': a gold number rolls up to "~1500" (about 1500 Lundehunds alive, Wikipedia 2022) on "EVERY LUNDEHUND ALIVE", rolls down to 4 on "COMES FROM JUST",
+//   then the medallion becomes a gold open hand with four black dogs on the palm on "HANDFUL".  KIN_MODE 'hand': only the hand; the four dogs pop onto it on "HANDFUL".
+const KIN_MODE = (typeof window !== 'undefined' && window.__KIN) || 'count';
+const HAND_FING = [[-0.43, -0.6], [-0.145, -0.76], [0.145, -0.74], [0.43, -0.58]];
+function handPaths(ctx, s, op) {   // op(): stroke or fill the current path; palm + four fingers + thumb
+  const cap = (x0, y0, x1, y1, w) => { ctx.beginPath(); ctx.moveTo(x0 * s, y0 * s); ctx.lineTo(x1 * s, y1 * s); ctx.lineCap = 'round'; op(true, w * s); };
+  HAND_FING.forEach(([x, y]) => cap(x, -0.05, x, y, 0.24));
+  cap(-0.56, 0.44, -0.92, 0.04, 0.26);
+  ctx.beginPath(); rr(ctx, -0.58 * s, -0.2 * s, 1.16 * s, 1.02 * s, 0.3 * s); op(false);
 }
+function handIcon(ctx, s, dogs) {
+  ctx.save(); ctx.lineJoin = 'round';
+  handPaths(ctx, s, (line, w) => { ctx.strokeStyle = INK; ctx.lineWidth = (line ? w : 0) + Math.max(6, s * 0.12); ctx.stroke(); });
+  const g = gold(-s, s); handPaths(ctx, s, (line, w) => { if (line) { ctx.strokeStyle = g; ctx.lineWidth = w; ctx.stroke(); } else { ctx.fillStyle = g; ctx.fill(); } });
+  [[-0.26, 0.1], [0.26, 0.1], [-0.26, 0.52], [0.26, 0.52]].forEach(([x, y], i) => { const k = eBack(clamp(dogs * 4 - i)); if (k <= 0) return;
+    ctx.save(); ctx.translate(x * s, y * s); ctx.scale(k, k); ctx.beginPath(); DOG_SIL.forEach(([qx, qy], j) => ctx[j ? 'lineTo' : 'moveTo'](qx * s * 0.3, qy * s * 0.3)); ctx.closePath(); ctx.fillStyle = INK; ctx.fill(); ctx.restore(); });
+  ctx.restore();
+}
+function numIconKin(ctx, s, txt) { ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const f = txt.length > 4 ? 0.62 : 0.8;
+  ctx.font = `900 ${s * f}px ${FONT}`; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(6, s * 0.1); ctx.strokeStyle = INK; ctx.strokeText(txt, 0, s * 0.04);
+  ctx.fillStyle = gold(-s * 0.4, s * 0.4); ctx.fillText(txt, 0, s * 0.04); ctx.restore(); }
 FX.kin = (ctx, t, sc) => {
   const aT = rv(ws(14, 'ALIVE')), cT = rv(ws(15, 'COMES')), hT = rv(ws(15, 'HANDFUL')), fo = scFo(sc, t), X = 930, Y = 330, R = 104;
-  const low = clamp((t - sc.t0 - 0.1) / Math.max(0.5, aT - sc.t0 - 0.1)), ln = clamp((t - cT + 0.05) / Math.max(0.5, hT - cT)), top = clamp((t - hT + 0.12) / 0.45);
-  iconBadge(ctx, (c, s) => kinIcon(c, s, low, ln, top), X, Y, R, (t - sc.t0 - 0.05) / 0.3, fo);
-  pop(ctx, X, Y, R, hT + 0.2, t, fo, 7);
+  const ap = (t - sc.t0 - 0.05) / 0.3, dogs = clamp((t - hT + 0.1) / 0.5);
+  if (KIN_MODE === 'hand') { iconBadge(ctx, (c, s) => handIcon(c, s * 1.0, dogs), X, Y, R, ap, fo); pop(ctx, X, Y, R, hT + 0.25, t, fo, 7); return; }
+  const up = eOut(clamp((t - sc.t0 - 0.15) / Math.max(0.6, aT - sc.t0 - 0.3))), dn = eIO(clamp((t - cT + 0.05) / Math.max(0.5, hT - cT - 0.15))), sw = seg(t, hT - 0.12, hT + 0.12);
+  const n = dn > 0 ? Math.round(Math.exp(Math.log(1500) * (1 - dn) + Math.log(4) * dn)) : Math.round(1500 * up), txt = (n === 1500 ? '≈' : '') + n;
+  if (sw < 1) iconBadge(ctx, (c, s) => numIconKin(c, s, txt), X, Y, R, ap, fo * (1 - sw));
+  if (sw > 0) iconBadge(ctx, (c, s) => handIcon(c, s * 1.0, dogs), X, Y, R, 0.6 + 0.4 * sw, fo * sw);
+  pop(ctx, X, Y, R, hT + 0.25, t, fo, 7);
 };
 // ---- puffins: a gold "?" medallion top left on the question; it becomes a comment bubble on "COMMENTS"
 FX.puffins = (ctx, t, sc) => {

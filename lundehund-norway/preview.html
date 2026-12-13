@@ -2851,26 +2851,27 @@ FX.nets = (ctx, t, sc) => {
   pop(ctx, X, Y, R, dT + 0.45, t, fo, 7);
 };
 // ---- kin (v7, replaces the vet scene): "Today, every Lundehund alive comes from just a handful of dogs." No medallion. KIN_MODE (review):
-// 'dust'   gold dust (like the logo's) appears over the mountain right of the head up to "ALIVE"; on "COMES FROM" it flies together into four bright gold points; flash on "HANDFUL"
+// 'dust'   gold dust (like the logo's) appears over the mountain right of the head up to "ALIVE"; on "COMES FROM" it flies together into ONE small knot of light; flash on "HANDFUL"
 // 'mosaic' on "EVERY LUNDEHUND ALIVE" the camera pulls back: the photo is one tile in a wall of 49 identical tiles (all related); on "HANDFUL" all but four fade out
 // 'big'    the photo blurs and darkens; a big gold number rolls up to ~1500 (about 1500 alive, Wikipedia 2022), rolls down to 4 on "COMES FROM JUST", pops on "HANDFUL"
 const KIN_MODE = (typeof window !== 'undefined' && window.__KIN) || 'dust';
-const KIN_PTS = [[825, 390], [880, 390], [935, 390], [990, 390]];
+const KIN_CORE = [910, 390];
 FX.kin = (ctx, t, sc) => {
   const eT = rv(ws(14, 'EVERY')), aT = rv(ws(14, 'ALIVE')), cT = rv(ws(15, 'COMES')), hT = rv(ws(15, 'HANDFUL')), fo = scFo(sc, t);
-  if (KIN_MODE === 'dust') {
-    const mv = eIO(clamp((t - cT + 0.05) / Math.max(0.5, hT - cT - 0.1)));
+  if (KIN_MODE === 'dust') {   // the dust gathers into ONE small dense knot of light (no countable points: sources give 2, 4 or 6 founders)
+    const mv = eIO(clamp((t - cT + 0.05) / Math.max(0.5, hT - cT - 0.1))), [kx, ky] = KIN_CORE;
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     for (let i = 0; i < 110; i++) {
       const sx = 770 + 290 * hash(i * 3.7), sy = 120 + 540 * hash(i * 9.1), app = clamp((t - sc.t0 - 0.1 - (aT - sc.t0) * 0.8 * hash(i * 5.3)) / 0.3);
-      const [tx, ty] = KIN_PTS[i % 4], wob = 1 - mv, x = lerp(sx + Math.sin(t * 1.3 + i) * 10 * wob, tx, mv), y = lerp(sy + Math.cos(t * 1.1 + i * 2) * 10 * wob, ty, mv);
-      const tw = 0.55 + 0.45 * Math.sin(t * 5 + i * 1.7);
-      const al = app * tw * fo * (1 - 0.75 * mv); glowDot(ctx, x, y, (12 + 16 * hash(i * 1.9)) * (1 - 0.5 * mv), al); glowDot(ctx, x, y, 3.5 + 2 * hash(i * 4.4), al * 1.2);
+      const ang = hash(i * 2.3) * TAU, rad = 6 + 16 * hash(i * 6.1), tx = kx + Math.cos(ang + t * 2) * rad, ty = ky + Math.sin(ang + t * 2) * rad * 0.8;
+      const wob = 1 - mv, x = lerp(sx + Math.sin(t * 1.3 + i) * 10 * wob, tx, mv), y = lerp(sy + Math.cos(t * 1.1 + i * 2) * 10 * wob, ty, mv);
+      const tw = 0.55 + 0.45 * Math.sin(t * 5 + i * 1.7), al = app * tw * fo * (1 - 0.8 * mv);
+      glowDot(ctx, x, y, (12 + 16 * hash(i * 1.9)) * (1 - 0.6 * mv), al); glowDot(ctx, x, y, 3.5 + 2 * hash(i * 4.4), al * 1.2);
     }
-    const pk = clamp((t - hT + 0.15) / 0.3), fl = Math.exp(-Math.max(0, t - hT - 0.15) * 3);
-    if (mv > 0.5) { const m2 = (mv - 0.5) / 0.5; KIN_PTS.forEach(([x, y]) => { glowDot(ctx, x, y, 40 + 50 * pk * fl, (0.45 + 0.55 * pk) * fo * m2); glowDot(ctx, x, y, 14, fo * m2); glowDot(ctx, x, y, 6, fo * m2); }); }
+    const pk = clamp((t - hT + 0.15) / 0.3), fl = Math.exp(-Math.max(0, t - hT - 0.15) * 3), m2 = clamp((mv - 0.5) / 0.5);
+    if (m2 > 0) { glowDot(ctx, kx, ky, 60 + 70 * pk * fl, (0.45 + 0.5 * pk) * fo * m2); glowDot(ctx, kx, ky, 26, 0.8 * fo * m2); }
     ctx.restore();
-    if (t > hT + 0.1) KIN_PTS.forEach(([x, y], i) => sparks(ctx, x, y, hT + 0.12, t, 6, 30 + i, 110, 0.6));
+    if (t > hT + 0.1) sparks(ctx, kx, ky, hT + 0.12, t, 14, 33, 220, 0.7);
     return;
   }
   const img = IMG[sc.img]; if (!img) return; const c = camera(sc, t), iw = W * c.s, ih = H * c.s, ix = W / 2 - c.fx * iw, iy = H / 2 - c.fy * ih;

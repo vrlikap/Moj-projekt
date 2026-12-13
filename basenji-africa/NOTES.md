@@ -21,4 +21,4 @@ Easter egg: kišna šuma Ituri u Kongu (u glasu samo "Africa"; narod Mbuti smije
 
 ## Status
 - Referenca za ChatGPT: `ref/basenji_real.jpg` (prava fotka). Odbijena AI slika sa savanom i baobabom.
-- Čeka se hook slika (provjera izgleda li kao pravi basenji).
+- Hook slika potvrđena: `ref/img/01_hook.jpg` (pravi basenji, zvono, kišna šuma, crvena zemlja).

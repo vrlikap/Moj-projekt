@@ -9,9 +9,9 @@ import json, subprocess, os
 TAIL, FPS = 4.2, 30
 VO = json.load(open('audio/cues.json'))['duration']
 T_END = round((VO + TAIL) * FPS) / FPS
-LOGO_T = float(os.environ.get("LOGO_T", "41.36"))   # last word "breed." ends 41.34 (TEMPO 1.10); must match scenes.js
+LOGO_T = float(os.environ.get("LOGO_T", "34.76"))   # last word "breed." ends 34.74 (TEMPO 1.10, v2 voice); must match scenes.js
 BED_DB = float(os.environ.get("BED_DB", "-16.5"))   # Target Lock is ~0.8 LU louder than Breaking news; same felt level as the danger mixes
-SONG_OFF = float(os.environ.get("SONG_OFF", "9.52"))   # "Target Lock": bass drop at 15.11 s lands on the catch "It's (not a defect)" at 5.59 s
+SONG_OFF = float(os.environ.get("SONG_OFF", "12.56"))   # "Target Lock": bass drop at 15.11 s lands on the catch "And (that's not a mistake)" at 2.55 s
 import os
 LOGO_DB = float(os.environ.get('LOGO_DB', '-10.2'))   # 'Elegant piano logo' (Universfield, Pixabay): 3 notes on ring start / ring / logo reveal
 LOGO_FILE = os.environ.get('LOGO_FILE', 'audio/logo_sound_bark.wav')

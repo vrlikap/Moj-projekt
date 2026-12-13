@@ -1,6 +1,6 @@
 // ===== scenes: Dog Imperium breed video: Norwegian Lundehund (Pasmine Imperija; Europe, Norway / Lofoten easter egg) – timeline, camera, captions, per-sentence animations =====
 const T_END = Math.round((VO_DUR + TAIL) * FPS) / FPS;
-const LOGO_T = 41.36;                               // last word "breed." ends 41.34 (voice file 41.42, TEMPO 1.10)
+const LOGO_T = 34.76;                               // last word "breed." ends 34.74 (v2 voice 34.82, TEMPO 1.10)
 const TR = 0.10;                                    // cut transition (<= 4 frames)
 let IMG = {};                                       // filled by main.js (all loaded images by key)
 const rv = s => s - LEAD;                           // reveal time of a spoken word (never late)

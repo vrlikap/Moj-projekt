@@ -2854,9 +2854,10 @@ FX.nets = (ctx, t, sc) => {
 // 'dust'   gold dust (like the logo's) appears over the mountain right of the head up to "ALIVE"; on "COMES FROM" it flies together into ONE small knot of light; flash on "HANDFUL"
 // 'mosaic' on "EVERY LUNDEHUND ALIVE" the camera pulls back: the photo is one tile in a wall of 49 identical tiles (all related); on "HANDFUL" all but four fade out
 // 'big'    the photo blurs and darkens; a big gold number rolls up to ~1500 (about 1500 alive, Wikipedia 2022), rolls down to 4 on "COMES FROM JUST", pops on "HANDFUL"
-const KIN_MODE = (typeof window !== 'undefined' && window.__KIN) || 'dust';
+const KIN_MODE = (typeof window !== 'undefined' && window.__KIN) || 'none';   // 'none': no graphic, only the text (user wants to see it plain)
 const KIN_CORE = [910, 390];
 FX.kin = (ctx, t, sc) => {
+  if (KIN_MODE === 'none') return;
   const eT = rv(ws(14, 'EVERY')), aT = rv(ws(14, 'ALIVE')), cT = rv(ws(15, 'COMES')), hT = rv(ws(15, 'HANDFUL')), fo = scFo(sc, t);
   if (KIN_MODE === 'dust') {   // the dust gathers into ONE small dense knot of light (no countable points: sources give 2, 4 or 6 founders)
     const mv = eIO(clamp((t - cT + 0.05) / Math.max(0.5, hT - cT - 0.1))), [kx, ky] = KIN_CORE;

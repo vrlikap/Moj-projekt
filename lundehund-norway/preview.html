@@ -2749,7 +2749,7 @@ function wavyPath(ctx, pts, amp, wl, s) {   // pts in icon units; sideways sine 
 const GUT_SMALL = [[-0.40, -0.40], [0.40, -0.40], [0.48, -0.26], [0.40, -0.12], [-0.40, -0.12], [-0.48, 0.02], [-0.40, 0.16], [0.40, 0.16], [0.48, 0.30], [0.40, 0.44], [-0.22, 0.44], [-0.22, 0.62]];
 function gutIcon(ctx, s) {   // only the small intestine: soft wavy loops like a snake (no frame around it)
   const pts = GUT_SMALL.map(([x, y]) => [x * 1.3, (y - 0.11) * 1.3]);
-  strokeGold(ctx, () => wavyPath(ctx, pts, 0.035, 0.3, s), s * 0.13, -s, s);
+  strokeGold(ctx, () => wavyPath(ctx, pts, 0.05, 0.6, s), s * 0.13, -s, s);
 }
 // small gold dog silhouette (side view, pointed ears, curled tail)
 const DOG_SIL = [[-0.62, -0.12], [-0.74, -0.32], [-0.64, -0.52], [-0.46, -0.54], [-0.38, -0.4], [-0.5, -0.36], [-0.48, -0.2], [0.28, -0.2], [0.38, -0.44], [0.4, -0.74], [0.5, -0.57], [0.56, -0.54], [0.8, -0.42], [0.82, -0.33], [0.6, -0.27], [0.52, -0.08], [0.5, 0.14], [0.48, 0.64], [0.36, 0.64], [0.34, 0.22], [-0.36, 0.22], [-0.4, 0.64], [-0.52, 0.64], [-0.6, 0.16]];

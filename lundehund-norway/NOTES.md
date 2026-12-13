@@ -33,3 +33,6 @@
 
 ## Verzija 5 (crijeva kao prava)
 - Korisnik: crijevo u medaljonu veterinara (na "SERIOUS GUT") bilo od ravnih crta → nacrtano kao pravo tanko crijevo: zlatna cijev koja vijuga u valovitim petljama kao zmija. Debelo crijevo okolo (okvir s naborima) korisnik nije htio, izbačeno. Ništa drugo nije mijenjano.
+
+## Verzija 6 (glađe crijevo)
+- Valovi crijeva u medaljonu veterinara rjeđi i širi (amplituda 0,035 → 0,05, valna duljina 0,3 → 0,6), da na mobitelu ne izgleda nazubljeno. Ništa drugo nije mijenjano.

@@ -43,3 +43,6 @@
 - Zvuk: rečenica tightenana (TEMPO 1.10) i umetnuta u sredinu pauza (25,32 s i 30,705 s), stišana 2,1 dB da bude jednako glasna; pauze ostale 0,19 s. Poravnanje: stari dijelovi zadržavaju stara vremena, kraj pomaknut −1,505 s. Glas 33,31 s, LOGO_T 33,26, video 37,5 s. Stari zvuk: `audio/v6_vet/`.
 - Slika: veterinar izbačen, umjesto njega `10_follow_stand_spare.jpg` (pas stoji sprijeda na kamenu, mol s mrežama, rorbu; prsti dobri), tekst preko prsa. Medaljon gore desno = obiteljsko stablo: šest malih zlatnih pasa (svi današnji) se pojavi do "ALIVE", na "COMES FROM" zlatne linije rastu prema gore i spoje se u četiri veća psa (šačica), pop na "HANDFUL".
 - Boje: sve zlatno (LUNDEHUND, HANDFUL); crveni SERIOUS GUT DISEASE i zeleni VET CHECKS nestali. Puni efekt: SIX TOES, MISTAKE, EXTRA TOES, FOLD SHUT, DISAPPEARED, HANDFUL.
+
+## Verzija 8 (scena "šačica pasa" bez grafike)
+- Korisniku se nije svidjelo obiteljsko stablo u krugu, ni brojka ≈1500 → 4 s dlanom, ni samo dlan. Pokazane su i tri opcije bez kruga (zlatna prašina, zid od istog psa, velika brojka); zbog neslaganja izvora (2, 4 ili 6 predaka) ne smije se pokazati točan broj. Korisnik je odlučio: scena BEZ ikakve grafike, samo slika i tekst ("HANDFUL" i dalje ima puni efekt). Kod opcija ostaje u `FX.kin` (KIN_MODE 'none' | 'dust' | 'mosaic' | 'big').

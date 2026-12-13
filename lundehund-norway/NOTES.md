@@ -36,3 +36,10 @@
 
 ## Verzija 6 (glađe crijevo)
 - Valovi crijeva u medaljonu veterinara rjeđi i širi (amplituda 0,035 → 0,05, valna duljina 0,3 → 0,6), da na mobitelu ne izgleda nazubljeno. Ništa drugo nije mijenjano.
+
+## Verzija 7 (bez veterinara: "šačica pasa")
+- Korisnik: slika veterinara loša (deformirani prsti, ChatGPT ne zna ispraviti), a "odi veterinaru" ne pripada videu o pasmini. Rečenica "With so few dogs left, the breed is prone to a serious gut disease, so regular vet checks matter." zamijenjena s "Today, every Lundehund alive comes from just a handful of dogs." (korisnik snimio samo tu rečenicu, Dean pvc s50 sim75 v4; `audio/v7_sentence/`).
+- Izvori: Wikipedia (1963. štenećak, preživjelo šest pasa, pet od iste majke), AKC (današnji psi od četiri srodna psa), PMC5453418 (oko 1500 pasa potječe od dvije jedinke). Zato "a handful", bez broja.
+- Zvuk: rečenica tightenana (TEMPO 1.10) i umetnuta u sredinu pauza (25,32 s i 30,705 s), stišana 2,1 dB da bude jednako glasna; pauze ostale 0,19 s. Poravnanje: stari dijelovi zadržavaju stara vremena, kraj pomaknut −1,505 s. Glas 33,31 s, LOGO_T 33,26, video 37,5 s. Stari zvuk: `audio/v6_vet/`.
+- Slika: veterinar izbačen, umjesto njega `10_follow_stand_spare.jpg` (pas stoji sprijeda na kamenu, mol s mrežama, rorbu; prsti dobri), tekst preko prsa. Medaljon gore desno = obiteljsko stablo: šest malih zlatnih pasa (svi današnji) se pojavi do "ALIVE", na "COMES FROM" zlatne linije rastu prema gore i spoje se u četiri veća psa (šačica), pop na "HANDFUL".
+- Boje: sve zlatno (LUNDEHUND, HANDFUL); crveni SERIOUS GUT DISEASE i zeleni VET CHECKS nestali. Puni efekt: SIX TOES, MISTAKE, EXTRA TOES, FOLD SHUT, DISAPPEARED, HANDFUL.

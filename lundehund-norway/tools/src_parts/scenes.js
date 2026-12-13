@@ -1,6 +1,6 @@
 // ===== scenes: Dog Imperium breed video: Norwegian Lundehund (Pasmine Imperija; Europe, Norway / Lofoten easter egg) – timeline, camera, captions, per-sentence animations =====
 const T_END = Math.round((VO_DUR + TAIL) * FPS) / FPS;
-const LOGO_T = 34.76;                               // last word "breed." ends 34.74 (v2 voice 34.82, TEMPO 1.10)
+const LOGO_T = 33.26;                               // last word "breed." ends 33.235 (v7: vet sentence replaced, voice 33.31)
 const TR = 0.10;                                    // cut transition (<= 4 frames)
 let IMG = {};                                       // filled by main.js (all loaded images by key)
 const rv = s => s - LEAD;                           // reveal time of a spoken word (never late)
@@ -20,9 +20,9 @@ const SC = [
   { key: 'ears',    img: 'ears',    g: 9,  cam: { s: [1.00, 1.06], p: [.35, .35] }, capY: 1230, capSize: 62 },   // text low over the chest: the ears stay free
   { key: 'neck',    img: 'neck',    g: 10, cam: { s: [1.00, 1.06], p: [.40, .26] }, capY: 180, capSize: 62 },
   { key: 'nets',    img: 'nets',    g: 12, cam: { s: [1.00, 1.07], p: [.55, .50] }, capY: 185, capSize: 62 },
-  { key: 'vet',     img: 'vet',     g: 14, cam: { s: [1.00, 1.06], p: [.40, .40] }, capY: 1080, capSize: 60 },   // text over the legs: head, hands and paws stay free
-  { key: 'puffins', img: 'puffins', g: 17, cam: { s: [1.00, 1.08], p: [.45, .45] }, capY: 200, capSize: 64 },
-  { key: 'follow',  img: 'follow',  g: 19, cam: { s: [1.00, 1.05], p: [.65, .45] }, capY: 190, capSize: 62 },    // ending: trots toward the camera; text over the sky, rorbu, head and paws stay free
+  { key: 'kin',     img: 'kin',     g: 14, cam: { s: [1.00, 1.06], p: [.50, .30] }, capY: 1000, capSize: 64 },   // v7 (replaces vet): stands facing the camera on a rock; text over the chest, head and paws stay free
+  { key: 'puffins', img: 'puffins', g: 16, cam: { s: [1.00, 1.08], p: [.45, .45] }, capY: 200, capSize: 64 },
+  { key: 'follow',  img: 'follow',  g: 18, cam: { s: [1.00, 1.05], p: [.65, .45] }, capY: 190, capSize: 62 },    // ending: trots toward the camera; text over the sky, rorbu, head and paws stay free
   { key: 'logo', img: null, logo: true },
 ];
 SC.forEach((s, i) => { s.k = i; s.t0 = s.logo ? LOGO_T : (i === 0 ? 0 : cutAt(s.g)); });
@@ -42,7 +42,7 @@ function camPoint(sc, t, ix, iy) { const c = camera(sc, t); return [W / 2 + (ix 
 // ---- captions: black letters with gold edge, key words solid gold (glow / full effect) ----
 const SIZE0 = 74, MAXW = 980, CAPY = 250, BIG = 1.5;   // coloured words (red / green / gold) are 1.5x bigger
 // FULL effect (sheen + one sparkle with gold sparks + glow): green words always, plus these very important gold words
-const FULL = { 0: ['SIX', 'TOES'], 1: ['MISTAKE'], 6: ['EXTRA', 'TOES'], 9: ['FOLD', 'SHUT'], 13: ['DISAPPEARED'] };   // 6 full effects with the green VET CHECKS
+const FULL = { 0: ['SIX', 'TOES'], 1: ['MISTAKE'], 6: ['EXTRA', 'TOES'], 9: ['FOLD', 'SHUT'], 13: ['DISAPPEARED'], 15: ['HANDFUL'] };   // 6 full effects
 const isFull = (g, wd) => wd.k === 4 || ((wd.k === 1 || wd.k === 3) && (FULL[g] || []).includes(wd.t.replace(/[.,:;?!]/g, '')));
 const capCache = {};
 function capLayout(ctx, g) {
@@ -486,19 +486,27 @@ FX.nets = (ctx, t, sc) => {
   iconBadge(ctx, (c, s) => dogsIcon(c, s, DOGS6, alive), X, Y, R, (t - g13 + 0.1) / 0.3, fo);
   pop(ctx, X, Y, R, dT + 0.45, t, fo, 7);
 };
-// ---- vet: a medallion (top right, over the snowy mountain in the window) with two dogs on "FEW DOGS"; it turns into a gold gut on "SERIOUS GUT"; it becomes a gold check on "CHECKS"
-FX.vet = (ctx, t, sc) => {
-  const fT = rv(ws(14, 'FEW')), sT = rv(ws(15, 'SERIOUS')), gT = rv(ws(15, 'GUT')), vT = rv(ws(16, 'VET')), cT = rv(ws(16, 'CHECKS')), fo = scFo(sc, t), X = 930, Y = 300, R = 100;
-  const s1 = seg(t, sT - 0.05, sT + 0.2), s2 = seg(t, vT - 0.05, vT + 0.15);
-  if (s1 < 1) iconBadge(ctx, (c, s) => dogsIcon(c, s * 1.3, [[-0.34, 0.1], [0.34, 0.1]]), X, Y, R, (t - fT + 0.1) / 0.3, fo * (1 - s1));
-  if (s1 > 0 && s2 < 1) iconBadge(ctx, gutIcon, X, Y, R, 0.6 + 0.4 * s1, fo * s1 * (1 - s2));
-  pop(ctx, X, Y, R, gT + 0.05, t, fo, 5);
-  if (s2 > 0) checkCircle(ctx, X, Y, R * 0.92, clamp((t - vT + 0.05) / 0.5), fo);
-  pop(ctx, X, Y, R, cT + 0.3, t, fo, 7);
+// ---- kin (v7, replaces the vet scene): a family tree in the medallion (top right, over the mountain): a row of six small gold dogs
+// appears (one by one) up to "ALIVE"; on "COMES FROM" gold lines grow up from them and meet in four bigger dogs, the handful (pop on "HANDFUL")
+const KIN_LOW = [-0.85, -0.51, -0.17, 0.17, 0.51, 0.85].map(x => [x, 0.62]), KIN_TOP = [-0.84, -0.28, 0.28, 0.84].map(x => [x, -0.55]);
+function kinIcon(ctx, s, low, ln, top) {
+  KIN_LOW.forEach(([x, y], i) => { const lp = clamp(ln * 1.15 - i * 0.03); if (lp <= 0) return; const [tx, ty] = KIN_TOP[Math.round(i * 3 / 5)];
+    const x0 = x * s, y0 = (y - 0.2) * s, x1 = tx * s, y1 = (ty + 0.3) * s, e = eIO(lp);
+    ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = gold(-s, s); ctx.lineWidth = Math.max(3, s * 0.055); ctx.beginPath(); ctx.moveTo(x0, y0);
+    const N = 24; for (let k = 1; k <= Math.round(N * e); k++) { const u = k / N, mx = x0 + (x1 - x0) * (u * u * (3 - 2 * u)), my = y0 + (y1 - y0) * u; ctx.lineTo(mx, my); }
+    ctx.stroke(); ctx.restore(); });
+  KIN_LOW.forEach(([x, y], i) => { const k = clamp(low * 6 - i); if (k <= 0) return; ctx.save(); ctx.globalAlpha *= k; ctx.translate(x * s, y * s); dogSil(ctx, s * 0.2); ctx.restore(); });
+  KIN_TOP.forEach(([x, y], i) => { const k = eBack(clamp(top * 1.6 - i * 0.2)); if (k <= 0) return; ctx.save(); ctx.translate(x * s, y * s); ctx.scale(k, k); dogSil(ctx, s * 0.34); ctx.restore(); });
+}
+FX.kin = (ctx, t, sc) => {
+  const aT = rv(ws(14, 'ALIVE')), cT = rv(ws(15, 'COMES')), hT = rv(ws(15, 'HANDFUL')), fo = scFo(sc, t), X = 930, Y = 330, R = 104;
+  const low = clamp((t - sc.t0 - 0.1) / Math.max(0.5, aT - sc.t0 - 0.1)), ln = clamp((t - cT + 0.05) / Math.max(0.5, hT - cT)), top = clamp((t - hT + 0.12) / 0.45);
+  iconBadge(ctx, (c, s) => kinIcon(c, s, low, ln, top), X, Y, R, (t - sc.t0 - 0.05) / 0.3, fo);
+  pop(ctx, X, Y, R, hT + 0.2, t, fo, 7);
 };
 // ---- puffins: a gold "?" medallion top left on the question; it becomes a comment bubble on "COMMENTS"
 FX.puffins = (ctx, t, sc) => {
-  const g18 = rv(GRP[18].s), ck = rv(ws(18, 'COMMENTS')), fo = scFo(sc, t, 0.12), X = 175, Y = 560;
+  const g18 = rv(GRP[17].s), ck = rv(ws(17, 'COMMENTS')), fo = scFo(sc, t, 0.12), X = 175, Y = 560;
   const sw = seg(t, g18 - 0.05, g18 + 0.2);
   iconBadge(ctx, qIcon, X, Y, 84, (t - sc.t0 - 0.05) / 0.3, fo * (1 - sw));
   if (sw > 0) { bubble(ctx, X, Y, 250, 140, 0.5 + 0.5 * sw, t, fo * sw);
@@ -506,7 +514,7 @@ FX.puffins = (ctx, t, sc) => {
 };
 // ---- follow (ending): the FOLLOW pill (right, over the water above the ear) turns into FOLLOWING; a gold "?" pops above it on "BREED" (which breed is next?)
 FX.follow = (ctx, t, sc) => {
-  const tf = rv(ws(19, 'FOLLOW')), tb = rv(ws(19, 'BREED')), fo = scFo(sc, t, 0.12), x = 880, y = 645;
+  const tf = rv(ws(18, 'FOLLOW')), tb = rv(ws(18, 'BREED')), fo = scFo(sc, t, 0.12), x = 880, y = 645;
   const k = clamp((t - tf + 0.05) / 0.3);
   if (k > 0) { const w = 280, h = 88, pressed = clamp((t - tf - 0.35) / 0.2), s = eBack(k) * (1 - 0.06 * Math.sin(pressed * Math.PI));
     ctx.save(); ctx.globalAlpha *= fo; ctx.translate(x, y); ctx.scale(s, s);

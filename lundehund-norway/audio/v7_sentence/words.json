@@ -1,0 +1,83 @@
+{
+ "speed": 219,
+ "duration": 3.974,
+ "words": [
+  {
+   "w": "Today",
+   "tok": "Today,",
+   "cost": 0.57,
+   "start": 0.01,
+   "end": 0.64
+  },
+  {
+   "w": "every",
+   "tok": "every",
+   "cost": 0.618,
+   "start": 0.66,
+   "end": 0.99
+  },
+  {
+   "w": "Lundehund",
+   "tok": "Lundehund",
+   "cost": 0.743,
+   "start": 0.99,
+   "end": 1.58
+  },
+  {
+   "w": "alive",
+   "tok": "alive",
+   "cost": 0.744,
+   "start": 1.58,
+   "end": 1.94
+  },
+  {
+   "w": "comes",
+   "tok": "comes",
+   "cost": 0.824,
+   "start": 1.94,
+   "end": 2.15
+  },
+  {
+   "w": "from",
+   "tok": "from",
+   "cost": 0.779,
+   "start": 2.15,
+   "end": 2.36
+  },
+  {
+   "w": "just",
+   "tok": "just",
+   "cost": 0.702,
+   "start": 2.36,
+   "end": 2.55
+  },
+  {
+   "w": "a",
+   "tok": "a",
+   "cost": 0.66,
+   "start": 2.55,
+   "end": 2.73
+  },
+  {
+   "w": "handful",
+   "tok": "handful",
+   "cost": 0.704,
+   "start": 2.73,
+   "end": 3.21
+  },
+  {
+   "w": "of",
+   "tok": "of",
+   "cost": 0.729,
+   "start": 3.21,
+   "end": 3.25
+  },
+  {
+   "w": "dogs",
+   "tok": "dogs.",
+   "cost": 0.69,
+   "start": 3.25,
+   "end": 3.83
+  }
+ ]
+}

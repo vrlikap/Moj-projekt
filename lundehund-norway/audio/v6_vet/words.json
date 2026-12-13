@@ -1,0 +1,867 @@
+{
+ "speed": 246,
+ "duration": 34.816,
+ "words": [
+  {
+   "w": "This",
+   "tok": "This",
+   "cost": 0.703,
+   "start": 0.0,
+   "end": 0.28
+  },
+  {
+   "w": "dog",
+   "tok": "dog",
+   "cost": 0.646,
+   "start": 0.28,
+   "end": 0.61
+  },
+  {
+   "w": "has",
+   "tok": "has",
+   "cost": 0.667,
+   "start": 0.61,
+   "end": 0.79
+  },
+  {
+   "w": "six",
+   "tok": "six",
+   "cost": 0.63,
+   "start": 0.79,
+   "end": 1.25
+  },
+  {
+   "w": "toes",
+   "tok": "toes",
+   "cost": 0.6,
+   "start": 1.25,
+   "end": 1.6
+  },
+  {
+   "w": "on",
+   "tok": "on",
+   "cost": 0.763,
+   "start": 1.6,
+   "end": 1.83
+  },
+  {
+   "w": "every",
+   "tok": "every",
+   "cost": 0.584,
+   "start": 1.83,
+   "end": 2.11
+  },
+  {
+   "w": "foot",
+   "tok": "foot.",
+   "cost": 0.765,
+   "start": 2.11,
+   "end": 2.39
+  },
+  {
+   "w": "And",
+   "tok": "And",
+   "cost": 0.598,
+   "start": 2.55,
+   "end": 2.63
+  },
+  {
+   "w": "that's",
+   "tok": "that's",
+   "cost": 0.75,
+   "start": 2.63,
+   "end": 3.02
+  },
+  {
+   "w": "not",
+   "tok": "not",
+   "cost": 0.673,
+   "start": 3.02,
+   "end": 3.5
+  },
+  {
+   "w": "a",
+   "tok": "a",
+   "cost": 0.5,
+   "start": 3.5,
+   "end": 3.72
+  },
+  {
+   "w": "mistake",
+   "tok": "mistake.",
+   "cost": 0.763,
+   "start": 3.72,
+   "end": 3.97
+  },
+  {
+   "w": "The",
+   "tok": "The",
+   "cost": 0.74,
+   "start": 3.97,
+   "end": 4.08
+  },
+  {
+   "w": "Norwegian",
+   "tok": "Norwegian",
+   "cost": 0.621,
+   "start": 4.08,
+   "end": 4.57
+  },
+  {
+   "w": "Lundehund",
+   "tok": "Lundehund",
+   "cost": 0.722,
+   "start": 4.57,
+   "end": 5.22
+  },
+  {
+   "w": "was",
+   "tok": "was",
+   "cost": 0.509,
+   "start": 5.22,
+   "end": 5.38
+  },
+  {
+   "w": "made",
+   "tok": "made",
+   "cost": 0.487,
+   "start": 5.38,
+   "end": 5.58
+  },
+  {
+   "w": "for",
+   "tok": "for",
+   "cost": 0.792,
+   "start": 5.58,
+   "end": 5.84
+  },
+  {
+   "w": "one",
+   "tok": "one",
+   "cost": 0.582,
+   "start": 5.84,
+   "end": 6.11
+  },
+  {
+   "w": "job",
+   "tok": "job:",
+   "cost": 0.592,
+   "start": 6.11,
+   "end": 6.55
+  },
+  {
+   "w": "climbing",
+   "tok": "climbing",
+   "cost": 0.685,
+   "start": 6.61,
+   "end": 7.03
+  },
+  {
+   "w": "sea",
+   "tok": "sea",
+   "cost": 0.518,
+   "start": 7.03,
+   "end": 7.31
+  },
+  {
+   "w": "cliffs",
+   "tok": "cliffs",
+   "cost": 0.667,
+   "start": 7.31,
+   "end": 7.67
+  },
+  {
+   "w": "in",
+   "tok": "in",
+   "cost": 0.548,
+   "start": 7.67,
+   "end": 7.7
+  },
+  {
+   "w": "Europe",
+   "tok": "Europe",
+   "cost": 0.747,
+   "start": 7.7,
+   "end": 8.16
+  },
+  {
+   "w": "to",
+   "tok": "to",
+   "cost": 0.907,
+   "start": 8.16,
+   "end": 8.36
+  },
+  {
+   "w": "hunt",
+   "tok": "hunt",
+   "cost": 0.621,
+   "start": 8.36,
+   "end": 8.54
+  },
+  {
+   "w": "puffins",
+   "tok": "puffins.",
+   "cost": 0.759,
+   "start": 8.54,
+   "end": 9.13
+  },
+  {
+   "w": "Look",
+   "tok": "Look",
+   "cost": 0.704,
+   "start": 9.21,
+   "end": 9.39
+  },
+  {
+   "w": "at",
+   "tok": "at",
+   "cost": 0.709,
+   "start": 9.39,
+   "end": 9.66
+  },
+  {
+   "w": "its",
+   "tok": "its",
+   "cost": 0.867,
+   "start": 9.66,
+   "end": 9.91
+  },
+  {
+   "w": "paws",
+   "tok": "paws.",
+   "cost": 0.689,
+   "start": 9.91,
+   "end": 10.21
+  },
+  {
+   "w": "The",
+   "tok": "The",
+   "cost": 1.06,
+   "start": 10.29,
+   "end": 10.45
+  },
+  {
+   "w": "extra",
+   "tok": "extra",
+   "cost": 0.76,
+   "start": 10.45,
+   "end": 10.78
+  },
+  {
+   "w": "toes",
+   "tok": "toes",
+   "cost": 0.735,
+   "start": 10.78,
+   "end": 11.15
+  },
+  {
+   "w": "grip",
+   "tok": "grip",
+   "cost": 0.744,
+   "start": 11.15,
+   "end": 11.4
+  },
+  {
+   "w": "wet",
+   "tok": "wet,",
+   "cost": 0.599,
+   "start": 11.4,
+   "end": 11.81
+  },
+  {
+   "w": "slippery",
+   "tok": "slippery",
+   "cost": 0.725,
+   "start": 11.94,
+   "end": 12.36
+  },
+  {
+   "w": "rock",
+   "tok": "rock.",
+   "cost": 0.699,
+   "start": 12.36,
+   "end": 12.77
+  },
+  {
+   "w": "Its",
+   "tok": "Its",
+   "cost": 0.624,
+   "start": 12.85,
+   "end": 13.09
+  },
+  {
+   "w": "front",
+   "tok": "front",
+   "cost": 0.72,
+   "start": 13.09,
+   "end": 13.28
+  },
+  {
+   "w": "legs",
+   "tok": "legs",
+   "cost": 0.588,
+   "start": 13.28,
+   "end": 13.59
+  },
+  {
+   "w": "can",
+   "tok": "can",
+   "cost": 0.682,
+   "start": 13.59,
+   "end": 13.7
+  },
+  {
+   "w": "stretch",
+   "tok": "stretch",
+   "cost": 0.737,
+   "start": 13.7,
+   "end": 14.1
+  },
+  {
+   "w": "flat",
+   "tok": "flat",
+   "cost": 0.71,
+   "start": 14.1,
+   "end": 14.36
+  },
+  {
+   "w": "to",
+   "tok": "to",
+   "cost": 0.554,
+   "start": 14.36,
+   "end": 14.48
+  },
+  {
+   "w": "the",
+   "tok": "the",
+   "cost": 0.833,
+   "start": 14.48,
+   "end": 14.54
+  },
+  {
+   "w": "side",
+   "tok": "side",
+   "cost": 0.546,
+   "start": 14.54,
+   "end": 14.97
+  },
+  {
+   "w": "to",
+   "tok": "to",
+   "cost": 0.949,
+   "start": 14.97,
+   "end": 15.14
+  },
+  {
+   "w": "hug",
+   "tok": "hug",
+   "cost": 0.709,
+   "start": 15.14,
+   "end": 15.44
+  },
+  {
+   "w": "the",
+   "tok": "the",
+   "cost": 0.814,
+   "start": 15.44,
+   "end": 15.57
+  },
+  {
+   "w": "cliff",
+   "tok": "cliff.",
+   "cost": 0.78,
+   "start": 15.57,
+   "end": 15.93
+  },
+  {
+   "w": "Its",
+   "tok": "Its",
+   "cost": 0.582,
+   "start": 16.0,
+   "end": 16.22
+  },
+  {
+   "w": "ears",
+   "tok": "ears",
+   "cost": 0.607,
+   "start": 16.22,
+   "end": 16.63
+  },
+  {
+   "w": "fold",
+   "tok": "fold",
+   "cost": 0.724,
+   "start": 16.63,
+   "end": 16.87
+  },
+  {
+   "w": "shut",
+   "tok": "shut",
+   "cost": 0.648,
+   "start": 16.87,
+   "end": 17.28
+  },
+  {
+   "w": "to",
+   "tok": "to",
+   "cost": 0.793,
+   "start": 17.28,
+   "end": 17.4
+  },
+  {
+   "w": "keep",
+   "tok": "keep",
+   "cost": 0.588,
+   "start": 17.4,
+   "end": 17.59
+  },
+  {
+   "w": "out",
+   "tok": "out",
+   "cost": 0.721,
+   "start": 17.59,
+   "end": 17.8
+  },
+  {
+   "w": "water",
+   "tok": "water",
+   "cost": 0.721,
+   "start": 17.8,
+   "end": 18.15
+  },
+  {
+   "w": "and",
+   "tok": "and",
+   "cost": 0.648,
+   "start": 18.15,
+   "end": 18.33
+  },
+  {
+   "w": "dirt",
+   "tok": "dirt.",
+   "cost": 0.656,
+   "start": 18.33,
+   "end": 18.72
+  },
+  {
+   "w": "And",
+   "tok": "And",
+   "cost": 0.476,
+   "start": 18.78,
+   "end": 19.09
+  },
+  {
+   "w": "its",
+   "tok": "its",
+   "cost": 0.826,
+   "start": 19.09,
+   "end": 19.32
+  },
+  {
+   "w": "neck",
+   "tok": "neck",
+   "cost": 0.764,
+   "start": 19.32,
+   "end": 19.42
+  },
+  {
+   "w": "bends",
+   "tok": "bends",
+   "cost": 0.558,
+   "start": 19.42,
+   "end": 19.79
+  },
+  {
+   "w": "so",
+   "tok": "so",
+   "cost": 0.457,
+   "start": 19.79,
+   "end": 19.99
+  },
+  {
+   "w": "far",
+   "tok": "far",
+   "cost": 0.806,
+   "start": 19.99,
+   "end": 20.32
+  },
+  {
+   "w": "back",
+   "tok": "back,",
+   "cost": 0.699,
+   "start": 20.32,
+   "end": 20.69
+  },
+  {
+   "w": "the",
+   "tok": "the",
+   "cost": 0.939,
+   "start": 20.72,
+   "end": 20.87
+  },
+  {
+   "w": "head",
+   "tok": "head",
+   "cost": 0.723,
+   "start": 20.87,
+   "end": 21.15
+  },
+  {
+   "w": "can",
+   "tok": "can",
+   "cost": 0.591,
+   "start": 21.15,
+   "end": 21.3
+  },
+  {
+   "w": "touch",
+   "tok": "touch",
+   "cost": 0.755,
+   "start": 21.3,
+   "end": 21.58
+  },
+  {
+   "w": "its",
+   "tok": "its",
+   "cost": 0.645,
+   "start": 21.58,
+   "end": 21.81
+  },
+  {
+   "w": "spine",
+   "tok": "spine.",
+   "cost": 0.674,
+   "start": 21.81,
+   "end": 22.24
+  },
+  {
+   "w": "When",
+   "tok": "When",
+   "cost": 0.589,
+   "start": 22.25,
+   "end": 22.47
+  },
+  {
+   "w": "hunters",
+   "tok": "hunters",
+   "cost": 0.755,
+   "start": 22.47,
+   "end": 22.71
+  },
+  {
+   "w": "switched",
+   "tok": "switched",
+   "cost": 0.661,
+   "start": 22.71,
+   "end": 23.05
+  },
+  {
+   "w": "to",
+   "tok": "to",
+   "cost": 0.969,
+   "start": 23.05,
+   "end": 23.2
+  },
+  {
+   "w": "nets",
+   "tok": "nets,",
+   "cost": 0.586,
+   "start": 23.2,
+   "end": 23.69
+  },
+  {
+   "w": "the",
+   "tok": "the",
+   "cost": 0.855,
+   "start": 23.74,
+   "end": 23.86
+  },
+  {
+   "w": "breed",
+   "tok": "breed",
+   "cost": 0.568,
+   "start": 23.86,
+   "end": 24.18
+  },
+  {
+   "w": "almost",
+   "tok": "almost",
+   "cost": 0.658,
+   "start": 24.18,
+   "end": 24.56
+  },
+  {
+   "w": "disappeared",
+   "tok": "disappeared.",
+   "cost": 0.589,
+   "start": 24.56,
+   "end": 25.29
+  },
+  {
+   "w": "With",
+   "tok": "With",
+   "cost": 0.661,
+   "start": 25.37,
+   "end": 25.63
+  },
+  {
+   "w": "so",
+   "tok": "so",
+   "cost": 0.513,
+   "start": 25.63,
+   "end": 25.74
+  },
+  {
+   "w": "few",
+   "tok": "few",
+   "cost": 0.65,
+   "start": 25.74,
+   "end": 25.99
+  },
+  {
+   "w": "dogs",
+   "tok": "dogs",
+   "cost": 0.772,
+   "start": 25.99,
+   "end": 26.31
+  },
+  {
+   "w": "left",
+   "tok": "left,",
+   "cost": 0.868,
+   "start": 26.31,
+   "end": 26.63
+  },
+  {
+   "w": "the",
+   "tok": "the",
+   "cost": 0.866,
+   "start": 26.63,
+   "end": 26.77
+  },
+  {
+   "w": "breed",
+   "tok": "breed",
+   "cost": 0.791,
+   "start": 26.77,
+   "end": 27.09
+  },
+  {
+   "w": "is",
+   "tok": "is",
+   "cost": 0.601,
+   "start": 27.09,
+   "end": 27.27
+  },
+  {
+   "w": "prone",
+   "tok": "prone",
+   "cost": 0.714,
+   "start": 27.27,
+   "end": 27.55
+  },
+  {
+   "w": "to",
+   "tok": "to",
+   "cost": 0.579,
+   "start": 27.55,
+   "end": 27.64
+  },
+  {
+   "w": "a",
+   "tok": "a",
+   "cost": 0.885,
+   "start": 27.64,
+   "end": 27.82
+  },
+  {
+   "w": "serious",
+   "tok": "serious",
+   "cost": 0.535,
+   "start": 27.82,
+   "end": 28.26
+  },
+  {
+   "w": "gut",
+   "tok": "gut",
+   "cost": 0.727,
+   "start": 28.26,
+   "end": 28.45
+  },
+  {
+   "w": "disease",
+   "tok": "disease,",
+   "cost": 0.464,
+   "start": 28.45,
+   "end": 29.02
+  },
+  {
+   "w": "so",
+   "tok": "so",
+   "cost": 0.621,
+   "start": 29.05,
+   "end": 29.28
+  },
+  {
+   "w": "regular",
+   "tok": "regular",
+   "cost": 0.619,
+   "start": 29.28,
+   "end": 29.7
+  },
+  {
+   "w": "vet",
+   "tok": "vet",
+   "cost": 0.665,
+   "start": 29.7,
+   "end": 29.88
+  },
+  {
+   "w": "checks",
+   "tok": "checks",
+   "cost": 0.634,
+   "start": 29.88,
+   "end": 30.21
+  },
+  {
+   "w": "matter",
+   "tok": "matter.",
+   "cost": 0.642,
+   "start": 30.21,
+   "end": 30.66
+  },
+  {
+   "w": "Had",
+   "tok": "Had",
+   "cost": 0.694,
+   "start": 30.72,
+   "end": 30.86
+  },
+  {
+   "w": "you",
+   "tok": "you",
+   "cost": 0.366,
+   "start": 30.86,
+   "end": 30.95
+  },
+  {
+   "w": "ever",
+   "tok": "ever",
+   "cost": 0.882,
+   "start": 30.95,
+   "end": 31.16
+  },
+  {
+   "w": "heard",
+   "tok": "heard",
+   "cost": 0.757,
+   "start": 31.16,
+   "end": 31.25
+  },
+  {
+   "w": "of",
+   "tok": "of",
+   "cost": 0.688,
+   "start": 31.25,
+   "end": 31.44
+  },
+  {
+   "w": "this",
+   "tok": "this",
+   "cost": 0.752,
+   "start": 31.44,
+   "end": 31.65
+  },
+  {
+   "w": "dog",
+   "tok": "dog?",
+   "cost": 0.764,
+   "start": 31.65,
+   "end": 31.99
+  },
+  {
+   "w": "Tell",
+   "tok": "Tell",
+   "cost": 0.68,
+   "start": 32.09,
+   "end": 32.24
+  },
+  {
+   "w": "me",
+   "tok": "me",
+   "cost": 0.609,
+   "start": 32.24,
+   "end": 32.27
+  },
+  {
+   "w": "in",
+   "tok": "in",
+   "cost": 0.685,
+   "start": 32.27,
+   "end": 32.4
+  },
+  {
+   "w": "the",
+   "tok": "the",
+   "cost": 0.789,
+   "start": 32.4,
+   "end": 32.47
+  },
+  {
+   "w": "comments",
+   "tok": "comments.",
+   "cost": 0.653,
+   "start": 32.47,
+   "end": 33.04
+  },
+  {
+   "w": "And",
+   "tok": "And",
+   "cost": 0.54,
+   "start": 33.11,
+   "end": 33.26
+  },
+  {
+   "w": "follow",
+   "tok": "follow",
+   "cost": 0.717,
+   "start": 33.26,
+   "end": 33.68
+  },
+  {
+   "w": "to",
+   "tok": "to",
+   "cost": 0.735,
+   "start": 33.68,
+   "end": 33.79
+  },
+  {
+   "w": "meet",
+   "tok": "meet",
+   "cost": 0.605,
+   "start": 33.79,
+   "end": 33.96
+  },
+  {
+   "w": "the",
+   "tok": "the",
+   "cost": 0.84,
+   "start": 33.96,
+   "end": 34.05
+  },
+  {
+   "w": "next",
+   "tok": "next",
+   "cost": 0.726,
+   "start": 34.05,
+   "end": 34.35
+  },
+  {
+   "w": "breed",
+   "tok": "breed.",
+   "cost": 0.615,
+   "start": 34.35,
+   "end": 34.74
+  }
+ ]
+}

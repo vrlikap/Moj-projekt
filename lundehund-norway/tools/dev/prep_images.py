@@ -12,7 +12,7 @@ SRC = {   # v4 (real-looking orange Lundehund, six toes): ChatGPT images in ref/
     'ears':    'ref/img/v4/5_ears.jpg',     # head close-up, red rorbu behind (3:4)
     'neck':    'ref/img/v4/6_neck.jpg',     # sits, head bent far back, looking up at gulls
     'nets':    'ref/img/v4/7_nets.jpg',     # stands on a wooden pier by a pile of nets and a boat, rorbu behind
-    'vet':     'ref/img/v4/8_vet.jpg',      # vet examines the dog, paws in front, rorbu through the window
+    'kin':     'ref/img/v4/10_follow_stand_spare.jpg',  # v7 (replaces the vet image with bad toes): stands facing the camera on a rock, pier with nets, rorbu, mountain
     'puffins': 'ref/img/v4/9_puffins.jpg',  # lies on a flat rock, paws in front, three puffins, golden light 
     'follow':  'ref/img/v4/10_follow.jpg', # ending: trots toward the camera on a gravel path, red rorbu, fjord and mountains behind
 }

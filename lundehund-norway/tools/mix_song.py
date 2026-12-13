@@ -9,7 +9,7 @@ import json, subprocess, os
 TAIL, FPS = 4.2, 30
 VO = json.load(open('audio/cues.json'))['duration']
 T_END = round((VO + TAIL) * FPS) / FPS
-LOGO_T = float(os.environ.get("LOGO_T", "34.76"))   # last word "breed." ends 34.74 (TEMPO 1.10, v2 voice); must match scenes.js
+LOGO_T = float(os.environ.get("LOGO_T", "33.26"))   # last word "breed." ends 33.235 (v7: vet sentence replaced); must match scenes.js
 BED_DB = float(os.environ.get("BED_DB", "-19.0"))   # "Nature Report" (The_Mountain, Pixabay) is 2.5 LU louder than Target Lock over the used part -> same felt level
 SONG_OFF = float(os.environ.get("SONG_OFF", "19.33"))   # "Nature Report": the full beat enters at 21.88 s and lands on the catch "And (that's not a mistake)" at 2.55 s (Target Lock was 12.56, saved in audio/v2_targetlock/)
 import os

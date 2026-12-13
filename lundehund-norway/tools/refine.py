@@ -5,7 +5,7 @@ On-screen words == spoken words. Markup per token:
   |      line break       A=B     spoken token A shown as B      A+B=C  two spoken tokens shown as one word C
 FIX: group start (first spoken word). Forced-alignment starts are all 0.02-0.16 s BEFORE the silencedetect pause ends (never late), so only the hook is fixed."""
 import json, re
-GROUPS = [   # breed series: facts GOLD; the inherited disease RED, "vet checks" GREEN (global colour rules)
+GROUPS = [   # breed series: all highlighted words GOLD (v7: the vet sentence was replaced by "Today, every Lundehund alive comes from just a handful of dogs.")
     "THIS DOG HAS | *SIX *TOES | ON EVERY FOOT.",
     "AND THAT'S | *NOT A | *MISTAKE.",
     "THE NORWEGIAN | *LUNDEHUND | WAS MADE FOR | *ONE *JOB:",
@@ -20,9 +20,8 @@ GROUPS = [   # breed series: facts GOLD; the inherited disease RED, "vet checks"
     "THE HEAD CAN | TOUCH ITS *SPINE.",
     "WHEN HUNTERS | SWITCHED TO *NETS,",
     "THE BREED | ALMOST *DISAPPEARED.",
-    "WITH SO FEW | DOGS LEFT,",
-    "THE BREED IS | PRONE TO A | !SERIOUS !GUT | !DISEASE,",
-    "SO REGULAR | ^VET ^CHECKS | MATTER.",
+    "TODAY, EVERY | *LUNDEHUND ALIVE",
+    "COMES FROM JUST | A *HANDFUL | OF DOGS.",
     "HAD YOU EVER HEARD | OF THIS DOG?",
     "TELL ME IN THE | *COMMENTS.",
     "AND *FOLLOW | TO MEET THE | NEXT *BREED.",

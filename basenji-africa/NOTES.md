@@ -20,4 +20,5 @@ Easter egg: kišna šuma Ituri u Kongu (u glasu samo "Africa"; narod Mbuti smije
 - Izbačeno: "1895" (slab izvor), grkljan kao razlog (nedokazano), lov mrežama (zvona potvrđena samo kod lova lukom).
 
 ## Status
+- Referenca za ChatGPT: `ref/basenji_real.jpg` (prava fotka). Odbijena AI slika sa savanom i baobabom.
 - Čeka se hook slika (provjera izgleda li kao pravi basenji).

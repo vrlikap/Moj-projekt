@@ -2850,37 +2850,54 @@ FX.nets = (ctx, t, sc) => {
   iconBadge(ctx, (c, s) => dogsIcon(c, s, DOGS6, alive), X, Y, R, (t - g13 + 0.1) / 0.3, fo);
   pop(ctx, X, Y, R, dT + 0.45, t, fo, 7);
 };
-// ---- kin (v7, replaces the vet scene): medallion top right (over the mountain).
-// KIN_MODE 'count': a gold number rolls up to "~1500" (about 1500 Lundehunds alive, Wikipedia 2022) on "EVERY LUNDEHUND ALIVE", rolls down to 4 on "COMES FROM JUST",
-//   then the medallion becomes a gold open hand with four black dogs on the palm on "HANDFUL".  KIN_MODE 'hand': only the hand; the four dogs pop onto it on "HANDFUL".
-const KIN_MODE = (typeof window !== 'undefined' && window.__KIN) || 'count';
-const HAND_FING = [[-0.43, -0.6], [-0.145, -0.76], [0.145, -0.74], [0.43, -0.58]];
-function handPaths(ctx, s, op) {   // op(): stroke or fill the current path; palm + four fingers + thumb
-  const cap = (x0, y0, x1, y1, w) => { ctx.beginPath(); ctx.moveTo(x0 * s, y0 * s); ctx.lineTo(x1 * s, y1 * s); ctx.lineCap = 'round'; op(true, w * s); };
-  HAND_FING.forEach(([x, y]) => cap(x, -0.05, x, y, 0.24));
-  cap(-0.56, 0.44, -0.92, 0.04, 0.26);
-  ctx.beginPath(); rr(ctx, -0.58 * s, -0.2 * s, 1.16 * s, 1.02 * s, 0.3 * s); op(false);
-}
-function handIcon(ctx, s, dogs) {
-  ctx.save(); ctx.lineJoin = 'round';
-  handPaths(ctx, s, (line, w) => { ctx.strokeStyle = INK; ctx.lineWidth = (line ? w : 0) + Math.max(6, s * 0.12); ctx.stroke(); });
-  const g = gold(-s, s); handPaths(ctx, s, (line, w) => { if (line) { ctx.strokeStyle = g; ctx.lineWidth = w; ctx.stroke(); } else { ctx.fillStyle = g; ctx.fill(); } });
-  [[-0.26, 0.1], [0.26, 0.1], [-0.26, 0.52], [0.26, 0.52]].forEach(([x, y], i) => { const k = eBack(clamp(dogs * 4 - i)); if (k <= 0) return;
-    ctx.save(); ctx.translate(x * s, y * s); ctx.scale(k, k); ctx.beginPath(); DOG_SIL.forEach(([qx, qy], j) => ctx[j ? 'lineTo' : 'moveTo'](qx * s * 0.3, qy * s * 0.3)); ctx.closePath(); ctx.fillStyle = INK; ctx.fill(); ctx.restore(); });
-  ctx.restore();
-}
-function numIconKin(ctx, s, txt) { ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const f = txt.length > 4 ? 0.62 : 0.8;
-  ctx.font = `900 ${s * f}px ${FONT}`; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(6, s * 0.1); ctx.strokeStyle = INK; ctx.strokeText(txt, 0, s * 0.04);
-  ctx.fillStyle = gold(-s * 0.4, s * 0.4); ctx.fillText(txt, 0, s * 0.04); ctx.restore(); }
+// ---- kin (v7, replaces the vet scene): "Today, every Lundehund alive comes from just a handful of dogs." No medallion. KIN_MODE (review):
+// 'dust'   gold dust (like the logo's) appears over the mountain right of the head up to "ALIVE"; on "COMES FROM" it flies together into four bright gold points; flash on "HANDFUL"
+// 'mosaic' on "EVERY LUNDEHUND ALIVE" the camera pulls back: the photo is one tile in a wall of 49 identical tiles (all related); on "HANDFUL" all but four fade out
+// 'big'    the photo blurs and darkens; a big gold number rolls up to ~1500 (about 1500 alive, Wikipedia 2022), rolls down to 4 on "COMES FROM JUST", pops on "HANDFUL"
+const KIN_MODE = (typeof window !== 'undefined' && window.__KIN) || 'dust';
+const KIN_PTS = [[825, 390], [880, 390], [935, 390], [990, 390]];
 FX.kin = (ctx, t, sc) => {
-  const aT = rv(ws(14, 'ALIVE')), cT = rv(ws(15, 'COMES')), hT = rv(ws(15, 'HANDFUL')), fo = scFo(sc, t), X = 930, Y = 330, R = 104;
-  const ap = (t - sc.t0 - 0.05) / 0.3, dogs = clamp((t - hT + 0.1) / 0.5);
-  if (KIN_MODE === 'hand') { iconBadge(ctx, (c, s) => handIcon(c, s * 1.0, dogs), X, Y, R, ap, fo); pop(ctx, X, Y, R, hT + 0.25, t, fo, 7); return; }
-  const up = eOut(clamp((t - sc.t0 - 0.15) / Math.max(0.6, aT - sc.t0 - 0.3))), dn = eIO(clamp((t - cT + 0.05) / Math.max(0.5, hT - cT - 0.15))), sw = seg(t, hT - 0.12, hT + 0.12);
+  const eT = rv(ws(14, 'EVERY')), aT = rv(ws(14, 'ALIVE')), cT = rv(ws(15, 'COMES')), hT = rv(ws(15, 'HANDFUL')), fo = scFo(sc, t);
+  if (KIN_MODE === 'dust') {
+    const mv = eIO(clamp((t - cT + 0.05) / Math.max(0.5, hT - cT - 0.1)));
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 110; i++) {
+      const sx = 770 + 290 * hash(i * 3.7), sy = 120 + 540 * hash(i * 9.1), app = clamp((t - sc.t0 - 0.1 - (aT - sc.t0) * 0.8 * hash(i * 5.3)) / 0.3);
+      const [tx, ty] = KIN_PTS[i % 4], wob = 1 - mv, x = lerp(sx + Math.sin(t * 1.3 + i) * 10 * wob, tx, mv), y = lerp(sy + Math.cos(t * 1.1 + i * 2) * 10 * wob, ty, mv);
+      const tw = 0.55 + 0.45 * Math.sin(t * 5 + i * 1.7);
+      const al = app * tw * fo * (1 - 0.75 * mv); glowDot(ctx, x, y, (12 + 16 * hash(i * 1.9)) * (1 - 0.5 * mv), al); glowDot(ctx, x, y, 3.5 + 2 * hash(i * 4.4), al * 1.2);
+    }
+    const pk = clamp((t - hT + 0.15) / 0.3), fl = Math.exp(-Math.max(0, t - hT - 0.15) * 3);
+    if (mv > 0.5) { const m2 = (mv - 0.5) / 0.5; KIN_PTS.forEach(([x, y]) => { glowDot(ctx, x, y, 40 + 50 * pk * fl, (0.45 + 0.55 * pk) * fo * m2); glowDot(ctx, x, y, 14, fo * m2); glowDot(ctx, x, y, 6, fo * m2); }); }
+    ctx.restore();
+    if (t > hT + 0.1) KIN_PTS.forEach(([x, y], i) => sparks(ctx, x, y, hT + 0.12, t, 6, 30 + i, 110, 0.6));
+    return;
+  }
+  const img = IMG[sc.img]; if (!img) return; const c = camera(sc, t), iw = W * c.s, ih = H * c.s, ix = W / 2 - c.fx * iw, iy = H / 2 - c.fy * ih;
+  if (KIN_MODE === 'mosaic') {
+    const zp = eIO(clamp((t - eT + 0.05) / Math.max(0.6, aT - eT + 0.25))); if (zp <= 0) return;
+    const z = Math.exp(Math.log(1 / 7) * zp), fade = clamp((t - hT + 0.05) / 0.4), keep = [[0, 0], [-2, -2], [2, 1], [-1, 3]];
+    ctx.save(); ctx.globalAlpha *= fo; ctx.fillStyle = INK; ctx.fillRect(0, 0, W, H);
+    for (let r = -4; r <= 4; r++) for (let q = -3; q <= 3; q++) {
+      const kept = keep.some(([kq, kr]) => kq === q && kr === r), a = kept ? 1 : 1 - fade; if (a <= 0) continue;
+      const cx = W / 2 + q * W * z, cy = H / 2 + r * H * z, gap = 6 * zp;
+      ctx.save(); ctx.globalAlpha *= a; ctx.translate(cx, cy); ctx.scale(z, z); ctx.beginPath(); ctx.rect(-W / 2 + gap / z, -H / 2 + gap / z, W - 2 * gap / z, H - 2 * gap / z); ctx.clip();
+      ctx.drawImage(img, ix - W / 2, iy - H / 2, iw, ih); ctx.restore();
+      if (zp > 0.2) { ctx.save(); ctx.globalAlpha *= a * zp; ctx.strokeStyle = gold(cy - H * z / 2, cy + H * z / 2); ctx.lineWidth = kept && fade > 0 ? 4 + 3 * fade : 2.5; ctx.strokeRect(cx - W * z / 2 + gap, cy - H * z / 2 + gap, W * z - 2 * gap, H * z - 2 * gap); ctx.restore(); }
+      if (kept && fade > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, cx, cy, W * z * 0.6, 0.25 * fade * Math.exp(-Math.max(0, t - hT - 0.3) * 2) * fo); ctx.restore(); }
+    }
+    ctx.restore(); return;
+  }
+  // 'big'
+  const dk = eIO(clamp((t - eT + 0.1) / 0.35)); if (dk <= 0) return;
+  ctx.save(); ctx.globalAlpha *= fo * dk; try { ctx.filter = `blur(${22 * ((typeof window !== 'undefined' && window.__RES) || 1)}px)`; } catch (e) { }
+  ctx.drawImage(img, ix, iy, iw, ih); ctx.filter = 'none'; ctx.fillStyle = 'rgba(8,6,3,0.55)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+  const up = eOut(clamp((t - eT) / Math.max(0.6, aT - eT + 0.2))), dn = eIO(clamp((t - cT + 0.05) / Math.max(0.5, hT - cT - 0.1)));
   const n = dn > 0 ? Math.round(Math.exp(Math.log(1500) * (1 - dn) + Math.log(4) * dn)) : Math.round(1500 * up), txt = (n === 1500 ? '≈' : '') + n;
-  if (sw < 1) iconBadge(ctx, (c, s) => numIconKin(c, s, txt), X, Y, R, ap, fo * (1 - sw));
-  if (sw > 0) iconBadge(ctx, (c, s) => handIcon(c, s * 1.0, dogs), X, Y, R, 0.6 + 0.4 * sw, fo * sw);
-  pop(ctx, X, Y, R, hT + 0.25, t, fo, 7);
+  const pk = n === 4 ? 1 + 0.12 * Math.sin(clamp((t - hT + 0.05) / 0.35) * Math.PI) : 1;
+  ctx.save(); ctx.globalAlpha *= fo * dk; ctx.translate(540, 640); ctx.scale(pk, pk); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `900 250px ${FONT}`;
+  ctx.lineJoin = 'round'; ctx.lineWidth = 16; ctx.strokeStyle = INK; ctx.strokeText(txt, 0, 0); ctx.shadowColor = 'rgba(255,205,70,0.5)'; ctx.shadowBlur = 30; ctx.fillStyle = gold(-110, 110); ctx.fillText(txt, 0, 0); ctx.restore();
+  if (t > hT) sparks(ctx, 540, 640, hT + 0.05, t, 16, 41, 320, 0.8);
 };
 // ---- puffins: a gold "?" medallion top left on the question; it becomes a comment bubble on "COMMENTS"
 FX.puffins = (ctx, t, sc) => {

@@ -13,7 +13,8 @@ SRC = {   # v4 (real-looking orange Lundehund, six toes): ChatGPT images in ref/
     'neck':    'ref/img/v4/6_neck.jpg',     # sits, head bent far back, looking up at gulls
     'nets':    'ref/img/v4/7_nets.jpg',     # stands on a wooden pier by a pile of nets and a boat, rorbu behind
     'vet':     'ref/img/v4/8_vet.jpg',      # vet examines the dog, paws in front, rorbu through the window
-    'puffins': 'ref/img/v4/9_puffins.jpg',  # lies on a flat rock, paws in front, three puffins, golden light (also the ending)
+    'puffins': 'ref/img/v4/9_puffins.jpg',  # lies on a flat rock, paws in front, three puffins, golden light 
+    'follow':  'ref/img/v4/10_follow.jpg', # ending: stands facing the camera on a rock, red rorbu, pier with nets, mountain behind
 }
 CROPX = {'cliff': 0.58, 'ears': 0.58}
 os.makedirs('media/src', exist_ok=True); os.makedirs('media/out', exist_ok=True)

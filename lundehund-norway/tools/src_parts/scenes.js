@@ -21,7 +21,8 @@ const SC = [
   { key: 'neck',    img: 'neck',    g: 10, cam: { s: [1.00, 1.06], p: [.40, .26] }, capY: 180, capSize: 62 },
   { key: 'nets',    img: 'nets',    g: 12, cam: { s: [1.00, 1.07], p: [.55, .50] }, capY: 185, capSize: 62 },
   { key: 'vet',     img: 'vet',     g: 14, cam: { s: [1.00, 1.06], p: [.40, .40] }, capY: 1080, capSize: 60 },   // text over the legs: head, hands and paws stay free
-  { key: 'puffins', img: 'puffins', g: 17, cam: { s: [1.00, 1.08], p: [.45, .45] }, capY: 200, capSize: 64 },   // also the ending (no sunset image)
+  { key: 'puffins', img: 'puffins', g: 17, cam: { s: [1.00, 1.08], p: [.45, .45] }, capY: 200, capSize: 64 },
+  { key: 'follow',  img: 'follow',  g: 19, cam: { s: [1.00, 1.05], p: [.50, .30] }, capY: 900, capSize: 64 },    // ending: text over the chest, head, ears and paws stay free
   { key: 'logo', img: null, logo: true },
 ];
 SC.forEach((s, i) => { s.k = i; s.t0 = s.logo ? LOGO_T : (i === 0 ? 0 : cutAt(s.g)); });
@@ -485,25 +486,28 @@ FX.vet = (ctx, t, sc) => {
   if (s2 > 0) checkCircle(ctx, X, Y, R * 0.92, clamp((t - vT + 0.05) / 0.5), fo);
   pop(ctx, X, Y, R, cT + 0.3, t, fo, 7);
 };
-// ---- puffins (also the ending): a gold "?" medallion top left on the question; it becomes a comment bubble on "COMMENTS";
-// then the FOLLOW pill appears there and turns into FOLLOWING; a gold "?" pops above it on "BREED" (which breed is next?)
+// ---- puffins: a gold "?" medallion top left on the question; it becomes a comment bubble on "COMMENTS"
 FX.puffins = (ctx, t, sc) => {
-  const g18 = rv(GRP[18].s), ck = rv(ws(18, 'COMMENTS')), g19 = rv(GRP[19].s), tf = rv(ws(19, 'FOLLOW')), tb = rv(ws(19, 'BREED')), fo = scFo(sc, t, 0.12), X = 175, Y = 560;
-  const sw = seg(t, g18 - 0.05, g18 + 0.2), s3 = seg(t, tf - 0.2, tf);
+  const g18 = rv(GRP[18].s), ck = rv(ws(18, 'COMMENTS')), fo = scFo(sc, t, 0.12), X = 175, Y = 560;
+  const sw = seg(t, g18 - 0.05, g18 + 0.2);
   iconBadge(ctx, qIcon, X, Y, 84, (t - sc.t0 - 0.05) / 0.3, fo * (1 - sw));
-  if (sw > 0 && s3 < 1) { bubble(ctx, X, Y, 250, 140, 0.5 + 0.5 * sw, t, fo * sw * (1 - s3));
-    if (t > ck) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, X, Y, 190, 0.35 * Math.exp(-(t - ck) * 2.5) * fo * (1 - s3)); ctx.restore(); } }
-  const k = clamp((t - tf + 0.05) / 0.3), x = X, y = Y; void g19;
-  if (k > 0) { const w = 300, h = 92, pressed = clamp((t - tf - 0.35) / 0.2), s = eBack(k) * (1 - 0.06 * Math.sin(pressed * Math.PI));
+  if (sw > 0) { bubble(ctx, X, Y, 250, 140, 0.5 + 0.5 * sw, t, fo * sw);
+    if (t > ck) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, X, Y, 190, 0.35 * Math.exp(-(t - ck) * 2.5) * fo); ctx.restore(); } }
+};
+// ---- follow (ending): the FOLLOW pill (top right, over the mountain, beside the ear) turns into FOLLOWING; a gold "?" pops above it on "BREED" (which breed is next?)
+FX.follow = (ctx, t, sc) => {
+  const tf = rv(ws(19, 'FOLLOW')), tb = rv(ws(19, 'BREED')), fo = scFo(sc, t, 0.12), x = 905, y = 400;
+  const k = clamp((t - tf + 0.05) / 0.3);
+  if (k > 0) { const w = 280, h = 88, pressed = clamp((t - tf - 0.35) / 0.2), s = eBack(k) * (1 - 0.06 * Math.sin(pressed * Math.PI));
     ctx.save(); ctx.globalAlpha *= fo; ctx.translate(x, y); ctx.scale(s, s);
     ctx.save(); ctx.shadowColor = 'rgba(255,205,70,0.6)'; ctx.shadowBlur = 30; rr(ctx, -w / 2, -h / 2, w, h, h / 2); ctx.fillStyle = pressed >= 1 ? 'rgba(12,9,5,0.94)' : gold(-h / 2, h / 2); ctx.fill(); ctx.restore();
     rr(ctx, -w / 2, -h / 2, w, h, h / 2); ctx.lineWidth = 5; ctx.strokeStyle = gold(-h / 2, h / 2); ctx.stroke();
-    ctx.textAlign = 'center'; ctx.font = `900 40px ${FONT}`; try { ctx.letterSpacing = '2px'; } catch (e) { }
-    if (pressed < 1) { ctx.fillStyle = INK; ctx.fillText('FOLLOW', 0, 14); } else { goldText(ctx, 'FOLLOWING', 0, 14, 36); }
+    ctx.textAlign = 'center'; ctx.font = `900 38px ${FONT}`; try { ctx.letterSpacing = '2px'; } catch (e) { }
+    if (pressed < 1) { ctx.fillStyle = INK; ctx.fillText('FOLLOW', 0, 13); } else { goldText(ctx, 'FOLLOWING', 0, 13, 34); }
     ctx.restore();
     if (pressed > 0 && pressed < 1) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x, y, 160, 0.4 * (1 - pressed)); ctx.restore(); } }
-  iconBadge(ctx, qIcon, x, y + 118, 48, (t - tb + 0.05) / 0.3, fo);
-  if (t > tb && t < tb + 0.8) sparks(ctx, x, y + 118, tb, t, 12, 13, 150, 0.6);
+  iconBadge(ctx, qIcon, x, y - 122, 48, (t - tb + 0.05) / 0.3, fo);
+  if (t > tb && t < tb + 0.8) sparks(ctx, x, y - 122, tb, t, 12, 13, 150, 0.6);
 };
 // ---- logo outro ----
 let LOGO_IMG = null;

@@ -19,6 +19,38 @@ Easter egg: kišna šuma Ituri u Kongu (u glasu samo "Africa"; narod Mbuti smije
 - Lovački nagon, bijeg, povodac: Royal Canin, https://www.lemonade.com/pet/dog-breeds/basenji/
 - Izbačeno: "1895" (slab izvor), grkljan kao razlog (nedokazano), lov mrežama (zvona potvrđena samo kod lova lukom).
 
-## Status
+## Status (stari)
 - Referenca za ChatGPT: `ref/basenji_real.jpg` (prava fotka). Odbijena AI slika sa savanom i baobabom.
 - Hook slika potvrđena: `ref/img/01_hook.jpg` (pravi basenji, zvono, kišna šuma, crvena zemlja).
+
+## Verzija 1
+- Artifact: https://claude.ai/artifact/SxjacNi6RwAQt3FTLCZ3Xr (preview.html, downloads). Izvoz: `export/basenji_v1.mp4` (39,93 s, 1080×1920).
+- Motor kopiran iz `lundehund-norway/`. LOGO_T 35,68 (zadnja riječ "breed" završava 35,66); video 39,93 s.
+- Glazba "Nature Report" (kao lundehund; korisnik ju je izabrao umjesto Target Locka), SONG_OFF 20,40: puni ritam (21,88 u pjesmi) pada na catch "So its hunters gave it a bell" (1,48 s). BED_DB −19,0. Zvuk loga `logo_sound_bark.wav`, LOGO_DB −10,2.
+- Boje riječi: sve zlatne, ZELENO samo LEAD (rješenje). Puni efekt: BARK, BELL, YODELS, WOODEN BELLS, STILL (+ zeleni LEAD).
+- Rez s hooka na drugu sliku pada na riječ "BASENJI" (cutW), da nišan na zvonu stigne triput trepnuti.
+- Slike 3:4 (oldest, yodel, ringing, heat, fence, comments) izrezane na 9:16 (CROPX u `tools/dev/prep_images.py`).
+
+### Scene
+| # | Glas | Slika | Animacija |
+|---|---|---|---|
+| 1 | This dog can't bark. So its hunters gave it a bell. | hook: pas na crvenoj stazi, drveno zvono | medaljon sa zvučnim valovima (od kadra 0), zlatna kosa crta preko laveža na BARK; na catch postane zvono koje se njiše; nišan izleti i zaključa se na pravo zvono na BELL (3× trepne) |
+| 2 | It's the Basenji, one of the oldest breeds on Earth. | sjedi na korijenu | pješčani sat (pijesak curi), bljesak na OLDEST |
+| 3 | For thousands of years, it hunted with the forest peoples of Africa. | lovac Mbuti s lukom, pas pored | svitak se ispisuje na THOUSANDS → obris Afrike se iscrta i ispuni na AFRICA (bez zemlje) |
+| 4 | Instead of barking, it yodels. It's called the barroo. | krupni kadar, usta otvorena | medaljon između ušiju: oštri lavež prekrižen na BARKING → glatki val na YODELS; zlatne note izlaze iz usta na YODELS i BARROO |
+| 5 | Mbuti hunters hung wooden bells on their dogs. | ruke vežu zvono | medaljon sa zvonom koje se njiše na WOODEN BELLS; toplo svjetlo i iskre na pravom zvonu |
+| 6 | The ringing drove animals out, and told the hunters where the dogs were. | pas juri, bježi plava dujker antilopa | zlatni zvučni lukovi iz pravog zvona; nišan na antilopi na ANIMALS; zlatna pribadača padne iznad psa na WHERE |
+| 7 | It cleans itself like a cat. | liže šapu ispred kolibe od lišća | iskrice na šapi; medaljon mačke na CAT |
+| 8 | And most females come into heat only once a year, like wolves. | logor s vatrom u sumrak | 12 točaka (mjeseci), samo jedna zasvijetli na ONCE A YEAR; postane vuk koji zavija s mjesecom na LIKE WOLVES |
+| 9 | Some hunters still take it into the forest today. | današnji lovac u majici, selo | pravo zvono opet zazvoni (lukovi) na STILL |
+| 10 | So it chases anything that moves, and escapes almost any fence. | skače na ogradu, ptica gore | nišan na ptici na MOVES; medaljon: zlatni pas preskoči ogradu na ESCAPES … FENCE |
+| 11 | Keep it on a lead. | povodac, ruka drži | zlatna kvačica se iscrta od KEEP do LEAD; tekst lijevo da ne pokriva povodac |
+| 12 | Would you want a dog that yodels? Tell me in the comments. | portret, nagnuta glava | "?" → oblačić na COMMENTS |
+| 13 | And follow to meet the next breed. | odlazi stazom, gleda unatrag | FOLLOW → FOLLOWING, "?" na BREED |
+| 14 | logo | | |
+
+### QA
+- cues: 125 riječi, vidljive 0,058–0,183 s prije izgovora, nijedna ne kasni.
+- errs: samo GL upozorenja. smooth 0–1,4: 0 zamrznutih, bez skokova.
+- Cijeli video: samo rezovi od 2–4 kadra; usporen zoom na kratkim scenama (lead 1,035, follow 1,03) jer je brzi zoom preko gustog lišća davao velike razlike među kadrovima.
+- Tišina u miksu samo u repu loga (38,27–39,93). Glasnoća −14,7 LUFS.

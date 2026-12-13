@@ -3,20 +3,19 @@
 Natural colours (no grading)."""
 import os
 from PIL import Image, ImageFilter
-SRC = {   # v2 (close-up concept): ChatGPT images 9:16 756x1344 in ref/img/v2/; v1 images stay in ref/img/; real paw photo (reference only) in ref/
-    'hook':    'ref/img/v2/1_hook.jpg',     # dog stands facing the camera on a rock, front paws with six toes
-    'cliff':   'ref/img/v2/2_cliff.jpg',    # side view on the cliff edge, two puffins, sea far below
+SRC = {   # v4 (real-looking orange Lundehund, six toes): ChatGPT images in ref/img/v4/ (cliff and ears are 3:4 -> CROPX); paw close-ups stay from v2
+    'hook':    'ref/img/v4/1_hook_b.jpg',   # stands facing the camera on a wet rock, six toes on both front paws
+    'cliff':   'ref/img/v4/2_cliff.jpg',    # side view on a grassy cliff edge, two puffins lower right (3:4)
     'paws2':   'ref/img/v2/3a_paws.jpg',    # both front paws close-up on wet rock (six toes each)
     'paw':     'ref/img/v2/3_paw.jpg',      # one front paw, extreme close-up (six toes)
-    'flat':    'ref/img/v2/4_flat.jpg',     # lies flat, front legs out to the sides, fjord behind
-    'ears':    'ref/img/v2/5_ears.jpg',     # head close-up, ears
-    'neck':    'ref/img/v2/6_neck.jpg',     # sits, head tilted far back, looking up at gulls
-    'nets':    'ref/img/v2/7_nets.jpg',     # sits next to a rack with drying fishing nets
-    'vet':     'ref/img/v2/8_vet.jpg',      # vet feels the belly, red rorbu through the window
-    'puffins': 'ref/img/v2/9_puffins.jpg',  # lies among puffins, golden evening light
-    'sunset':  'ref/img/v2/10_sunset.jpg',  # from behind on a cliff edge, low sun
+    'flat':    'ref/img/v4/4_flat.jpg',     # lies flat, front legs out to the sides, fjord behind
+    'ears':    'ref/img/v4/5_ears.jpg',     # head close-up, red rorbu behind (3:4)
+    'neck':    'ref/img/v4/6_neck.jpg',     # sits, head bent far back, looking up at gulls
+    'nets':    'ref/img/v4/7_nets.jpg',     # stands on a wooden pier by a pile of nets and a boat, rorbu behind
+    'vet':     'ref/img/v4/8_vet.jpg',      # vet examines the dog, paws in front, rorbu through the window
+    'puffins': 'ref/img/v4/9_puffins.jpg',  # lies on a flat rock, paws in front, three puffins, golden light (also the ending)
 }
-CROPX = {}
+CROPX = {'cliff': 0.58, 'ears': 0.58}
 os.makedirs('media/src', exist_ok=True); os.makedirs('media/out', exist_ok=True)
 def fit(im, cx=0.5):
     W, H = 1080, 1920; s = max(W / im.width, H / im.height)

@@ -13,16 +13,15 @@ const INK = '#0B0805';
 // ---- scenes ----  cam: s = zoom from->to, p = pivot (image point that stays put while zooming)
 const SC = [
   { key: 'hook',    img: 'hook',    g: 0,  cam: { s: [1.00, 1.07], p: [.50, .30] }, capY: 1000, capSize: 66 },   // text over the chest: head and paws stay free
-  { key: 'cliff',   img: 'cliff',   g: 2,  cam: { s: [1.02, 1.09], p: [.45, .50] }, capY: 200, capSize: 62 },
+  { key: 'cliff',   img: 'cliff',   g: 2,  cam: { s: [1.02, 1.09], p: [.40, .50] }, capY: 185, capSize: 58 },
   { key: 'paws2',   img: 'paws2',   g: 5,  cam: { s: [1.00, 1.06], p: [.50, .66] }, capY: 220, capSize: 66 },
   { key: 'paw',     img: 'paw',     g: 6,  cam: { s: [1.02, 1.09], p: [.62, .58] }, capY: 210, capSize: 64 },
   { key: 'flat',    img: 'flat',    g: 7,  cam: { s: [1.00, 1.07], p: [.50, .55] }, capY: 200, capSize: 62 },
-  { key: 'ears',    img: 'ears',    g: 9,  cam: { s: [1.00, 1.06], p: [.50, .30] }, capY: 1230, capSize: 62 },   // text low over the chest: the ears stay free
-  { key: 'neck',    img: 'neck',    g: 10, cam: { s: [1.00, 1.06], p: [.43, .20] }, capY: 180, capSize: 62 },
-  { key: 'nets',    img: 'nets',    g: 12, cam: { s: [1.00, 1.07], p: [.45, .45] }, capY: 200, capSize: 62 },
-  { key: 'vet',     img: 'vet',     g: 14, cam: { s: [1.00, 1.06], p: [.50, .30] }, capY: 880, capSize: 60 },    // text over the chest: head, vet's hands and paws stay free
-  { key: 'puffins', img: 'puffins', g: 17, cam: { s: [1.00, 1.07], p: [.50, .45] }, capY: 200, capSize: 64 },
-  { key: 'sunset',  img: 'sunset',  g: 19, cam: { s: [1.02, 1.08], p: [.40, .40] }, capY: 200, capSize: 64 },
+  { key: 'ears',    img: 'ears',    g: 9,  cam: { s: [1.00, 1.06], p: [.35, .35] }, capY: 1230, capSize: 62 },   // text low over the chest: the ears stay free
+  { key: 'neck',    img: 'neck',    g: 10, cam: { s: [1.00, 1.06], p: [.40, .26] }, capY: 180, capSize: 62 },
+  { key: 'nets',    img: 'nets',    g: 12, cam: { s: [1.00, 1.07], p: [.55, .50] }, capY: 185, capSize: 62 },
+  { key: 'vet',     img: 'vet',     g: 14, cam: { s: [1.00, 1.06], p: [.40, .40] }, capY: 1080, capSize: 60 },   // text over the legs: head, hands and paws stay free
+  { key: 'puffins', img: 'puffins', g: 17, cam: { s: [1.00, 1.08], p: [.45, .45] }, capY: 200, capSize: 64 },   // also the ending (no sunset image)
   { key: 'logo', img: null, logo: true },
 ];
 SC.forEach((s, i) => { s.k = i; s.t0 = s.logo ? LOGO_T : (i === 0 ? 0 : cutAt(s.g)); });
@@ -416,8 +415,8 @@ function toeLight(ctx, sc, t, ix, iy, t0, a, seed) {
 FX.hook = (ctx, t, sc) => {
   const sT = rv(ws(0, 'SIX')), tT = rv(ws(0, 'TOES')), g1 = rv(GRP[1].s), mT = rv(ws(1, 'MISTAKE')), fo = scFo(sc, t);
   const ca = 1 - seg(t, g1 + 0.1, g1 + 0.35);
-  if (ca > 0) { const [x, y] = lockAt(ctx, t, sc, ...px(600, 1570), sT + 0.12, 78, [560, 860], ca, -0.25); if (t > sT + 0.12 && t < sT + 0.9) sparks(ctx, x, y, sT + 0.12, t, 10, 3, 150, 0.55); }
-  const X = 150, Y = 800, R = 100, sw = seg(t, mT - 0.05, mT + 0.12);
+  if (ca > 0) { const [x, y] = lockAt(ctx, t, sc, ...px(640, 1570), sT + 0.12, 78, [560, 860], ca, -0.25); if (t > sT + 0.12 && t < sT + 0.9) sparks(ctx, x, y, sT + 0.12, t, 10, 3, 150, 0.55); }
+  const X = 150, Y = 850, R = 100, sw = seg(t, mT - 0.05, mT + 0.12);
   if (sw < 1) iconBadge(ctx, (c, s) => sixPawIcon(c, s, 6 * eOut(clamp((t - sT) / Math.max(0.4, tT - sT + 0.25))), clamp((t - tT) / 0.3)), X, Y, R, (t - sT + 0.12) / 0.3, fo * (1 - sw));
   if (sw > 0) checkCircle(ctx, X, Y, R * 0.92, clamp((t - mT + 0.05) / 0.45), fo);
   pop(ctx, X, Y, R, tT + 0.1, t, fo, 5); pop(ctx, X, Y, R, mT + 0.3, t, fo, 7);
@@ -426,12 +425,12 @@ FX.hook = (ctx, t, sc) => {
 // the crosshair flies out of it and locks on the front puffin on "PUFFINS"
 FX.cliff = (ctx, t, sc) => {
   const oT = rv(ws(2, 'ONE')), jT = rv(ws(2, 'JOB')), g3 = rv(GRP[3].s), eT = rv(ws(3, 'EUROPE')), g4 = rv(GRP[4].s), pT = rv(ws(4, 'PUFFINS')), fo = scFo(sc, t);
-  const X = 165, Y = 1480, R = 112, sw = seg(t, g3 - 0.05, g3 + 0.2), ea = fo * (1 - seg(t, g4 + 0.05, g4 + 0.3));
+  const X = 150, Y = 1450, R = 112, sw = seg(t, g3 - 0.05, g3 + 0.2), ea = fo * (1 - seg(t, g4 + 0.05, g4 + 0.3));
   if (sw < 1) iconBadge(ctx, (c, s) => numIcon(c, s, '1'), X, Y, R, (t - oT + 0.1) / 0.3, fo * (1 - sw));
   pop(ctx, X, Y, R, jT + 0.05, t, fo, 5);
   if (sw > 0) europeBadge(ctx, X, Y, R, 0.6 + 0.4 * sw, (t - g3) / Math.max(0.4, eT - g3), (t - eT) / 0.35, ea * sw);
   pop(ctx, X, Y, R, eT, t, ea, 7);
-  if (t > g4 - 0.25) lockAt(ctx, t, sc, ...px(712, 1370), pT + 0.1, 74, [X, Y], 1, g4 - 0.25, sc.t1);
+  if (t > g4 - 0.25) lockAt(ctx, t, sc, ...px(735, 1580), pT + 0.1, 74, [X, Y], 1, g4 - 0.25, sc.t1);
 };
 // ---- paws2: "LOOK AT ITS PAWS": the extra toes on both real paws light up one by one (warm light + sparks; no rings around them)
 FX.paws2 = (ctx, t, sc) => {
@@ -452,11 +451,11 @@ FX.flat = (ctx, t, sc) => {
   const sT = rv(ws(7, 'STRETCH')), fT = rv(ws(7, 'FLAT')), hT = rv(ws(8, 'HUG')), fo = scFo(sc, t), X = 935, Y = 600, R = 100;
   iconBadge(ctx, (c, s) => frontLegsIcon(c, s, (t - sT) / Math.max(0.4, fT - sT + 0.2)), X, Y, R, (t - sc.t0 - 0.02) / 0.3, fo);
   pop(ctx, X, Y, R, fT + 0.1, t, fo, 5); if (t > hT && t < hT + 0.7) burst(ctx, X, Y, hT, t, 200, 0.5 * fo);
-  for (const [ix, iy, sd] of [[130, 1420, 51], [950, 1450, 52]]) { const [x, y] = camPoint(sc, t, ...px(ix, iy)); sparks(ctx, x, y, fT + 0.05, t, 10, sd, 130, 0.6); }
+  for (const [ix, iy, sd] of [[140, 1420, 51], [900, 1455, 52]]) { const [x, y] = camPoint(sc, t, ...px(ix, iy)); sparks(ctx, x, y, fT + 0.05, t, 10, sd, 130, 0.6); }
 };
 // ---- ears: caption low; an ear medallion between the real ears; the ear folds shut on "FOLD SHUT", gold drops bounce off on "WATER"
 FX.ears = (ctx, t, sc) => {
-  const eT = rv(ws(9, 'EARS')), fT = rv(ws(9, 'FOLD')), sT = rv(ws(9, 'SHUT')), wT = rv(ws(9, 'WATER')), fo = scFo(sc, t), X = 548, Y = 255, R = 88;
+  const eT = rv(ws(9, 'EARS')), fT = rv(ws(9, 'FOLD')), sT = rv(ws(9, 'SHUT')), wT = rv(ws(9, 'WATER')), fo = scFo(sc, t), X = 410, Y = 345, R = 82;
   iconBadge(ctx, (c, s) => earIcon(c, s, (t - fT) / Math.max(0.3, sT - fT + 0.2), t, wT - 0.3), X, Y, R, (t - eT + 0.12) / 0.3, fo);
   pop(ctx, X, Y, R, sT + 0.1, t, fo, 5);
 };
@@ -466,17 +465,17 @@ FX.neck = (ctx, t, sc) => {
   iconBadge(ctx, (c, s) => flexDogIcon(c, s, (t - bT) / Math.max(0.5, spT - bT + 0.1)), X, Y, R, (t - nT + 0.12) / 0.3, fo);
   pop(ctx, X, Y, R, spT + 0.05, t, fo, 7);
 };
-// ---- nets: the crosshair locks on the drying net on "NETS";
+// ---- nets: the crosshair locks on the pile of nets on the pier on "NETS";
 // "DISAPPEARED": a medallion shows six gold dogs and five of them fade away one by one (one is left)
 const DOGS6 = [[-0.62, -0.36], [0, -0.36], [0.62, -0.36], [-0.62, 0.42], [0, 0.42], [0.62, 0.42]];
 FX.nets = (ctx, t, sc) => {
-  const nT = rv(ws(12, 'NETS')), g13 = rv(GRP[13].s), aT = rv(ws(13, 'ALMOST')), dT = rv(ws(13, 'DISAPPEARED')), fo = scFo(sc, t), X = 190, Y = 1420, R = 112;
-  lockAt(ctx, t, sc, ...px(300, 840), nT + 0.1, 84, [560, 1100], 1, sc.t0, g13 + 0.3);
+  const nT = rv(ws(12, 'NETS')), g13 = rv(GRP[13].s), aT = rv(ws(13, 'ALMOST')), dT = rv(ws(13, 'DISAPPEARED')), fo = scFo(sc, t), X = 930, Y = 600, R = 104;
+  lockAt(ctx, t, sc, ...px(880, 1300), nT + 0.1, 84, [560, 1100], 1, sc.t0, g13 + 0.3);
   const order = [5, 0, 3, 2, 4], alive = DOGS6.map((_, i) => { const j = order.indexOf(i); return j < 0 ? 1 : 1 - eIO(clamp((t - aT - j * Math.max(0.12, (dT - aT + 0.35) / 5)) / 0.25)); });
   iconBadge(ctx, (c, s) => dogsIcon(c, s, DOGS6, alive), X, Y, R, (t - g13 + 0.1) / 0.3, fo);
   pop(ctx, X, Y, R, dT + 0.45, t, fo, 7);
 };
-// ---- vet: a medallion (top right, on the wall) with two dogs on "FEW DOGS"; it turns into a gold gut on "SERIOUS GUT"; it becomes a gold check on "CHECKS"
+// ---- vet: a medallion (top right, over the snowy mountain in the window) with two dogs on "FEW DOGS"; it turns into a gold gut on "SERIOUS GUT"; it becomes a gold check on "CHECKS"
 FX.vet = (ctx, t, sc) => {
   const fT = rv(ws(14, 'FEW')), sT = rv(ws(15, 'SERIOUS')), gT = rv(ws(15, 'GUT')), vT = rv(ws(16, 'VET')), cT = rv(ws(16, 'CHECKS')), fo = scFo(sc, t), X = 930, Y = 300, R = 100;
   const s1 = seg(t, sT - 0.05, sT + 0.2), s2 = seg(t, vT - 0.05, vT + 0.15);
@@ -486,18 +485,15 @@ FX.vet = (ctx, t, sc) => {
   if (s2 > 0) checkCircle(ctx, X, Y, R * 0.92, clamp((t - vT + 0.05) / 0.5), fo);
   pop(ctx, X, Y, R, cT + 0.3, t, fo, 7);
 };
-// ---- puffins: a gold "?" medallion on the question (top right, over the sea); it becomes a comment bubble on "COMMENTS"
+// ---- puffins (also the ending): a gold "?" medallion top left on the question; it becomes a comment bubble on "COMMENTS";
+// then the FOLLOW pill appears there and turns into FOLLOWING; a gold "?" pops above it on "BREED" (which breed is next?)
 FX.puffins = (ctx, t, sc) => {
-  const g18 = rv(GRP[18].s), ck = rv(ws(18, 'COMMENTS')), fo = scFo(sc, t, 0.12), X = 880, Y = 560;
-  const sw = seg(t, g18 - 0.05, g18 + 0.2);
+  const g18 = rv(GRP[18].s), ck = rv(ws(18, 'COMMENTS')), g19 = rv(GRP[19].s), tf = rv(ws(19, 'FOLLOW')), tb = rv(ws(19, 'BREED')), fo = scFo(sc, t, 0.12), X = 175, Y = 560;
+  const sw = seg(t, g18 - 0.05, g18 + 0.2), s3 = seg(t, tf - 0.2, tf);
   iconBadge(ctx, qIcon, X, Y, 84, (t - sc.t0 - 0.05) / 0.3, fo * (1 - sw));
-  if (sw > 0) { bubble(ctx, X, Y, 250, 140, 0.5 + 0.5 * sw, t, fo * sw);
-    if (t > ck) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, X, Y, 190, 0.35 * Math.exp(-(t - ck) * 2.5) * fo); ctx.restore(); } }
-};
-// ---- sunset: the FOLLOW pill turns into FOLLOWING; a gold "?" pops above it on "BREED" (which breed is next?)
-FX.sunset = (ctx, t, sc) => {
-  const tf = rv(ws(19, 'FOLLOW')), tb = rv(ws(19, 'BREED')), fo = scFo(sc, t, 0.12);
-  const k = clamp((t - tf + 0.05) / 0.3), x = 830, y = 670;
+  if (sw > 0 && s3 < 1) { bubble(ctx, X, Y, 250, 140, 0.5 + 0.5 * sw, t, fo * sw * (1 - s3));
+    if (t > ck) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, X, Y, 190, 0.35 * Math.exp(-(t - ck) * 2.5) * fo * (1 - s3)); ctx.restore(); } }
+  const k = clamp((t - tf + 0.05) / 0.3), x = X, y = Y; void g19;
   if (k > 0) { const w = 300, h = 92, pressed = clamp((t - tf - 0.35) / 0.2), s = eBack(k) * (1 - 0.06 * Math.sin(pressed * Math.PI));
     ctx.save(); ctx.globalAlpha *= fo; ctx.translate(x, y); ctx.scale(s, s);
     ctx.save(); ctx.shadowColor = 'rgba(255,205,70,0.6)'; ctx.shadowBlur = 30; rr(ctx, -w / 2, -h / 2, w, h, h / 2); ctx.fillStyle = pressed >= 1 ? 'rgba(12,9,5,0.94)' : gold(-h / 2, h / 2); ctx.fill(); ctx.restore();
@@ -506,8 +502,8 @@ FX.sunset = (ctx, t, sc) => {
     if (pressed < 1) { ctx.fillStyle = INK; ctx.fillText('FOLLOW', 0, 14); } else { goldText(ctx, 'FOLLOWING', 0, 14, 36); }
     ctx.restore();
     if (pressed > 0 && pressed < 1) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x, y, 160, 0.4 * (1 - pressed)); ctx.restore(); } }
-  iconBadge(ctx, qIcon, x, y - 118, 48, (t - tb + 0.05) / 0.3, fo);
-  if (t > tb && t < tb + 0.8) sparks(ctx, x, y - 118, tb, t, 12, 13, 150, 0.6);
+  iconBadge(ctx, qIcon, x, y + 118, 48, (t - tb + 0.05) / 0.3, fo);
+  if (t > tb && t < tb + 0.8) sparks(ctx, x, y + 118, tb, t, 12, 13, 150, 0.6);
 };
 // ---- logo outro ----
 let LOGO_IMG = null;

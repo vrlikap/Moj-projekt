@@ -21,3 +21,11 @@
 ## Verzija 3 (nova glazba)
 - Korisniku "Target Lock" nije dobra → izabrao "Nature Report" (The_Mountain, Pixabay, https://pixabay.com/music/corporate-nature-report-146972/), sada `audio/song.mp3`; Target Lock spremljen u `audio/v2_targetlock/song_targetlock.mp3`.
 - SONG_OFF 19,33: puni ritam pjesme ulazi na 21,88 s i pada na catch "And that's not a mistake" (2,55 s). BED_DB −19,0 (dio pjesme koji se koristi je 2,5 LU glasniji od Target Locka, ista osjetna glasnoća). Slika i tekst nepromijenjeni.
+
+## Verzija 4 (nove slike: narančasti pas koji izgleda kao prava pasmina)
+- Korisnik: pas iz v2/v3 ne izgleda kao pravi lundehund (cerek, zdepasto tijelo) → nove slike prema pravoj fotki (`ref/real_lundehund_colors.jpg`: crvenkasto-smeđe/narančasto s bijelim, vitko tijelo, uspravne uši). Tekst, glas i glazba ("Nature Report") isti kao v3.
+- Slike `ref/img/v4/`: 1_hook_b (6 prstiju sprijeda), 2_cliff (3:4, s njorkama), 4_flat, 5_ears (3:4), 6_neck, 7_nets (mol s hrpom mreža, čamac, rorbu), 8_vet (šape vidljive), 9_puffins (leži na stijeni, šape vidljive, tri njorke, zlatno svjetlo). Obje šape i jedna šapa ostaju iz v2 (`ref/img/v2/3a_paws.jpg`, `3_paw.jpg`). Rezerve: 1_hook (5 prstiju), 7_nets_a (deformirani prsti), 8_vet_small (šape se ne vide), 9_puffins_spare (šape u travi), 10_sunset_spare (s leđa).
+- Zalazak izbačen (ChatGPT nije uspio napraviti dobru sliku); slika s njorkama nosi i kraj: "?" → oblačić na "COMMENTS" → FOLLOW → FOLLOWING, "?" na "BREED".
+- Zadnje noge: 4 + 1 prst vidljiv, kao na pravoj fotki (korisnik potvrdio).
+- Raspored: hook tekst preko prsa (y 1000), litica tekst gore manji (58) da ne dira uho, uši tekst dolje (y 1230), veterinar tekst preko prsa (y 1080), medaljoni ne pokrivaju glavu, uši, šape ni rep.
+- QA: cues isti kao v3; smooth 0 zamrznutih, bez skokova.

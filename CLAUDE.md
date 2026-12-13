@@ -206,6 +206,7 @@ Videi su na engleskom; ovo su ideje na hrvatskom. Prije pisanja teksta svaku či
   - easter egg je diskretan, ne razglednica (mops: Kineski zid je bio previše upadljiv);
   - izmjena slike u ChatGPT-u ide u NOVOM chatu sa SAMO tom slikom (inače kopira pozu s reference); dodani detalj mora biti malen i daleko (njuškanje, alge).
 - GLAZBA po serijalu: 1 Čuvaj svog psa = "Breaking news suspense"; 2 Razumij svog psa = "Infinity Love" (suze) i "Motivational Inspiring Piano" (njuškanje); 3 Tajne = "curious background music loop"; 4 Pasmine Imperija = "Epic Cinematic Documentary Trailer – Target Lock (Short Version)". Ulazak basa/benda pada na catch (SONG_OFF). Glazba nikad ne smije odavati zemlju (njuškanje: bez meksičke gitare).
+- OSOBINA PASMINE SE VIDI NA SVAKOJ SLICI: kad je glavna stvar videa tjelesna osobina (lundehund: šest prstiju), ona mora biti jasno vidljiva na SVAKOJ slici gdje je pas, i kad scena govori o nečem drugom; inače "to nije ta pasmina" (lundehund: veterinar).
 - TEMPO glasa je 1.10, ne 1.20 (korisniku je 1.20 bio prebrz; svi videi od njuškanja).
 - BROJKE U TITLU pišu se RIJEČIMA, kao što ih glas izgovara ("TWO WEEKS", "FOUR DEGREES CELSIUS", "FORTY FAHRENHEIT"), ne "2" ni "4" (njuškanje, krpelji). I godine i postoci (bernardinac: "SEVENTEEN OH SEVEN", mops: "FIFTY PERCENT"). Znakovi i kartice (npr. 4°C, 40°F, +50 %) mogu imati brojke.
 - PREGLED se u artifactu pušta u pola rezolucije, izvoz MP4 ostaje 1080×1920 (suze).

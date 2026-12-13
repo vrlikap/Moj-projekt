@@ -2737,9 +2737,27 @@ function earIcon(ctx, s, fold, t, dropT) {
     const a = u < 0.22 ? 1 : 1 - (u - 0.22) / 0.53; ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); fillIcon(ctx, () => teardropPath(ctx, s * 0.1), s * 0.5); ctx.restore(); }
 }
 // gold gut: one winding tube
+// real-looking gut: the large intestine as a bumpy frame (haustra) around coiled, wavy small intestine
+function smoothPts(pts, n = 3) { for (let k = 0; k < n; k++) { const o = [pts[0]]; for (let i = 0; i < pts.length - 1; i++) { const [x0, y0] = pts[i], [x1, y1] = pts[i + 1]; o.push([0.75 * x0 + 0.25 * x1, 0.75 * y0 + 0.25 * y1], [0.25 * x0 + 0.75 * x1, 0.25 * y0 + 0.75 * y1]); } o.push(pts[pts.length - 1]); pts = o; } return pts; }
+function wavyPath(ctx, pts, amp, wl, s) {   // pts in icon units; sideways sine waves along the (smoothed) path
+  pts = smoothPts(pts); let d = 0; ctx.beginPath();
+  for (let i = 0; i < pts.length; i++) { const p = pts[Math.max(0, i - 1)], q = pts[Math.min(pts.length - 1, i + 1)], dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1;
+    if (i) d += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    const w = amp * Math.sin(d / wl * TAU), x = (pts[i][0] - dy / L * w) * s, y = (pts[i][1] + dx / L * w) * s;
+    i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+}
+const GUT_LARGE = [[0.08, 0.86], [0.40, 0.86], [0.72, 0.64], [0.72, -0.70], [-0.72, -0.70], [-0.72, 0.64], [-0.52, 0.78]];
+const GUT_SMALL = [[-0.40, -0.40], [0.40, -0.40], [0.48, -0.26], [0.40, -0.12], [-0.40, -0.12], [-0.48, 0.02], [-0.40, 0.16], [0.40, 0.16], [0.48, 0.30], [0.40, 0.44], [-0.22, 0.44], [-0.22, 0.62]];
 function gutIcon(ctx, s) {
-  strokeGold(ctx, () => { ctx.beginPath(); ctx.moveTo(-0.5 * s, -0.7 * s); ctx.lineTo(0.34 * s, -0.7 * s); ctx.arc(0.34 * s, -0.48 * s, 0.22 * s, -Math.PI / 2, Math.PI / 2); ctx.lineTo(-0.34 * s, -0.26 * s);
-    ctx.arc(-0.34 * s, -0.04 * s, 0.22 * s, -Math.PI / 2, Math.PI / 2, true); ctx.lineTo(0.34 * s, 0.18 * s); ctx.arc(0.34 * s, 0.4 * s, 0.22 * s, -Math.PI / 2, Math.PI / 2); ctx.lineTo(-0.2 * s, 0.62 * s); ctx.lineTo(-0.2 * s, 0.86 * s); }, s * 0.19, -s, s);
+  // large intestine: a thick smooth tube with dark rings across it (the bulges of a real colon)
+  strokeGold(ctx, () => wavyPath(ctx, GUT_LARGE, 0, 1, s), s * 0.2, -s, s);
+  let pts = smoothPts(GUT_LARGE), d = 0, next = 0.07; ctx.save(); ctx.strokeStyle = INK; ctx.lineWidth = s * 0.035; ctx.lineCap = 'round';
+  for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], L = Math.hypot(x1 - x0, y1 - y0); d += L;
+    if (d >= next && d < 3.9) { next += 0.15; const nx = -(y1 - y0) / L, ny = (x1 - x0) / L, h = 0.075;
+      ctx.beginPath(); ctx.moveTo((x1 - nx * h) * s, (y1 - ny * h) * s); ctx.quadraticCurveTo((x1 + (x1 - x0) / L * 0.03) * s, (y1 + (y1 - y0) / L * 0.03) * s, (x1 + nx * h) * s, (y1 + ny * h) * s); ctx.stroke(); } }
+  ctx.restore();
+  // small intestine: soft wavy loops inside
+  strokeGold(ctx, () => wavyPath(ctx, GUT_SMALL, 0.03, 0.26, s), s * 0.1, -s, s);
 }
 // small gold dog silhouette (side view, pointed ears, curled tail)
 const DOG_SIL = [[-0.62, -0.12], [-0.74, -0.32], [-0.64, -0.52], [-0.46, -0.54], [-0.38, -0.4], [-0.5, -0.36], [-0.48, -0.2], [0.28, -0.2], [0.38, -0.44], [0.4, -0.74], [0.5, -0.57], [0.56, -0.54], [0.8, -0.42], [0.82, -0.33], [0.6, -0.27], [0.52, -0.08], [0.5, 0.14], [0.48, 0.64], [0.36, 0.64], [0.34, 0.22], [-0.36, 0.22], [-0.4, 0.64], [-0.52, 0.64], [-0.6, 0.16]];

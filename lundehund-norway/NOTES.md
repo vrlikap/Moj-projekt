@@ -30,3 +30,6 @@
 - Zadnje noge: 4 + 1 prst vidljiv, kao na pravoj fotki (korisnik potvrdio).
 - Raspored: hook tekst preko prsa (y 1000), litica tekst gore manji (58) da ne dira uho, uši tekst dolje (y 1230), veterinar tekst preko prsa (y 1080), medaljoni ne pokrivaju glavu, uši, šape ni rep.
 - QA: cues isti kao v3; smooth 0 zamrznutih, bez skokova.
+
+## Verzija 5 (crijeva kao prava)
+- Korisnik: crijevo u medaljonu veterinara (na "SERIOUS GUT") bilo od ravnih crta → nacrtano kao pravo crijevo: debelo crijevo je deblja zlatna cijev s tamnim prstenovima (nabori), uokviruje tanko crijevo koje vijuga u valovitim petljama. Ništa drugo nije mijenjano.

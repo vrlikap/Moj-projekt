@@ -1,6 +1,6 @@
 // ===== scenes: Dog Imperium breed video: Doberman (Pasmine Imperija; Europe, Thuringia / Apolda easter egg) – timeline, camera, captions, per-sentence animations =====
 const T_END = Math.round((VO_DUR + TAIL) * FPS) / FPS;
-const LOGO_T = 33.00;                               // last word "breed." ends 32.98 (voice 33.07)
+const LOGO_T = 34.90;                               // last word "breed." ends 34.87 (voice 34.98; v2 new Dean take)
 const TR = 0.10;                                    // cut transition (<= 4 frames)
 let IMG = {};                                       // filled by main.js (all loaded images by key)
 const rv = s => s - LEAD;                           // reveal time of a spoken word (never late)
@@ -494,7 +494,7 @@ FX.hall = (ctx, t, sc) => {
 // on "HE DIDN'T SURVIVE" the picture darkens slowly at the edges
 FX.guam = (ctx, t, sc) => {
   const g10 = rv(GRP[10].s), wT = rv(ws(10, 'WAR')), g11 = rv(GRP[11].s), kT = rv(ws(11, 'KURT')), g12 = rv(GRP[12].s), hT = rv(ws(12, 'HIDDEN')), g13 = rv(GRP[13].s), fo = scFo(sc, t, 0.12);
-  const dk = eIO(seg(t, g13 - 0.05, g13 + 0.9)) * fo;
+  const dk = eIO(seg(t, g13 - 0.05, g13 + 0.9));   // not tied to the 0.12 s FX fade: it leaves with the cut itself
   if (dk > 0) { const g = ctx.createRadialGradient(W / 2, H * 0.5, 200, W / 2, H * 0.5, 1150); g.addColorStop(0, `rgba(0,0,0,${0.18 * dk})`); g.addColorStop(1, `rgba(0,0,0,${0.62 * dk})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
   const mo = 1 - seg(t, g11 - 0.1, g11 + 0.15);
   if (mo > 0) iconBadge(ctx, medalIcon, 170, 1490, 96, (t - g10 + 0.05) / 0.3, fo * mo);

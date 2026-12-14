@@ -9,9 +9,9 @@ import json, subprocess, os
 TAIL, FPS = 4.2, 30
 VO = json.load(open('audio/cues.json'))['duration']
 T_END = round((VO + TAIL) * FPS) / FPS
-LOGO_T = float(os.environ.get("LOGO_T", "33.00"))   # last word "breed." ends 32.98; must match scenes.js
+LOGO_T = float(os.environ.get("LOGO_T", "34.90"))   # v2: last word "breed." ends 34.87; must match scenes.js
 BED_DB = float(os.environ.get("BED_DB", "-20.6"))   # used part of Target Lock is -12.5 LUFS; -33.1 - LUFS = the level the user approved on the basenji (v7/v16)
-SONG_OFF = float(os.environ.get("SONG_OFF", "12.53"))   # Target Lock bass drop at 15.11 s lands on the catch "And (it still carries his name)" at 2.58 s; melody (>400 Hz) present from the first frame (hp400 -20..-26 dB, no quiet hole)
+SONG_OFF = float(os.environ.get("SONG_OFF", "12.44"))   # Target Lock bass drop at 15.11 s lands on the catch "And (it still carries his name)" at 2.67 s (v2 voice; v1 12.53 / 2.58 s); melody (>400 Hz) present from the first frame (hp400 -20..-26 dB, no quiet hole)
 # v8: user: "Muzika krene sekundu posli" -> under the ducked bed that quiet stretch was inaudible, so the music seemed to start only at the slam.
 # Fix: the bed opens with the full-energy bars just before the quiet stretch (song 44.47-45.85) and cuts straight to 46.97,
 # so music plays from the first frame and the slam (47.04) still lands at 1.45 s, on the catch. HEAD=0 restores v2-v7.
@@ -29,8 +29,8 @@ LIFT_DB = float(os.environ.get("LIFT_DB", "0"))   # v14: 0 (the un-ducked start 
 # v13: user: "Opet na pocetku nema zvuka daj da krene uz govor" -> the hook voice runs without a pause until "bark." (1.3 s), so the
 # sidechain held the music down the whole time and it was only heard on the catch (that is why v7-v12 all "started late").
 # Fix: no ducking at the start: the un-ducked bed plays until DUCK_A, then crossfades into the ducked bed by DUCK_B.
-DUCK_A = float(os.environ.get("DUCK_A", "2.58"))   # the catch "And"
-DUCK_B = float(os.environ.get("DUCK_B", "4.0"))
+DUCK_A = float(os.environ.get("DUCK_A", "2.67"))   # the catch "And" (v2 voice)
+DUCK_B = float(os.environ.get("DUCK_B", "4.1"))
 START_DB = float(os.environ.get("START_DB", "0"))   # level of the un-ducked start relative to the bed
 import os
 LOGO_DB = float(os.environ.get('LOGO_DB', '-10.2'))   # 'Elegant piano logo' (Universfield, Pixabay): 3 notes on ring start / ring / logo reveal

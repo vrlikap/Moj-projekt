@@ -44,3 +44,11 @@ Artifact: https://claude.ai/artifact/DA4jxjjikEKAZMwW6FYn1N · izvoz `export/dob
   · stepenice (FOLLOW → FOLLOWING, "?" na BREED) · logo.
 - Istaknute riječi sve ZLATNE (video o pasmini, nema prave opasnosti/rješenja); puni efekt: TAX COLLECTOR, NAME, LOYAL, NAMED, KURT.
 - QA: cues bez kašnjenja (0.058–0.183 s ranije); cijeli video samo rezovi 3–4 kadra; smooth bez skokova; errs čist.
+
+## Verzija 2 (novi Dean)
+Korisnik: "Jel tebi ovo zvuci ka od deana glas". Mjerenje: v1 glas F0 107 Hz / boja 1074 Hz (najdublji i najtamniji do sada; ostali videi 110–120 Hz / 1093–1187 Hz).
+Korisnik je generirao novi glas (isti tekst, Dean pvc s50 sim75 v4): F0 115 Hz / boja 1122 Hz = kao basenji. Stari glas i miks u `audio/v1_voice/`.
+- tighten: 41,09 s → 34,97 s; FA: svih 121 riječi; "the" (town's), "a" (Doberman), "in" (the comments) stopljene sa susjednom riječi (spektrogram), ništa preskočeno.
+- LOGO_T 34.90 (breed završava 34.87), video 39,17 s. Glazba: SONG_OFF 12.44 (drop na "And" 2.67 s), DUCK_A 2.67 / DUCK_B 4.1, BED_DB −20.6 (dio pjesme −12.6 LUFS); miks −14.8 LUFS.
+- Potamnjenje na "He didn't survive" odvojeno od FX-fadea (rez Guam → šetnja bio 5 kadrova, sad 4).
+- QA: cues bez kašnjenja; cijeli video samo rezovi 3–4 kadra. Izvoz `export/doberman_v2.mp4`.

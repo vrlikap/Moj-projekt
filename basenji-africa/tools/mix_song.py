@@ -15,7 +15,10 @@ SONG_OFF = float(os.environ.get("SONG_OFF", "45.57"))   # v2-v7 "Epic Cinematic 
 # v8: user: "Muzika krene sekundu posli" -> under the ducked bed that quiet stretch was inaudible, so the music seemed to start only at the slam.
 # Fix: the bed opens with the full-energy bars just before the quiet stretch (song 44.47-45.85) and cuts straight to 46.97,
 # so music plays from the first frame and the slam (47.04) still lands at 1.45 s, on the catch. HEAD=0 restores v2-v7.
-HEAD = os.environ.get("HEAD", "44.47:45.85:46.97")
+HEAD = os.environ.get("HEAD", "0")   # v9: back to 0 (plain SONG_OFF), the user did not want music under the first second
+# v9: user: "Ne odma sa zvukon" -> the music must NOT start together with the voice: silent for the first second,
+# fades in from IN_T over 0.15 s, the slam still lands on the catch "So" (1.45 s). IN_T=0 = music from frame 0 (v2-v7).
+IN_T = float(os.environ.get("IN_T", "1.0"))
 import os
 LOGO_DB = float(os.environ.get('LOGO_DB', '-10.2'))   # 'Elegant piano logo' (Universfield, Pixabay): 3 notes on ring start / ring / logo reveal
 LOGO_FILE = os.environ.get('LOGO_FILE', 'audio/logo_sound_bark.wav')
@@ -27,7 +30,7 @@ if HEAD != "0":
 else:
     src = f"[1:a]atrim={SONG_OFF}:{SONG_OFF + LOGO_T},asetpts=PTS-STARTPTS,"
 fc = (f"{src}aformat=sample_rates=48000:channel_layouts=stereo,"
-      f"volume={BED_DB}dB,afade=t=out:st={LOGO_T - 0.35:.2f}:d=0.35[bed];"
+      f"volume={BED_DB}dB,{f'afade=t=in:st={IN_T}:d=0.15,' if IN_T > 0 else ''}afade=t=out:st={LOGO_T - 0.35:.2f}:d=0.35[bed];"
       f"[2:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={LOGO_DB}dB,"
       f"afade=t=in:d=0.01,adelay={int((LOGO_T + 0.08) * 1000)}|{int((LOGO_T + 0.08) * 1000)}[logo];"
       f"[0:a]aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:{T_END},asplit=2[vo][key];"

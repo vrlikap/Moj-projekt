@@ -86,3 +86,6 @@ Korisnik: mačka premalo vidljiva, "once a year" preprosto, ikona preskakanja og
 
 ## Verzija 8 (14. 12. 2026.)
 - Korisnik: "Muzika krene sekundu posli" → pjesma je od 45,9 do 47,0 s tiha, a ispod stišanog i "duckanog" beda to se nije čulo, pa je glazba počinjala tek s udarcem na 1,45 s. Sad bed počinje punim taktovima prije tihog dijela (pjesma 44,47–45,85 s) i reže ravno na 46,97 s (`HEAD` u `tools/mix_song.py`, HEAD=0 vraća staro): glazba svira od prvog kadra, udarac (47,04 s u pjesmi) i dalje pada na catch "So" (1,45 s). BED_DB −23 ostaje. Slika ista kao v5. Izvoz: `export/basenji_v8.mp4`.
+
+## Verzija 9 (14. 12. 2026.)
+- Korisnik: "Ne odma sa zvukon" (glazba ne smije krenuti zajedno s glasom; v8 je krivo shvatio "krene sekundu posli" kao žalbu) → v8 rez (`HEAD`) vraćen na 0 (pjesma opet od SONG_OFF 45,57). Prva sekunda bez glazbe, od 1,0 s glazba se pojavi (fade-in 0,15 s, `IN_T` u `tools/mix_song.py`), udarac i dalje na "So" (1,45 s). BED_DB −23 ostaje. Slika ista kao v5. Izvoz: `export/basenji_v9.mp4`.

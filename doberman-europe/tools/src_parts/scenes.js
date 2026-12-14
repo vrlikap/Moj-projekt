@@ -379,9 +379,14 @@ function medalIcon(ctx, s) {
   starPath(ctx, 0, 0.34 * s, 0.34 * s); ctx.fillStyle = INK; ctx.fill();
 }
 // gold shield (fearless)
-function shieldIcon(ctx, s) { fillIcon(ctx, () => shieldPath(ctx, s * 0.92), s, 0.09); ctx.fillStyle = 'rgba(255,250,225,0.35)'; ctx.beginPath(); ctx.ellipse(-s * 0.4, -s * 0.3, s * 0.09, s * 0.3, 0, 0, TAU); ctx.fill(); }
+function shieldIcon(ctx, s, ck = 0) { fillIcon(ctx, () => shieldPath(ctx, s * 0.92), s, 0.09); ctx.fillStyle = 'rgba(255,250,225,0.35)'; ctx.beginPath(); ctx.ellipse(-s * 0.4, -s * 0.3, s * 0.09, s * 0.3, 0, 0, TAU); ctx.fill();
+  ck = clamp(ck); if (ck > 0) { const P = [[-s * 0.36, s * 0.02], [-s * 0.08, s * 0.32], [s * 0.42, -s * 0.3]]; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = s * 0.15; ctx.strokeStyle = INK;
+    ctx.beginPath(); ctx.moveTo(...P[0]); if (ck < 0.4) { const k = ck / 0.4; ctx.lineTo(lerp(P[0][0], P[1][0], k), lerp(P[0][1], P[1][1], k)); } else { const k = (ck - 0.4) / 0.6; ctx.lineTo(...P[1]); ctx.lineTo(lerp(P[1][0], P[2][0], k), lerp(P[1][1], P[2][1], k)); } ctx.stroke(); } }
 // gold heart (loyal)
-function heartIcon(ctx, s) { fillIcon(ctx, () => heartPath(ctx, s * 0.95), s, 0.09); }
+function redFill(ctx, s) { const f = ctx.createLinearGradient(0, -s, 0, s); f.addColorStop(0, '#FF7A6E'); f.addColorStop(0.4, '#F0281E'); f.addColorStop(0.8, '#B5110E'); f.addColorStop(1, '#D21A14'); return f; }
+function heartIcon(ctx, s) { const sp = shadowSprite(`rheart|${Math.round(s)}`, 2.2 * s, 2.2 * s, 26, 'rgba(255,40,30,0.55)', c => heartPath((c.translate(1.1 * s, 1.1 * s), c), s * 0.95)); ctx.drawImage(sp.c, -1.1 * s - sp.pad, -1.1 * s - sp.pad);
+  heartPath(ctx, s * 0.95); ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(4, s * 0.09); ctx.strokeStyle = INK; ctx.stroke(); ctx.fillStyle = redFill(ctx, s); ctx.fill();
+  ctx.save(); heartPath(ctx, s * 0.95); ctx.clip(); ctx.fillStyle = 'rgba(255,235,225,0.35)'; ctx.beginPath(); ctx.ellipse(-s * 0.4, -s * 0.32, s * 0.14, s * 0.26, -0.5, 0, TAU); ctx.fill(); ctx.restore(); }
 // gold shield with a black paw (feel safe)
 function shieldPawIcon(ctx, s) {
   shieldIcon(ctx, s); ctx.fillStyle = INK;
@@ -402,7 +407,7 @@ function whistleIcon(ctx, s) {   // side view: flat mouthpiece on the left, roun
 // gold house with a black heart (family)
 function homeIcon(ctx, s) {
   fillIcon(ctx, () => { ctx.beginPath(); ctx.moveTo(0, -0.9 * s); ctx.lineTo(0.92 * s, -0.05 * s); ctx.lineTo(0.68 * s, -0.05 * s); ctx.lineTo(0.68 * s, 0.82 * s); ctx.lineTo(-0.68 * s, 0.82 * s); ctx.lineTo(-0.68 * s, -0.05 * s); ctx.lineTo(-0.92 * s, -0.05 * s); ctx.closePath(); }, s, 0.08);
-  ctx.save(); ctx.translate(0, 0.3 * s); heartPath(ctx, 0.34 * s); ctx.fillStyle = INK; ctx.fill(); ctx.restore();
+  ctx.save(); ctx.translate(0, 0.3 * s); heartPath(ctx, 0.36 * s); ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(4, s * 0.08); ctx.strokeStyle = INK; ctx.stroke(); ctx.fillStyle = redFill(ctx, 0.36 * s); ctx.fill(); ctx.restore();
 }
 // gold engraved tag (w x h) hanging from a point above it; text engraves letter by letter (rev 0..1); rot = swing
 function goldTag(ctx, x, y, w, h, text, rev, a, rot, fs, chain = 'ring') {
@@ -415,7 +420,7 @@ function goldTag(ctx, x, y, w, h, text, rev, a, rot, fs, chain = 'ring') {
   ctx.fillStyle = 'rgba(255,250,225,0.35)'; ctx.beginPath(); ctx.ellipse(-w * 0.28, -h * 0.22, w * 0.18, h * 0.08, -0.15, 0, TAU); ctx.fill();
   const n = Math.floor(clamp(rev) * text.length + 1e-6);
   if (n > 0) { ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `900 ${fs}px ${SERIF}`; try { ctx.letterSpacing = '3px'; } catch (e) { }
-    const full = ctx.measureText(text).width, part = text.slice(0, n), x0 = (chain !== 'ring' ? h * 0.3 : 0) - full / 2;
+    const full = ctx.measureText(text).width, part = text.slice(0, n), x0 = -full / 2;
     ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(255,245,210,0.55)'; ctx.fillText(part, x0 + 1.5, 3.5); ctx.fillStyle = INK; ctx.fillText(part, x0, 2); }
   ctx.restore();
 }
@@ -424,7 +429,7 @@ function goldTag(ctx, x, y, w, h, text, rev, a, rot, fs, chain = 'ring') {
 // and locks on the real leather money satchel (blinks 3x)
 FX.hook = (ctx, t, sc) => {
   const pT = rv(ws(0, 'PROTECT')), cT = rv(ws(0, 'COLLECTOR')), tT = rv(ws(0, 'TAX')), fo = scFo(sc, t), X = 880, Y = 700, R = 92;
-  iconBadge(ctx, shieldIcon, X, Y, R, (t + 0.25) / 0.3, fo);
+  iconBadge(ctx, (c, s) => shieldIcon(c, s, (t - pT) / 0.3), X, Y, R, (t + 0.25) / 0.3, fo);
   pop(ctx, X, Y, R, pT + 0.05, t, fo, 5);
   if (t > tT - 0.25) { const [x, y] = lockAt(ctx, t, sc, ...px(216, 1246), cT + 0.05, 78, [X, Y], 1, tT - 0.25, sc.t1); if (t > cT + 0.1 && t < cT + 0.9) sparks(ctx, x, y, cT + 0.1, t, 10, 3, 150, 0.55); }
 };
@@ -478,7 +483,7 @@ FX.hill = (ctx, t, sc) => {
   const gT = rv(ws(7, 'GUARD')), aT = rv(ws(7, 'ALERT')), fT = rv(ws(7, 'FEARLESS')), lT = rv(ws(7, 'LOYAL')), fo = scFo(sc, t, 0.12), X = 915, Y = 430, R = 82;
   const ap = clamp((t - sc.t0 - 0.05) / 0.3); if (ap <= 0) return;
   ringBadge(ctx, X, Y, R, fo, eBack(ap));
-  const items = [[(c, s) => dogSil(c, s * 1.25), sc.t0 + 0.05], [eyeIcon, aT], [shieldIcon, fT], [heartIcon, lT]];
+  const items = [[(c, s) => dogSil(c, s * 1.25), sc.t0 + 0.05], [eyeIcon, aT], [(c, s) => shieldIcon(c, s, (t - fT - 0.1) / 0.3), fT], [heartIcon, rv(ws(7, 'AND'))]];
   items.forEach(([ic, T0], i) => { const nx = items[i + 1] ? items[i + 1][1] : 1e9, a = clamp((t - T0 + 0.08) / 0.18) * (1 - clamp((t - nx + 0.08) / 0.12)); if (a <= 0) return;
     const k = eBack(clamp((t - T0 + 0.08) / 0.3)); ctx.save(); ctx.globalAlpha *= fo * a; ctx.translate(X, Y + R * 0.04); ctx.scale(k * Math.max(ap, 0.01), k * Math.max(ap, 0.01)); ic(ctx, R * 0.6); ctx.restore(); });
   pop(ctx, X, Y, R, gT + 0.08, t, fo, 3); for (const [, T0] of items.slice(1)) pop(ctx, X, Y, R, T0 + 0.08, t, fo, 5);
@@ -501,7 +506,7 @@ FX.guam = (ctx, t, sc) => {
   pop(ctx, 170, 1490, 96, wT + 0.1, t, fo * mo, 5);
   const TX = 230, TY = 1500, ta = clamp((t - g11 + 0.05) / 0.3);
   if (ta > 0) { const drop = 1 - eOut(ta), sw = Math.sin((t - g11) * 5) * 0.1 * Math.exp(-Math.max(0, t - g11) * 1.6);
-    goldTag(ctx, TX, TY - 120 * drop, 330, 150, 'KURT', (t - kT) / 0.3, fo * eOut(clamp(ta * 1.6)) * (1 - 0.35 * dk), sw, 64, 'chain'); }
+    goldTag(ctx, TX, TY - 120 * drop, 360, 150, 'KURT', (t - kT) / 0.3, fo * eOut(clamp(ta * 1.6)) * (1 - 0.35 * dk), sw, 64, 'chain'); }
   pop(ctx, TX, TY, 150, kT + 0.3, t, fo, 9);
   if (t > g12 - 0.1 && t < g13 + 0.2) { const [x, y] = lockAt(ctx, t, sc, ...px(950, 730), hT + 0.05, 72, [TX, TY - 40], 1, g12 - 0.1, g13 + 0.2); if (t > hT + 0.1 && t < hT + 0.9) sparks(ctx, x, y, hT + 0.1, t, 10, 3, 140, 0.55); }
 };
@@ -509,7 +514,7 @@ FX.guam = (ctx, t, sc) => {
 FX.walk = (ctx, t, sc) => {
   const tdT = rv(GRP[14].s), dT = rv(ws(15, 'DAILY')), wkT = rv(ws(15, 'WALKS')), trT = rv(ws(15, 'TRAINING')), fo = scFo(sc, t, 0.12), X = 150, Y = 780, R = 88;
   const s1 = seg(t, wkT - 0.1, wkT + 0.12), s2 = seg(t, trT - 0.1, trT + 0.1);
-  if (s1 < 1) stopwatch(ctx, X, Y, R * 0.92, clamp((t - tdT - 0.1) / 0.3), t, 1.0, fo * (1 - s1));
+  if (s1 < 1) stopwatch(ctx, X, Y, R * 0.92, clamp((t - tdT - 0.1) / 0.3), t, (t - tdT) * 4.5, fo * (1 - s1));
   if (s1 > 0) ringBadge(ctx, X, Y, R, fo, eBack(clamp(0.6 + 0.4 * s1)));
   if (s1 > 0 && s2 < 1) { ctx.save(); ctx.globalAlpha *= fo * s1 * (1 - s2); ctx.translate(X, Y); const k = eBack(clamp(s1)); ctx.scale(k, k); pawIcon(ctx, R * 0.55); ctx.restore(); }
   if (s2 > 0) { ctx.save(); ctx.globalAlpha *= fo * s2; ctx.translate(X + 6, Y + 4); const k = eBack(clamp(s2)); ctx.scale(k, k); whistleIcon(ctx, R * 0.6); ctx.restore();

@@ -59,3 +59,11 @@ Korisnik: "Covik stoji isto na svakoj slici u istoj pozi ko luđak". Nove slike 
 - 04 stražar: jesenski sumrak na trgu, lipa, fontana; čovjek diže fenjer prema vratima, pas zuri u vrata. Mjesec (905, 560); sjaj fenjera na px(678, 775).
 - 05 štenara: čovjek čuči i pruža ruku mješancima, doberman mirno stoji. Medaljon s tri psa premješten gore lijevo (160, 640) iznad krova štenare (dolje je prekrivao šape mješanaca).
 - QA: cijeli video samo rezovi 3–4 kadra; smooth bez skokova; cues bez kašnjenja. Glas i miks nepromijenjeni. Izvoz `export/doberman_v3.mp4`.
+
+## Verzija 4 (KURT, srca, kvačica, štoperica)
+Korisnik: "Kurt ti nije na sredini i titra ti srce smo rekli crveno opet me jebes stit nema kvacicu i štoperica ne radi".
+- KURT: tekst točno na sredini pločice (bio pomaknut udesno zbog rupe), pločica 360 široka, rupa ostaje lijevo.
+- Srca CRVENA (crni rub, crveni sjaj): LOYAL na brdu i srce u kući (FAMILY). Srce na brdu dolazi na "AND" umjesto na "LOYAL" (prije se vidjelo samo 0,4 s pred rez pa je bljesnulo).
+- Štit s crnom kvačicom: hook (kvačica se iscrta na PROTECT) i brdo (FEARLESS). Štit sa šapom (SAFE) ostaje sa šapom.
+- Štoperica u šetnji: kazaljka se vrti (prije je stajala jer je kut bio fiksan).
+- QA: cijeli video samo rezovi 3–4 kadra, smooth bez skokova. Izvoz `export/doberman_v4.mp4`.

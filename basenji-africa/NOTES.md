@@ -92,3 +92,6 @@ Korisnik: mačka premalo vidljiva, "once a year" preprosto, ikona preskakanja og
 
 ## Verzija 10 (14. 12. 2026.)
 - Korisnik: "Pa nisi napravija nista" → v7, v8 i v9 su na početku zvučali isto: ispod gustog glasa stišana glazba (−23 dB + ducking) se nije čula, pa je "krenula" tek s udarcem na "So". Na pitanje je korisnik izabrao "Od prvog kadra": vraćen rez iz v8 (`HEAD` 44,47:45,85:46,97, puni taktovi umjesto tihog dijela), `IN_T` = 0, a taj početak (0–1,38 s) je pojačan za +6 dB (`HEAD_DB`), da se glazba stvarno čuje od prvog kadra. Udarac i dalje na "So" (1,45 s). Ostatak glazbe ostaje na −23 dB. Slika ista kao v5. Izvoz: `export/basenji_v10.mp4`.
+
+## Verzija 11 (14. 12. 2026.)
+- Korisnik na v10: "Ne sviđa mi se ovo izgleda ko da je kidano" → rez iz v8/v10 izbačen (HEAD=0): pjesma opet teče bez reza od SONG_OFF 45,57. Umjesto reza tihi dio pjesme prije udarca je glatko pojačan krivuljom (`LIFT_DB` +10: 0 dB do 0,3 s, raste do +10 dB do 0,8 s, drži, vraća se na 0 dB u 30 ms prije udarca na 1,47 s). Izmjereno (glazba ispod glasa): početak je sad iste glasnoće kao ostatak glazbe u videu (v10 je bio oko 6 dB glasniji pa je nakon udarca "pao"). Udarac i dalje na "So". Slika ista kao v5. Izvoz: `export/basenji_v11.mp4`.

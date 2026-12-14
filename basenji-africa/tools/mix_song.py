@@ -15,13 +15,17 @@ SONG_OFF = float(os.environ.get("SONG_OFF", "45.57"))   # v2-v7 "Epic Cinematic 
 # v8: user: "Muzika krene sekundu posli" -> under the ducked bed that quiet stretch was inaudible, so the music seemed to start only at the slam.
 # Fix: the bed opens with the full-energy bars just before the quiet stretch (song 44.47-45.85) and cuts straight to 46.97,
 # so music plays from the first frame and the slam (47.04) still lands at 1.45 s, on the catch. HEAD=0 restores v2-v7.
-HEAD = os.environ.get("HEAD", "44.47:45.85:46.97")   # v10: head back on (v9 had set it to 0)
+HEAD = os.environ.get("HEAD", "0")   # v11: cut removed again (user on v10: "izgleda ko da je kidano")
 # v9: user: "Ne odma sa zvukon" -> the music must NOT start together with the voice: silent for the first second,
 # fades in from IN_T over 0.15 s, the slam still lands on the catch "So" (1.45 s). IN_T=0 = music from frame 0 (v2-v7).
 IN_T = float(os.environ.get("IN_T", "0"))   # v10: 0 again
 # v10: user: "Pa nisi napravija nista" -> v7/v8/v9 sounded the same at the start: under the dense voice the ducked bed at -23 dB was buried,
 # so the music was heard only from the slam. The head (0 .. a1-a0) is lifted by HEAD_DB so the music is heard from the first frame.
-HEAD_DB = float(os.environ.get("HEAD_DB", "6.0"))
+HEAD_DB = float(os.environ.get("HEAD_DB", "6.0"))   # only used when HEAD is on
+# v11: no cut: the song plays on from SONG_OFF untouched, and its quiet stretch before the slam is lifted with a smooth gain curve
+# (0 dB for the first 0.3 s, rising to +LIFT_DB by 0.8 s, held, back to 0 dB in the 30 ms before the slam at 1.47 s), so the music
+# is heard from the first frame and flows into the slam on "So". LIFT_DB=0 = v7/v9 start.
+LIFT_DB = float(os.environ.get("LIFT_DB", "10.0"))
 import os
 LOGO_DB = float(os.environ.get('LOGO_DB', '-10.2'))   # 'Elegant piano logo' (Universfield, Pixabay): 3 notes on ring start / ring / logo reveal
 LOGO_FILE = os.environ.get('LOGO_FILE', 'audio/logo_sound_bark.wav')
@@ -31,7 +35,10 @@ if HEAD != "0":
     src = (f"[1:a]asplit=2[s1][s2];[s1]atrim={a0}:{a1},asetpts=PTS-STARTPTS,volume={HEAD_DB}dB,afade=t=out:st={a1 - a0 - 0.012:.3f}:d=0.012[h1];"
            f"[s2]atrim={b0}:{b0 + LOGO_T - (a1 - a0)},asetpts=PTS-STARTPTS,afade=t=in:d=0.012[h2];[h1][h2]concat=n=2:v=0:a=1,")
 else:
-    src = f"[1:a]atrim={SONG_OFF}:{SONG_OFF + LOGO_T},asetpts=PTS-STARTPTS,"
+    g = 10 ** (LIFT_DB / 20)
+    lift = (f"volume='if(lt(t,0.3),1,if(lt(t,0.8),pow(10,{LIFT_DB}*(t-0.3)/0.5/20),if(lt(t,1.44),{g:.4f},"
+            f"if(lt(t,1.47),{g:.4f}-{g - 1:.4f}*(t-1.44)/0.03,1))))':eval=frame," if LIFT_DB else "")
+    src = f"[1:a]atrim={SONG_OFF}:{SONG_OFF + LOGO_T},asetpts=PTS-STARTPTS,{lift}"
 fc = (f"{src}aformat=sample_rates=48000:channel_layouts=stereo,"
       f"volume={BED_DB}dB,{f'afade=t=in:st={IN_T}:d=0.15,' if IN_T > 0 else ''}afade=t=out:st={LOGO_T - 0.35:.2f}:d=0.35[bed];"
       f"[2:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={LOGO_DB}dB,"

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Mix for the Basenji video (Pasmine Imperija) -> audio/mix.mp3 (length = voice + 4.2 s logo tail).
-- bed: audio/song.mp3 (v15 = v13: 'Epic Opener Trailer', Hot_Dope, Pixabay 125629; PaulYudin 'Epic Cinematic Trailer' (v2-v11, v14) is in audio/v2_paulyudin/, v1 'Nature Report' in audio/v1_naturereport/) from SONG_OFF;
-   ducked under the voice (sidechain); fades out in 0.35 s right after the last word ("safe").
+"""Mix for the Doberman video (Pasmine Imperija) -> audio/mix.mp3 (length = voice + 4.2 s logo tail).
+- bed: audio/song.mp3 = "Epic Cinematic Documentary Trailer - Target Lock (Short Version)" (BreakzStudios, Pixabay; same file as the ridgeback and St. Bernard videos)
+   from SONG_OFF; NOT ducked under the hook (it has no pause), ducked under the voice (sidechain) from the catch; fades out in 0.35 s at the logo.
 - logo: audio/logo_sound_bark.wav (Dog Imperium sonic signature: 'Elegant piano logo' + ONE quiet bark near the end of the last note; the plain piano is audio/logo_sound.mp3),
   starts 0.08 s after the logo begins, ~3 dB below the voice section.
 - final loudness -14 LUFS, true peak -1.5 dBTP."""
@@ -9,9 +9,9 @@ import json, subprocess, os
 TAIL, FPS = 4.2, 30
 VO = json.load(open('audio/cues.json'))['duration']
 T_END = round((VO + TAIL) * FPS) / FPS
-LOGO_T = float(os.environ.get("LOGO_T", "35.68"))   # last word "breed." ends 35.66; must match scenes.js
-BED_DB = float(os.environ.get("BED_DB", "-27.6"))   # v16: climax section is -5.5 LUFS (4.6 dB louder than PaulYudin -10.1), so -23.0 - 4.6 keeps the level the user set in v7
-SONG_OFF = float(os.environ.get("SONG_OFF", "76.63"))   # v16 Hot_Dope: user "Triba nac zvuk di je odma ton": at 21.45 (v12-v15) the melody drops out for the first 1.3 s (only low drums, a phone plays nothing); now the climax section after the big slam at 75.6 s: melody (>400 Hz) present the whole time, the downbeat at 78.08 s lands on the catch "So" at 1.45 s, continuous to the logo (song 112.3 s, section lasts to 114.3 s)
+LOGO_T = float(os.environ.get("LOGO_T", "33.00"))   # last word "breed." ends 32.98; must match scenes.js
+BED_DB = float(os.environ.get("BED_DB", "-20.6"))   # used part of Target Lock is -12.5 LUFS; -33.1 - LUFS = the level the user approved on the basenji (v7/v16)
+SONG_OFF = float(os.environ.get("SONG_OFF", "12.53"))   # Target Lock bass drop at 15.11 s lands on the catch "And (it still carries his name)" at 2.58 s; melody (>400 Hz) present from the first frame (hp400 -20..-26 dB, no quiet hole)
 # v8: user: "Muzika krene sekundu posli" -> under the ducked bed that quiet stretch was inaudible, so the music seemed to start only at the slam.
 # Fix: the bed opens with the full-energy bars just before the quiet stretch (song 44.47-45.85) and cuts straight to 46.97,
 # so music plays from the first frame and the slam (47.04) still lands at 1.45 s, on the catch. HEAD=0 restores v2-v7.
@@ -29,8 +29,8 @@ LIFT_DB = float(os.environ.get("LIFT_DB", "0"))   # v14: 0 (the un-ducked start 
 # v13: user: "Opet na pocetku nema zvuka daj da krene uz govor" -> the hook voice runs without a pause until "bark." (1.3 s), so the
 # sidechain held the music down the whole time and it was only heard on the catch (that is why v7-v12 all "started late").
 # Fix: no ducking at the start: the un-ducked bed plays until DUCK_A, then crossfades into the ducked bed by DUCK_B.
-DUCK_A = float(os.environ.get("DUCK_A", "1.45"))   # the catch "So"
-DUCK_B = float(os.environ.get("DUCK_B", "3.0"))
+DUCK_A = float(os.environ.get("DUCK_A", "2.58"))   # the catch "And"
+DUCK_B = float(os.environ.get("DUCK_B", "4.0"))
 START_DB = float(os.environ.get("START_DB", "0"))   # level of the un-ducked start relative to the bed
 import os
 LOGO_DB = float(os.environ.get('LOGO_DB', '-10.2'))   # 'Elegant piano logo' (Universfield, Pixabay): 3 notes on ring start / ring / logo reveal

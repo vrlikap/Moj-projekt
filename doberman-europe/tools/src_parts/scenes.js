@@ -1,6 +1,6 @@
-// ===== scenes: Dog Imperium breed video: Basenji (Pasmine Imperija; Africa, Congo rainforest / Ituri easter egg) – timeline, camera, captions, per-sentence animations =====
+// ===== scenes: Dog Imperium breed video: Doberman (Pasmine Imperija; Europe, Thuringia / Apolda easter egg) – timeline, camera, captions, per-sentence animations =====
 const T_END = Math.round((VO_DUR + TAIL) * FPS) / FPS;
-const LOGO_T = 35.68;                               // last word "breed." ends 35.66 (voice 35.74)
+const LOGO_T = 33.00;                               // last word "breed." ends 32.98 (voice 33.07)
 const TR = 0.10;                                    // cut transition (<= 4 frames)
 let IMG = {};                                       // filled by main.js (all loaded images by key)
 const rv = s => s - LEAD;                           // reveal time of a spoken word (never late)
@@ -10,21 +10,20 @@ function gold(y0, y1) { const g = ctx2().createLinearGradient(0, y0, 0, y1); g.a
 let _ctx = null; const ctx2 = () => _ctx;
 const INK = '#0B0805';
 
-// ---- scenes ----  cam: s = zoom from->to, p = pivot (image point that stays put while zooming)
+// ---- scenes ----  cam: s = zoom from->to, p = pivot (image point that stays put while zooming); neighbours move differently (no jump cuts)
 const SC = [
-  { key: 'hook',     img: 'hook',     g: 0,  cam: { s: [1.00, 1.07], p: [.65, .42] }, capY: 200, capSize: 66 },    // text over the forest, above the ears
-  { key: 'oldest',   img: 'oldest',   g: 2,  cutW: [2, 'BASENJI'], cam: { s: [1.02, 1.08], p: [.65, .36] }, capY: 190, capSize: 62 },
-  { key: 'peoples',  img: 'peoples',  g: 4,  cam: { s: [1.00, 1.07], p: [.55, .55] }, capY: 200, capSize: 62 },
-  { key: 'yodel',    img: 'yodel',    g: 6,  cam: { s: [1.00, 1.06], p: [.70, .50] }, capY: 1130, capSize: 62 },  // close-up: text over the chest, mouth and ears stay free
-  { key: 'bell',     img: 'bell',     g: 9,  cam: { s: [1.00, 1.06], p: [.42, .45] }, capY: 1200, capSize: 60 },  // text over the chest under the bell
-  { key: 'ringing',  img: 'ringing',  g: 10, cam: { s: [1.02, 1.08], p: [.55, .45] }, capY: 190, capSize: 60 },
-  { key: 'cat',      img: 'cat',      g: 12, cam: { s: [1.00, 1.06], p: [.32, .65] }, capY: 190, capSize: 64 },
-  { key: 'heat',     img: 'heat',     g: 13, cam: { s: [1.00, 1.06], p: [.62, .40] }, capY: 190, capSize: 60 },
-  { key: 'today',    img: 'today',    g: 15, cam: { s: [1.00, 1.06], p: [.55, .55] }, capY: 170, capSize: 58 },  // text stays above the hunter's head
-  { key: 'fence',    img: 'fence',    g: 16, cam: { s: [1.00, 1.06], p: [.55, .32] }, capY: 255, capSize: 62 },  // the bird on the fence stays above the text
-  { key: 'lead',     img: 'lead',     g: 18, cam: { s: [1.00, 1.035], p: [.62, .40] }, capY: 200, capSize: 66, capX: 320 },   // text left of the lead strap
-  { key: 'comments', img: 'comments', g: 19, cam: { s: [1.00, 1.05], p: [.60, .45] }, capY: 1260, capSize: 62 }, // portrait: text over the white neck
-  { key: 'follow',   img: 'follow',   g: 21, cam: { s: [1.00, 1.03], p: [.50, .62] }, capY: 200, capSize: 62 },
+  { key: 'hook',   img: 'hook',   g: 0,  cam: { s: [1.00, 1.08], p: [.45, .55] }, capY: 200, capSize: 64 },   // text over the street above the man's cap
+  { key: 'name',   img: 'name',   g: 1,  cam: { s: [1.06, 1.00], p: [.45, .30] }, capY: 1340, capSize: 66 },  // pull-out; text over the chest under the tag
+  { key: 'road',   img: 'road',   g: 2,  cam: { s: [1.00, 1.08], p: [.30, .62] }, capY: 180, capSize: 58 },   // push toward the satchel
+  { key: 'watch',  img: 'watch',  g: 4,  cam: { s: [1.10, 1.03], p: [.62, .50] }, capY: 200, capSize: 66 },   // pull-out the other way
+  { key: 'pound',  img: 'pound',  g: 5,  cam: { s: [1.00, 1.07], p: [.55, .55] }, capY: 190, capSize: 62 },
+  { key: 'hill',   img: 'hill',   g: 7,  cam: { s: [1.00, 1.06], p: [.68, .40] }, capY: 190, capSize: 60, capX: 430 },   // text in the sky, left of the medallion
+  { key: 'hall',   img: 'hall',   g: 8,  cam: { s: [1.07, 1.00], p: [.55, .55] }, capY: 200, capSize: 66 },
+  { key: 'guam',   img: 'guam',   g: 10, cam: { s: [1.00, 1.08], p: [.62, .52] }, capY: 190, capSize: 62 },
+  { key: 'walk',   img: 'walk',   g: 14, cam: { s: [1.00, 1.06], p: [.55, .60] }, capY: 190, capSize: 64 },
+  { key: 'family', img: 'family', g: 16, cutW: [16, 'FAMILY'], cam: { s: [1.06, 1.00], p: [.50, .55] }, capY: 230, capSize: 66 },
+  { key: 'night',  img: 'night',  g: 17, cam: { s: [1.00, 1.06], p: [.55, .55] }, capY: 190, capSize: 62 },
+  { key: 'follow', img: 'follow', g: 19, cam: { s: [1.00, 1.04], p: [.68, .45] }, capY: 190, capSize: 60 },
   { key: 'logo', img: null, logo: true },
 ];
 SC.forEach((s, i) => { s.k = i; s.t0 = s.logo ? LOGO_T : (i === 0 ? 0 : s.cutW ? rv(ws(...s.cutW)) - 0.06 : cutAt(s.g)); });   // cutW: cut on that word instead of the phrase start
@@ -44,7 +43,7 @@ function camPoint(sc, t, ix, iy) { const c = camera(sc, t); return [W / 2 + (ix 
 // ---- captions: black letters with gold edge, key words solid gold (glow / full effect) ----
 const SIZE0 = 74, MAXW = 980, CAPY = 250, BIG = 1.5;   // coloured words (red / green / gold) are 1.5x bigger
 // FULL effect (sheen + one sparkle with gold sparks + glow): green words always, plus these very important gold words
-const FULL = { 0: ['BARK'], 1: ['BELL'], 7: ['YODELS'], 9: ['WOODEN', 'BELLS'], 15: ['STILL'] };   // 6 full effects (+ green LEAD)
+const FULL = { 0: ['TAX', 'COLLECTOR'], 1: ['NAME'], 7: ['LOYAL'], 9: ['NAMED'], 11: ['KURT'] };   // 6 full effects
 const isFull = (g, wd) => wd.k === 4 || ((wd.k === 1 || wd.k === 3) && (FULL[g] || []).includes(wd.t.replace(/[.,:;?!]/g, '')));
 const capCache = {};
 function capLayout(ctx, g) {
@@ -351,50 +350,7 @@ function toeLight(ctx, sc, t, ix, iy, t0, a, seed) {
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x, y, 62 * eOut(u), 0.55 * br * a); ctx.restore();
   sparks(ctx, x, y, t0, t, 8, seed, 110, 0.6);
 }
-// ===== Basenji video (Pasmine Imperija; Africa, Congo rainforest / Ituri easter egg): icons =====
-// gold sound waves: mode 0 = short sharp bark spikes, 1 = long smooth yodel wave (m blends); moving phase ph
-function waveIcon(ctx, s, m, ph) {
-  const path = () => { ctx.beginPath(); const n = 48;
-    for (let i = 0; i <= n; i++) { const u = i / n, x = (u - 0.5) * 1.6 * s, env = Math.sin(u * Math.PI);
-      const bark = (Math.abs(((u * 6 + ph * 0.5) % 1) - 0.5) < 0.12 ? (((u * 6) | 0) % 2 ? -1 : 1) * 0.55 : 0) * env;
-      const yod = Math.sin(u * TAU * 1.6 - ph * 4) * 0.42 * env;
-      const y = lerp(bark, yod, m) * s; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } };
-  strokeGold(ctx, path, s * 0.13, -s, s);
-}
-// gold hourglass; p 0..1 = sand that has run down
-function hourglassIcon(ctx, s, p, t) {
-  const top = () => { ctx.beginPath(); ctx.moveTo(-0.46 * s, -0.7 * s); ctx.lineTo(0.46 * s, -0.7 * s); ctx.lineTo(0.06 * s, -0.02 * s); ctx.lineTo(-0.06 * s, -0.02 * s); ctx.closePath(); };
-  const bot = () => { ctx.beginPath(); ctx.moveTo(-0.06 * s, 0.02 * s); ctx.lineTo(0.06 * s, 0.02 * s); ctx.lineTo(0.46 * s, 0.7 * s); ctx.lineTo(-0.46 * s, 0.7 * s); ctx.closePath(); };
-  const q = clamp(p);
-  for (const f of [top, bot]) { f(); ctx.fillStyle = 'rgba(11,8,5,0.9)'; ctx.fill(); }
-  ctx.save(); top(); ctx.clip(); const ht = 0.62 * (1 - q); ctx.fillStyle = gold(-s, 0); ctx.fillRect(-s, -0.04 * s - ht * s, 2 * s, ht * s); ctx.restore();
-  ctx.save(); bot(); ctx.clip(); const hb = 0.62 * q; ctx.fillStyle = gold(0, s); ctx.beginPath(); ctx.moveTo(-0.5 * s, 0.72 * s); ctx.lineTo(0.5 * s, 0.72 * s); ctx.lineTo(0.5 * s, (0.72 - hb * 0.7) * s); ctx.quadraticCurveTo(0, (0.72 - hb * 1.3) * s, -0.5 * s, (0.72 - hb * 0.7) * s); ctx.closePath(); ctx.fill(); ctx.restore();
-  if (q > 0 && q < 1) { ctx.fillStyle = gold(-0.1 * s, 0.7 * s); ctx.fillRect(-0.025 * s, -0.04 * s, 0.05 * s, (0.7 - 0.62 * q * 0.9) * s); }
-  for (const f of [top, bot]) { f(); ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(4, s * 0.09); ctx.strokeStyle = gold(-s, s); ctx.stroke(); }
-  for (const y of [-0.78, 0.78]) fillIcon(ctx, () => { rr(ctx, -0.6 * s, y * s - 0.09 * s, 1.2 * s, 0.18 * s, 0.06 * s); }, s);
-}
-// Africa outline (lon/lat, simplified; no country marked), fitted to height ~2s
-const AF_LL = [[-17, 14.7], [-16.5, 19.5], [-17, 21], [-13, 27.5], [-9.8, 29.5], [-6, 35.8], [-2, 35.1], [3, 36.8], [10, 37.3], [11, 35.2], [10.2, 33.8], [15, 32.3], [19.9, 30.9], [20.1, 32.4], [25, 32], [29, 30.9], [32.3, 31.3], [34.2, 28], [35.5, 23], [37.4, 18.6], [39, 15.8], [43.3, 12.6], [44.5, 10.4], [51.2, 11.8], [51, 10.5], [47.6, 4.4], [43.5, -0.5], [40, -3.5], [39.2, -6], [40, -10.5], [40.6, -15], [35, -19.5], [35.5, -24], [32.9, -26], [32.6, -28.6], [30, -31.3], [27.5, -33.5], [25, -34], [20, -34.8], [18.4, -34], [17.9, -31], [15, -27], [14.5, -23], [11.8, -17.2], [13.6, -12], [13, -8.5], [12, -5], [9.5, -1], [9.6, 3.8], [8.5, 4.5], [5.9, 4.3], [4, 6.4], [1, 5.9], [-2, 4.7], [-4, 5.2], [-7.5, 4.4], [-9.3, 7.5], [-13, 8.5], [-15, 11], [-16.7, 12.4]];
-const MG_LL = [[49.3, -12], [50.5, -15.5], [49.5, -17], [47.1, -25], [45, -25.4], [43.6, -23], [44.3, -20], [44, -17], [46.3, -15.7], [48, -13.6]];
-const AF_PROJ = (() => { const pr = ([lo, la]) => [lo, -la]; const all = [...AF_LL, ...MG_LL].map(pr), xs = all.map(q => q[0]), ys = all.map(q => q[1]);
-  const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2, k = 2 / Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
-  const f = L => L.map(q => { const [x, y] = pr(q); return [(x - cx) * k, (y - cy) * k]; }); return [f(AF_LL), f(MG_LL)]; })();
-function africaPath(ctx, s) { ctx.beginPath(); for (const L of AF_PROJ) { L.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo'](x * s, y * s)); ctx.closePath(); } }
-function africaIcon(ctx, s, p, fill) {
-  if (fill > 0) { ctx.save(); ctx.globalAlpha *= eOut(clamp(fill)); ctx.shadowColor = 'rgba(255,205,70,0.8)'; ctx.shadowBlur = 24; africaPath(ctx, s); ctx.fillStyle = gold(-s, s); ctx.fill(); ctx.restore(); }
-  ctx.save(); africaPath(ctx, s); ctx.setLineDash([s * 12 * clamp(p), s * 12]); ctx.lineJoin = 'round'; ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 3; ctx.strokeStyle = gold(-s, s); ctx.stroke(); ctx.restore();
-}
-// gold wooden cowbell on its loop, swinging by angle a; short gold sound strokes on both sides (ring 0..1)
-function bellIcon(ctx, s, a, ring = 0) {
-  ctx.save(); ctx.translate(0, -0.62 * s); ctx.rotate(a);
-  strokeGold(ctx, () => { ctx.beginPath(); ctx.arc(0, 0, 0.13 * s, Math.PI, 0); }, s * 0.07, -s, s);   // loop
-  fillIcon(ctx, () => { ctx.beginPath(); ctx.moveTo(-0.3 * s, 0.1 * s); ctx.lineTo(0.3 * s, 0.1 * s); ctx.lineTo(0.42 * s, 1.08 * s); ctx.lineTo(-0.42 * s, 1.08 * s); ctx.closePath(); }, s, 0.08);
-  ctx.fillStyle = INK; ctx.fillRect(-0.36 * s, 0.98 * s, 0.72 * s, 0.05 * s);
-  fillIcon(ctx, () => { rr(ctx, -0.07 * s, 1.05 * s, 0.14 * s, 0.24 * s, 0.05 * s); }, s, 0.08);   // clapper
-  ctx.fillStyle = 'rgba(255,250,225,0.4)'; ctx.fillRect(-0.2 * s, 0.22 * s, 0.07 * s, 0.7 * s);
-  ctx.restore();
-  if (ring > 0) for (const sd of [-1, 1]) for (let i = 0; i < 2; i++) strokeGold(ctx, () => { ctx.beginPath(); ctx.arc(0, 0.05 * s, (0.62 + i * 0.2) * s, sd > 0 ? -0.5 : Math.PI - 0.5, sd > 0 ? 0.5 : Math.PI + 0.5); }, s * 0.06, -s, s, ring * (1 - i * 0.35));
-}
+// ===== Doberman video (Pasmine Imperija; Europe, Thuringia / Apolda easter egg): icons =====
 // gold sound arcs on both sides of a point, expanding outward from t0 every `every` s until t1 (never full rings around anything)
 function soundArcs(ctx, x, y, t0, t1, t, a = 1, r0 = 50, grow = 120, every = 0.42) {
   if (t < t0 || a <= 0) return;
@@ -402,161 +358,183 @@ function soundArcs(ctx, x, y, t0, t1, t, a = 1, r0 = 50, grow = 120, every = 0.4
     const r = r0 + grow * eOut(u), al = a * Math.sin(u * Math.PI);
     for (const sd of [-1, 1]) strokeGold(ctx, () => { ctx.beginPath(); ctx.arc(x, y, r, sd > 0 ? -0.55 : Math.PI - 0.55, sd > 0 ? 0.55 : Math.PI + 0.55); }, 7, y - r, y + r, al); }
 }
-// gold eighth note
-function noteIcon(ctx, s) {
-  fillIcon(ctx, () => { ctx.beginPath(); ctx.ellipse(-0.18 * s, 0.55 * s, 0.32 * s, 0.24 * s, -0.4, 0, TAU); }, s, 0.1);
-  strokeGold(ctx, () => { ctx.beginPath(); ctx.moveTo(0.1 * s, 0.5 * s); ctx.lineTo(0.1 * s, -0.75 * s); ctx.quadraticCurveTo(0.2 * s, -0.35 * s, 0.55 * s, -0.25 * s); }, s * 0.12, -s, s);
+// stack of three gold coins (taxes)
+function coinsIcon(ctx, s) {
+  for (let i = 0; i < 3; i++) { const y = (0.42 - i * 0.3) * s, x = (i === 1 ? 0.06 : -0.04) * s;
+    fillIcon(ctx, () => { ctx.beginPath(); ctx.ellipse(x, y + 0.16 * s, 0.62 * s, 0.2 * s, 0, 0, Math.PI); ctx.lineTo(x - 0.62 * s, y); ctx.ellipse(x, y, 0.62 * s, 0.2 * s, 0, Math.PI, TAU); ctx.closePath(); }, s, 0.08);
+    fillIcon(ctx, () => { ctx.beginPath(); ctx.ellipse(x, y, 0.62 * s, 0.2 * s, 0, 0, TAU); }, s, 0.08);
+    ctx.beginPath(); ctx.ellipse(x, y, 0.42 * s, 0.12 * s, 0, 0, TAU); ctx.lineWidth = Math.max(2, s * 0.04); ctx.strokeStyle = 'rgba(11,8,5,0.55)'; ctx.stroke(); }
 }
-// gold map pin (tip at 0, +s)
-function pinIcon(ctx, s) {
-  fillIcon(ctx, () => { ctx.beginPath(); ctx.moveTo(0, s); ctx.bezierCurveTo(-0.25 * s, 0.55 * s, -0.62 * s, 0.1 * s, -0.62 * s, -0.3 * s); ctx.arc(0, -0.3 * s, 0.62 * s, Math.PI, 0); ctx.bezierCurveTo(0.62 * s, 0.1 * s, 0.25 * s, 0.55 * s, 0, s); ctx.closePath(); }, s, 0.09);
-  ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(0, -0.3 * s, 0.24 * s, 0, TAU); ctx.fill();
+// gold crescent moon with one small star (nights)
+function moonIcon(ctx, s) {
+  fillIcon(ctx, () => { ctx.beginPath(); ctx.arc(0.08 * s, 0, 0.74 * s, -Math.PI / 2, Math.PI / 2, true); ctx.bezierCurveTo(-0.36 * s, 0.5 * s, -0.36 * s, -0.5 * s, 0.08 * s, -0.74 * s); ctx.closePath(); }, s, 0.09);
+  fillIcon(ctx, () => starPath(ctx, 0.42 * s, -0.28 * s, 0.22 * s), s, 0.07);
 }
-// gold cat head (ears, whiskers)
-function catIcon(ctx, s) {
-  fillIcon(ctx, () => { ctx.beginPath(); ctx.moveTo(-0.62 * s, -0.05 * s); ctx.lineTo(-0.58 * s, -0.8 * s); ctx.lineTo(-0.22 * s, -0.46 * s); ctx.quadraticCurveTo(0, -0.52 * s, 0.22 * s, -0.46 * s);
-    ctx.lineTo(0.58 * s, -0.8 * s); ctx.lineTo(0.62 * s, -0.05 * s); ctx.bezierCurveTo(0.66 * s, 0.45 * s, 0.32 * s, 0.68 * s, 0, 0.68 * s); ctx.bezierCurveTo(-0.32 * s, 0.68 * s, -0.66 * s, 0.45 * s, -0.62 * s, -0.05 * s); ctx.closePath(); }, s, 0.09);
-  ctx.fillStyle = INK; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sd * 0.25 * s, -0.04 * s, 0.07 * s, 0.13 * s, 0, 0, TAU); ctx.fill(); }
-  ctx.beginPath(); ctx.moveTo(-0.08 * s, 0.2 * s); ctx.lineTo(0.08 * s, 0.2 * s); ctx.lineTo(0, 0.3 * s); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = INK; ctx.lineWidth = Math.max(2, s * 0.035); ctx.lineCap = 'round';
-  for (const sd of [-1, 1]) for (const dy of [-0.06, 0.06]) { ctx.beginPath(); ctx.moveTo(sd * 0.16 * s, 0.32 * s); ctx.lineTo(sd * 0.56 * s, (0.3 + dy * 2) * s); ctx.stroke(); }
+function starPath(ctx, x, y, r) { ctx.beginPath(); for (let i = 0; i < 10; i++) { const an = -Math.PI / 2 + i * Math.PI / 5, rr2 = i % 2 ? r * 0.45 : r; ctx[i ? 'lineTo' : 'moveTo'](x + Math.cos(an) * rr2, y + Math.sin(an) * rr2); } ctx.closePath(); }
+// gold medal on a ribbon with a black star (World War Two)
+function medalIcon(ctx, s) {
+  fillIcon(ctx, () => { ctx.beginPath(); ctx.moveTo(-0.42 * s, -0.95 * s); ctx.lineTo(-0.1 * s, -0.95 * s); ctx.lineTo(0.12 * s, -0.2 * s); ctx.lineTo(-0.16 * s, -0.2 * s); ctx.closePath(); }, s, 0.08);
+  fillIcon(ctx, () => { ctx.beginPath(); ctx.moveTo(0.42 * s, -0.95 * s); ctx.lineTo(0.1 * s, -0.95 * s); ctx.lineTo(-0.12 * s, -0.2 * s); ctx.lineTo(0.16 * s, -0.2 * s); ctx.closePath(); }, s, 0.08);
+  fillIcon(ctx, () => { ctx.beginPath(); ctx.arc(0, 0.32 * s, 0.56 * s, 0, TAU); }, s, 0.08);
+  starPath(ctx, 0, 0.34 * s, 0.34 * s); ctx.fillStyle = INK; ctx.fill();
 }
-// gold-and-black calendar: gold header with two binder rings, 12 month cells (4 x 3); a gold light runs over the months
-// (run 0..1, slowing down) and stops on ONE month (TARGET), which fills with gold and glows (lit 0..1); the other 11 dim
-const CAL_TARGET = 6;
-function calendarIcon(ctx, s, run, lit) {
-  const w = 2.0 * s, h = 1.8 * s, x0 = -w / 2, y0 = -0.82 * s, k = clamp(lit);
-  rr(ctx, x0, y0, w, h, 0.18 * s); ctx.fillStyle = 'rgba(11,8,5,0.92)'; ctx.fill();
-  ctx.save(); rr(ctx, x0, y0, w, h, 0.18 * s); ctx.clip(); ctx.fillStyle = gold(y0, y0 + 0.42 * s); ctx.fillRect(x0, y0, w, 0.42 * s);
-  ctx.fillStyle = INK; ctx.fillRect(x0, y0 + 0.42 * s, w, Math.max(2, 0.04 * s)); ctx.restore();
-  rr(ctx, x0, y0, w, h, 0.18 * s); ctx.lineWidth = Math.max(3, 0.07 * s); ctx.strokeStyle = gold(y0, y0 + h); ctx.stroke();
-  for (const sd of [-1, 1]) strokeGold(ctx, () => { ctx.beginPath(); ctx.moveTo(sd * 0.5 * s, y0 - 0.2 * s); ctx.lineTo(sd * 0.5 * s, y0 + 0.16 * s); }, Math.max(4, 0.12 * s), y0 - 0.2 * s, y0 + 0.2 * s);
-  let cur = -1; if (run > 0 && run < 1) { const N = 12 + CAL_TARGET; cur = Math.floor(N * (1 - Math.pow(1 - run, 2.2))) % 12; } else if (run >= 1) cur = CAL_TARGET;
-  const cw = 0.41 * s, ch = 0.39 * s, gx = -2 * cw, gy = -0.3 * s, c = 0.29 * s;
-  for (let i = 0; i < 12; i++) { const cx = gx + (i % 4 + 0.5) * cw, cy = gy + (Math.floor(i / 4) + 0.5) * ch, isT = i === CAL_TARGET && run >= 1;
-    if (isT) continue;
-    rr(ctx, cx - c / 2, cy - c / 2, c, c, 0.06 * s); ctx.lineWidth = Math.max(2, 0.045 * s);
-    ctx.strokeStyle = `rgba(250,200,58,${0.6 * (1 - 0.6 * k)})`; ctx.stroke();
-    if (i === cur) { ctx.save(); ctx.shadowColor = 'rgba(255,205,70,0.9)'; ctx.shadowBlur = 14; rr(ctx, cx - c / 2, cy - c / 2, c, c, 0.06 * s); ctx.fillStyle = gold(cy - c / 2, cy + c / 2); ctx.fill(); ctx.restore(); } }
-  if (run >= 1) { const i = CAL_TARGET, cx = gx + (i % 4 + 0.5) * cw, cy = gy + (Math.floor(i / 4) + 0.5) * ch, sc2 = 1 + 0.35 * Math.sin(clamp(k * 1.4) * Math.PI) + 0.12 * k;
-    ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, cx, cy, 0.75 * s, 0.75 * k); ctx.restore();
-    ctx.save(); ctx.translate(cx, cy); ctx.scale(sc2, sc2); ctx.shadowColor = 'rgba(255,205,70,0.95)'; ctx.shadowBlur = 18;
-    rr(ctx, -c / 2, -c / 2, c, c, 0.06 * s); ctx.lineWidth = Math.max(3, 0.06 * s); ctx.strokeStyle = INK; ctx.stroke(); ctx.fillStyle = gold(-c / 2, c / 2); ctx.fill(); ctx.restore(); }
+// gold shield (fearless)
+function shieldIcon(ctx, s) { fillIcon(ctx, () => shieldPath(ctx, s * 0.92), s, 0.09); ctx.fillStyle = 'rgba(255,250,225,0.35)'; ctx.beginPath(); ctx.ellipse(-s * 0.4, -s * 0.3, s * 0.09, s * 0.3, 0, 0, TAU); ctx.fill(); }
+// gold heart (loyal)
+function heartIcon(ctx, s) { fillIcon(ctx, () => heartPath(ctx, s * 0.95), s, 0.09); }
+// gold shield with a black paw (feel safe)
+function shieldPawIcon(ctx, s) {
+  shieldIcon(ctx, s); ctx.fillStyle = INK;
+  ctx.beginPath(); ctx.ellipse(0, s * 0.22, s * 0.25, s * 0.2, 0, 0, TAU); ctx.fill();
+  for (const [x, y] of [[-0.3, -0.05], [-0.11, -0.27], [0.11, -0.27], [0.3, -0.05]]) { ctx.beginPath(); ctx.ellipse(x * s, y * s, 0.1 * s, 0.12 * s, x, 0, TAU); ctx.fill(); }
 }
-// gold howling wolf head (profile, muzzle up) with a small crescent moon
-const WOLF = [[-0.30, -0.66], [-0.14, -0.22], [-0.053, -0.263], [0.134, -0.283], [0.483, -0.454], [0.587, -0.484], [0.652, -0.433], [0.613, -0.352], [0.468, -0.213], [0.357, -0.063], [0.577, -0.171], [0.598, -0.112], [0.44, 0.075], [0.272, 0.219], [0.02, 0.5], [-0.02, 0.62], [0.1, 0.72], [0.02, 0.84], [0.14, 1.25], [-0.62, 1.25], [-0.58, 0.6], [-0.46, 0.05], [-0.38, -0.2]];
-function wolfIcon(ctx, s) {   // howling wolf head (muzzle up, open mouth, neck ruff) under a small crescent moon
-  ctx.save(); ctx.translate(0.08 * s, -0.26 * s); ctx.scale(0.9, 0.9);
-  fillIcon(ctx, () => { ctx.beginPath(); WOLF.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo'](x * s, y * s)); ctx.closePath(); }, s, 0.08);
-  ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(0.065 * s, -0.177 * s, 0.05 * s, 0, TAU); ctx.fill(); ctx.restore();
-  fillIcon(ctx, () => { ctx.beginPath(); ctx.arc(-0.62 * s, -0.5 * s, 0.17 * s, 0.9, 0.9 + 4.5); ctx.arc(-0.54 * s, -0.56 * s, 0.13 * s, 0.9 + 4.1, 1.1, true); ctx.closePath(); }, s * 0.7, 0.1);
+// gold whistle with a ring (training)
+function whistleIcon(ctx, s) {   // side view: flat mouthpiece on the left, round barrel on the right, ring on top
+  ctx.save(); ctx.rotate(-0.18); ctx.translate(0.08 * s, 0);
+  strokeGold(ctx, () => { ctx.beginPath(); ctx.arc(0.42 * s, -0.58 * s, 0.15 * s, 0, TAU); }, s * 0.08, -s, s);
+  fillIcon(ctx, () => { ctx.beginPath(); ctx.moveTo(-1.0 * s, -0.4 * s); ctx.lineTo(0.2 * s, -0.4 * s); ctx.arc(0.2 * s, 0.1 * s, 0.5 * s, -Math.PI / 2, Math.PI, false);
+    ctx.lineTo(-0.3 * s, -0.08 * s); ctx.lineTo(-1.0 * s, -0.08 * s); ctx.closePath(); }, s, 0.08);
+  ctx.fillStyle = INK; ctx.fillRect(-0.2 * s, -0.4 * s, 0.2 * s, 0.13 * s);
+  ctx.beginPath(); ctx.arc(0.2 * s, 0.1 * s, 0.17 * s, 0, TAU); ctx.lineWidth = Math.max(2, s * 0.05); ctx.strokeStyle = 'rgba(11,8,5,0.6)'; ctx.stroke();
+  ctx.fillStyle = 'rgba(255,250,225,0.45)'; ctx.fillRect(-0.9 * s, -0.33 * s, 0.6 * s, 0.07 * s);
+  ctx.restore();
 }
-// ---- hook: a sound-wave medallion (right, over the forest) from frame 0; a gold slash crosses the bark spikes on "BARK";
-// on the catch it becomes a swinging bell; the crosshair flies out of it and locks on the real wooden bell on "BELL" (blinks 3x)
+// gold house with a black heart (family)
+function homeIcon(ctx, s) {
+  fillIcon(ctx, () => { ctx.beginPath(); ctx.moveTo(0, -0.9 * s); ctx.lineTo(0.92 * s, -0.05 * s); ctx.lineTo(0.68 * s, -0.05 * s); ctx.lineTo(0.68 * s, 0.82 * s); ctx.lineTo(-0.68 * s, 0.82 * s); ctx.lineTo(-0.68 * s, -0.05 * s); ctx.lineTo(-0.92 * s, -0.05 * s); ctx.closePath(); }, s, 0.08);
+  ctx.save(); ctx.translate(0, 0.3 * s); heartPath(ctx, 0.34 * s); ctx.fillStyle = INK; ctx.fill(); ctx.restore();
+}
+// gold engraved tag (w x h) hanging from a point above it; text engraves letter by letter (rev 0..1); rot = swing
+function goldTag(ctx, x, y, w, h, text, rev, a, rot, fs, chain = 'ring') {
+  if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(rot);
+  if (chain === 'ring') strokeGold(ctx, () => { ctx.beginPath(); ctx.arc(0, -h / 2 - 20, 20, 0, TAU); }, 7, -h, 0);
+  { const sp = shadowSprite(`tag|${w}|${h}`, w, h, 30, 'rgba(255,205,70,0.6)', c => rr(c, 0, 0, w, h, h * 0.42)); ctx.drawImage(sp.c, -w / 2 - sp.pad, -h / 2 - sp.pad); }
+  rr(ctx, -w / 2, -h / 2, w, h, h * 0.42); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke(); ctx.fillStyle = gold(-h / 2, h / 2); ctx.fill();
+  rr(ctx, -w / 2 + 10, -h / 2 + 10, w - 20, h - 20, h * 0.34); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(94,58,16,0.55)'; ctx.stroke();
+  if (chain !== 'ring') { ctx.beginPath(); ctx.arc(-w / 2 + h * 0.24, 0, h * 0.08, 0, TAU); ctx.fillStyle = INK; ctx.fill(); }
+  ctx.fillStyle = 'rgba(255,250,225,0.35)'; ctx.beginPath(); ctx.ellipse(-w * 0.28, -h * 0.22, w * 0.18, h * 0.08, -0.15, 0, TAU); ctx.fill();
+  const n = Math.floor(clamp(rev) * text.length + 1e-6);
+  if (n > 0) { ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `900 ${fs}px ${SERIF}`; try { ctx.letterSpacing = '3px'; } catch (e) { }
+    const full = ctx.measureText(text).width, part = text.slice(0, n), x0 = (chain !== 'ring' ? h * 0.3 : 0) - full / 2;
+    ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(255,245,210,0.55)'; ctx.fillText(part, x0 + 1.5, 3.5); ctx.fillStyle = INK; ctx.fillText(part, x0, 2); }
+  ctx.restore();
+}
+
+// ---- hook: a gold shield medallion (right, over the street) from frame 0, pops on "PROTECT"; on "TAX COLLECTOR" the crosshair flies out of it
+// and locks on the real leather money satchel (blinks 3x)
 FX.hook = (ctx, t, sc) => {
-  const bT = rv(ws(0, 'BARK')), g1 = rv(GRP[1].s), beT = rv(ws(1, 'BELL')), fo = scFo(sc, t), X = 950, Y = 880, R = 92;
-  const sw = seg(t, g1 - 0.05, g1 + 0.2);
-  if (sw < 1) { iconBadge(ctx, (c, s) => waveIcon(c, s, 0, t), X, Y, R, (t + 0.25) / 0.3, fo * (1 - sw)); slash(ctx, X, Y, R * 0.8, (t - bT + 0.05) / 0.3, fo * (1 - sw)); }
-  if (sw > 0) iconBadge(ctx, (c, s) => bellIcon(c, s * 0.95, Math.sin((t - g1) * 7) * 0.35 * Math.exp(-Math.max(0, t - beT) * 1.5), clamp((t - beT) / 0.2)), X, Y, R, 0.6 + 0.4 * sw, fo * sw);
-  pop(ctx, X, Y, R, bT + 0.15, t, fo * (1 - sw), 5);
-  if (t > g1 - 0.1) { const [x, y] = lockAt(ctx, t, sc, ...px(690, 1118), beT + 0.05, 70, [X, Y], 1, g1 - 0.1, sc.t1); if (t > beT + 0.1 && t < beT + 0.9) sparks(ctx, x, y, beT + 0.1, t, 10, 3, 150, 0.55); }
+  const pT = rv(ws(0, 'PROTECT')), cT = rv(ws(0, 'COLLECTOR')), tT = rv(ws(0, 'TAX')), fo = scFo(sc, t), X = 880, Y = 700, R = 92;
+  iconBadge(ctx, shieldIcon, X, Y, R, (t + 0.25) / 0.3, fo);
+  pop(ctx, X, Y, R, pT + 0.05, t, fo, 5);
+  if (t > tT - 0.25) { const [x, y] = lockAt(ctx, t, sc, ...px(216, 1246), cT + 0.05, 78, [X, Y], 1, tT - 0.25, sc.t1); if (t > cT + 0.1 && t < cT + 0.9) sparks(ctx, x, y, cT + 0.1, t, 10, 3, 150, 0.55); }
 };
-// ---- oldest: an hourglass medallion (left, over the tree trunk); its sand runs while "one of the oldest breeds on Earth" is said; flare on "OLDEST"
-FX.oldest = (ctx, t, sc) => {
-  const g3 = rv(GRP[3].s), oT = rv(ws(3, 'OLDEST')), eT = rv(ws(3, 'EARTH')), fo = scFo(sc, t), X = 160, Y = 760, R = 100;
-  iconBadge(ctx, (c, s) => hourglassIcon(c, s * 0.9, (t - sc.t0) / Math.max(1, eT + 0.4 - sc.t0), t), X, Y, R, (t - sc.t0 - 0.05) / 0.3, fo);
-  pop(ctx, X, Y, R, oT + 0.05, t, fo, 5);
-  if (t > g3 - 0.2) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, X, Y, 150, 0.25 * Math.exp(-Math.max(0, t - oT) * 2) * fo * seg(t, oT - 0.1, oT)); ctx.restore(); }
+// ---- name: a gold tag hangs from the real collar and swings; "DOBERMANN" engraves itself letter by letter from "STILL", complete on "NAME"
+FX.name = (ctx, t, sc) => {
+  const nT = rv(ws(1, 'NAME')), sT = rv(ws(1, 'STILL')), cT = rv(ws(1, 'STILL')), fo = scFo(sc, t, 0.1), [cx, cy] = camPoint(sc, t, ...px(508, 1128));
+  const ap = eBack(clamp((t - sT + 0.1) / 0.35)), sw = Math.sin((t - sT) * 5.5) * 0.12 * Math.exp(-Math.max(0, t - sT) * 1.4);
+  if (ap > 0) { const h = 112, w = 430; ctx.save(); ctx.translate(cx, cy); ctx.rotate(sw); ctx.scale(ap, ap); goldTag(ctx, 0, 20 + 20 + h / 2, w, h, 'DOBERMANN', (t - cT) / Math.max(0.3, nT + 0.05 - cT), fo, 0, 46); ctx.restore();
+    pop(ctx, cx, cy + 96, 150, nT + 0.4, t, fo, 9); }
 };
-// ---- peoples: a scroll medallion writes itself on "THOUSANDS OF YEARS"; it becomes an Africa medallion that draws itself and fills on "AFRICA" (no country)
-FX.peoples = (ctx, t, sc) => {
-  const thT = rv(ws(4, 'THOUSANDS')), g5 = rv(GRP[5].s), aT = rv(ws(5, 'AFRICA')), fo = scFo(sc, t), X = 190, Y = 880, R = 110;
-  const sw = seg(t, g5 - 0.05, g5 + 0.2);
-  if (sw < 1) iconBadge(ctx, (c, s) => scrollIcon(c, s * 0.85, (t - thT) / 1.0, 0), X, Y, R, (t - thT + 0.15) / 0.3, fo * (1 - sw));
-  pop(ctx, X, Y, R, thT + 0.1, t, fo * (1 - sw), 5);
-  if (sw > 0) { const k = eBack(clamp(0.6 + 0.4 * sw)); ringBadge(ctx, X, Y, R, fo * sw, k); ctx.save(); ctx.globalAlpha *= fo * sw; ctx.translate(X, Y); ctx.scale(k, k); africaIcon(ctx, R * 0.7, (t - g5) / Math.max(0.5, aT - g5), (t - aT) / 0.35); ctx.restore(); }
-  pop(ctx, X, Y, R, aT + 0.05, t, fo * sw, 7);
+// ---- road: a Europe medallion (bottom left, over the muddy road) draws itself from "IN THE EIGHTEEN HUNDREDS" and fills on "EUROPE";
+// it becomes a stack of coins on "TAXES", and a gold "!" on "DANGEROUS"
+FX.road = (ctx, t, sc) => {
+  const g2 = rv(GRP[2].s), eT = rv(ws(2, 'EUROPE')), txT = rv(ws(3, 'TAXES')), dT = rv(ws(3, 'DANGEROUS')), fo = scFo(sc, t), X = 150, Y = 1500, R = 108;
+  const s1 = seg(t, txT - 0.12, txT + 0.12), s2 = seg(t, dT - 0.12, dT + 0.12);
+  if (s1 < 1) europeBadge(ctx, X, Y, R, (t - sc.t0 + 0.05) / 0.3, (t - g2) / Math.max(0.5, eT - g2), (t - eT) / 0.35, fo * (1 - s1));
+  else ringBadge(ctx, X, Y, R, fo, 1);
+  if (s1 > 0 && s2 < 1) { if (s1 < 1) ringBadge(ctx, X, Y, R, fo * s1, 1); ctx.save(); ctx.globalAlpha *= fo * s1 * (1 - s2); ctx.translate(X, Y); const k = eBack(clamp(s1)); ctx.scale(k, k); coinsIcon(ctx, R * 0.62); ctx.restore(); }
+  if (s2 > 0) { ctx.save(); ctx.globalAlpha *= fo * s2; ctx.translate(X, Y + R * 0.04); const k = eBack(clamp(s2)); ctx.scale(k, k); bangIcon(ctx, R * 0.62); ctx.restore(); }
+  pop(ctx, X, Y, R, eT + 0.05, t, fo, 5); pop(ctx, X, Y, R, txT + 0.1, t, fo, 7); pop(ctx, X, Y, R, dT + 0.1, t, fo, 9);
 };
-// ---- yodel: a wave medallion between the ears: sharp bark spikes, slashed on "BARKING"; on "YODELS" they become one long smooth wave;
-// gold notes float up from the open mouth on "YODELS" and "BARROO"
-FX.yodel = (ctx, t, sc) => {
-  const bkT = rv(ws(6, 'BARKING')), yT = rv(ws(7, 'YODELS')), brT = rv(ws(8, 'BARROO')), fo = scFo(sc, t), X = 560, Y = 300, R = 95;
-  const m = eIO(clamp((t - yT + 0.05) / 0.35));
-  iconBadge(ctx, (c, s) => waveIcon(c, s, m, t), X, Y, R, (t - sc.t0 - 0.05) / 0.3, fo);
-  slash(ctx, X, Y, R * 0.8, (t - bkT) / 0.3, fo * (1 - m));
-  pop(ctx, X, Y, R, yT + 0.05, t, fo, 5); pop(ctx, X, Y, R, brT + 0.05, t, fo, 7);
-  for (const [t0, n] of [[yT, 3], [brT, 3]]) for (let i = 0; i < n; i++) { const u = (t - t0 - i * 0.22) / 1.4; if (u < 0 || u > 1) continue;
-    const x = lerp(935, 1005 + 20 * (i % 2), u) + Math.sin(u * 7 + i) * 22, y = lerp(1000, 560, eOut(u)), a = Math.min(1, 1.8 * Math.sin(u * Math.PI)) * fo, k = 1.05 + 0.15 * Math.sin(u * 9 + i);
-    ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(Math.sin(u * 5 + i) * 0.25); ctx.scale(k, k);
-    { const sp = shadowSprite('note', 90, 90, 22, 'rgba(255,205,70,0.6)', c => { c.translate(45, 45); c.beginPath(); c.arc(0, 0, 38, 0, TAU); }); ctx.drawImage(sp.c, -45 - sp.pad, -45 - sp.pad); }
-    noteIcon(ctx, 52); ctx.restore(); }
+// ---- watch: a crescent-moon medallion (right, over the houses) on "NIGHTS"; the real lantern lights up on "WATCHMAN"
+FX.watch = (ctx, t, sc) => {
+  const nT = rv(ws(4, 'NIGHTS')), wT = rv(ws(4, 'WATCHMAN')), fo = scFo(sc, t, 0.12), X = 880, Y = 640, R = 90;
+  iconBadge(ctx, moonIcon, X, Y, R, (t - nT + 0.15) / 0.3, fo);
+  pop(ctx, X, Y, R, nT + 0.1, t, fo, 5);
+  if (t > wT) { const [x, y] = camPoint(sc, t, ...px(196, 1272)), u = clamp((t - wT) / 0.3), br = 0.8 + 0.2 * Math.sin((t - wT) * 6);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x, y, 150 * eOut(u), 0.55 * br * fo); glowDot(ctx, x, y, 60 * eOut(u), 0.6 * br * fo); ctx.restore();
+    sparks(ctx, x, y, wT, t, 10, 15, 130, 0.6); }
 };
-// ---- bell: a bell medallion (top left, over the forest) swings on "WOODEN BELLS"; warm light and sparks on the real wooden bell
-FX.bell = (ctx, t, sc) => {
-  const wT = rv(ws(9, 'WOODEN')), bT = rv(ws(9, 'BELLS')), fo = scFo(sc, t), X = 150, Y = 250, R = 88;
-  iconBadge(ctx, (c, s) => bellIcon(c, s * 0.9, Math.sin((t - wT) * 7) * 0.35 * (t > wT ? Math.exp(-Math.max(0, t - bT - 0.6) * 1.2) : 0), clamp((t - bT) / 0.2) * (t > wT ? 1 : 0)), X, Y, R, (t - sc.t0 - 0.05) / 0.3, fo);
-  pop(ctx, X, Y, R, bT + 0.05, t, fo, 5);
-  toeLight(ctx, sc, t, 430, 1030, bT, fo, 21);
+// ---- pound: a medallion with three gold dogs (bottom left) on "DOG POUND"; on "SO HE HAD DOGS" a gold light runs over them
+// and stops on the middle one on "CHOOSE" (it glows and grows, the other two dim)
+FX.pound = (ctx, t, sc) => {
+  const dT = rv(ws(5, 'DOG')), pT = rv(ws(5, 'POUND')), g6 = rv(GRP[6].s), cT = rv(ws(6, 'CHOOSE')), fo = scFo(sc, t, 0.12), X = 170, Y = 1490, R = 104;
+  const ap = clamp((t - dT + 0.1) / 0.3); if (ap <= 0) return;
+  ringBadge(ctx, X, Y, R, fo, eBack(ap));
+  const s = R * 0.62, k = eBack(ap), ch = clamp((t - cT) / 0.3), run = clamp((t - g6) / Math.max(0.4, cT - g6));
+  const D = [[-0.62, 0.22, 0.34], [0, -0.02, 0.42], [0.62, 0.22, 0.34]];
+  let lit = -1; if (run > 0 && run < 1) lit = [0, 1, 2, 1, 0, 2][Math.min(5, Math.floor(run * 6))]; else if (run >= 1) lit = 1;
+  ctx.save(); ctx.globalAlpha *= fo; ctx.translate(X, Y); ctx.scale(k, k);
+  D.forEach(([x, y, z], i) => { const isC = i === 1, dim = isC ? 1 : 1 - 0.65 * ch, gz = isC ? 1 + 0.18 * eOut(ch) : 1;
+    ctx.save(); ctx.globalAlpha *= dim; ctx.translate(x * s, y * s); ctx.scale(gz, gz);
+    if (i === lit) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, 0, 0, z * s * 1.5, isC && ch > 0 ? 0.7 : 0.45); ctx.restore(); }
+    dogSil(ctx, z * s * 1.5); ctx.restore(); });
+  ctx.restore();
+  pop(ctx, X, Y, R, pT + 0.1, t, fo, 5);
+  if (t > cT && t < cT + 0.8) sparks(ctx, X, Y - s * 0.02, cT, t, 10, 13, 120, 0.6);
 };
-// ---- ringing: gold sound arcs ring out from the real bell on "RINGING"; the crosshair locks on the fleeing duiker on "ANIMALS";
-// on "WHERE" a gold pin drops above the dog's back
-FX.ringing = (ctx, t, sc) => {
-  const rT = rv(ws(10, 'RINGING')), aT = rv(ws(10, 'ANIMALS')), g11 = rv(GRP[11].s), wT = rv(ws(11, 'WHERE')), fo = scFo(sc, t);
-  const [bx, by] = camPoint(sc, t, ...px(500, 1120)); soundArcs(ctx, bx, by, rT, g11 + 0.2, t, fo, 46, 110);
-  lockAt(ctx, t, sc, ...px(790, 590), aT + 0.1, 78, [bx, by], 1, rT + 0.1, g11 + 0.25);
-  const [px0, py0] = camPoint(sc, t, ...px(300, 700)), d = clamp((t - wT + 0.1) / 0.35);
-  if (d > 0) { const yy = py0 - 220 * (1 - eOut(d)) - 40, sq = t > wT + 0.25 ? 1 + 0.12 * Math.sin(clamp((t - wT - 0.25) / 0.25) * Math.PI) : 1;
-    ctx.save(); ctx.globalAlpha *= fo * eOut(clamp(d * 2)); ctx.translate(px0, yy); ctx.scale(1 / sq, sq); { const sp = shadowSprite('pin', 80, 80, 22, 'rgba(255,205,70,0.6)', c => { c.translate(40, 40); c.beginPath(); c.arc(0, -8, 34, 0, TAU); }); ctx.drawImage(sp.c, -40 - sp.pad, -40 - sp.pad); } pinIcon(ctx, 56); ctx.restore();
-    if (t > wT + 0.25) sparks(ctx, px0, py0 + 16, wT + 0.25, t, 10, 17, 120, 0.6); }
+// ---- hill: one medallion (top right, over the hazy hills; the man and the church towers stay free) shows a gold guard dog (pop on "GUARD"), an eye on "ALERT", a shield on "FEARLESS", a heart on "LOYAL"
+FX.hill = (ctx, t, sc) => {
+  const gT = rv(ws(7, 'GUARD')), aT = rv(ws(7, 'ALERT')), fT = rv(ws(7, 'FEARLESS')), lT = rv(ws(7, 'LOYAL')), fo = scFo(sc, t, 0.12), X = 915, Y = 430, R = 82;
+  const ap = clamp((t - sc.t0 - 0.05) / 0.3); if (ap <= 0) return;
+  ringBadge(ctx, X, Y, R, fo, eBack(ap));
+  const items = [[(c, s) => dogSil(c, s * 1.25), sc.t0 + 0.05], [eyeIcon, aT], [shieldIcon, fT], [heartIcon, lT]];
+  items.forEach(([ic, T0], i) => { const nx = items[i + 1] ? items[i + 1][1] : 1e9, a = clamp((t - T0 + 0.08) / 0.18) * (1 - clamp((t - nx + 0.08) / 0.12)); if (a <= 0) return;
+    const k = eBack(clamp((t - T0 + 0.08) / 0.3)); ctx.save(); ctx.globalAlpha *= fo * a; ctx.translate(X, Y + R * 0.04); ctx.scale(k * Math.max(ap, 0.01), k * Math.max(ap, 0.01)); ic(ctx, R * 0.6); ctx.restore(); });
+  pop(ctx, X, Y, R, gT + 0.08, t, fo, 3); for (const [, T0] of items.slice(1)) pop(ctx, X, Y, R, T0 + 0.08, t, fo, 5);
 };
-// ---- cat: shine sparkles on the paw it licks on "CLEANS"; a cat medallion (bottom left, over the ground) from "ITSELF", pop on "CAT"
-FX.cat = (ctx, t, sc) => {
-  const cT = rv(ws(12, 'CLEANS')), iT = rv(ws(12, 'ITSELF')), kT = rv(ws(12, 'CAT')), fo = scFo(sc, t), X = 160, Y = 1660, R = 88;
-  const [x, y] = camPoint(sc, t, ...px(300, 1345));
-  for (let i = 0; i < 3; i++) { const st = t - cT - i * 0.22; if (st > 0 && st < 0.7) { const e = st / 0.7; sparkle(ctx, x + [-40, 30, 70][i], y + [-30, 10, -50][i], 34 * Math.sin(e * Math.PI), Math.sin(e * Math.PI) * fo, e * 1.4); } }
-  iconBadge(ctx, catIcon, X, Y, R, (t - iT + 0.05) / 0.3, fo);   // from "ITSELF" so it is seen for over a second
-  pop(ctx, X, Y, R, kT + 0.1, t, fo, 5);
+// ---- hall: a gold scroll medallion (left, over the stone wall) writes itself from "AFTER HIS DEATH"; its seal is stamped on "NAMED"
+FX.hall = (ctx, t, sc) => {
+  const nT = rv(ws(9, 'NAMED')), fo = scFo(sc, t, 0.12), X = 170, Y = 1000, R = 96;
+  iconBadge(ctx, (c, s) => scrollIcon(c, s * 0.85, (t - sc.t0 - 0.1) / 1.0, (t - nT) / 0.3), X, Y, R, (t - sc.t0 - 0.05) / 0.3, fo);
+  pop(ctx, X, Y, R, nT + 0.15, t, fo, 7);
 };
-// ---- heat: a gold calendar medallion (left, over the dark forest); a gold light runs over the months from "COME INTO HEAT" and stops on ONE
-// month on "ONCE" (it glows, sparks; the other 11 dim); it becomes a howling wolf on "LIKE WOLVES"
-FX.heat = (ctx, t, sc) => {
-  const cT = rv(ws(13, 'COME')), oT = rv(ws(13, 'ONCE')), yT = rv(ws(13, 'YEAR')), g14 = rv(GRP[14].s), wT = rv(ws(14, 'WOLVES')), fo = scFo(sc, t, 0.12), X = 160, Y = 700, R = 95;
-  const sw = seg(t, g14 - 0.05, g14 + 0.2);   // the wolf comes on "LIKE" so it is seen long enough
-  if (sw < 1) iconBadge(ctx, (c, s) => calendarIcon(c, s * 0.95, (t - cT) / Math.max(0.4, oT - cT), (t - oT) / 0.35), X, Y, R, (t - sc.t0 - 0.05) / 0.3, fo * (1 - sw));
-  if (t > oT && t < oT + 0.8 && sw < 1) { const cs = R * 0.62 * 0.95, cx = X + (-2 * 0.41 + (CAL_TARGET % 4 + 0.5) * 0.41) * cs, cy = Y + R * 0.04 + (-0.3 + (Math.floor(CAL_TARGET / 4) + 0.5) * 0.39) * cs;
-    sparks(ctx, cx, cy, oT, t, 10, 13, 120, 0.6); }
-  pop(ctx, X, Y, R, yT + 0.05, t, fo * (1 - sw), 5);
-  if (sw > 0) iconBadge(ctx, wolfIcon, X, Y, R, 0.6 + 0.4 * sw, fo * sw);
-  pop(ctx, X, Y, R, wT + 0.1, t, fo * sw, 7);
+// ---- guam: a medal medallion (left, over the jungle) on "WORLD WAR TWO"; a gold military tag drops in on "A DOBERMAN" and "KURT" engraves on "KURT";
+// the crosshair flies out of the tag and locks on the jungle where the dog looks on "HIDDEN" (nothing is shown there);
+// on "HE DIDN'T SURVIVE" the picture darkens slowly at the edges
+FX.guam = (ctx, t, sc) => {
+  const g10 = rv(GRP[10].s), wT = rv(ws(10, 'WAR')), g11 = rv(GRP[11].s), kT = rv(ws(11, 'KURT')), g12 = rv(GRP[12].s), hT = rv(ws(12, 'HIDDEN')), g13 = rv(GRP[13].s), fo = scFo(sc, t, 0.12);
+  const dk = eIO(seg(t, g13 - 0.05, g13 + 0.9)) * fo;
+  if (dk > 0) { const g = ctx.createRadialGradient(W / 2, H * 0.5, 200, W / 2, H * 0.5, 1150); g.addColorStop(0, `rgba(0,0,0,${0.18 * dk})`); g.addColorStop(1, `rgba(0,0,0,${0.62 * dk})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  const mo = 1 - seg(t, g11 - 0.1, g11 + 0.15);
+  if (mo > 0) iconBadge(ctx, medalIcon, 170, 1490, 96, (t - g10 + 0.05) / 0.3, fo * mo);
+  pop(ctx, 170, 1490, 96, wT + 0.1, t, fo * mo, 5);
+  const TX = 230, TY = 1500, ta = clamp((t - g11 + 0.05) / 0.3);
+  if (ta > 0) { const drop = 1 - eOut(ta), sw = Math.sin((t - g11) * 5) * 0.1 * Math.exp(-Math.max(0, t - g11) * 1.6);
+    goldTag(ctx, TX, TY - 120 * drop, 330, 150, 'KURT', (t - kT) / 0.3, fo * eOut(clamp(ta * 1.6)) * (1 - 0.35 * dk), sw, 64, 'chain'); }
+  pop(ctx, TX, TY, 150, kT + 0.3, t, fo, 9);
+  if (t > g12 - 0.1 && t < g13 + 0.2) { const [x, y] = lockAt(ctx, t, sc, ...px(950, 730), hT + 0.05, 72, [TX, TY - 40], 1, g12 - 0.1, g13 + 0.2); if (t > hT + 0.1 && t < hT + 0.9) sparks(ctx, x, y, hT + 0.1, t, 10, 3, 140, 0.55); }
 };
-// ---- today: the real bell rings again on "STILL" (gold sound arcs)
-FX.today = (ctx, t, sc) => {
-  const sT = rv(ws(15, 'STILL')), fo = scFo(sc, t), [x, y] = camPoint(sc, t, ...px(820, 1365));
-  soundArcs(ctx, x, y, sT, sT + 0.9, t, fo, 36, 90);
-  toeLight(ctx, sc, t, 820, 1365, sT, fo, 25);
+// ---- walk: a stopwatch medallion (left, over the forest) runs from "TODAY"; it becomes a gold paw on "WALKS" and a whistle on "TRAINING"
+FX.walk = (ctx, t, sc) => {
+  const tdT = rv(GRP[14].s), dT = rv(ws(15, 'DAILY')), wkT = rv(ws(15, 'WALKS')), trT = rv(ws(15, 'TRAINING')), fo = scFo(sc, t, 0.12), X = 150, Y = 780, R = 88;
+  const s1 = seg(t, wkT - 0.1, wkT + 0.12), s2 = seg(t, trT - 0.1, trT + 0.1);
+  if (s1 < 1) stopwatch(ctx, X, Y, R * 0.92, clamp((t - tdT - 0.1) / 0.3), t, 1.0, fo * (1 - s1));
+  if (s1 > 0) ringBadge(ctx, X, Y, R, fo, eBack(clamp(0.6 + 0.4 * s1)));
+  if (s1 > 0 && s2 < 1) { ctx.save(); ctx.globalAlpha *= fo * s1 * (1 - s2); ctx.translate(X, Y); const k = eBack(clamp(s1)); ctx.scale(k, k); pawIcon(ctx, R * 0.55); ctx.restore(); }
+  if (s2 > 0) { ctx.save(); ctx.globalAlpha *= fo * s2; ctx.translate(X + 6, Y + 4); const k = eBack(clamp(s2)); ctx.scale(k, k); whistleIcon(ctx, R * 0.6); ctx.restore();
+    soundArcs(ctx, X, Y, trT + 0.05, trT + 0.6, t, fo, R + 6, 60, 0.3); }
+  pop(ctx, X, Y, R, dT + 0.1, t, fo * (1 - s1), 3); pop(ctx, X, Y, R, wkT + 0.1, t, fo, 5); pop(ctx, X, Y, R, trT + 0.08, t, fo, 7);
 };
-// ---- fence: the crosshair locks on the bird on top of the fence on "MOVES" (v4: back to the crosshair, the user prefers it to the gold outline)
-FX.fence = (ctx, t, sc) => {
-  const mT = rv(ws(16, 'MOVES')), g17 = rv(GRP[17].s);
-  lockAt(ctx, t, sc, ...px(862, 196), mT + 0.1, 56, [560, 900], 1, sc.t0, g17 + 0.2);
+// ---- family: a gold house medallion with a heart (top left, over the wall) on "FAMILY"
+FX.family = (ctx, t, sc) => {
+  const fT = rv(ws(16, 'FAMILY')), fo = scFo(sc, t, 0.12), X = 160, Y = 660, R = 84;
+  iconBadge(ctx, homeIcon, X, Y, R, (t - sc.t0 - 0.05) / 0.3, fo);
+  pop(ctx, X, Y, R, fT + 0.1, t, fo, 5);
+  if (t > fT) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, X, Y + R * 0.2, 120, 0.3 * Math.exp(-(t - fT) * 2.2) * fo); ctx.restore(); }
 };
-// ---- lead: a gold check medallion (left) draws itself from "KEEP" and is complete on "LEAD"
-FX.lead = (ctx, t, sc) => {
-  const kT = rv(ws(18, 'KEEP')), lT = rv(ws(18, 'LEAD')), fo = scFo(sc, t, 0.12), X = 150, Y = 640, R = 84;
-  checkCircle(ctx, X, Y, R, clamp((t - kT) / Math.max(0.4, lT - kT + 0.1)), fo);
-  pop(ctx, X, Y, R, lT + 0.05, t, fo, 7);
-};
-// ---- comments: a gold "?" medallion (top left, over the forest) on the question; it becomes a comment bubble on "COMMENTS"
-FX.comments = (ctx, t, sc) => {
-  const g20 = rv(GRP[20].s), ck = rv(ws(20, 'COMMENTS')), fo = scFo(sc, t, 0.12), X = 200, Y = 290;
-  const sw = seg(t, g20 - 0.05, g20 + 0.2);
-  iconBadge(ctx, qIcon, X, Y, 84, (t - sc.t0 - 0.05) / 0.3, fo * (1 - sw));
+// ---- night: a shield-and-paw medallion (left, over the houses) on "SAFE"; it becomes a comment bubble on "TELL ME IN THE COMMENTS"
+FX.night = (ctx, t, sc) => {
+  const sT = rv(ws(17, 'SAFE')), g18 = rv(GRP[18].s), ck = rv(ws(18, 'COMMENTS')), fo = scFo(sc, t, 0.12), X = 165, Y = 820;
+  const sw = seg(t, g18 - 0.05, g18 + 0.2);
+  iconBadge(ctx, shieldPawIcon, X, Y, 86, (t - sc.t0 - 0.05) / 0.3, fo * (1 - sw));
+  pop(ctx, X, Y, 86, sT + 0.1, t, fo * (1 - sw), 5);
   if (sw > 0) { bubble(ctx, X + 30, Y, 250, 140, 0.5 + 0.5 * sw, t, fo * sw);
     if (t > ck) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, X, Y, 190, 0.35 * Math.exp(-(t - ck) * 2.5) * fo); ctx.restore(); } }
 };
-// ---- follow (ending): the FOLLOW pill (right, over the forest) turns into FOLLOWING; a gold "?" pops above it on "BREED" (which breed is next?)
+// ---- follow (ending): the FOLLOW pill (left, over the old wall) turns into FOLLOWING; a gold "?" pops above it on "BREED" (which breed is next?)
 FX.follow = (ctx, t, sc) => {
-  const tf = rv(ws(21, 'FOLLOW')), tb = rv(ws(21, 'BREED')), fo = scFo(sc, t, 0.12), x = 820, y = 780;
+  const tf = rv(ws(19, 'FOLLOW')), tb = rv(ws(19, 'BREED')), fo = scFo(sc, t, 0.12), x = 250, y = 840;
   const k = clamp((t - tf + 0.05) / 0.3);
   if (k > 0) { const w = 280, h = 88, pressed = clamp((t - tf - 0.35) / 0.2), s = eBack(k) * (1 - 0.06 * Math.sin(pressed * Math.PI));
     ctx.save(); ctx.globalAlpha *= fo; ctx.translate(x, y); ctx.scale(s, s);

@@ -1,31 +1,31 @@
 #!/usr/bin/env python3
-"""Prepare every image for the Basenji video (Pasmine Imperija; Africa, Congo rainforest / Ituri easter egg) -> media/out/<key>.jpg (1080x1920).
-Natural colours (no grading). 3:4 images (oldest, yodel, ringing, heat, fence, comments) are cropped with CROPX."""
+"""Prepare every image for the Doberman video (Pasmine Imperija; Europe, Thuringia / Apolda easter egg) -> media/out/<key>.jpg (1080x1920).
+Natural colours (no grading). All sources are 9:16 (756x1344). CROP (l, t, w as fractions) trims anachronisms before scaling."""
 import os
 from PIL import Image, ImageFilter
 SRC = {
-    'hook':     'ref/img/01_hook.jpg',      # stands on the red-earth path, facing the camera, wooden bell on a braided cord
-    'oldest':   'ref/img/02_oldest.jpg',    # sits on a huge mossy buttress root, profile (3:4)
-    'peoples':  'ref/img/03_peoples.jpg',   # Mbuti hunter in bark cloth with bow, from behind, dog trots beside him
-    'yodel':    'ref/img/04_yodel.jpg',     # head close-up, mouth open (3:4)
-    'bell':     'ref/img/05_bell.jpg',      # hunter's hands tie the wooden bell around the dog's neck
-    'ringing':  'ref/img/06_ringing.jpg',   # dog lunges through the undergrowth, blue duiker leaps away (3:4)
-    'cat':      'ref/img/07_cat.jpg',       # lies in front of a leaf hut, licks its front paw
-    'heat':     'ref/img/08_heat.jpg',      # forest camp at dusk, campfire (3:4)
-    'today':    'ref/img/09_today.jpg',     # present-day hunter in a t-shirt with a bow, village huts
-    'fence':    'ref/img/10_fence.jpg',     # jumps up at a tall stick fence, bird on top (3:4)
-    'lead':     'ref/img/11_lead.jpg',      # walks toward the camera on a brown leather lead, a hand holds it
-    'comments': 'ref/img/12_comments.jpg',  # portrait, head tilted, bell fixed to the wooden cowbell (3:4)
-    'follow':   'ref/img/13_follow.jpg',    # ending: on the path, looks back over its shoulder
+    'hook':     'ref/img/01_hook.jpg',      # 1880s street at dusk: man with leather satchel, Doberman beside him
+    'name':     'ref/img/02_name.jpg',      # close portrait on the same street
+    'road':     'ref/img/03_road.jpg',      # man with satchel on a forest dirt road, dog stands beside him
+    'watch':    'ref/img/04_watchman.jpg',  # night town square, lantern, fountain, dog sits
+    'pound':    'ref/img/05_pound.jpg',     # 1880s dog pound, mixed dogs behind
+    'hill':     'ref/img/06_hill.jpg',      # hill above the town at sunrise, man small behind
+    'hall':     'ref/img/07_townhall_clean.jpg', # dog sits before the old town hall, low angle
+    'guam':     'ref/img/08_guam.jpg',      # 1944 jungle, Marine kneels with the leash
+    'walk':     'ref/img/10_walk.jpg',      # modern forest-trail walk on the leash
+    'family':   'ref/img/12_family.jpg',    # family living room, dog on the sofa
+    'night':    'ref/img/13_night.jpg',     # woman walks home at night, dog on a short leash
+    'follow':   'ref/img/14_steps.jpg',     # ending: dog on stone steps, golden hour
 }
-CROPX = {'oldest': 0.45, 'yodel': 0.5, 'ringing': 0.6, 'heat': 0.47, 'fence': 0.52, 'comments': 0.45}
+CROP = {}
 os.makedirs('media/src', exist_ok=True); os.makedirs('media/out', exist_ok=True)
-def fit(im, cx=0.5):
-    W, H = 1080, 1920; s = max(W / im.width, H / im.height)
-    im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
-    l = min(max(round(im.width * cx - W / 2), 0), im.width - W); t = (im.height - H) // 2
+def fit(im, crop=None):
+    W, H = 1080, 1920
+    if crop: l, t, w = crop; im = im.crop((round(l * im.width), round(t * im.height), round((l + w) * im.width), round((t + w) * im.height)))
+    s = max(W / im.width, H / im.height); im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    l = (im.width - W) // 2; t = (im.height - H) // 2
     return im.crop((l, t, l + W, t + H)).filter(ImageFilter.UnsharpMask(1.4, 45, 2))
 for k, f in SRC.items():
     im = Image.open(f).convert('RGB'); im.save(f'media/src/{k}.jpg', quality=95)
-    fit(im, CROPX.get(k, 0.5)).save(f'media/out/{k}.jpg', quality=90, optimize=True, progressive=True)
+    fit(im, CROP.get(k)).save(f'media/out/{k}.jpg', quality=90, optimize=True, progressive=True)
 print('done:', sorted(os.listdir('media/out')))

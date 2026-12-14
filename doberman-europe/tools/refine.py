@@ -1,31 +1,29 @@
 #!/usr/bin/env python3
-"""Caption groups for the Basenji video (Pasmine Imperija; Africa), timed from audio/words.json.
+"""Caption groups for the Doberman video (Pasmine Imperija; Europe), timed from audio/words.json.
 On-screen words == spoken words. Markup per token:
   !WORD  RED (warning)    ^WORD  GREEN (good / protection, sheen + sparkle)    *WORD  GOLD    -- all three: black edge, 1.5x bigger
   |      line break       A=B     spoken token A shown as B      A+B=C  two spoken tokens shown as one word C
 FIX: group start (first spoken word). Forced-alignment starts are all 0.02-0.16 s BEFORE the silencedetect pause ends (never late), so only the hook is fixed."""
 import json, re
-GROUPS = [   # breed series: highlighted words GOLD; only the real solution (keep it on a LEAD) is GREEN
-    "THIS DOG | *CAN'T *BARK.",
-    "SO ITS HUNTERS | GAVE IT A *BELL.",
-    "IT'S THE | *BASENJI,",
-    "ONE OF THE | *OLDEST BREEDS | ON EARTH.",
-    "FOR *THOUSANDS | OF YEARS,",
-    "IT HUNTED WITH | THE FOREST PEOPLES | OF *AFRICA.",
-    "INSTEAD OF | BARKING,",
-    "IT *YODELS.",
-    "IT'S CALLED | THE *BARROO.",
-    "MBUTI HUNTERS HUNG | *WOODEN *BELLS | ON THEIR DOGS.",
-    "THE RINGING | DROVE ANIMALS *OUT,",
-    "AND TOLD THE HUNTERS | *WHERE THE DOGS WERE.",
-    "IT CLEANS ITSELF | LIKE A *CAT.",
-    "AND MOST FEMALES | COME INTO HEAT | ONLY *ONCE *A *YEAR,",
-    "LIKE *WOLVES.",
-    "SOME HUNTERS *STILL | TAKE IT INTO | THE FOREST TODAY.",
-    "SO IT *CHASES | ANYTHING THAT MOVES,",
-    "AND *ESCAPES | ALMOST ANY *FENCE.",
-    "KEEP IT | ON A ^LEAD.",
-    "WOULD YOU WANT | A DOG THAT *YODELS?",
+GROUPS = [   # breed series: highlighted words GOLD (no real danger or solution in this script)
+    "THIS DOG WAS CREATED | TO *PROTECT | A *TAX *COLLECTOR.",
+    "AND IT STILL | CARRIES HIS *NAME.",
+    "IN THE EIGHTEEN | HUNDREDS IN *EUROPE,",
+    "LOUIS DOBERMANN | COLLECTED *TAXES | ON *DANGEROUS ROADS,",
+    "AND WORKED NIGHTS | AS A *WATCHMAN.",
+    "HE ALSO RAN | THE TOWN'S | *DOG *POUND,",
+    "SO HE HAD DOGS | TO *CHOOSE FROM.",
+    "HE BRED A GUARD | THAT WAS *ALERT, | *FEARLESS AND *LOYAL.",
+    "AFTER HIS DEATH,",
+    "THE BREED WAS | *NAMED AFTER HIM.",
+    "IN WORLD WAR TWO,",
+    "A DOBERMAN | NAMED *KURT",
+    "WARNED US=U.S. MARINES | OF *HIDDEN | ENEMY SOLDIERS.",
+    "HE DIDN'T | *SURVIVE.",
+    "TODAY, A DOBERMAN | STILL NEEDS",
+    "LONG DAILY *WALKS, | *TRAINING,",
+    "AND ITS *FAMILY | CLOSE BY.",
+    "WOULD YOU FEEL *SAFE | WITH A DOBERMAN | AT YOUR SIDE?",
     "TELL ME IN THE | *COMMENTS.",
     "AND *FOLLOW | TO MEET THE | NEXT *BREED.",
 ]

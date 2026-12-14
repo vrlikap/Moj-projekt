@@ -26,3 +26,21 @@ Easter egg: Tiringija u Njemačkoj (Apolda, stari grad, kaldrma, kuće s gredama
 Primljene: 02 ime, 04 stražar, 05 šintergaj, 06 brdo, 07 vijećnica, 08 Guam, 10 šetnja, 12 obitelj, 13 noćna šetnja, 14 stepenice (`ref/img/`).
 Spomenik i trening su poslani, ali se NE koriste (dogovor). 03 šumska cesta primljena naknadno (tragovi guma dolje lijevo: blagi zum ih reže).
 Napomene: 07 ima grafit na oluku lijevo (izrezati zumom); 08 marinac bez oznaka, OK.
+
+## Verzija 1 (prva montaža)
+Artifact: https://claude.ai/artifact/DA4jxjjikEKAZMwW6FYn1N · izvoz `export/doberman_v1.mp4` (git-ignored).
+- Glazba: "Target Lock" (BreakzStudios; ista datoteka kao ridžbek i bernardinac), SONG_OFF 12.53 (bas-drop 15.11 s pada na catch "And" 2.58 s),
+  BED_DB −20.6 (dio pjesme −12.5 LUFS; ista razina kao odobreni basenji), bez duckinga pod hookom (DUCK_A 2.58, DUCK_B 4.0).
+  Melodija od prvog kadra provjerena highpass 400 Hz profilom (−20…−26 dB, bez rupe). Miks −14.8 LUFS. Korisnik je rekao "ubaci neku".
+- Glas: words.json "of" (Marines of hidden) start 21.48 → 21.38 (na spektrogramu stopljen s "Marines", nije preskočen).
+- Slike: 07 vijećnica: grafit na oluku uklonjen (`tools/dev/clean_hall.py`, kopija čistog oluka odozgo → `07_townhall_clean.jpg`);
+  03 cesta: tragovi guma dolje lijevo pokriveni medaljonom Europe/novčići/"!".
+- Scene (12 slika + logo): hook (štit-medaljon, nišan se zaključa na torbu za novac na COLLECTOR) · ime (zlatna pločica na ogrlici, "DOBERMANN"
+  se ugravira od STILL do NAME) · cesta (Europa se iscrta i ispuni na EUROPE → novčići na TAXES → "!" na DANGEROUS) · stražar (mjesec na NIGHTS,
+  pravi fenjer zasvijetli na WATCHMAN) · štenara (tri zlatna psa na DOG POUND, svjetlo bira srednjeg na CHOOSE) · brdo (medaljon gore desno:
+  pas-čuvar → oko ALERT → štit FEARLESS → srce LOYAL) · vijećnica (svitak se piše, pečat na NAMED) · Guam (medalja WORLD WAR TWO, vojna pločica
+  "KURT", nišan na džunglu na HIDDEN bez ičega na meti, rubovi potamne na HE DIDN'T SURVIVE) · šetnja (štoperica → šapa na WALKS → zviždaljka
+  na TRAINING; rez na obitelj tek na FAMILY da se TRAINING vidi) · obitelj (kuća sa srcem) · noć (štit sa šapom na SAFE → oblačić na COMMENTS)
+  · stepenice (FOLLOW → FOLLOWING, "?" na BREED) · logo.
+- Istaknute riječi sve ZLATNE (video o pasmini, nema prave opasnosti/rješenja); puni efekt: TAX COLLECTOR, NAME, LOYAL, NAMED, KURT.
+- QA: cues bez kašnjenja (0.058–0.183 s ranije); cijeli video samo rezovi 3–4 kadra; smooth bez skokova; errs čist.

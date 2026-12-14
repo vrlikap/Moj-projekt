@@ -15,17 +15,20 @@ SONG_OFF = float(os.environ.get("SONG_OFF", "45.57"))   # v2-v7 "Epic Cinematic 
 # v8: user: "Muzika krene sekundu posli" -> under the ducked bed that quiet stretch was inaudible, so the music seemed to start only at the slam.
 # Fix: the bed opens with the full-energy bars just before the quiet stretch (song 44.47-45.85) and cuts straight to 46.97,
 # so music plays from the first frame and the slam (47.04) still lands at 1.45 s, on the catch. HEAD=0 restores v2-v7.
-HEAD = os.environ.get("HEAD", "0")   # v9: back to 0 (plain SONG_OFF), the user did not want music under the first second
+HEAD = os.environ.get("HEAD", "44.47:45.85:46.97")   # v10: head back on (v9 had set it to 0)
 # v9: user: "Ne odma sa zvukon" -> the music must NOT start together with the voice: silent for the first second,
 # fades in from IN_T over 0.15 s, the slam still lands on the catch "So" (1.45 s). IN_T=0 = music from frame 0 (v2-v7).
-IN_T = float(os.environ.get("IN_T", "1.0"))
+IN_T = float(os.environ.get("IN_T", "0"))   # v10: 0 again
+# v10: user: "Pa nisi napravija nista" -> v7/v8/v9 sounded the same at the start: under the dense voice the ducked bed at -23 dB was buried,
+# so the music was heard only from the slam. The head (0 .. a1-a0) is lifted by HEAD_DB so the music is heard from the first frame.
+HEAD_DB = float(os.environ.get("HEAD_DB", "6.0"))
 import os
 LOGO_DB = float(os.environ.get('LOGO_DB', '-10.2'))   # 'Elegant piano logo' (Universfield, Pixabay): 3 notes on ring start / ring / logo reveal
 LOGO_FILE = os.environ.get('LOGO_FILE', 'audio/logo_sound_bark.wav')
 OUT = os.environ.get('OUT', 'audio/mix.mp3')
 if HEAD != "0":
     a0, a1, b0 = map(float, HEAD.split(':'))
-    src = (f"[1:a]asplit=2[s1][s2];[s1]atrim={a0}:{a1},asetpts=PTS-STARTPTS,afade=t=out:st={a1 - a0 - 0.012:.3f}:d=0.012[h1];"
+    src = (f"[1:a]asplit=2[s1][s2];[s1]atrim={a0}:{a1},asetpts=PTS-STARTPTS,volume={HEAD_DB}dB,afade=t=out:st={a1 - a0 - 0.012:.3f}:d=0.012[h1];"
            f"[s2]atrim={b0}:{b0 + LOGO_T - (a1 - a0)},asetpts=PTS-STARTPTS,afade=t=in:d=0.012[h2];[h1][h2]concat=n=2:v=0:a=1,")
 else:
     src = f"[1:a]atrim={SONG_OFF}:{SONG_OFF + LOGO_T},asetpts=PTS-STARTPTS,"

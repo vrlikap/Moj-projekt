@@ -89,3 +89,6 @@ Korisnik: mačka premalo vidljiva, "once a year" preprosto, ikona preskakanja og
 
 ## Verzija 9 (14. 12. 2026.)
 - Korisnik: "Ne odma sa zvukon" (glazba ne smije krenuti zajedno s glasom; v8 je krivo shvatio "krene sekundu posli" kao žalbu) → v8 rez (`HEAD`) vraćen na 0 (pjesma opet od SONG_OFF 45,57). Prva sekunda bez glazbe, od 1,0 s glazba se pojavi (fade-in 0,15 s, `IN_T` u `tools/mix_song.py`), udarac i dalje na "So" (1,45 s). BED_DB −23 ostaje. Slika ista kao v5. Izvoz: `export/basenji_v9.mp4`.
+
+## Verzija 10 (14. 12. 2026.)
+- Korisnik: "Pa nisi napravija nista" → v7, v8 i v9 su na početku zvučali isto: ispod gustog glasa stišana glazba (−23 dB + ducking) se nije čula, pa je "krenula" tek s udarcem na "So". Na pitanje je korisnik izabrao "Od prvog kadra": vraćen rez iz v8 (`HEAD` 44,47:45,85:46,97, puni taktovi umjesto tihog dijela), `IN_T` = 0, a taj početak (0–1,38 s) je pojačan za +6 dB (`HEAD_DB`), da se glazba stvarno čuje od prvog kadra. Udarac i dalje na "So" (1,45 s). Ostatak glazbe ostaje na −23 dB. Slika ista kao v5. Izvoz: `export/basenji_v10.mp4`.

@@ -21,3 +21,8 @@ Easter egg: Tiringija u Njemačkoj (Apolda, stari grad, kaldrma, kuće s gredama
 - Hook slika: `ref/img/01_hook.jpg` (pravi doberman, obje rezane uši, oznake točne, smeđa kožna ogrlica; tijelo malo teže i duže od reference, pa ostali promptovi traže "lean elegant square body, not bulky"). Tiringija: kuće s gredama, kaldrma, plinska svjetiljka.
 - Prava fotka Louisa Dobermanna ne postoji (Wikipedia slika je pas iz 1909.), pa je čovjek isti kao na hooku.
 - Dani promptovi 2–14 (ime, šumska cesta, noćni čuvar, azil, brdo, vijećnica, Kurt u džungli, spomenik na Guamu (stvarni: brončani doberman sjedi), šetnja, trening, obitelj, komentari, follow).
+
+## Slike (12 scena; 9 spomenik i 11 trening izbačeni)
+Primljene: 02 ime, 04 stražar, 05 šintergaj, 06 brdo, 07 vijećnica, 08 Guam, 10 šetnja, 12 obitelj, 13 noćna šetnja, 14 stepenice (`ref/img/`).
+Spomenik i trening su poslani, ali se NE koriste (dogovor). Nedostaje 03 (šumska cesta s torbom, 4,04–8,25 s).
+Napomene: 07 ima grafit na oluku lijevo (izrezati zumom); 08 marinac bez oznaka, OK.

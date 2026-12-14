@@ -54,3 +54,10 @@ Easter egg: kišna šuma Ituri u Kongu (u glasu samo "Africa"; narod Mbuti smije
 - errs: samo GL upozorenja. smooth 0–1,4: 0 zamrznutih, bez skokova.
 - Cijeli video: samo rezovi od 2–4 kadra; usporen zoom na kratkim scenama (lead 1,035, follow 1,03) jer je brzi zoom preko gustog lišća davao velike razlike među kadrovima.
 - Tišina u miksu samo u repu loga (38,27–39,93). Glasnoća −14,7 LUFS.
+
+## Verzija 2 (14. 12. 2026.)
+- Samo glazba promijenjena (korisnik izabrao): "Epic Cinematic Trailer" (PaulYudin, Pixabay, https://pixabay.com/music/main-title-epic-cinematic-trailer-162447/), sada `audio/song.mp3`. Nature Report spremljen u `audio/v1_naturereport/song_naturereport.mp3` (+ stari miks `mix_v1.mp3`).
+- SONG_OFF 45,57: glazba se utiša 45,9–47,0 s pjesme (pod "This dog can't bark."), udarac na 47,05 s pada na catch "So its hunters gave it a bell" (1,48 s). Drugo kratko utišavanje pjesme (77,5–78,0) pada na ~32 s videa ("Would you want a dog that yodels?").
+- BED_DB −19,0 ostaje: korišteni dio pjesme −10,1 LUFS, isto kao Nature Report (−10,0).
+- Miks: 39,93 s, −14,7 LUFS, tišina samo u repu loga (38,27–39,93). Scene, tekst i slike isti kao v1.
+- Artifact isti link: https://claude.ai/artifact/SxjacNi6RwAQt3FTLCZ3Xr (verzija 2). Izvoz: `export/basenji_v2.mp4`.

@@ -421,15 +421,27 @@ function catIcon(ctx, s) {
   ctx.strokeStyle = INK; ctx.lineWidth = Math.max(2, s * 0.035); ctx.lineCap = 'round';
   for (const sd of [-1, 1]) for (const dy of [-0.06, 0.06]) { ctx.beginPath(); ctx.moveTo(sd * 0.16 * s, 0.32 * s); ctx.lineTo(sd * 0.56 * s, (0.3 + dy * 2) * s); ctx.stroke(); }
 }
-// twelve gold month dots in a ring; one (top) lights up big (lit 0..1)
-function yearIcon(ctx, s, lit) {
-  for (let i = 0; i < 12; i++) { const an = -Math.PI / 2 + i / 12 * TAU, x = Math.cos(an) * 0.76 * s, y = Math.sin(an) * 0.76 * s;
-    if (i === 0) { const k = clamp(lit); ctx.beginPath(); ctx.arc(x, y, 0.1 * s, 0, TAU); ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(250,200,58,0.7)'; ctx.stroke();
-      if (k > 0) { ctx.save(); ctx.translate(x, y); ctx.scale(0.6 + 1.2 * eBack(k), 0.6 + 1.2 * eBack(k)); fillIcon(ctx, () => { ctx.beginPath(); ctx.arc(0, 0, 0.1 * s, 0, TAU); }, s * 0.5, 0.08); ctx.restore();
-        ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x, y, 0.4 * s, 0.6 * k); ctx.restore(); } }
-    else { ctx.beginPath(); ctx.arc(x, y, 0.075 * s, 0, TAU); ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(250,200,58,0.55)'; ctx.stroke(); } }
-  ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `900 ${Math.round(s * 0.62)}px ${FONT}`; ctx.lineJoin = 'round'; ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.globalAlpha *= clamp(lit);
-  ctx.strokeText('1', 0, s * 0.08); ctx.fillStyle = gold(-s * 0.35, s * 0.35); ctx.fillText('1', 0, s * 0.08); ctx.restore();
+// gold-and-black calendar: gold header with two binder rings, 12 month cells (4 x 3); a gold light runs over the months
+// (run 0..1, slowing down) and stops on ONE month (TARGET), which fills with gold and glows (lit 0..1); the other 11 dim
+const CAL_TARGET = 6;
+function calendarIcon(ctx, s, run, lit) {
+  const w = 2.0 * s, h = 1.8 * s, x0 = -w / 2, y0 = -0.82 * s, k = clamp(lit);
+  rr(ctx, x0, y0, w, h, 0.18 * s); ctx.fillStyle = 'rgba(11,8,5,0.92)'; ctx.fill();
+  ctx.save(); rr(ctx, x0, y0, w, h, 0.18 * s); ctx.clip(); ctx.fillStyle = gold(y0, y0 + 0.42 * s); ctx.fillRect(x0, y0, w, 0.42 * s);
+  ctx.fillStyle = INK; ctx.fillRect(x0, y0 + 0.42 * s, w, Math.max(2, 0.04 * s)); ctx.restore();
+  rr(ctx, x0, y0, w, h, 0.18 * s); ctx.lineWidth = Math.max(3, 0.07 * s); ctx.strokeStyle = gold(y0, y0 + h); ctx.stroke();
+  for (const sd of [-1, 1]) strokeGold(ctx, () => { ctx.beginPath(); ctx.moveTo(sd * 0.5 * s, y0 - 0.2 * s); ctx.lineTo(sd * 0.5 * s, y0 + 0.16 * s); }, Math.max(4, 0.12 * s), y0 - 0.2 * s, y0 + 0.2 * s);
+  let cur = -1; if (run > 0 && run < 1) { const N = 12 + CAL_TARGET; cur = Math.floor(N * (1 - Math.pow(1 - run, 2.2))) % 12; } else if (run >= 1) cur = CAL_TARGET;
+  const cw = 0.41 * s, ch = 0.39 * s, gx = -2 * cw, gy = -0.3 * s, c = 0.29 * s;
+  for (let i = 0; i < 12; i++) { const cx = gx + (i % 4 + 0.5) * cw, cy = gy + (Math.floor(i / 4) + 0.5) * ch, isT = i === CAL_TARGET && run >= 1;
+    if (isT) continue;
+    rr(ctx, cx - c / 2, cy - c / 2, c, c, 0.06 * s); ctx.lineWidth = Math.max(2, 0.045 * s);
+    ctx.strokeStyle = `rgba(250,200,58,${0.6 * (1 - 0.6 * k)})`; ctx.stroke();
+    if (i === cur) { ctx.save(); ctx.shadowColor = 'rgba(255,205,70,0.9)'; ctx.shadowBlur = 14; rr(ctx, cx - c / 2, cy - c / 2, c, c, 0.06 * s); ctx.fillStyle = gold(cy - c / 2, cy + c / 2); ctx.fill(); ctx.restore(); } }
+  if (run >= 1) { const i = CAL_TARGET, cx = gx + (i % 4 + 0.5) * cw, cy = gy + (Math.floor(i / 4) + 0.5) * ch, sc2 = 1 + 0.35 * Math.sin(clamp(k * 1.4) * Math.PI) + 0.12 * k;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, cx, cy, 0.75 * s, 0.75 * k); ctx.restore();
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(sc2, sc2); ctx.shadowColor = 'rgba(255,205,70,0.95)'; ctx.shadowBlur = 18;
+    rr(ctx, -c / 2, -c / 2, c, c, 0.06 * s); ctx.lineWidth = Math.max(3, 0.06 * s); ctx.strokeStyle = INK; ctx.stroke(); ctx.fillStyle = gold(-c / 2, c / 2); ctx.fill(); ctx.restore(); }
 }
 // gold howling wolf head (profile, muzzle up) with a small crescent moon
 const WOLF = [[-0.30, -0.66], [-0.14, -0.22], [-0.053, -0.263], [0.134, -0.283], [0.483, -0.454], [0.587, -0.484], [0.652, -0.433], [0.613, -0.352], [0.468, -0.213], [0.357, -0.063], [0.577, -0.171], [0.598, -0.112], [0.44, 0.075], [0.272, 0.219], [0.02, 0.5], [-0.02, 0.62], [0.1, 0.72], [0.02, 0.84], [0.14, 1.25], [-0.62, 1.25], [-0.58, 0.6], [-0.46, 0.05], [-0.38, -0.2]];
@@ -439,14 +451,6 @@ function wolfIcon(ctx, s) {   // howling wolf head (muzzle up, open mouth, neck 
   ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(0.065 * s, -0.177 * s, 0.05 * s, 0, TAU); ctx.fill(); ctx.restore();
   fillIcon(ctx, () => { ctx.beginPath(); ctx.arc(-0.62 * s, -0.5 * s, 0.17 * s, 0.9, 0.9 + 4.5); ctx.arc(-0.54 * s, -0.56 * s, 0.13 * s, 0.9 + 4.1, 1.1, true); ctx.closePath(); }, s * 0.7, 0.1);
 }
-// gold fence (pointed stakes); a small dog jumps over it along an arc (j 0..1)
-function fenceJumpIcon(ctx, s, j) {
-  for (let i = 0; i < 4; i++) { const x = (-0.08 + i * 0.16) * s; fillIcon(ctx, () => { ctx.beginPath(); ctx.moveTo(x - 0.055 * s, 0.62 * s); ctx.lineTo(x - 0.055 * s, -0.12 * s); ctx.lineTo(x, -0.24 * s); ctx.lineTo(x + 0.055 * s, -0.12 * s); ctx.lineTo(x + 0.055 * s, 0.62 * s); ctx.closePath(); }, s, 0.06); }
-  strokeGold(ctx, () => { ctx.beginPath(); ctx.moveTo(-0.2 * s, 0.1 * s); ctx.lineTo(0.5 * s, 0.1 * s); }, s * 0.05, -s, s);
-  const e = eIO(clamp(j)), x = lerp(-0.62, 0.66, e) * s, y = (0.4 - 1.25 * Math.sin(e * Math.PI) * 0.9) * s, rot = lerp(-0.5, 0.5, e);
-  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); dogSil(ctx, s * 0.3); ctx.restore();
-}
-
 // ---- hook: a sound-wave medallion (right, over the forest) from frame 0; a gold slash crosses the bark spikes on "BARK";
 // on the catch it becomes a swinging bell; the crosshair flies out of it and locks on the real wooden bell on "BELL" (blinks 3x)
 FX.hook = (ctx, t, sc) => {
@@ -505,19 +509,22 @@ FX.ringing = (ctx, t, sc) => {
     ctx.save(); ctx.globalAlpha *= fo * eOut(clamp(d * 2)); ctx.translate(px0, yy); ctx.scale(1 / sq, sq); { const sp = shadowSprite('pin', 80, 80, 22, 'rgba(255,205,70,0.6)', c => { c.translate(40, 40); c.beginPath(); c.arc(0, -8, 34, 0, TAU); }); ctx.drawImage(sp.c, -40 - sp.pad, -40 - sp.pad); } pinIcon(ctx, 56); ctx.restore();
     if (t > wT + 0.25) sparks(ctx, px0, py0 + 16, wT + 0.25, t, 10, 17, 120, 0.6); }
 };
-// ---- cat: shine sparkles on the paw it licks on "CLEANS"; a cat medallion (bottom left, over the ground) on "CAT"
+// ---- cat: shine sparkles on the paw it licks on "CLEANS"; a cat medallion (bottom left, over the ground) from "ITSELF", pop on "CAT"
 FX.cat = (ctx, t, sc) => {
-  const cT = rv(ws(12, 'CLEANS')), kT = rv(ws(12, 'CAT')), fo = scFo(sc, t), X = 160, Y = 1660, R = 88;
+  const cT = rv(ws(12, 'CLEANS')), iT = rv(ws(12, 'ITSELF')), kT = rv(ws(12, 'CAT')), fo = scFo(sc, t), X = 160, Y = 1660, R = 88;
   const [x, y] = camPoint(sc, t, ...px(300, 1345));
   for (let i = 0; i < 3; i++) { const st = t - cT - i * 0.22; if (st > 0 && st < 0.7) { const e = st / 0.7; sparkle(ctx, x + [-40, 30, 70][i], y + [-30, 10, -50][i], 34 * Math.sin(e * Math.PI), Math.sin(e * Math.PI) * fo, e * 1.4); } }
-  iconBadge(ctx, catIcon, X, Y, R, (t - kT + 0.12) / 0.3, fo);
+  iconBadge(ctx, catIcon, X, Y, R, (t - iT + 0.05) / 0.3, fo);   // from "ITSELF" so it is seen for over a second
   pop(ctx, X, Y, R, kT + 0.1, t, fo, 5);
 };
-// ---- heat: twelve month dots in a medallion (left, over the dark forest); only ONE lights up on "ONCE A YEAR"; it becomes a howling wolf on "LIKE WOLVES"
+// ---- heat: a gold calendar medallion (left, over the dark forest); a gold light runs over the months from "COME INTO HEAT" and stops on ONE
+// month on "ONCE" (it glows, sparks; the other 11 dim); it becomes a howling wolf on "LIKE WOLVES"
 FX.heat = (ctx, t, sc) => {
-  const oT = rv(ws(13, 'ONCE')), yT = rv(ws(13, 'YEAR')), g14 = rv(GRP[14].s), wT = rv(ws(14, 'WOLVES')), fo = scFo(sc, t, 0.12), X = 160, Y = 700, R = 95;
+  const cT = rv(ws(13, 'COME')), oT = rv(ws(13, 'ONCE')), yT = rv(ws(13, 'YEAR')), g14 = rv(GRP[14].s), wT = rv(ws(14, 'WOLVES')), fo = scFo(sc, t, 0.12), X = 160, Y = 700, R = 95;
   const sw = seg(t, g14 - 0.05, g14 + 0.2);   // the wolf comes on "LIKE" so it is seen long enough
-  if (sw < 1) iconBadge(ctx, (c, s) => yearIcon(c, s * 0.95, (t - oT) / Math.max(0.3, yT - oT + 0.1)), X, Y, R, (t - sc.t0 - 0.05) / 0.3, fo * (1 - sw));
+  if (sw < 1) iconBadge(ctx, (c, s) => calendarIcon(c, s * 0.95, (t - cT) / Math.max(0.4, oT - cT), (t - oT) / 0.35), X, Y, R, (t - sc.t0 - 0.05) / 0.3, fo * (1 - sw));
+  if (t > oT && t < oT + 0.8 && sw < 1) { const cs = R * 0.62 * 0.95, cx = X + (-2 * 0.41 + (CAL_TARGET % 4 + 0.5) * 0.41) * cs, cy = Y + R * 0.04 + (-0.3 + (Math.floor(CAL_TARGET / 4) + 0.5) * 0.39) * cs;
+    sparks(ctx, cx, cy, oT, t, 10, 13, 120, 0.6); }
   pop(ctx, X, Y, R, yT + 0.05, t, fo * (1 - sw), 5);
   if (sw > 0) iconBadge(ctx, wolfIcon, X, Y, R, 0.6 + 0.4 * sw, fo * sw);
   pop(ctx, X, Y, R, wT + 0.1, t, fo * sw, 7);
@@ -528,12 +535,21 @@ FX.today = (ctx, t, sc) => {
   soundArcs(ctx, x, y, sT, sT + 0.9, t, fo, 36, 90);
   toeLight(ctx, sc, t, 820, 1365, sT, fo, 25);
 };
-// ---- fence: the crosshair locks on the bird on top of the fence on "MOVES"; a medallion (left) shows a small gold dog jumping a fence on "ESCAPES ... FENCE"
+// ---- fence: the bird on top of the fence is gilded along its edges from "MOVES" (no crosshair); the rim flares on "MOVES"
+const BIRD = [[[0.7231, 0.1013], [0.7312, 0.0999], [0.7394, 0.1009], [0.7407, 0.1018], [0.7477, 0.1128], [0.7546, 0.1161], [0.7646, 0.1191], [0.7755, 0.1233], [0.7875, 0.1270], [0.7968, 0.1262], [0.8144, 0.1241], [0.8245, 0.1234], [0.8352, 0.1221], [0.8451, 0.1216], [0.8461, 0.1118], [0.8451, 0.1069], [0.8391, 0.1033], [0.8299, 0.0996], [0.8111, 0.0938], [0.7984, 0.0905], [0.7919, 0.0895], [0.7789, 0.0883], [0.7697, 0.0867], [0.7602, 0.0845], [0.7502, 0.0842], [0.7412, 0.0863], [0.7368, 0.0892], [0.7308, 0.0961]]];   // the bird's body in media/out/fence.jpg (normalised), traced by hand and pulled 2.5 px inside its edge (GrabCut failed on the stake); the bit of tail behind the stake is left out (a separate gold blob looked like a drop)
+function goldEdge(ctx, sc, t, POLY, t0, flareT, fo) {   // gild an object along its edges (traces itself in 0.6 s, glows softly; flares and sparks on flareT)
+  if (t < t0) return; const p = eIO(clamp((t - t0) / 0.6)), fl = t > flareT ? Math.exp(-(t - flareT) * 2.5) : 0, gl = Math.min(1.6, 0.6 + 0.4 * Math.sin((t - t0) * 4) + fl);
+  for (const Q of POLY) { const P = Q.map(([ix, iy]) => camPoint(sc, t, ix, iy)), n = P.length, m = Math.max(2, Math.ceil(n * p));
+    const path = () => { ctx.beginPath(); for (let i = 0; i <= m; i++) { const a0 = P[i % n], a1 = P[(i + 1) % n], mx = (a0[0] + a1[0]) / 2, my = (a0[1] + a1[1]) / 2; if (!i) ctx.moveTo(mx, my); else ctx.quadraticCurveTo(a0[0], a0[1], mx, my); } };
+    ctx.save(); ctx.globalAlpha *= fo; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    path(); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(11,8,5,0.35)'; ctx.stroke();
+    path(); ctx.shadowColor = `rgba(255,205,70,${0.95 * gl})`; ctx.shadowBlur = 18; ctx.lineWidth = 2.6; ctx.strokeStyle = gold(P[0][1] - 50, P[0][1] + 50); ctx.stroke(); ctx.stroke();
+    ctx.shadowBlur = 0; ctx.globalCompositeOperation = 'lighter'; path(); ctx.lineWidth = 11; ctx.strokeStyle = `rgba(250,200,58,${0.28 * gl})`; ctx.stroke(); ctx.restore();
+    if (t > flareT && t < flareT + 0.8) [0, 0.5].forEach((q, i) => { const pp = P[Math.floor(q * n)]; sparks(ctx, pp[0], pp[1], flareT, t, 6, 11 + i, 90, 0.6); }); }
+}
 FX.fence = (ctx, t, sc) => {
-  const mT = rv(ws(16, 'MOVES')), g17 = rv(GRP[17].s), eT = rv(ws(17, 'ESCAPES')), fT = rv(ws(17, 'FENCE')), fo = scFo(sc, t), X = 160, Y = 760, R = 98;
-  lockAt(ctx, t, sc, ...px(862, 196), mT + 0.1, 56, [560, 900], 1, sc.t0, g17 + 0.2);
-  iconBadge(ctx, (c, s) => fenceJumpIcon(c, s, (t - eT) / Math.max(0.5, fT - eT + 0.25)), X, Y, R, (t - g17 + 0.12) / 0.3, fo);
-  pop(ctx, X, Y, R, fT + 0.15, t, fo, 5);
+  const mT = rv(ws(16, 'MOVES')), fo = scFo(sc, t);
+  goldEdge(ctx, sc, t, BIRD, mT - 0.15, mT + 0.45, fo);
 };
 // ---- lead: a gold check medallion (left) draws itself from "KEEP" and is complete on "LEAD"
 FX.lead = (ctx, t, sc) => {

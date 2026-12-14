@@ -61,3 +61,11 @@ Easter egg: kišna šuma Ituri u Kongu (u glasu samo "Africa"; narod Mbuti smije
 - BED_DB −19,0 ostaje: korišteni dio pjesme −10,1 LUFS, isto kao Nature Report (−10,0).
 - Miks: 39,93 s, −14,7 LUFS, tišina samo u repu loga (38,27–39,93). Scene, tekst i slike isti kao v1.
 - Artifact isti link: https://claude.ai/artifact/SxjacNi6RwAQt3FTLCZ3Xr (verzija 2). Izvoz: `export/basenji_v2.mp4`.
+
+## Verzija 3 (14. 12. 2026.)
+Korisnik: mačka premalo vidljiva, "once a year" preprosto, ikona preskakanja ograde nepotrebna, ptičica u zlatne rubove.
+- **cat:** medaljon s mačkom izlazi od "ITSELF" (prije tek na "CAT", vidio se ~0,5 s), sada >1 s; pop na "CAT" ostaje.
+- **heat:** krug s 12 točkica zamijenjen crno-zlatnim KALENDAROM (`calendarIcon`: zlatno zaglavlje, dvije spirale, 12 mjeseci 4×3). Od "COME" zlatno svjetlo trči preko mjeseci i usporava (rulet), na "ONCE" stane na jednom (CAL_TARGET 6), koji se napuni zlatom, zasvijetli i iskri; ostalih 11 potamni. Na "LIKE" postaje vuk kao prije.
+- **fence:** izbačen medaljon s psom koji preskače ogradu (i `fenceJumpIcon`). Nišan na ptici zamijenjen ZLATNIM OBRUBOM uz rubove ptice (`goldEdge`, isti stil kao lavica kod ridžbeka): iscrta se od "MOVES" (−0,15 s), bljesne i iskri 0,45 s kasnije, ostaje do kraja scene. Obris ručno (GrabCut nije uspio zbog kolca, `tools/dev/bird_mask.py`), uvučen 2,5 px u rub; komadić repa iza kolca izostavljen (izgledao kao kapljica).
+- QA: riječi na vrijeme; cijeli video samo rezovi 2–4 kadra (+ stari 2-kadrovni na 19,63); smooth 0–1,4 bez skokova.
+- Artifact isti link (verzija 3). Izvoz: `export/basenji_v3.mp4`.

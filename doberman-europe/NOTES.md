@@ -1,0 +1,21 @@
+# Doberman (Europa; serijal 4 Pasmine Imperija)
+
+Hook: "This dog was created to protect a tax collector. And it still carries his name."
+Easter egg: Tiringija u Njemačkoj (Apolda, stari grad, kaldrma, kuće s gredama). U glasu samo "Europe"; grad i zemlja se ne spominju.
+
+## Glas
+- `audio/vo_orig.mp3` = ElevenLabs Dean (pvc, s50, sim75, v4), 38,27 s.
+- Nakon tighten (NOISE=-36, TEMPO=1.10): `audio/vo.wav`, 33,07 s. Video oko 37,3 s.
+- Forced alignment (`audio/words.json`): svih 121 riječi izgovoreno. "of" u "Marines of hidden" je stopljen s "Marines" (spektrogram), nije preskočen.
+
+## Izvori
+- Dobermann: porezni službenik, noćni čuvar, gradski azil za pse, opasni krajevi ("bandit-infested"), ime nakon smrti: https://en.wikipedia.org/wiki/Karl_Friedrich_Louis_Dobermann, https://www.akc.org/expert-advice/dog-breeds/doberman-pinscher-history/
+- Alert, fearless, loyal: AKC https://www.akc.org/expert-advice/dog-breeds/doberman-pinscher-right-for-you/, Hill's https://www.hillspet.com/dog-breeds/doberman-pinscher
+- Kurt (Guam, 1944): upozorio vod na skrivene vojnike, ranjen u napadu i umro: https://www.nps.gov/articles/000/war-dogs-battle-of-guam.htm, https://en.wikipedia.org/wiki/National_War_Dog_Cemetery
+- Kretanje, trening, ne sam cijeli dan: VCA https://vcahospitals.com/know-your-pet/doberman-pinscher, Orvis https://www.orvis.com/doberman-pinscher.html
+- Izbačeno: pasmine od kojih je nastao (nedokazano), "spasio 250 marinaca" (procjena), nadimak "Tax Collector's Dog" (novinarski).
+
+## Status
+- Motor kopiran iz `basenji-africa/` (v16: miks bez duckinga u hooku, DUCK_A/DUCK_B).
+- Uši i rep: predloženi prirodni (Europa), čeka potvrdu korisnika.
+- Čeka: pravu fotku dobermana kao referencu i hook sliku (prompt 1). Ostale slike tek kad korisnik potvrdi da je pas pravi doberman.

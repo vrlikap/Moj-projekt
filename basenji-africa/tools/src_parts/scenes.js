@@ -535,21 +535,10 @@ FX.today = (ctx, t, sc) => {
   soundArcs(ctx, x, y, sT, sT + 0.9, t, fo, 36, 90);
   toeLight(ctx, sc, t, 820, 1365, sT, fo, 25);
 };
-// ---- fence: the bird on top of the fence is gilded along its edges from "MOVES" (no crosshair); the rim flares on "MOVES"
-const BIRD = [[[0.7231, 0.1013], [0.7312, 0.0999], [0.7394, 0.1009], [0.7407, 0.1018], [0.7477, 0.1128], [0.7546, 0.1161], [0.7646, 0.1191], [0.7755, 0.1233], [0.7875, 0.1270], [0.7968, 0.1262], [0.8144, 0.1241], [0.8245, 0.1234], [0.8352, 0.1221], [0.8451, 0.1216], [0.8461, 0.1118], [0.8451, 0.1069], [0.8391, 0.1033], [0.8299, 0.0996], [0.8111, 0.0938], [0.7984, 0.0905], [0.7919, 0.0895], [0.7789, 0.0883], [0.7697, 0.0867], [0.7602, 0.0845], [0.7502, 0.0842], [0.7412, 0.0863], [0.7368, 0.0892], [0.7308, 0.0961]]];   // the bird's body in media/out/fence.jpg (normalised), traced by hand and pulled 2.5 px inside its edge (GrabCut failed on the stake); the bit of tail behind the stake is left out (a separate gold blob looked like a drop)
-function goldEdge(ctx, sc, t, POLY, t0, flareT, fo) {   // gild an object along its edges (traces itself in 0.6 s, glows softly; flares and sparks on flareT)
-  if (t < t0) return; const p = eIO(clamp((t - t0) / 0.6)), fl = t > flareT ? Math.exp(-(t - flareT) * 2.5) : 0, gl = Math.min(1.6, 0.6 + 0.4 * Math.sin((t - t0) * 4) + fl);
-  for (const Q of POLY) { const P = Q.map(([ix, iy]) => camPoint(sc, t, ix, iy)), n = P.length, m = Math.max(2, Math.ceil(n * p));
-    const path = () => { ctx.beginPath(); for (let i = 0; i <= m; i++) { const a0 = P[i % n], a1 = P[(i + 1) % n], mx = (a0[0] + a1[0]) / 2, my = (a0[1] + a1[1]) / 2; if (!i) ctx.moveTo(mx, my); else ctx.quadraticCurveTo(a0[0], a0[1], mx, my); } };
-    ctx.save(); ctx.globalAlpha *= fo; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    path(); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(11,8,5,0.35)'; ctx.stroke();
-    path(); ctx.shadowColor = `rgba(255,205,70,${0.95 * gl})`; ctx.shadowBlur = 18; ctx.lineWidth = 2.6; ctx.strokeStyle = gold(P[0][1] - 50, P[0][1] + 50); ctx.stroke(); ctx.stroke();
-    ctx.shadowBlur = 0; ctx.globalCompositeOperation = 'lighter'; path(); ctx.lineWidth = 11; ctx.strokeStyle = `rgba(250,200,58,${0.28 * gl})`; ctx.stroke(); ctx.restore();
-    if (t > flareT && t < flareT + 0.8) [0, 0.5].forEach((q, i) => { const pp = P[Math.floor(q * n)]; sparks(ctx, pp[0], pp[1], flareT, t, 6, 11 + i, 90, 0.6); }); }
-}
+// ---- fence: the crosshair locks on the bird on top of the fence on "MOVES" (v4: back to the crosshair, the user prefers it to the gold outline)
 FX.fence = (ctx, t, sc) => {
-  const mT = rv(ws(16, 'MOVES')), fo = scFo(sc, t);
-  goldEdge(ctx, sc, t, BIRD, mT - 0.15, mT + 0.45, fo);
+  const mT = rv(ws(16, 'MOVES')), g17 = rv(GRP[17].s);
+  lockAt(ctx, t, sc, ...px(862, 196), mT + 0.1, 56, [560, 900], 1, sc.t0, g17 + 0.2);
 };
 // ---- lead: a gold check medallion (left) draws itself from "KEEP" and is complete on "LEAD"
 FX.lead = (ctx, t, sc) => {

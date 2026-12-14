@@ -105,7 +105,7 @@ Videi su na engleskom; ovo su ideje na hrvatskom. Prije pisanja teksta svaku či
 ## 4. Postupak za svaki video
 
 ### Korak 1: tema i naslov
-- Kad tražim temu, daj 6–7 jakih hookova za pse. Moraju biti jasni u jednoj rečenici i imati stvarnu opasnost ili "nisam to znao" efekt. Svaki mora biti istinit.
+- Kad tražim temu, daj 6–7 jakih hookova za pse, SAMO NA HRVATSKOM (korisnik se ljutio više puta: kod biranja teme nema engleskog ni "za kopirati"; engleski hook pišem tek kad izabere temu i pišem tekst). Moraju biti jasni u jednoj rečenici i imati stvarnu opasnost ili "nisam to znao" efekt. Svaki mora biti istinit.
 - EVERGREEN (dogovoreno): poanta je edukacija, ne datum objave. Video mora biti točan i koristan bilo kad u godini.
   - U tekstu NE koristimo riječi vezane uz datum: "this winter", "this month", "right now", "this year", "today".
   - Koristimo istinite opće rečenice: "when it gets cold", "in autumn many ticks…", "every summer…".

@@ -102,3 +102,8 @@ Korisnik: mačka premalo vidljiva, "once a year" preprosto, ikona preskakanja og
 - SONG_OFF 21,45: glazba počinje UNUTAR punog dijela, pa svira punom snagom od prvog kadra (izmjereno ispod glasa: početak iste glasnoće kao ostatak), bez reza i bez pojačavanja; jaki takt na 22,90 s pjesme pada na catch "So" (1,45 s). Do loga (pjesma 57,1 s) sve je u punom dijelu.
 - BED_DB −24,4: korišteni dio je −8,7 LUFS (1,4 dB glasniji od PaulYudina), pa je glazba jednako glasna kao što je korisnik namjestio u v7. HEAD/LIFT_DB/IN_T ugašeni (bili su samo za PaulYudina).
 - Slika ista kao v5. Izvoz: `export/basenji_v12.mp4`.
+
+## Verzija 13 (14. 12. 2026.)
+- Korisnik: "Opet na pocetku nema zvuka daj da krene uz govor" → pravi uzrok svih žalbi od v7 do v12: hook glas ide bez pauze do "bark." (1,3 s), a sidechain (ducking) je cijelo to vrijeme gušio glazbu, pa se čula tek na catchu. Izmjereno: pod glasom je glazba bila 17–20 dB ispod glasa.
+- Popravak (`DUCK_A`/`DUCK_B` u `tools/mix_song.py`): na početku glazba NIJE stišana ispod glasa (oko 11 dB ispod glasa, kao u pauzama kasnije), a od catcha "So" (1,45 s) do 3,0 s glatko prelazi u normalno stišavanje ispod glasa. Pjesma, SONG_OFF 21,45 i BED_DB −24,4 ostaju kao u v12.
+- Slika ista kao v5. Izvoz: `export/basenji_v13.mp4`.

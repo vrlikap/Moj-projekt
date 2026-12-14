@@ -26,6 +26,12 @@ HEAD_DB = float(os.environ.get("HEAD_DB", "6.0"))   # only used when HEAD is on
 # (0 dB for the first 0.3 s, rising to +LIFT_DB by 0.8 s, held, back to 0 dB in the 30 ms before the slam at 1.47 s), so the music
 # is heard from the first frame and flows into the slam on "So". LIFT_DB=0 = v7/v9 start.
 LIFT_DB = float(os.environ.get("LIFT_DB", "0"))   # v12: 0, the new track has no quiet gap (v11 PaulYudin used 10)
+# v13: user: "Opet na pocetku nema zvuka daj da krene uz govor" -> the hook voice runs without a pause until "bark." (1.3 s), so the
+# sidechain held the music down the whole time and it was only heard on the catch (that is why v7-v12 all "started late").
+# Fix: no ducking at the start: the un-ducked bed plays until DUCK_A, then crossfades into the ducked bed by DUCK_B.
+DUCK_A = float(os.environ.get("DUCK_A", "1.45"))   # the catch "So"
+DUCK_B = float(os.environ.get("DUCK_B", "3.0"))
+START_DB = float(os.environ.get("START_DB", "0"))   # level of the un-ducked start relative to the bed
 import os
 LOGO_DB = float(os.environ.get('LOGO_DB', '-10.2'))   # 'Elegant piano logo' (Universfield, Pixabay): 3 notes on ring start / ring / logo reveal
 LOGO_FILE = os.environ.get('LOGO_FILE', 'audio/logo_sound_bark.wav')
@@ -44,7 +50,11 @@ fc = (f"{src}aformat=sample_rates=48000:channel_layouts=stereo,"
       f"[2:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={LOGO_DB}dB,"
       f"afade=t=in:d=0.01,adelay={int((LOGO_T + 0.08) * 1000)}|{int((LOGO_T + 0.08) * 1000)}[logo];"
       f"[0:a]aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:{T_END},asplit=2[vo][key];"
-      f"[bed][key]sidechaincompress=threshold=0.04:ratio=5:attack=25:release=350[duck];"
+      + (f"[bed]asplit=2[bd][bu];[bd][key]sidechaincompress=threshold=0.04:ratio=5:attack=25:release=350,"
+         f"volume='if(lt(t,{DUCK_A}),0,if(lt(t,{DUCK_B}),(t-{DUCK_A})/{DUCK_B - DUCK_A:.3f},1))':eval=frame[bd2];"
+         f"[bu]volume='{10 ** (START_DB / 20):.4f}*if(lt(t,{DUCK_A}),1,if(lt(t,{DUCK_B}),1-(t-{DUCK_A})/{DUCK_B - DUCK_A:.3f},0))':eval=frame[bu2];"
+         f"[bd2][bu2]amix=inputs=2:normalize=0[duck];" if DUCK_A > 0 else
+         f"[bed][key]sidechaincompress=threshold=0.04:ratio=5:attack=25:release=350[duck];") +
       f"[vo][duck][logo]amix=inputs=3:normalize=0,atrim=0:{T_END},loudnorm=I=-14:TP=-1.5:LRA=11[out]")
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'audio/vo.wav', '-i', 'audio/song.mp3', '-i', LOGO_FILE,
                 '-filter_complex', fc, '-map', '[out]', '-ar', '48000', '-b:a', '192k', OUT], check=True)

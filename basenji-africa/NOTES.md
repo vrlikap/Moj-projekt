@@ -77,3 +77,6 @@ Korisnik: mačka premalo vidljiva, "once a year" preprosto, ikona preskakanja og
 ## Verzija 5 (14. 12. 2026.)
 - Korisnik: "Bolje nišan na pticu" → na ptici opet NIŠAN kao u v1/v2 (lockAt na px(862,196), zaključa se na "MOVES" i ostaje do ESCAPES +0,2 s); zlatni obrub ptice (`goldEdge`, BIRD) izbačen. Medaljon s ogradom ostaje izbačen. Sve ostalo kao v4 (kalendar, mačka od ITSELF, glazba −21 dB).
 - Artifact isti link (verzija 5). Izvoz: `export/basenji_v5.mp4`.
+
+## Verzija 6 (14. 12. 2026.)
+- Korisnik: "Smanji za zub" → glazba još 1 dB tiša: BED_DB −21 → −22 (miks −14,8 LUFS). Slika ista kao v5 (izvoz = v5 video + novi miks). Izvoz: `export/basenji_v6.mp4`.

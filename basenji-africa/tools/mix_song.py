@@ -10,7 +10,7 @@ TAIL, FPS = 4.2, 30
 VO = json.load(open('audio/cues.json'))['duration']
 T_END = round((VO + TAIL) * FPS) / FPS
 LOGO_T = float(os.environ.get("LOGO_T", "35.68"))   # last word "breed." ends 35.66; must match scenes.js
-BED_DB = float(os.environ.get("BED_DB", "-21.0"))   # v4: user asked the music 2 notches lower (-2 dB) than v2/v3 (-19.0); "Epic Cinematic Trailer" used part -10.1 LUFS
+BED_DB = float(os.environ.get("BED_DB", "-22.0"))   # v6: user asked one more notch lower (-1 dB) than v4/v5 (-21.0); v2/v3 were -19.0; "Epic Cinematic Trailer" used part -10.1 LUFS
 SONG_OFF = float(os.environ.get("SONG_OFF", "45.57"))   # v2 "Epic Cinematic Trailer": music drops out 45.9-47.0 s (under "can't bark"), the slam at 47.05 s lands on the catch "So (its hunters gave it a bell)" at 1.48 s
 import os
 LOGO_DB = float(os.environ.get('LOGO_DB', '-10.2'))   # 'Elegant piano logo' (Universfield, Pixabay): 3 notes on ring start / ring / logo reveal

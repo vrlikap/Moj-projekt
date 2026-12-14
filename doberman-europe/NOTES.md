@@ -24,5 +24,5 @@ Easter egg: Tiringija u Njemačkoj (Apolda, stari grad, kaldrma, kuće s gredama
 
 ## Slike (12 scena; 9 spomenik i 11 trening izbačeni)
 Primljene: 02 ime, 04 stražar, 05 šintergaj, 06 brdo, 07 vijećnica, 08 Guam, 10 šetnja, 12 obitelj, 13 noćna šetnja, 14 stepenice (`ref/img/`).
-Spomenik i trening su poslani, ali se NE koriste (dogovor). Nedostaje 03 (šumska cesta s torbom, 4,04–8,25 s).
+Spomenik i trening su poslani, ali se NE koriste (dogovor). 03 šumska cesta primljena naknadno (tragovi guma dolje lijevo: blagi zum ih reže).
 Napomene: 07 ima grafit na oluku lijevo (izrezati zumom); 08 marinac bez oznaka, OK.

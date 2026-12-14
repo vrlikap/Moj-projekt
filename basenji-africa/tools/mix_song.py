@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Mix for the Basenji video (Pasmine Imperija) -> audio/mix.mp3 (length = voice + 4.2 s logo tail).
-- bed: audio/song.mp3 (v2: 'Epic Cinematic Trailer', PaulYudin, Pixabay 162447; v1 'Nature Report' is in audio/v1_naturereport/) from SONG_OFF;
+- bed: audio/song.mp3 (v12: 'Epic Opener Trailer', Hot_Dope, Pixabay 125629; v2-v11 'Epic Cinematic Trailer' (PaulYudin) is in audio/v2_paulyudin/, v1 'Nature Report' in audio/v1_naturereport/) from SONG_OFF;
    ducked under the voice (sidechain); fades out in 0.35 s right after the last word ("safe").
 - logo: audio/logo_sound_bark.wav (Dog Imperium sonic signature: 'Elegant piano logo' + ONE quiet bark near the end of the last note; the plain piano is audio/logo_sound.mp3),
   starts 0.08 s after the logo begins, ~3 dB below the voice section.
@@ -10,22 +10,22 @@ TAIL, FPS = 4.2, 30
 VO = json.load(open('audio/cues.json'))['duration']
 T_END = round((VO + TAIL) * FPS) / FPS
 LOGO_T = float(os.environ.get("LOGO_T", "35.68"))   # last word "breed." ends 35.66; must match scenes.js
-BED_DB = float(os.environ.get("BED_DB", "-23.0"))   # v7: user asked one more notch lower (-1 dB) than v6 (-22.0); v4/v5 -21.0, v2/v3 -19.0; "Epic Cinematic Trailer" used part -10.1 LUFS
-SONG_OFF = float(os.environ.get("SONG_OFF", "45.57"))   # v2-v7 "Epic Cinematic Trailer": music goes quiet 45.9-47.0 s (under "can't bark"), the slam at 47.04 s lands on the catch "So (its hunters gave it a bell)" at 1.48 s
+BED_DB = float(os.environ.get("BED_DB", "-24.4"))   # v12 "Epic Opener Trailer": used part -8.7 LUFS, 1.4 dB louder than PaulYudin (-10.1), so -23.0 - 1.4 keeps the level the user set in v7 (4 notches below v2)
+SONG_OFF = float(os.environ.get("SONG_OFF", "21.45"))   # v12 "Epic Opener Trailer": starts INSIDE the full section (band enters 20.47 s), so the music is full from the first frame (user: music must be heard from frame 0); the strong downbeat at 22.90 s lands on the catch "So" at 1.45 s; plays on full to the logo (song 57.1 s, full section lasts to 61.3 s)
 # v8: user: "Muzika krene sekundu posli" -> under the ducked bed that quiet stretch was inaudible, so the music seemed to start only at the slam.
 # Fix: the bed opens with the full-energy bars just before the quiet stretch (song 44.47-45.85) and cuts straight to 46.97,
 # so music plays from the first frame and the slam (47.04) still lands at 1.45 s, on the catch. HEAD=0 restores v2-v7.
-HEAD = os.environ.get("HEAD", "0")   # v11: cut removed again (user on v10: "izgleda ko da je kidano")
+HEAD = os.environ.get("HEAD", "0")   # v11+: no cut (user on v10: "izgleda ko da je kidano"); the v8/v10 cut was for the PaulYudin track only
 # v9: user: "Ne odma sa zvukon" -> the music must NOT start together with the voice: silent for the first second,
 # fades in from IN_T over 0.15 s, the slam still lands on the catch "So" (1.45 s). IN_T=0 = music from frame 0 (v2-v7).
-IN_T = float(os.environ.get("IN_T", "0"))   # v10: 0 again
+IN_T = float(os.environ.get("IN_T", "0"))
 # v10: user: "Pa nisi napravija nista" -> v7/v8/v9 sounded the same at the start: under the dense voice the ducked bed at -23 dB was buried,
 # so the music was heard only from the slam. The head (0 .. a1-a0) is lifted by HEAD_DB so the music is heard from the first frame.
 HEAD_DB = float(os.environ.get("HEAD_DB", "6.0"))   # only used when HEAD is on
 # v11: no cut: the song plays on from SONG_OFF untouched, and its quiet stretch before the slam is lifted with a smooth gain curve
 # (0 dB for the first 0.3 s, rising to +LIFT_DB by 0.8 s, held, back to 0 dB in the 30 ms before the slam at 1.47 s), so the music
 # is heard from the first frame and flows into the slam on "So". LIFT_DB=0 = v7/v9 start.
-LIFT_DB = float(os.environ.get("LIFT_DB", "10.0"))
+LIFT_DB = float(os.environ.get("LIFT_DB", "0"))   # v12: 0, the new track has no quiet gap (v11 PaulYudin used 10)
 import os
 LOGO_DB = float(os.environ.get('LOGO_DB', '-10.2'))   # 'Elegant piano logo' (Universfield, Pixabay): 3 notes on ring start / ring / logo reveal
 LOGO_FILE = os.environ.get('LOGO_FILE', 'audio/logo_sound_bark.wav')

@@ -95,3 +95,10 @@ Korisnik: mačka premalo vidljiva, "once a year" preprosto, ikona preskakanja og
 
 ## Verzija 11 (14. 12. 2026.)
 - Korisnik na v10: "Ne sviđa mi se ovo izgleda ko da je kidano" → rez iz v8/v10 izbačen (HEAD=0): pjesma opet teče bez reza od SONG_OFF 45,57. Umjesto reza tihi dio pjesme prije udarca je glatko pojačan krivuljom (`LIFT_DB` +10: 0 dB do 0,3 s, raste do +10 dB do 0,8 s, drži, vraća se na 0 dB u 30 ms prije udarca na 1,47 s). Izmjereno (glazba ispod glasa): početak je sad iste glasnoće kao ostatak glazbe u videu (v10 je bio oko 6 dB glasniji pa je nakon udarca "pao"). Udarac i dalje na "So". Slika ista kao v5. Izvoz: `export/basenji_v11.mp4`.
+
+## Verzija 12 (14. 12. 2026.)
+- Korisnik: "Drugu cemo muziku nemozes ovo napravit" (PaulYudin ima tihu rupu točno prije udarca), pa je između kandidata s Pixabaya izabrao br. 6: **"Epic Opener Trailer" (Hot_Dope, Pixabay 125629)**, https://pixabay.com/music/main-title-epic-opener-trailer-125629/ (152 s). Stara pjesma i miks v11 su u `audio/v2_paulyudin/`.
+- Struktura pjesme: uvod s udarcima svake 2,4 s (0–20,4 s), puni bend od 20,47 s do 61,3 s, tiši dio 61,3–75,6, veliki udarac 75,6, puni dio do 114,5.
+- SONG_OFF 21,45: glazba počinje UNUTAR punog dijela, pa svira punom snagom od prvog kadra (izmjereno ispod glasa: početak iste glasnoće kao ostatak), bez reza i bez pojačavanja; jaki takt na 22,90 s pjesme pada na catch "So" (1,45 s). Do loga (pjesma 57,1 s) sve je u punom dijelu.
+- BED_DB −24,4: korišteni dio je −8,7 LUFS (1,4 dB glasniji od PaulYudina), pa je glazba jednako glasna kao što je korisnik namjestio u v7. HEAD/LIFT_DB/IN_T ugašeni (bili su samo za PaulYudina).
+- Slika ista kao v5. Izvoz: `export/basenji_v12.mp4`.

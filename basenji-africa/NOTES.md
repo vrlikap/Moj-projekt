@@ -69,3 +69,7 @@ Korisnik: mačka premalo vidljiva, "once a year" preprosto, ikona preskakanja og
 - **fence:** izbačen medaljon s psom koji preskače ogradu (i `fenceJumpIcon`). Nišan na ptici zamijenjen ZLATNIM OBRUBOM uz rubove ptice (`goldEdge`, isti stil kao lavica kod ridžbeka): iscrta se od "MOVES" (−0,15 s), bljesne i iskri 0,45 s kasnije, ostaje do kraja scene. Obris ručno (GrabCut nije uspio zbog kolca, `tools/dev/bird_mask.py`), uvučen 2,5 px u rub; komadić repa iza kolca izostavljen (izgledao kao kapljica).
 - QA: riječi na vrijeme; cijeli video samo rezovi 2–4 kadra (+ stari 2-kadrovni na 19,63); smooth 0–1,4 bez skokova.
 - Artifact isti link (verzija 3). Izvoz: `export/basenji_v3.mp4`.
+
+## Verzija 4 (14. 12. 2026.)
+- Samo glazba tiša "za dva zuba": BED_DB −19,0 → −21,0 (−2 dB). Slika ista kao v3 (izvoz = v3 video + novi miks).
+- Miks −14,7 LUFS, tišina samo u repu loga. Artifact isti link (verzija 4). Izvoz: `export/basenji_v4.mp4`.

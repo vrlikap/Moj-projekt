@@ -14,7 +14,7 @@ const INK = '#0B0805';
 const SC = [
   { key: 'hook',   img: 'hook',   g: 0,  cam: { s: [1.00, 1.08], p: [.45, .55] }, capY: 200, capSize: 64 },   // text over the street above the man's cap
   { key: 'name',   img: 'name',   g: 1,  cam: { s: [1.06, 1.00], p: [.45, .30] }, capY: 1340, capSize: 66 },  // pull-out; text over the chest under the tag
-  { key: 'road',   img: 'road',   g: 2,  cam: { s: [1.00, 1.08], p: [.30, .62] }, capY: 180, capSize: 58 },   // push toward the satchel
+  { key: 'road',   img: 'road',   g: 2,  cam: { s: [1.00, 1.08], p: [.36, .66] }, capY: 180, capSize: 58 },   // push toward the satchel
   { key: 'watch',  img: 'watch',  g: 4,  cam: { s: [1.10, 1.03], p: [.62, .50] }, capY: 200, capSize: 66 },   // pull-out the other way
   { key: 'pound',  img: 'pound',  g: 5,  cam: { s: [1.00, 1.07], p: [.55, .55] }, capY: 190, capSize: 62 },
   { key: 'hill',   img: 'hill',   g: 7,  cam: { s: [1.00, 1.06], p: [.68, .40] }, capY: 190, capSize: 60, capX: 430 },   // text in the sky, left of the medallion
@@ -435,10 +435,10 @@ FX.name = (ctx, t, sc) => {
   if (ap > 0) { const h = 112, w = 430; ctx.save(); ctx.translate(cx, cy); ctx.rotate(sw); ctx.scale(ap, ap); goldTag(ctx, 0, 20 + 20 + h / 2, w, h, 'DOBERMANN', (t - cT) / Math.max(0.3, nT + 0.05 - cT), fo, 0, 46); ctx.restore();
     pop(ctx, cx, cy + 96, 150, nT + 0.4, t, fo, 9); }
 };
-// ---- road: a Europe medallion (bottom left, over the muddy road) draws itself from "IN THE EIGHTEEN HUNDREDS" and fills on "EUROPE";
+// ---- road: a Europe medallion (top left, over the spruces) draws itself from "IN THE EIGHTEEN HUNDREDS" and fills on "EUROPE";
 // it becomes a stack of coins on "TAXES", and a gold "!" on "DANGEROUS"
 FX.road = (ctx, t, sc) => {
-  const g2 = rv(GRP[2].s), eT = rv(ws(2, 'EUROPE')), txT = rv(ws(3, 'TAXES')), dT = rv(ws(3, 'DANGEROUS')), fo = scFo(sc, t), X = 150, Y = 1500, R = 108;
+  const g2 = rv(GRP[2].s), eT = rv(ws(2, 'EUROPE')), txT = rv(ws(3, 'TAXES')), dT = rv(ws(3, 'DANGEROUS')), fo = scFo(sc, t), X = 130, Y = 600, R = 100;
   const s1 = seg(t, txT - 0.12, txT + 0.12), s2 = seg(t, dT - 0.12, dT + 0.12);
   if (s1 < 1) europeBadge(ctx, X, Y, R, (t - sc.t0 + 0.05) / 0.3, (t - g2) / Math.max(0.5, eT - g2), (t - eT) / 0.35, fo * (1 - s1));
   else ringBadge(ctx, X, Y, R, fo, 1);
@@ -446,19 +446,19 @@ FX.road = (ctx, t, sc) => {
   if (s2 > 0) { ctx.save(); ctx.globalAlpha *= fo * s2; ctx.translate(X, Y + R * 0.04); const k = eBack(clamp(s2)); ctx.scale(k, k); bangIcon(ctx, R * 0.62); ctx.restore(); }
   pop(ctx, X, Y, R, eT + 0.05, t, fo, 5); pop(ctx, X, Y, R, txT + 0.1, t, fo, 7); pop(ctx, X, Y, R, dT + 0.1, t, fo, 9);
 };
-// ---- watch: a crescent-moon medallion (right, over the houses) on "NIGHTS"; the real lantern lights up on "WATCHMAN"
+// ---- watch: a crescent-moon medallion (right, over the house beside the lantern) on "NIGHTS"; the real lantern lights up on "WATCHMAN"
 FX.watch = (ctx, t, sc) => {
-  const nT = rv(ws(4, 'NIGHTS')), wT = rv(ws(4, 'WATCHMAN')), fo = scFo(sc, t, 0.12), X = 880, Y = 640, R = 90;
+  const nT = rv(ws(4, 'NIGHTS')), wT = rv(ws(4, 'WATCHMAN')), fo = scFo(sc, t, 0.12), X = 905, Y = 560, R = 90;
   iconBadge(ctx, moonIcon, X, Y, R, (t - nT + 0.15) / 0.3, fo);
   pop(ctx, X, Y, R, nT + 0.1, t, fo, 5);
-  if (t > wT) { const [x, y] = camPoint(sc, t, ...px(196, 1272)), u = clamp((t - wT) / 0.3), br = 0.8 + 0.2 * Math.sin((t - wT) * 6);
+  if (t > wT) { const [x, y] = camPoint(sc, t, ...px(678, 775)), u = clamp((t - wT) / 0.3), br = 0.8 + 0.2 * Math.sin((t - wT) * 6);
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x, y, 150 * eOut(u), 0.55 * br * fo); glowDot(ctx, x, y, 60 * eOut(u), 0.6 * br * fo); ctx.restore();
     sparks(ctx, x, y, wT, t, 10, 15, 130, 0.6); }
 };
-// ---- pound: a medallion with three gold dogs (bottom left) on "DOG POUND"; on "SO HE HAD DOGS" a gold light runs over them
+// ---- pound: a medallion with three gold dogs (top left, over the kennel roof) on "DOG POUND"; on "SO HE HAD DOGS" a gold light runs over them
 // and stops on the middle one on "CHOOSE" (it glows and grows, the other two dim)
 FX.pound = (ctx, t, sc) => {
-  const dT = rv(ws(5, 'DOG')), pT = rv(ws(5, 'POUND')), g6 = rv(GRP[6].s), cT = rv(ws(6, 'CHOOSE')), fo = scFo(sc, t, 0.12), X = 170, Y = 1490, R = 104;
+  const dT = rv(ws(5, 'DOG')), pT = rv(ws(5, 'POUND')), g6 = rv(GRP[6].s), cT = rv(ws(6, 'CHOOSE')), fo = scFo(sc, t, 0.12), X = 160, Y = 640, R = 104;
   const ap = clamp((t - dT + 0.1) / 0.3); if (ap <= 0) return;
   ringBadge(ctx, X, Y, R, fo, eBack(ap));
   const s = R * 0.62, k = eBack(ap), ch = clamp((t - cT) / 0.3), run = clamp((t - g6) / Math.max(0.4, cT - g6));

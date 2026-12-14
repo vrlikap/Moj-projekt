@@ -6,9 +6,9 @@ from PIL import Image, ImageFilter
 SRC = {
     'hook':     'ref/img/01_hook.jpg',      # 1880s street at dusk: man with leather satchel, Doberman beside him
     'name':     'ref/img/02_name.jpg',      # close portrait on the same street
-    'road':     'ref/img/03_road.jpg',      # man with satchel on a forest dirt road, dog stands beside him
-    'watch':    'ref/img/04_watchman.jpg',  # night town square, lantern, fountain, dog sits
-    'pound':    'ref/img/05_pound.jpg',     # 1880s dog pound, mixed dogs behind
+    'road':     'ref/img/03_road.jpg',      # autumn: man walks away down a muddy spruce-forest road with the satchel, dog beside him
+    'watch':    'ref/img/04_watchman.jpg',  # autumn dusk square: man raises the lantern at a doorway, dog stares at it
+    'pound':    'ref/img/05_pound.jpg',     # autumn dog pound: man crouches to mixed-breed dogs, Doberman stands beside
     'hill':     'ref/img/06_hill.jpg',      # hill above the town at sunrise, man small behind
     'hall':     'ref/img/07_townhall_clean.jpg', # dog sits before the old town hall, low angle
     'guam':     'ref/img/08_guam.jpg',      # 1944 jungle, Marine kneels with the leash

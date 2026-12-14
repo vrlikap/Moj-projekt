@@ -52,3 +52,10 @@ Korisnik je generirao novi glas (isti tekst, Dean pvc s50 sim75 v4): F0 115 Hz /
 - LOGO_T 34.90 (breed završava 34.87), video 39,17 s. Glazba: SONG_OFF 12.44 (drop na "And" 2.67 s), DUCK_A 2.67 / DUCK_B 4.1, BED_DB −20.6 (dio pjesme −12.6 LUFS); miks −14.8 LUFS.
 - Potamnjenje na "He didn't survive" odvojeno od FX-fadea (rez Guam → šetnja bio 5 kadrova, sad 4).
 - QA: cues bez kašnjenja; cijeli video samo rezovi 3–4 kadra. Izvoz `export/doberman_v2.mp4`.
+
+## Verzija 3 (nove jesenske slike 3, 4, 5)
+Korisnik: "Covik stoji isto na svakoj slici u istoj pozi ko luđak". Nove slike (jesen, čovjek u radnji, nitko ne gleda u kameru); stare u `ref/img/old_v2/`.
+- 03 cesta: čovjek s leđa odlazi blatnom cestom kroz smrekovu šumu, torba u desnoj ruci, pas uz njega gleda u šumu. Medaljon Europa/novčići/"!" premješten gore lijevo (130, 600), R 100 (dolje je prekrivao noge); kamera p [.36, .66] (prema torbi).
+- 04 stražar: jesenski sumrak na trgu, lipa, fontana; čovjek diže fenjer prema vratima, pas zuri u vrata. Mjesec (905, 560); sjaj fenjera na px(678, 775).
+- 05 štenara: čovjek čuči i pruža ruku mješancima, doberman mirno stoji. Medaljon s tri psa premješten gore lijevo (160, 640) iznad krova štenare (dolje je prekrivao šape mješanaca).
+- QA: cijeli video samo rezovi 3–4 kadra; smooth bez skokova; cues bez kašnjenja. Glas i miks nepromijenjeni. Izvoz `export/doberman_v3.mp4`.

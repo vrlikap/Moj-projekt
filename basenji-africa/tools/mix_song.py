@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Mix for the Basenji video (Pasmine Imperija) -> audio/mix.mp3 (length = voice + 4.2 s logo tail).
-- bed: audio/song.mp3 (v12: 'Epic Opener Trailer', Hot_Dope, Pixabay 125629; v2-v11 'Epic Cinematic Trailer' (PaulYudin) is in audio/v2_paulyudin/, v1 'Nature Report' in audio/v1_naturereport/) from SONG_OFF;
+- bed: audio/song.mp3 (v14: back to 'Epic Cinematic Trailer', PaulYudin, Pixabay 162447, as in v2-v11; v12-v13 'Epic Opener Trailer' (Hot_Dope) is in audio/v12_hotdope/ with SONG_OFF 21.45, BED_DB -24.4; v1 'Nature Report' in audio/v1_naturereport/) from SONG_OFF;
    ducked under the voice (sidechain); fades out in 0.35 s right after the last word ("safe").
 - logo: audio/logo_sound_bark.wav (Dog Imperium sonic signature: 'Elegant piano logo' + ONE quiet bark near the end of the last note; the plain piano is audio/logo_sound.mp3),
   starts 0.08 s after the logo begins, ~3 dB below the voice section.
@@ -10,8 +10,8 @@ TAIL, FPS = 4.2, 30
 VO = json.load(open('audio/cues.json'))['duration']
 T_END = round((VO + TAIL) * FPS) / FPS
 LOGO_T = float(os.environ.get("LOGO_T", "35.68"))   # last word "breed." ends 35.66; must match scenes.js
-BED_DB = float(os.environ.get("BED_DB", "-24.4"))   # v12 "Epic Opener Trailer": used part -8.7 LUFS, 1.4 dB louder than PaulYudin (-10.1), so -23.0 - 1.4 keeps the level the user set in v7 (4 notches below v2)
-SONG_OFF = float(os.environ.get("SONG_OFF", "21.45"))   # v12 "Epic Opener Trailer": starts INSIDE the full section (band enters 20.47 s), so the music is full from the first frame (user: music must be heard from frame 0); the strong downbeat at 22.90 s lands on the catch "So" at 1.45 s; plays on full to the logo (song 57.1 s, full section lasts to 61.3 s)
+BED_DB = float(os.environ.get("BED_DB", "-23.0"))   # v14 PaulYudin again: -23.0 = the level the user set in v7 (4 notches below v2 -19.0); used part -10.1 LUFS
+SONG_OFF = float(os.environ.get("SONG_OFF", "45.57"))   # v14 PaulYudin (as v2-v7/v9/v11): music goes quieter 45.9-47.0 s, the slam at 47.04 s lands on the catch "So" at 1.45 s; with the un-ducked start (DUCK_A) it is heard from the first frame
 # v8: user: "Muzika krene sekundu posli" -> under the ducked bed that quiet stretch was inaudible, so the music seemed to start only at the slam.
 # Fix: the bed opens with the full-energy bars just before the quiet stretch (song 44.47-45.85) and cuts straight to 46.97,
 # so music plays from the first frame and the slam (47.04) still lands at 1.45 s, on the catch. HEAD=0 restores v2-v7.
@@ -25,7 +25,7 @@ HEAD_DB = float(os.environ.get("HEAD_DB", "6.0"))   # only used when HEAD is on
 # v11: no cut: the song plays on from SONG_OFF untouched, and its quiet stretch before the slam is lifted with a smooth gain curve
 # (0 dB for the first 0.3 s, rising to +LIFT_DB by 0.8 s, held, back to 0 dB in the 30 ms before the slam at 1.47 s), so the music
 # is heard from the first frame and flows into the slam on "So". LIFT_DB=0 = v7/v9 start.
-LIFT_DB = float(os.environ.get("LIFT_DB", "0"))   # v12: 0, the new track has no quiet gap (v11 PaulYudin used 10)
+LIFT_DB = float(os.environ.get("LIFT_DB", "0"))   # v14: 0 (the un-ducked start makes the lift unnecessary; v11 used 10)
 # v13: user: "Opet na pocetku nema zvuka daj da krene uz govor" -> the hook voice runs without a pause until "bark." (1.3 s), so the
 # sidechain held the music down the whole time and it was only heard on the catch (that is why v7-v12 all "started late").
 # Fix: no ducking at the start: the un-ducked bed plays until DUCK_A, then crossfades into the ducked bed by DUCK_B.

@@ -107,3 +107,8 @@ Korisnik: mačka premalo vidljiva, "once a year" preprosto, ikona preskakanja og
 - Korisnik: "Opet na pocetku nema zvuka daj da krene uz govor" → pravi uzrok svih žalbi od v7 do v12: hook glas ide bez pauze do "bark." (1,3 s), a sidechain (ducking) je cijelo to vrijeme gušio glazbu, pa se čula tek na catchu. Izmjereno: pod glasom je glazba bila 17–20 dB ispod glasa.
 - Popravak (`DUCK_A`/`DUCK_B` u `tools/mix_song.py`): na početku glazba NIJE stišana ispod glasa (oko 11 dB ispod glasa, kao u pauzama kasnije), a od catcha "So" (1,45 s) do 3,0 s glatko prelazi u normalno stišavanje ispod glasa. Pjesma, SONG_OFF 21,45 i BED_DB −24,4 ostaju kao u v12.
 - Slika ista kao v5. Izvoz: `export/basenji_v13.mp4`.
+
+## Verzija 14 (14. 12. 2026.), za usporedbu s v13
+- Korisnik: "Da sa prvon muzikon" → vraćen PaulYudin "Epic Cinematic Trailer" (`audio/song.mp3`; Hot_Dope je u `audio/v12_hotdope/` s miksom v13) uz popravak iz v13 (bez duckinga u hooku, DUCK_A 1,45 → DUCK_B 3,0). SONG_OFF 45,57 i BED_DB −23 kao u v7. Bez reza i bez lifta.
+- Izmjereno (glazba ispod glasa, 0,25 s): 0–0,75 s jednako glasno kao kod Hot_Dopea, 0,75–1,25 s pjesma tiša za ~10 dB (njeno tiho uzdizanje prije udarca), udarac na "So". Ostatak videa isti kao v7.
+- Slika ista kao v5. Izvoz: `export/basenji_v14.mp4`. Za vratiti Hot_Dope (v13): song_hotdope.mp3 → audio/song.mp3, SONG_OFF 21,45, BED_DB −24,4.

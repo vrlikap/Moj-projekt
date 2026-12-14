@@ -115,3 +115,9 @@ Korisnik: mačka premalo vidljiva, "once a year" preprosto, ikona preskakanja og
 
 ## Verzija 15 (14. 12. 2026.) = v13
 - Korisnik na v14 (PaulYudin s popravkom): "A jebote opet nevalja" → PaulYudin konačno izbačen (tiho uzdizanje prije udarca se čuje kao rupa). Vraćeno točno stanje v13: Hot_Dope "Epic Opener Trailer" (`audio/song.mp3`), SONG_OFF 21,45, BED_DB −24,4, bez duckinga u hooku (DUCK_A 1,45 → DUCK_B 3,0). Miks je identičan v13. PaulYudin i miks v14 su u `audio/v2_paulyudin/`. Izvoz: `export/basenji_v15.mp4` (= v13).
+
+## Verzija 16 (14. 12. 2026.)
+- Korisnik na v15: "Opet isto nevalja", "Triba nac zvuk di je odma ton" → PRAVI uzrok: u dijelu Hot_Dopea od 21,45 s melodija (sve iznad ~400 Hz) nestane do 22,75 s; ostaju samo duboki bubnjevi i bas koje zvučnik mobitela ne svira. Izmjereno iznad 400 Hz: glazba na početku −62 do −65 dB (nečujno na mobitelu), poslije −45.
+- SONG_OFF 76,63: vrhunac pjesme nakon velikog udarca na 75,6 s; melodija svira cijelo vrijeme (iznad 400 Hz na početku −39/−40, 23 dB više nego prije), jaki takt na 78,08 s pada na catch "So" (1,45 s), bez rupa do loga (pjesma 112,3 s, dio traje do 114,3).
+- BED_DB −27,6 (taj dio je −5,5 LUFS), pa je ukupna glasnoća glazbe ista kao u v7. Na mobitelu se glazba ipak čuje ~2–3 dB više nego prije jer ima više melodije. Bez duckinga u hooku ostaje (DUCK_A/DUCK_B).
+- Slika ista kao v5. Izvoz: `export/basenji_v16.mp4`.

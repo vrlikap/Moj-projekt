@@ -10,8 +10,8 @@ TAIL, FPS = 4.2, 30
 VO = json.load(open('audio/cues.json'))['duration']
 T_END = round((VO + TAIL) * FPS) / FPS
 LOGO_T = float(os.environ.get("LOGO_T", "35.68"))   # last word "breed." ends 35.66; must match scenes.js
-BED_DB = float(os.environ.get("BED_DB", "-24.4"))   # Hot_Dope: used part -8.7 LUFS, 1.4 dB louder than PaulYudin (-10.1), so -23.0 - 1.4 keeps the level the user set in v7
-SONG_OFF = float(os.environ.get("SONG_OFF", "21.45"))   # Hot_Dope: starts INSIDE the full section (band enters 20.47 s), full from the first frame; the downbeat at 22.90 s lands on the catch "So" at 1.45 s. (v14 PaulYudin 45.57 rejected: its quiet build before the slam)
+BED_DB = float(os.environ.get("BED_DB", "-27.6"))   # v16: climax section is -5.5 LUFS (4.6 dB louder than PaulYudin -10.1), so -23.0 - 4.6 keeps the level the user set in v7
+SONG_OFF = float(os.environ.get("SONG_OFF", "76.63"))   # v16 Hot_Dope: user "Triba nac zvuk di je odma ton": at 21.45 (v12-v15) the melody drops out for the first 1.3 s (only low drums, a phone plays nothing); now the climax section after the big slam at 75.6 s: melody (>400 Hz) present the whole time, the downbeat at 78.08 s lands on the catch "So" at 1.45 s, continuous to the logo (song 112.3 s, section lasts to 114.3 s)
 # v8: user: "Muzika krene sekundu posli" -> under the ducked bed that quiet stretch was inaudible, so the music seemed to start only at the slam.
 # Fix: the bed opens with the full-energy bars just before the quiet stretch (song 44.47-45.85) and cuts straight to 46.97,
 # so music plays from the first frame and the slam (47.04) still lands at 1.45 s, on the catch. HEAD=0 restores v2-v7.

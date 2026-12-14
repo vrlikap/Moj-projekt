@@ -80,3 +80,6 @@ Korisnik: mačka premalo vidljiva, "once a year" preprosto, ikona preskakanja og
 
 ## Verzija 6 (14. 12. 2026.)
 - Korisnik: "Smanji za zub" → glazba još 1 dB tiša: BED_DB −21 → −22 (miks −14,8 LUFS). Slika ista kao v5 (izvoz = v5 video + novi miks). Izvoz: `export/basenji_v6.mp4`.
+
+## Verzija 7 (14. 12. 2026.)
+- Korisnik: "Jos za zub" → glazba još 1 dB tiša: BED_DB −22 → −23. Slika ista kao v5 (izvoz = v5 video + novi miks). Izvoz: `export/basenji_v7.mp4`.

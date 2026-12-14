@@ -17,5 +17,5 @@ Easter egg: Tiringija u Njemačkoj (Apolda, stari grad, kaldrma, kuće s gredama
 
 ## Status
 - Motor kopiran iz `basenji-africa/` (v16: miks bez duckinga u hooku, DUCK_A/DUCK_B).
-- Uši i rep: predloženi prirodni (Europa), čeka potvrdu korisnika.
+- Referenca (korisnik): `ref/doberman_real_side.jpg` (profil, cijelo tijelo) i `ref/doberman_real_front.jpg` (sprijeda, lice i prsa). Oba crno-hrđasta, REZANE uspravne uši i kratko kupiran rep; povijesno točno za 1880-e i Drugi svjetski rat, pa u svim promptovima rezane uši i kupiran rep.
 - Čeka: pravu fotku dobermana kao referencu i hook sliku (prompt 1). Ostale slike tek kad korisnik potvrdi da je pas pravi doberman.

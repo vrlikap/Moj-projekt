@@ -11,12 +11,22 @@ VO = json.load(open('audio/cues.json'))['duration']
 T_END = round((VO + TAIL) * FPS) / FPS
 LOGO_T = float(os.environ.get("LOGO_T", "35.68"))   # last word "breed." ends 35.66; must match scenes.js
 BED_DB = float(os.environ.get("BED_DB", "-23.0"))   # v7: user asked one more notch lower (-1 dB) than v6 (-22.0); v4/v5 -21.0, v2/v3 -19.0; "Epic Cinematic Trailer" used part -10.1 LUFS
-SONG_OFF = float(os.environ.get("SONG_OFF", "45.57"))   # v2 "Epic Cinematic Trailer": music drops out 45.9-47.0 s (under "can't bark"), the slam at 47.05 s lands on the catch "So (its hunters gave it a bell)" at 1.48 s
+SONG_OFF = float(os.environ.get("SONG_OFF", "45.57"))   # v2-v7 "Epic Cinematic Trailer": music goes quiet 45.9-47.0 s (under "can't bark"), the slam at 47.04 s lands on the catch "So (its hunters gave it a bell)" at 1.48 s
+# v8: user: "Muzika krene sekundu posli" -> under the ducked bed that quiet stretch was inaudible, so the music seemed to start only at the slam.
+# Fix: the bed opens with the full-energy bars just before the quiet stretch (song 44.47-45.85) and cuts straight to 46.97,
+# so music plays from the first frame and the slam (47.04) still lands at 1.45 s, on the catch. HEAD=0 restores v2-v7.
+HEAD = os.environ.get("HEAD", "44.47:45.85:46.97")
 import os
 LOGO_DB = float(os.environ.get('LOGO_DB', '-10.2'))   # 'Elegant piano logo' (Universfield, Pixabay): 3 notes on ring start / ring / logo reveal
 LOGO_FILE = os.environ.get('LOGO_FILE', 'audio/logo_sound_bark.wav')
 OUT = os.environ.get('OUT', 'audio/mix.mp3')
-fc = (f"[1:a]atrim={SONG_OFF}:{SONG_OFF + LOGO_T},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,"
+if HEAD != "0":
+    a0, a1, b0 = map(float, HEAD.split(':'))
+    src = (f"[1:a]asplit=2[s1][s2];[s1]atrim={a0}:{a1},asetpts=PTS-STARTPTS,afade=t=out:st={a1 - a0 - 0.012:.3f}:d=0.012[h1];"
+           f"[s2]atrim={b0}:{b0 + LOGO_T - (a1 - a0)},asetpts=PTS-STARTPTS,afade=t=in:d=0.012[h2];[h1][h2]concat=n=2:v=0:a=1,")
+else:
+    src = f"[1:a]atrim={SONG_OFF}:{SONG_OFF + LOGO_T},asetpts=PTS-STARTPTS,"
+fc = (f"{src}aformat=sample_rates=48000:channel_layouts=stereo,"
       f"volume={BED_DB}dB,afade=t=out:st={LOGO_T - 0.35:.2f}:d=0.35[bed];"
       f"[2:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={LOGO_DB}dB,"
       f"afade=t=in:d=0.01,adelay={int((LOGO_T + 0.08) * 1000)}|{int((LOGO_T + 0.08) * 1000)}[logo];"

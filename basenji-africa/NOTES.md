@@ -83,3 +83,6 @@ Korisnik: mačka premalo vidljiva, "once a year" preprosto, ikona preskakanja og
 
 ## Verzija 7 (14. 12. 2026.)
 - Korisnik: "Jos za zub" → glazba još 1 dB tiša: BED_DB −22 → −23. Slika ista kao v5 (izvoz = v5 video + novi miks). Izvoz: `export/basenji_v7.mp4`.
+
+## Verzija 8 (14. 12. 2026.)
+- Korisnik: "Muzika krene sekundu posli" → pjesma je od 45,9 do 47,0 s tiha, a ispod stišanog i "duckanog" beda to se nije čulo, pa je glazba počinjala tek s udarcem na 1,45 s. Sad bed počinje punim taktovima prije tihog dijela (pjesma 44,47–45,85 s) i reže ravno na 46,97 s (`HEAD` u `tools/mix_song.py`, HEAD=0 vraća staro): glazba svira od prvog kadra, udarac (47,04 s u pjesmi) i dalje pada na catch "So" (1,45 s). BED_DB −23 ostaje. Slika ista kao v5. Izvoz: `export/basenji_v8.mp4`.

@@ -112,3 +112,6 @@ Korisnik: mačka premalo vidljiva, "once a year" preprosto, ikona preskakanja og
 - Korisnik: "Da sa prvon muzikon" → vraćen PaulYudin "Epic Cinematic Trailer" (`audio/song.mp3`; Hot_Dope je u `audio/v12_hotdope/` s miksom v13) uz popravak iz v13 (bez duckinga u hooku, DUCK_A 1,45 → DUCK_B 3,0). SONG_OFF 45,57 i BED_DB −23 kao u v7. Bez reza i bez lifta.
 - Izmjereno (glazba ispod glasa, 0,25 s): 0–0,75 s jednako glasno kao kod Hot_Dopea, 0,75–1,25 s pjesma tiša za ~10 dB (njeno tiho uzdizanje prije udarca), udarac na "So". Ostatak videa isti kao v7.
 - Slika ista kao v5. Izvoz: `export/basenji_v14.mp4`. Za vratiti Hot_Dope (v13): song_hotdope.mp3 → audio/song.mp3, SONG_OFF 21,45, BED_DB −24,4.
+
+## Verzija 15 (14. 12. 2026.) = v13
+- Korisnik na v14 (PaulYudin s popravkom): "A jebote opet nevalja" → PaulYudin konačno izbačen (tiho uzdizanje prije udarca se čuje kao rupa). Vraćeno točno stanje v13: Hot_Dope "Epic Opener Trailer" (`audio/song.mp3`), SONG_OFF 21,45, BED_DB −24,4, bez duckinga u hooku (DUCK_A 1,45 → DUCK_B 3,0). Miks je identičan v13. PaulYudin i miks v14 su u `audio/v2_paulyudin/`. Izvoz: `export/basenji_v15.mp4` (= v13).

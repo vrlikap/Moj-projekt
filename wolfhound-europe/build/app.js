@@ -939,16 +939,19 @@ FX.gone = (ctx, t, sc) => {
   ctx.restore();
   pop(ctx, X, Y, R, lT + 0.05, t, fo, 5); pop(ctx, X, Y, R, dT + 0.05, t, fo, 7);
 };
-// ---- graham: the same medallion (right, over the stable wall) with the three faint dog outlines; on "BROUGHT IT BACK" they fill with gold one by one
+// ---- graham: a medallion (right, over the stable wall) appears with the first gold dog on "EIGHTEEN"; the second lights up on "GRAHAM",
+// the third on "BACK" (no empty outlines: each dog appears only on its word)
 FX.graham = (ctx, t, sc) => {
-  const bT = rv(ws(14, 'BROUGHT')), kT = rv(ws(14, 'BACK')), gT = rv(ws(13, 'GRAHAM')), fo = scFo(sc, t, 0.12), X = 880, Y = 590, R = 88;
-  const ap = clamp((t - sc.t0 - 0.05) / 0.3); if (ap <= 0) return; ringBadge(ctx, X, Y, R, fo, eBack(ap));
-  const k = eBack(ap), s = R * 0.62, T = [bT, (bT + kT) / 2, kT];
+  const eT = rv(ws(12, 'EIGHTEEN')), gT = rv(ws(13, 'GRAHAM')), kT = rv(ws(14, 'BACK')), fo = scFo(sc, t, 0.12), X = 880, Y = 590, R = 88;
+  const ap = clamp((t - eT + 0.15) / 0.3); if (ap <= 0) return; ringBadge(ctx, X, Y, R, fo, eBack(ap));
+  const k = eBack(ap), s = R * 0.62, T = [eT, gT, kT], ORD = [1, 0, 2];   // middle dog first, then left, then right
   ctx.save(); ctx.globalAlpha *= fo; ctx.translate(X, Y + R * 0.06); ctx.scale(k, k);
-  DOG3.forEach(([x, y], i) => { const al = eOut(clamp((t - T[i] + 0.05) / 0.25)); ctx.save(); ctx.translate(x * s, y * s); ctx.beginPath(); DOG_SIL.forEach(([qx, qy], j) => ctx[j ? 'lineTo' : 'moveTo'](qx * s * 0.62, qy * s * 0.62)); ctx.closePath(); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(250,200,58,0.45)'; ctx.stroke();
-    if (al > 0) { const g = 1 + 0.25 * (1 - al); ctx.scale(g, g); ctx.globalAlpha *= al; dogSil(ctx, s * (i === 1 ? 0.72 : 0.62)); } ctx.restore(); });
+  ORD.forEach((d, i) => { const al = eOut(clamp((t - T[i] + 0.08) / 0.25)); if (al <= 0) return; const [x, y] = DOG3[d];
+    ctx.save(); ctx.translate(x * s, y * s); const g = eBack(clamp((t - T[i] + 0.08) / 0.3)); ctx.scale(g, g); ctx.globalAlpha *= al;
+    if (t > T[i] && t < T[i] + 0.6) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, 0, 0, s * 0.7, 0.5 * Math.sin(clamp((t - T[i]) / 0.6) * Math.PI)); ctx.restore(); }
+    dogSil(ctx, s * (d === 1 ? 0.72 : 0.62)); ctx.restore(); });
   ctx.restore();
-  pop(ctx, X, Y, R, gT + 0.05, t, fo, 3); T.forEach((T0, i) => { if (t > T0 && t < T0 + 0.8) sparks(ctx, X + DOG3[i][0] * s, Y + DOG3[i][1] * s, T0, t, 8, 11 + i, 110, 0.6); });
+  ORD.forEach((d, i) => { pop(ctx, X, Y, R, T[i] + 0.05, t, fo, 3 + i * 2); if (t > T[i] && t < T[i] + 0.8) sparks(ctx, X + DOG3[d][0] * s, Y + DOG3[d][1] * s, T[i], t, 8, 11 + i, 110, 0.6); });
 };
 // ---- home: a gold house medallion with a red heart (on the wall between the mantel and the window) on "HOME"; the heart glows on "GENTLE GIANT"
 FX.home = (ctx, t, sc) => {
@@ -957,15 +960,12 @@ FX.home = (ctx, t, sc) => {
   pop(ctx, X, Y, R, hT + 0.08, t, fo, 5);
   if (t > gT) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, X, Y + R * 0.2, 110, 0.32 * Math.exp(-(t - gT) * 2.2) * fo); ctx.restore(); }
 };
-// ---- chase: a medallion (left, over the grass between the cliffs and the hare; cliffs and sea stay free) with a gold arrow pointing the way the dog runs, pops on "CHASE";
-// on "MOVES" a warm light flares on the real hare it is chasing
+// ---- chase: the crosshair searches from the start of the scene and locks on the real hare on "CHASE" (blinks 3x); it flares again on "MOVES"
 FX.chase = (ctx, t, sc) => {
-  const cT = rv(ws(16, 'CHASE')), mT = rv(ws(17, 'MOVES')), fo = scFo(sc, t, 0.12), X = 190, Y = 1065, R = 80;
-  const k = clamp((t - cT + 0.15) / 0.3);
-  if (k > 0) { ringBadge(ctx, X, Y, R, fo, eBack(k)); ctx.save(); ctx.globalAlpha *= fo; ctx.translate(X + Math.sin((t - cT) * 7) * 4 * (t > cT ? 1 : 0), Y); ctx.scale(eBack(k), eBack(k)); chaseIcon(ctx, R * 0.58); ctx.restore(); }
-  pop(ctx, X, Y, R, cT + 0.08, t, fo, 5);
-  if (t > mT) { const [x, y] = camPoint(sc, t, ...px(150, 1355)), u = clamp((t - mT) / 0.3), br = 0.75 + 0.25 * Math.sin((t - mT) * 6);
-    ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x, y, 120 * eOut(u), 0.4 * br * fo); ctx.restore(); sparks(ctx, x, y - 20, mT, t, 10, 15, 130, 0.6); }
+  const cT = rv(ws(16, 'CHASE')), mT = rv(ws(17, 'MOVES'));
+  const [x, y] = lockAt(ctx, t, sc, ...px(150, 1350), cT + 0.05, 78, [230, 1020], 1, sc.t0 + 0.05, sc.t1);   // searches over the grass left of the dog (never over its head)
+  if (t > cT + 0.1 && t < cT + 0.9) sparks(ctx, x, y, cT + 0.1, t, 10, 3, 140, 0.55);
+  if (t > mT && t < mT + 0.9) { popRings(ctx, x, y, mT, t, 70, 0.7 * scFo(sc, t, 0.12), 90); sparks(ctx, x, y, mT, t, 10, 15, 130, 0.6); }
 };
 // ---- fence: a shield medallion with a black check mark (right, over the field above the tail) on "FENCED SPACE"
 FX.fence = (ctx, t, sc) => {

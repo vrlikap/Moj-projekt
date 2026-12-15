@@ -37,3 +37,7 @@ Projekt kopiran iz `doberman-europe/` (engine, alati).
   11. Kauč: zlatna mjera s dvije strelice duž psa od DOG THIS BIG; oblačić komentara na TELL ME IN THE COMMENTS.
   12. Kraj: FOLLOW → FOLLOWING, "?" na BREED. Tekst lijevo, toranj desno ostaje slobodan.
 - QA: cijeli video prolazi, prijelazi su samo rezovi scena od 3 do 4 kadra. Jedini "skok" na 27,97 s je sjaj zelenih riječi FENCED SPACE. Smooth: 0 smrznutih kadrova. errs: gl ok. Riječi nikad ne kasne (0,06–0,18 s ranije). Miks nema tišina osim kraja loga.
+
+## Verzija 2
+- Korisnik: "makni strelicu, stavi nišan na zeca" → medaljon sa strelicom izbačen. Nišan traži po travi lijevo od psa (nikad preko glave) i zaključa se na pravog zeca na CHASE (trepne 3 puta). Na MOVES opet bljesne (zlatni krugovi i iskre).
+- Korisnik: kod Grahama "ne stoje tri prazna psa, nego se pale jedan po jedan odmah, s riječima" → nema praznih obrisa. Medaljon izroni sa srednjim psom na EIGHTEEN, lijevi pas se upali na GRAHAM, a desni na BACK (svaki s kratkim sjajem i iskrama).

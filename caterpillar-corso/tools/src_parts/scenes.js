@@ -557,12 +557,8 @@ FX.hook = (ctx, t, sc) => {
   const [x, y] = lockAt(ctx, t, sc, ...px(550, 1505), cT, 92, [840, 1330], 1, -0.2);
   pop(ctx, x, y, 92, cT + 0.05, t, 1, 5); pop(ctx, x, y, 92, tT + 0.05, t, scFo(sc, t), 7);
 };
-// ---- lick (catch): a medallion (left, over the pines beside the dog's ear) with a gold tooth; a slash draws across it on "BITE" (no bite needed)
-FX.lick = (ctx, t, sc) => {
-  const dT = rv(ws(2, 'DOESN\'T')), bT = rv(ws(2, 'BITE')), fo = scFo(sc, t, 0.12), X = 112, Y = 640, R = 70;
-  iconBadge(ctx, (c, s) => toothIcon(c, s * 0.95, (t - bT) / 0.3), X, Y, R, (t - dT + 0.1) / 0.3, fo);
-  pop(ctx, X, Y, R, dT + 0.08, t, fo, 5); pop(ctx, X, Y, R, bT + 0.1, t, fo, 7);
-};
+// ---- lick (catch): no graphic (v2: tooth medallion removed by the user)
+FX.lick = () => {};
 // ---- pisa: a Europe medallion (right, in the sky beside the tower) draws itself and fills on "EUROPE" (no country marked)
 FX.pisa = (ctx, t, sc) => {
   const eT = rv(ws(3, 'EUROPE')), sT = rv(ws(3, 'SOUTHERN')), fo = scFo(sc, t, 0.12), X = 905, Y = 330, R = 84;
@@ -599,11 +595,11 @@ FX.mouth = (ctx, t, sc) => {
   iconBadge(ctx, (c, s) => tongueIcon(c, s * 0.85, (t - sT) / 0.45, (t - dT) / 0.5), X, Y, R, (t - tT + 0.12) / 0.3, fo);
   pop(ctx, X, Y, R, sT + 0.08, t, fo, 5); pop(ctx, X, Y, R, dT + 0.08, t, fo, 7);
 };
-// ---- lead (Colosseum): a shield medallion (bottom left, on the path) with a black check mark on "LEAD"
+// ---- lead (Colosseum): a shield medallion (bottom left, on the path) from the cut; black check mark on "KEEP", pops again on "LEAD"
 FX.lead = (ctx, t, sc) => {
-  const lT = rv(ws(11, 'LEAD')), kT = rv(ws(11, 'KEEP')), fo = scFo(sc, t, 0.12), X = 185, Y = 1600, R = 80;
-  iconBadge(ctx, (c, s) => shieldIcon(c, s, (t - lT - 0.05) / 0.35), X, Y, R, (t - kT + 0.1) / 0.3, fo);
-  pop(ctx, X, Y, R, lT + 0.08, t, fo, 5);
+  const lT = rv(ws(11, 'LEAD')), kT = rv(ws(11, 'KEEP')), fo = scFo(sc, t, 0.08), X = 200, Y = 1590, R = 100;   // v2: bigger, in from the cut, check on "KEEP" (was: in on KEEP, check on LEAD = seen ~0.1 s)
+  iconBadge(ctx, (c, s) => shieldIcon(c, s, (t - kT - 0.05) / 0.35), X, Y, R, (t - sc.t0 - 0.1) / 0.3, fo);
+  pop(ctx, X, Y, R, kT + 0.08, t, fo, 5); pop(ctx, X, Y, R, lT + 0.02, t, fo, 7);
 };
 // ---- rinse: a medallion (right, on the farmhouse wall) shows a gold "!" on "TOUCHES", turns into a water drop on "RINSE" (black check draws in), flares on "COLD WATER"
 FX.rinse = (ctx, t, sc) => {

@@ -38,3 +38,9 @@ Artifact: https://claude.ai/artifact/L5mzeoEZSPRAygf9zzdWkQ. Trajanje 31,99 s (i
   10. vet (Firenca, 21,7–23,0): tekst ispod kupole, lijevo od vlasnikove glave; prava štoperica (kazaljka se vrti) na zidu lijevo, bljesne na "FAST".
   11. sea (23,0–kraj): medaljon "?" lijevo na "SEEN", oblačić na "COMMENTS", FOLLOW → FOLLOWING na "FOLLOW". Zatim logo.
 - Pisa je pomaknuta s 15–16 na "In southern Europe" jer "CATERPILLARS?" nigdje ne stane bez prekrivanja tornja ili psa; pitanje i FOLLOW idu na sliku s morem.
+
+## Verzija 2
+Korisnik: "Makni onaj zub i stit jedva da se vidi kako brzo prođe".
+- lick (catch): medaljon sa zubom maknut, scena je bez grafike.
+- lead (Kolosej): štit je veći (R 100) i dolazi odmah s rezom. Kvačica se crta na "KEEP" (prije na "LEAD", pa se vidjela ~0,1 s), a na "LEAD" bljesne još jednom. Vidi se ~1,8 s.
+- Izvoz: `export/caterpillar_v2.mp4`.

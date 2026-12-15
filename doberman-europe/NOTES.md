@@ -67,3 +67,12 @@ Korisnik: "Kurt ti nije na sredini i titra ti srce smo rekli crveno opet me jebe
 - Štit s crnom kvačicom: hook (kvačica se iscrta na PROTECT) i brdo (FEARLESS). Štit sa šapom (SAFE) ostaje sa šapom.
 - Štoperica u šetnji: kazaljka se vrti (prije je stajala jer je kut bio fiksan).
 - QA: cijeli video samo rezovi 3–4 kadra, smooth bez skokova. Izvoz `export/doberman_v4.mp4`.
+
+## Verzija 5 (Njemačka se jasno vidi: Wartburg i Köln)
+Korisnik: "Triba jedna jaka slika iz njemacke sa likon i jedna di su ovi suvremeni ljudi". Stare slike u `ref/img/old_v4/`.
+- 06 brdo → Wartburg na šumovitom grebenu (jesen, magla); doberman na kamenu, Dobermann sjedi na kamenom zidu i piše bilježnicu.
+  Prazno nebo (0–360 px) razvučeno za 180 px (`SKY` u `prep_images.py`, bez filtera) da tekst stane iznad dvorca; tekst na sredini (bez capX), capSize 58;
+  medaljon pas → oko → štit → srce premješten lijevo (140, 660); kamera s [1, 1.05] p [.45, .60].
+- 10 šetnja → Köln s obale Deutza: šetnica vodoravno uz Rajnu, preko rijeke katedrala i Hohenzollernov most (prva verzija imala šetnicu prema katedrali,
+  što je geografski nemoguće; korisnik uočio). Štoperica premještena lijevo iznad rijeke (160, 1125) da ne dira katedralu.
+- QA: cijeli video samo rezovi 3–4 kadra, smooth bez skokova. Izvoz `export/doberman_v5.mp4`.

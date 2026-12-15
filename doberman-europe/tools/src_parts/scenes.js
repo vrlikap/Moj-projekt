@@ -17,7 +17,7 @@ const SC = [
   { key: 'road',   img: 'road',   g: 2,  cam: { s: [1.00, 1.08], p: [.36, .66] }, capY: 180, capSize: 58 },   // push toward the satchel
   { key: 'watch',  img: 'watch',  g: 4,  cam: { s: [1.10, 1.03], p: [.62, .50] }, capY: 200, capSize: 66 },   // pull-out the other way
   { key: 'pound',  img: 'pound',  g: 5,  cam: { s: [1.00, 1.07], p: [.55, .55] }, capY: 190, capSize: 62 },
-  { key: 'hill',   img: 'hill',   g: 7,  cam: { s: [1.00, 1.06], p: [.68, .40] }, capY: 190, capSize: 60, capX: 430 },   // text in the sky, left of the medallion
+  { key: 'hill',   img: 'hill',   g: 7,  cam: { s: [1.00, 1.05], p: [.45, .60] }, capY: 190, capSize: 58 },   // text in the sky above the Wartburg
   { key: 'hall',   img: 'hall',   g: 8,  cam: { s: [1.07, 1.00], p: [.55, .55] }, capY: 200, capSize: 66 },
   { key: 'guam',   img: 'guam',   g: 10, cam: { s: [1.00, 1.08], p: [.62, .52] }, capY: 190, capSize: 62 },
   { key: 'walk',   img: 'walk',   g: 14, cam: { s: [1.00, 1.06], p: [.55, .60] }, capY: 190, capSize: 64 },
@@ -478,9 +478,9 @@ FX.pound = (ctx, t, sc) => {
   pop(ctx, X, Y, R, pT + 0.1, t, fo, 5);
   if (t > cT && t < cT + 0.8) sparks(ctx, X, Y - s * 0.02, cT, t, 10, 13, 120, 0.6);
 };
-// ---- hill: one medallion (top right, over the hazy hills; the man and the church towers stay free) shows a gold guard dog (pop on "GUARD"), an eye on "ALERT", a shield on "FEARLESS", a heart on "LOYAL"
+// ---- hill: one medallion (left, in the sky above the trees; the Wartburg, the dog and the man stay free) shows a gold guard dog (pop on "GUARD"), an eye on "ALERT", a shield on "FEARLESS", a heart on "LOYAL"
 FX.hill = (ctx, t, sc) => {
-  const gT = rv(ws(7, 'GUARD')), aT = rv(ws(7, 'ALERT')), fT = rv(ws(7, 'FEARLESS')), lT = rv(ws(7, 'LOYAL')), fo = scFo(sc, t, 0.12), X = 915, Y = 430, R = 82;
+  const gT = rv(ws(7, 'GUARD')), aT = rv(ws(7, 'ALERT')), fT = rv(ws(7, 'FEARLESS')), lT = rv(ws(7, 'LOYAL')), fo = scFo(sc, t, 0.12), X = 140, Y = 660, R = 82;
   const ap = clamp((t - sc.t0 - 0.05) / 0.3); if (ap <= 0) return;
   ringBadge(ctx, X, Y, R, fo, eBack(ap));
   const items = [[(c, s) => dogSil(c, s * 1.25), sc.t0 + 0.05], [eyeIcon, aT], [(c, s) => shieldIcon(c, s, (t - fT - 0.1) / 0.3), fT], [heartIcon, rv(ws(7, 'AND'))]];
@@ -510,9 +510,9 @@ FX.guam = (ctx, t, sc) => {
   pop(ctx, TX, TY, 150, kT + 0.3, t, fo, 9);
   if (t > g12 - 0.1 && t < g13 + 0.2) { const [x, y] = lockAt(ctx, t, sc, ...px(950, 730), hT + 0.05, 72, [TX, TY - 40], 1, g12 - 0.1, g13 + 0.2); if (t > hT + 0.1 && t < hT + 0.9) sparks(ctx, x, y, hT + 0.1, t, 10, 3, 140, 0.55); }
 };
-// ---- walk: a stopwatch medallion (left, over the forest) runs from "TODAY"; it becomes a gold paw on "WALKS" and a whistle on "TRAINING"
+// ---- walk: a stopwatch medallion (left, over the Rhine; the cathedral stays free) runs from "TODAY"; it becomes a gold paw on "WALKS" and a whistle on "TRAINING"
 FX.walk = (ctx, t, sc) => {
-  const tdT = rv(GRP[14].s), dT = rv(ws(15, 'DAILY')), wkT = rv(ws(15, 'WALKS')), trT = rv(ws(15, 'TRAINING')), fo = scFo(sc, t, 0.12), X = 150, Y = 780, R = 88;
+  const tdT = rv(GRP[14].s), dT = rv(ws(15, 'DAILY')), wkT = rv(ws(15, 'WALKS')), trT = rv(ws(15, 'TRAINING')), fo = scFo(sc, t, 0.12), X = 160, Y = 1125, R = 88;
   const s1 = seg(t, wkT - 0.1, wkT + 0.12), s2 = seg(t, trT - 0.1, trT + 0.1);
   if (s1 < 1) stopwatch(ctx, X, Y, R * 0.92, clamp((t - tdT - 0.1) / 0.3), t, (t - tdT) * 4.5, fo * (1 - s1));
   if (s1 > 0) ringBadge(ctx, X, Y, R, fo, eBack(clamp(0.6 + 0.4 * s1)));

@@ -1,38 +1,38 @@
 #!/usr/bin/env python3
-"""Prepare every image for the Doberman video (Pasmine Imperija; Europe, Thuringia / Apolda easter egg) -> media/out/<key>.jpg (1080x1920).
-Natural colours (no grading). All sources are 9:16 (756x1344). CROP (l, t, w as fractions) trims anachronisms before scaling."""
+"""Prepare every image for the Irish Wolfhound video (Pasmine Imperija; Europe, Ireland easter egg) -> media/out/<key>.jpg (1080x1920).
+Natural colours (no grading). Sources are 9:16 (756x1344) or 3:4 (864x1152); a 3:4 image is cover-fitted and XO picks
+the horizontal position of the 9:16 window (0 = left edge, 0.5 = centre, 1 = right edge)."""
 import os
 from PIL import Image, ImageFilter
 SRC = {
-    'hook':     'ref/img/01_hook.jpg',      # 1880s street at dusk: man with leather satchel, Doberman beside him
-    'name':     'ref/img/02_name.jpg',      # close portrait on the same street
-    'road':     'ref/img/03_road.jpg',      # autumn: man walks away down a muddy spruce-forest road with the satchel, dog beside him
-    'watch':    'ref/img/04_watchman.jpg',  # autumn dusk square: man raises the lantern at a doorway, dog stares at it
-    'pound':    'ref/img/05_pound.jpg',     # autumn dog pound: man crouches to mixed-breed dogs, Doberman stands beside
-    'hill':     'ref/img/06_hill.jpg',      # Wartburg on its wooded hill (autumn mist); dog on a mossy rock, the man sits on a stone wall writing notes
-    'hall':     'ref/img/07_townhall_clean.jpg', # dog sits before the old town hall, low angle
-    'guam':     'ref/img/08_guam.jpg',      # 1944 jungle, Marine kneels with the leash
-    'walk':     'ref/img/10_walk.jpg',      # Cologne, Deutz riverbank: the man walks the dog on the leash, cathedral and Hohenzollern bridge across the Rhine
-    'family':   'ref/img/12_family.jpg',    # family living room, dog on the sofa
-    'night':    'ref/img/13_night.jpg',     # woman walks home at night, dog on a short leash
-    'follow':   'ref/img/14_steps.jpg',     # ending: dog on stone steps, golden hour
+    'hook':   'ref/img/01.jpg',   # 3:4  Glendalough-style round tower, green valley, dog on a grassy rise
+    'size':   'ref/img/02.jpg',   # 9:16 dog stands on its hind legs, taller than the man, white thatched cottage
+    'king':   'ref/img/03.jpg',   # 3:4  stone hall: a servant brings two hounds to the king on his throne
+    'cashel': 'ref/img/04.jpg',   # 9:16 Rock of Cashel on its hill, hunters, sheep, a wolf; the dog runs
+    'last':   'ref/img/05.jpg',   # 3:4  1786: man in a tricorn hat with the dog, the last wolf on the ridge, heather at sunset
+    'gone':   'ref/img/06.jpg',   # 9:16 the dog lies alone before an abandoned thatched cottage, grey day
+    'graham': 'ref/img/07.jpg',   # 3:4  Captain Graham kneels with puppies in a stone stable yard, the dog beside him
+    'home':   'ref/img/08.jpg',   # 9:16 cottage room: a little girl strokes the dog on the rug by the fireplace
+    'chase':  'ref/img/09.jpg',   # 3:4  Cliffs of Moher: the dog chases a hare
+    'fence':  'ref/img/10.jpg',   # 9:16 owner at the gate, the dog trots inside the fenced paddock
+    'couch':  'ref/img/11.jpg',   # 3:4  the dog stretched over the whole couch, the owner laughs with a cup of tea
+    'follow': 'ref/img/12.jpg',   # 9:16 ending: the dog on a lane, cottage and round tower behind
 }
-CROP = {}
-# SKY: (s, d) -> the empty sky band 0..s px (in the 1080x1920 frame) is stretched to 0..s+d, so the picture moves d px down (room for the text above the Wartburg); the bottom d px fall off
-SKY = {'hill': (360, 180)}
+XO = {'last': 0.68}
+# SKY: (s, d) -> the band 0..s px (in the 1080x1920 frame) is stretched to 0..s+d, so the picture moves d px down (room for the text above the dog's head); the bottom d px fall off
+SKY = {'size': (360, 70)}
 os.makedirs('media/src', exist_ok=True); os.makedirs('media/out', exist_ok=True)
-def fit(im, crop=None):
+def fit(im, xo=0.5):
     W, H = 1080, 1920
-    if crop: l, t, w = crop; im = im.crop((round(l * im.width), round(t * im.height), round((l + w) * im.width), round((t + w) * im.height)))
     s = max(W / im.width, H / im.height); im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
-    l = (im.width - W) // 2; t = (im.height - H) // 2
+    l = round((im.width - W) * xo); t = (im.height - H) // 2
     return im.crop((l, t, l + W, t + H)).filter(ImageFilter.UnsharpMask(1.4, 45, 2))
 def sky(im, s, d):
     out = Image.new('RGB', im.size); out.paste(im.crop((0, 0, im.width, s)).resize((im.width, s + d), Image.LANCZOS), (0, 0))
     out.paste(im.crop((0, s, im.width, im.height - d)), (0, s + d)); return out
 for k, f in SRC.items():
     im = Image.open(f).convert('RGB'); im.save(f'media/src/{k}.jpg', quality=95)
-    o = fit(im, CROP.get(k))
+    o = fit(im, XO.get(k, 0.5))
     if k in SKY: o = sky(o, *SKY[k])
     o.save(f'media/out/{k}.jpg', quality=90, optimize=True, progressive=True)
 print('done:', sorted(os.listdir('media/out')))

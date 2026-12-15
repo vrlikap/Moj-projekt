@@ -10,8 +10,8 @@ const depth = {};
 for (const f of fs.readdirSync('media/out').filter(f => /^\d\d_d\.png$/.test(f)).sort()) depth[f.slice(0, 2)] = b64('media/out/' + f, 'image/png');
 const logo = fs.existsSync('media/out/logo.png') ? b64('media/out/logo.png', 'image/png') : null;
 const MEDIA = { img, depth, logo, mix: b64('audio/mix.mp3', 'audio/mpeg') };
-const html = `<title>Doberman</title>
-<meta name="claude:search" content="A vertical 9:16 documentary-style short video about the Doberman, the dog bred to protect a tax collector, with gold captions and animated gold icons. Press play to watch it or export it as an MP4 file. Looks like a black and gold video player with a single tall preview window.">
+const html = `<title>Irish Wolfhound</title>
+<meta name="claude:search" content="A vertical 9:16 documentary-style short video about the Irish Wolfhound, the dog that hunted the wolves out of a job, with gold captions and animated gold icons. Press play to watch it or export it as an MP4 file. Looks like a black and gold video player with a single tall preview window.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 @font-face{font-family:Montserrat;font-weight:900;src:url(${font('montserrat/files/montserrat-latin-900-normal.woff2')}) format('woff2')}
@@ -41,7 +41,7 @@ input[type=range]{flex:1;min-width:140px;accent-color:var(--gold)}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style>
 <div class="wrap">
-<header><div class="eyebrow">Dog Imperium · TikTok</div><h1>Doberman</h1><div class="meta" id="meta"></div></header>
+<header><div class="eyebrow">Dog Imperium · TikTok</div><h1>Irish Wolfhound</h1><div class="meta" id="meta"></div></header>
 <div class="stage"><canvas id="view" width="1080" height="1920" aria-label="Video preview"></canvas></div>
 <div class="row"><button id="play" type="button">▶ Pokreni</button><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Vrijeme"><span id="time"></span></div>
 <div class="row"><button id="export" type="button">⬇ Izvezi MP4</button></div>

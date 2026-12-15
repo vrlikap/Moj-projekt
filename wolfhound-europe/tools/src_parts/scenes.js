@@ -1,6 +1,6 @@
-// ===== scenes: Dog Imperium breed video: Doberman (Pasmine Imperija; Europe, Thuringia / Apolda easter egg) – timeline, camera, captions, per-sentence animations =====
+// ===== scenes: Dog Imperium breed video: Irish Wolfhound (Pasmine Imperija; Europe, Ireland easter egg) – timeline, camera, captions, per-sentence animations =====
 const T_END = Math.round((VO_DUR + TAIL) * FPS) / FPS;
-const LOGO_T = 34.90;                               // last word "breed." ends 34.87 (voice 34.98; v2 new Dean take)
+const LOGO_T = 33.67;                               // last word "breed." ends 33.64 (voice 33.76)
 const TR = 0.10;                                    // cut transition (<= 4 frames)
 let IMG = {};                                       // filled by main.js (all loaded images by key)
 const rv = s => s - LEAD;                           // reveal time of a spoken word (never late)
@@ -12,18 +12,18 @@ const INK = '#0B0805';
 
 // ---- scenes ----  cam: s = zoom from->to, p = pivot (image point that stays put while zooming); neighbours move differently (no jump cuts)
 const SC = [
-  { key: 'hook',   img: 'hook',   g: 0,  cam: { s: [1.00, 1.08], p: [.45, .55] }, capY: 200, capSize: 64 },   // text over the street above the man's cap
-  { key: 'name',   img: 'name',   g: 1,  cam: { s: [1.06, 1.00], p: [.45, .30] }, capY: 1340, capSize: 66 },  // pull-out; text over the chest under the tag
-  { key: 'road',   img: 'road',   g: 2,  cam: { s: [1.00, 1.08], p: [.36, .66] }, capY: 180, capSize: 58 },   // push toward the satchel
-  { key: 'watch',  img: 'watch',  g: 4,  cam: { s: [1.10, 1.03], p: [.62, .50] }, capY: 200, capSize: 66 },   // pull-out the other way
-  { key: 'pound',  img: 'pound',  g: 5,  cam: { s: [1.00, 1.07], p: [.55, .55] }, capY: 190, capSize: 62 },
-  { key: 'hill',   img: 'hill',   g: 7,  cam: { s: [1.00, 1.05], p: [.45, .60] }, capY: 190, capSize: 58 },   // text in the sky above the Wartburg
-  { key: 'hall',   img: 'hall',   g: 8,  cam: { s: [1.07, 1.00], p: [.55, .55] }, capY: 200, capSize: 66 },
-  { key: 'guam',   img: 'guam',   g: 10, cam: { s: [1.00, 1.08], p: [.62, .52] }, capY: 190, capSize: 62 },
-  { key: 'walk',   img: 'walk',   g: 14, cam: { s: [1.00, 1.06], p: [.55, .60] }, capY: 190, capSize: 64 },
-  { key: 'family', img: 'family', g: 16, cutW: [16, 'FAMILY'], cam: { s: [1.06, 1.00], p: [.50, .55] }, capY: 230, capSize: 66 },
-  { key: 'night',  img: 'night',  g: 17, cam: { s: [1.00, 1.06], p: [.55, .55] }, capY: 190, capSize: 62 },
-  { key: 'follow', img: 'follow', g: 19, cam: { s: [1.00, 1.04], p: [.68, .45] }, capY: 190, capSize: 60 },
+  { key: 'hook',   img: 'hook',   g: 0,  cam: { s: [1.00, 1.06], p: [.40, .60] }, capY: 200, capSize: 60, capX: 470, maxW: 830 },   // text left of the round tower
+  { key: 'size',   img: 'size',   g: 2,  cam: { s: [1.05, 1.00], p: [.50, .75] }, capY: 200, capSize: 62 },   // text above the dog's head (sky band stretched 70 px)
+  { key: 'king',   img: 'king',   g: 4,  cam: { s: [1.00, 1.07], p: [.45, .60] }, capY: 200, capSize: 66 },
+  { key: 'cashel', img: 'cashel', g: 6,  cam: { s: [1.06, 1.00], p: [.55, .45] }, capY: 560, capSize: 62 },   // text on the hill BELOW the Rock of Cashel
+  { key: 'last',   img: 'last',   g: 8,  cam: { s: [1.00, 1.05], p: [.35, .70] }, capY: 450, capSize: 62, capX: 690, maxW: 740, minSize: 50 },   // text right of the man, under the wolf
+  { key: 'gone',   img: 'gone',   g: 10, cam: { s: [1.06, 1.00], p: [.50, .70] }, capY: 200, capSize: 66 },
+  { key: 'graham', img: 'graham', g: 12, cam: { s: [1.00, 1.06], p: [.45, .60] }, capY: 200, capSize: 64 },
+  { key: 'home',   img: 'home',   g: 15, cam: { s: [1.05, 1.00], p: [.45, .60] }, capY: 200, capSize: 62 },
+  { key: 'chase',  img: 'chase',  g: 16, cam: { s: [1.00, 1.06], p: [.40, .70] }, capY: 200, capSize: 58 },   // text in the sky above the cliffs
+  { key: 'fence',  img: 'fence',  g: 18, cam: { s: [1.06, 1.00], p: [.55, .60] }, capY: 200, capSize: 60 },
+  { key: 'couch',  img: 'couch',  g: 19, cam: { s: [1.00, 1.05], p: [.40, .65] }, capY: 200, capSize: 60 },
+  { key: 'follow', img: 'follow', g: 21, cam: { s: [1.00, 1.04], p: [.45, .60] }, capY: 200, capSize: 58, capX: 330, maxW: 610, minSize: 50 },   // text left; the round tower (right) stays free
   { key: 'logo', img: null, logo: true },
 ];
 SC.forEach((s, i) => { s.k = i; s.t0 = s.logo ? LOGO_T : (i === 0 ? 0 : s.cutW ? rv(ws(...s.cutW)) - 0.06 : cutAt(s.g)); });   // cutW: cut on that word instead of the phrase start
@@ -43,7 +43,7 @@ function camPoint(sc, t, ix, iy) { const c = camera(sc, t); return [W / 2 + (ix 
 // ---- captions: black letters with gold edge, key words solid gold (glow / full effect) ----
 const SIZE0 = 74, MAXW = 980, CAPY = 250, BIG = 1.5;   // coloured words (red / green / gold) are 1.5x bigger
 // FULL effect (sheen + one sparkle with gold sparks + glow): green words always, plus these very important gold words
-const FULL = { 0: ['TAX', 'COLLECTOR'], 1: ['NAME'], 7: ['LOYAL'], 9: ['NAMED'], 11: ['KURT'] };   // 6 full effects
+const FULL = { 1: ['JOB'], 3: ['TALLEST'], 9: ['LAST', 'WOLF'], 13: ['GRAHAM'], 15: ['GIANT'] };   // 5 gold + green FENCED SPACE = 6 full effects
 const isFull = (g, wd) => wd.k === 4 || ((wd.k === 1 || wd.k === 3) && (FULL[g] || []).includes(wd.t.replace(/[.,:;?!]/g, '')));
 const capCache = {};
 function capLayout(ctx, g) {
@@ -61,12 +61,13 @@ function capLayout(ctx, g) {
     if (cur.length) lines.push({ ws: cur, w });
     return lines;
   };
+  const MW = (sc && sc.maxW) || MAXW, MW2 = (sc && sc.maxW) ? sc.maxW + 40 : 1040, MIN = (sc && sc.minSize) || 60;
   let size = (sc && sc.capSize) || SIZE0, best = null;
-  for (; size >= 60; size -= 2) { const ls = wrap(size, 1, MAXW); if (!best && ls.length <= 3) best = size; if (ls.length === forced) { best = size; break; } }
+  for (; size >= MIN; size -= 2) { const ls = wrap(size, 1, MW); if (!best && ls.length <= 3) best = size; if (ls.length === forced) { best = size; break; } }
   size = best || size + 2;   // no fit found: keep the smallest size tried (was NaN = broken text)
   // coloured words are 1.5x; instead of shrinking them, a line that would leave the screen wraps onto an extra line
-  let big = BIG, lines = wrap(size, big, 1040);
-  while (big > 1.2 && Math.max(...lines.map(l => l.w)) > 1040) { big -= 0.05; lines = wrap(size, big, 1040); }   // only when a single word is wider than the screen
+  let big = BIG, lines = wrap(size, big, MW2);
+  while (big > 1.2 && Math.max(...lines.map(l => l.w)) > MW2) { big -= 0.05; lines = wrap(size, big, MW2); }   // only when a single word is wider than the screen
   const y0 = sc && sc.capY ? sc.capY : CAPY;
   let y = y0; for (const l of lines) { const hasBig = l.ws.some(o => o.wd.k); const fsz = hasBig ? size * big : size; l.top = y; l.base = y + fsz * 0.86; y += fsz * (hasBig ? 1.02 : 1.14); }
   return (capCache[g] = { size, big, lines, y0, bottom: y, cx: (sc && sc.capX) || 540 });
@@ -350,7 +351,7 @@ function toeLight(ctx, sc, t, ix, iy, t0, a, seed) {
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x, y, 62 * eOut(u), 0.55 * br * a); ctx.restore();
   sparks(ctx, x, y, t0, t, 8, seed, 110, 0.6);
 }
-// ===== Doberman video (Pasmine Imperija; Europe, Thuringia / Apolda easter egg): icons =====
+// ===== breed-video icons (from the Doberman video) =====
 // gold sound arcs on both sides of a point, expanding outward from t0 every `every` s until t1 (never full rings around anything)
 function soundArcs(ctx, x, y, t0, t1, t, a = 1, r0 = 50, grow = 120, every = 0.42) {
   if (t < t0 || a <= 0) return;
@@ -424,122 +425,147 @@ function goldTag(ctx, x, y, w, h, text, rev, a, rot, fs, chain = 'ring') {
     ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(255,245,210,0.55)'; ctx.fillText(part, x0 + 1.5, 3.5); ctx.fillStyle = INK; ctx.fillText(part, x0, 2); }
   ctx.restore();
 }
+// ===== Irish Wolfhound video (Pasmine Imperija; Europe, Ireland easter egg): icons =====
+// gold wolf silhouette (side view, facing right: pointed ears, long muzzle, bushy tail hanging down)
+const WOLF_SIL = [[-0.86, 0.2], [-0.72, -0.04], [-0.58, -0.16], [-0.4, -0.2], [0.2, -0.24], [0.36, -0.36], [0.42, -0.62], [0.5, -0.74], [0.55, -0.52], [0.62, -0.48], [0.86, -0.36], [0.9, -0.28], [0.68, -0.18], [0.52, -0.08], [0.47, 0.12],
+  [0.46, 0.64], [0.35, 0.64], [0.33, 0.24], [-0.3, 0.22], [-0.34, 0.64], [-0.46, 0.64], [-0.5, 0.24], [-0.56, 0.1], [-0.68, 0.16], [-0.8, 0.32]];
+function wolfPath(ctx, s) { ctx.beginPath(); WOLF_SIL.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo'](x * s, y * s)); ctx.closePath(); }
+function wolfIcon(ctx, s) { fillIcon(ctx, () => wolfPath(ctx, s), s, 0.08); }
+function wolfGhost(ctx, s, a = 1) { ctx.save(); wolfPath(ctx, s); ctx.lineJoin = 'round'; ctx.lineWidth = 3; ctx.strokeStyle = `rgba(250,200,58,${0.6 * a})`; ctx.stroke(); ctx.restore(); }
+// gold crown (kings)
+function crownIcon(ctx, s) {
+  fillIcon(ctx, () => { ctx.beginPath(); ctx.moveTo(-0.8 * s, 0.5 * s); ctx.lineTo(-0.86 * s, -0.42 * s); ctx.lineTo(-0.42 * s, 0.02 * s); ctx.lineTo(0, -0.66 * s); ctx.lineTo(0.42 * s, 0.02 * s); ctx.lineTo(0.86 * s, -0.42 * s); ctx.lineTo(0.8 * s, 0.5 * s); ctx.closePath(); }, s, 0.08);
+  fillIcon(ctx, () => { rr(ctx, -0.84 * s, 0.46 * s, 1.68 * s, 0.26 * s, 0.05 * s); }, s, 0.08);
+  for (const [x, y] of [[-0.86, -0.42], [0, -0.66], [0.86, -0.42]]) fillIcon(ctx, () => { ctx.beginPath(); ctx.arc(x * s, (y - 0.1) * s, 0.12 * s, 0, TAU); }, s, 0.08);
+  ctx.fillStyle = INK; for (const x of [-0.42, 0, 0.42]) { ctx.beginPath(); ctx.arc(x * s, 0.59 * s, 0.06 * s, 0, TAU); ctx.fill(); }
+}
+// gold gift box with a black ribbon and bow (gifts)
+function giftIcon(ctx, s) {
+  fillIcon(ctx, () => { rr(ctx, -0.7 * s, -0.12 * s, 1.4 * s, 0.94 * s, 0.05 * s); }, s, 0.08);
+  fillIcon(ctx, () => { rr(ctx, -0.8 * s, -0.4 * s, 1.6 * s, 0.32 * s, 0.05 * s); }, s, 0.08);
+  ctx.fillStyle = INK; ctx.fillRect(-0.09 * s, -0.4 * s, 0.18 * s, 1.22 * s);
+  ctx.lineWidth = 0.11 * s; ctx.strokeStyle = INK; ctx.lineJoin = 'round';
+  for (const d of [-1, 1]) { ctx.beginPath(); ctx.moveTo(0, -0.42 * s); ctx.bezierCurveTo(d * 0.2 * s, -0.86 * s, d * 0.58 * s, -0.78 * s, d * 0.44 * s, -0.5 * s); ctx.closePath(); ctx.stroke(); }
+}
+// gold arrow pointing left (the chase)
+function chaseIcon(ctx, s) {
+  fillIcon(ctx, () => { ctx.beginPath(); ctx.moveTo(-0.9 * s, 0); ctx.lineTo(-0.2 * s, -0.56 * s); ctx.lineTo(-0.2 * s, -0.2 * s); ctx.lineTo(0.84 * s, -0.2 * s); ctx.lineTo(0.84 * s, 0.2 * s); ctx.lineTo(-0.2 * s, 0.2 * s); ctx.lineTo(-0.2 * s, 0.56 * s); ctx.closePath(); }, s, 0.08);
+}
+// dogs that are gone / come back: three gold dogs, alive[i] 0..1 (0 = only a faint outline)
+const DOG3 = [[-0.62, 0.22], [0, -0.02], [0.62, 0.22]];
 
-// ---- hook: a gold shield medallion (right, over the street) from frame 0, pops on "PROTECT"; on "TAX COLLECTOR" the crosshair flies out of it
-// and locks on the real leather money satchel (blinks 3x)
+// ---- hook: a wolf medallion (left, over the hills under the text) from frame 0, pops on "WOLVES"; on "OUT OF A JOB" the wolf fades away
+// until only its faint outline is left (the hounds did their job too well)
 FX.hook = (ctx, t, sc) => {
-  const pT = rv(ws(0, 'PROTECT')), cT = rv(ws(0, 'COLLECTOR')), tT = rv(ws(0, 'TAX')), fo = scFo(sc, t), X = 880, Y = 700, R = 92;
-  iconBadge(ctx, (c, s) => shieldIcon(c, s, (t - pT) / 0.3), X, Y, R, (t + 0.25) / 0.3, fo);
-  pop(ctx, X, Y, R, pT + 0.05, t, fo, 5);
-  if (t > tT - 0.25) { const [x, y] = lockAt(ctx, t, sc, ...px(216, 1246), cT + 0.05, 78, [X, Y], 1, tT - 0.25, sc.t1); if (t > cT + 0.1 && t < cT + 0.9) sparks(ctx, x, y, cT + 0.1, t, 10, 3, 150, 0.55); }
+  const wT = rv(ws(0, 'WOLVES')), oT = rv(ws(1, 'OUT')), jT = rv(ws(1, 'JOB')), fo = scFo(sc, t), X = 170, Y = 590, R = 80;
+  const ap = clamp((t + 0.25) / 0.3); ringBadge(ctx, X, Y, R, fo, eBack(ap));
+  const gone = eIO(seg(t, oT, jT + 0.15)), k = eBack(ap);
+  ctx.save(); ctx.globalAlpha *= fo; ctx.translate(X, Y + R * 0.06); ctx.scale(k, k);
+  wolfGhost(ctx, R * 0.66, gone); ctx.globalAlpha *= 1 - gone; wolfIcon(ctx, R * 0.66); ctx.restore();
+  pop(ctx, X, Y, R, wT + 0.05, t, fo, 5);
+  if (t > jT && t < jT + 0.9) sparks(ctx, X, Y, jT, t, 12, 7, 150, 0.6);
 };
-// ---- name: a gold tag hangs from the real collar and swings; "DOBERMANN" engraves itself letter by letter from "STILL", complete on "NAME"
-FX.name = (ctx, t, sc) => {
-  const nT = rv(ws(1, 'NAME')), sT = rv(ws(1, 'STILL')), cT = rv(ws(1, 'STILL')), fo = scFo(sc, t, 0.1), [cx, cy] = camPoint(sc, t, ...px(508, 1128));
-  const ap = eBack(clamp((t - sT + 0.1) / 0.35)), sw = Math.sin((t - sT) * 5.5) * 0.12 * Math.exp(-Math.max(0, t - sT) * 1.4);
-  if (ap > 0) { const h = 112, w = 430; ctx.save(); ctx.translate(cx, cy); ctx.rotate(sw); ctx.scale(ap, ap); goldTag(ctx, 0, 20 + 20 + h / 2, w, h, 'DOBERMANN', (t - cT) / Math.max(0.3, nT + 0.05 - cT), fo, 0, 46); ctx.restore();
-    pop(ctx, cx, cy + 96, 150, nT + 0.4, t, fo, 9); }
+// ---- size: a gold height scale (left, over the cottage wall) grows from "IRISH WOLFHOUND" and reaches the dog's head height on "TALLEST";
+// a thin gold line then runs from the top of the scale over the man's head to the dog's head
+FX.size = (ctx, t, sc) => {
+  const g2 = rv(GRP[2].s), tT = rv(ws(3, 'TALLEST')), fo = scFo(sc, t, 0.12);
+  const [, yb] = camPoint(sc, t, ...px(110, 1850)), [hx, hy] = camPoint(sc, t, ...px(430, 452)), x = 110;
+  heightScale(ctx, x, yb, hy, (t - g2 - 0.05) / Math.max(0.4, tT - g2 - 0.05), fo);
+  const lp = eIO(clamp((t - tT - 0.05) / 0.35));
+  if (lp > 0) { strokeGold(ctx, () => { ctx.beginPath(); ctx.moveTo(x + 30, hy); ctx.lineTo(lerp(x + 30, hx, lp), hy); }, 6, hy - 10, hy + 10, fo);
+    if (lp >= 1) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, hx, hy, 46, 0.35 * fo * (0.8 + 0.2 * Math.sin(t * 5))); ctx.restore(); } }
+  pop(ctx, x, hy, 60, tT + 0.05, t, fo, 5);
 };
-// ---- road: a Europe medallion (top left, over the spruces) draws itself from "IN THE EIGHTEEN HUNDREDS" and fills on "EUROPE";
-// it becomes a stack of coins on "TAXES", and a gold "!" on "DANGEROUS"
-FX.road = (ctx, t, sc) => {
-  const g2 = rv(GRP[2].s), eT = rv(ws(2, 'EUROPE')), txT = rv(ws(3, 'TAXES')), dT = rv(ws(3, 'DANGEROUS')), fo = scFo(sc, t), X = 130, Y = 600, R = 100;
-  const s1 = seg(t, txT - 0.12, txT + 0.12), s2 = seg(t, dT - 0.12, dT + 0.12);
-  if (s1 < 1) europeBadge(ctx, X, Y, R, (t - sc.t0 + 0.05) / 0.3, (t - g2) / Math.max(0.5, eT - g2), (t - eT) / 0.35, fo * (1 - s1));
-  else ringBadge(ctx, X, Y, R, fo, 1);
-  if (s1 > 0 && s2 < 1) { if (s1 < 1) ringBadge(ctx, X, Y, R, fo * s1, 1); ctx.save(); ctx.globalAlpha *= fo * s1 * (1 - s2); ctx.translate(X, Y); const k = eBack(clamp(s1)); ctx.scale(k, k); coinsIcon(ctx, R * 0.62); ctx.restore(); }
-  if (s2 > 0) { ctx.save(); ctx.globalAlpha *= fo * s2; ctx.translate(X, Y + R * 0.04); const k = eBack(clamp(s2)); ctx.scale(k, k); bangIcon(ctx, R * 0.62); ctx.restore(); }
-  pop(ctx, X, Y, R, eT + 0.05, t, fo, 5); pop(ctx, X, Y, R, txT + 0.1, t, fo, 7); pop(ctx, X, Y, R, dT + 0.1, t, fo, 9);
+// ---- king: a Europe medallion (left, over the stone wall) draws itself on "FOR CENTURIES" and fills on "EUROPE";
+// it becomes a gold crown on "KINGS" and a gift box on "GIFTS"
+FX.king = (ctx, t, sc) => {
+  const g4 = rv(GRP[4].s), eT = rv(ws(4, 'EUROPE')), kT = rv(ws(5, 'KINGS')), gT = rv(ws(5, 'GIFTS')), fo = scFo(sc, t, 0.12), X = 150, Y = 600, R = 82;
+  const s1 = seg(t, kT - 0.12, kT + 0.12), s2 = seg(t, gT - 0.12, gT + 0.12);
+  if (s1 < 1) europeBadge(ctx, X, Y, R, (t - sc.t0 + 0.05) / 0.3, (t - g4) / Math.max(0.5, eT - g4), (t - eT) / 0.35, fo * (1 - s1));
+  if (s1 > 0) ringBadge(ctx, X, Y, R, fo, 1);
+  if (s1 > 0 && s2 < 1) { ctx.save(); ctx.globalAlpha *= fo * s1 * (1 - s2); ctx.translate(X, Y + R * 0.06); const k = eBack(clamp(s1)); ctx.scale(k, k); crownIcon(ctx, R * 0.6); ctx.restore(); }
+  if (s2 > 0) { ctx.save(); ctx.globalAlpha *= fo * s2; ctx.translate(X, Y + R * 0.08); const k = eBack(clamp(s2)); ctx.scale(k, k); giftIcon(ctx, R * 0.6); ctx.restore(); }
+  pop(ctx, X, Y, R, eT + 0.05, t, fo, 5); pop(ctx, X, Y, R, kT + 0.1, t, fo, 7); pop(ctx, X, Y, R, gT + 0.1, t, fo, 9);
 };
-// ---- watch: a crescent-moon medallion (right, over the house beside the lantern) on "NIGHTS"; the real lantern lights up on "WATCHMAN"
-FX.watch = (ctx, t, sc) => {
-  const nT = rv(ws(4, 'NIGHTS')), wT = rv(ws(4, 'WATCHMAN')), fo = scFo(sc, t, 0.12), X = 905, Y = 560, R = 90;
-  iconBadge(ctx, moonIcon, X, Y, R, (t - nT + 0.15) / 0.3, fo);
-  pop(ctx, X, Y, R, nT + 0.1, t, fo, 5);
-  if (t > wT) { const [x, y] = camPoint(sc, t, ...px(678, 775)), u = clamp((t - wT) / 0.3), br = 0.8 + 0.2 * Math.sin((t - wT) * 6);
-    ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x, y, 150 * eOut(u), 0.55 * br * fo); glowDot(ctx, x, y, 60 * eOut(u), 0.6 * br * fo); ctx.restore();
-    sparks(ctx, x, y, wT, t, 10, 15, 130, 0.6); }
+// ---- cashel: the crosshair searches from "AND THEY HUNTED" and locks on the real wolf (right, near the sheep) on "WOLVES" (blinks 3x)
+FX.cashel = (ctx, t, sc) => {
+  const wT = rv(ws(6, 'WOLVES')), hT = rv(ws(7, 'HERDS'));
+  const [x, y] = lockAt(ctx, t, sc, ...px(942, 910), wT + 0.05, 70, [560, 1250], 1, sc.t0 + 0.05, sc.t1);
+  if (t > wT + 0.1 && t < wT + 0.9) sparks(ctx, x, y, wT + 0.1, t, 10, 3, 140, 0.55);
+  if (t > hT) { const [sx, sy] = camPoint(sc, t, ...px(700, 895)), u = clamp((t - hT) / 0.3); ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, sx, sy, 170 * eOut(u), 0.3 * Math.exp(-(t - hT) * 1.6) * scFo(sc, t, 0.12)); ctx.restore(); }
 };
-// ---- pound: a medallion with three gold dogs (top left, over the kennel roof) on "DOG POUND"; on "SO HE HAD DOGS" a gold light runs over them
-// and stops on the middle one on "CHOOSE" (it glows and grows, the other two dim)
-FX.pound = (ctx, t, sc) => {
-  const dT = rv(ws(5, 'DOG')), pT = rv(ws(5, 'POUND')), g6 = rv(GRP[6].s), cT = rv(ws(6, 'CHOOSE')), fo = scFo(sc, t, 0.12), X = 160, Y = 640, R = 104;
-  const ap = clamp((t - dT + 0.1) / 0.3); if (ap <= 0) return;
-  ringBadge(ctx, X, Y, R, fo, eBack(ap));
-  const s = R * 0.62, k = eBack(ap), ch = clamp((t - cT) / 0.3), run = clamp((t - g6) / Math.max(0.4, cT - g6));
-  const D = [[-0.62, 0.22, 0.34], [0, -0.02, 0.42], [0.62, 0.22, 0.34]];
-  let lit = -1; if (run > 0 && run < 1) lit = [0, 1, 2, 1, 0, 2][Math.min(5, Math.floor(run * 6))]; else if (run >= 1) lit = 1;
-  ctx.save(); ctx.globalAlpha *= fo; ctx.translate(X, Y); ctx.scale(k, k);
-  D.forEach(([x, y, z], i) => { const isC = i === 1, dim = isC ? 1 : 1 - 0.65 * ch, gz = isC ? 1 + 0.18 * eOut(ch) : 1;
-    ctx.save(); ctx.globalAlpha *= dim; ctx.translate(x * s, y * s); ctx.scale(gz, gz);
-    if (i === lit) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, 0, 0, z * s * 1.5, isC && ch > 0 ? 0.7 : 0.45); ctx.restore(); }
-    dogSil(ctx, z * s * 1.5); ctx.restore(); });
+// ---- last: a gold plaque "1786" (top left, in the sky) engraves itself on "SEVENTEEN EIGHTY-SIX"; from "HOUNDS RAN DOWN" the crosshair leaves the
+// plaque and locks on the real last wolf on the ridge on "WOLF"
+FX.last = (ctx, t, sc) => {
+  const sT = rv(ws(8, 'SEVENTEEN')), xT = rv(ws(8, 'EIGHTY-SIX')), g9 = rv(GRP[9].s), wT = rv(ws(9, 'WOLF')), fo = scFo(sc, t, 0.12), TX = 250, TY = 310;
+  const ta = clamp((t - sc.t0 - 0.02) / 0.3), po = 1 - seg(t, wT + 0.5, wT + 0.9);
+  if (ta > 0) { const drop = 1 - eOut(ta), sw = Math.sin((t - sc.t0) * 5) * 0.08 * Math.exp(-Math.max(0, t - sc.t0) * 1.8);
+    goldTag(ctx, TX, TY - 80 * drop, 330, 130, '1786', (t - sT) / Math.max(0.3, xT + 0.2 - sT), fo * po * eOut(clamp(ta * 1.6)), sw, 66, 'chain'); }
+  pop(ctx, TX, TY, 130, xT + 0.25, t, fo * po, 9);
+  if (t > g9 - 0.1) { const [x, y] = lockAt(ctx, t, sc, ...px(705, 352), wT + 0.05, 70, [TX + 120, TY], 1, g9 - 0.1, sc.t1); if (t > wT + 0.1 && t < wT + 0.9) sparks(ctx, x, y, wT + 0.1, t, 10, 3, 140, 0.55); }
+};
+// ---- gone: a medallion (right, over the fields) shows a gold wolf that fades to an outline on "LEFT"; on "THE BREED" three gold dogs take its place,
+// two fade on "ALMOST", the last one dims on "DISAPPEARED" (almost gone)
+FX.gone = (ctx, t, sc) => {
+  const lT = rv(ws(10, 'LEFT')), g11 = rv(GRP[11].s), aT = rv(ws(11, 'ALMOST')), dT = rv(ws(11, 'DISAPPEARED')), fo = scFo(sc, t, 0.12), X = 860, Y = 720, R = 88;
+  const ap = clamp((t - sc.t0 - 0.05) / 0.3); if (ap <= 0) return; ringBadge(ctx, X, Y, R, fo, eBack(ap));
+  const sw = seg(t, g11 - 0.08, g11 + 0.12), k = eBack(ap), s = R * 0.62;
+  ctx.save(); ctx.globalAlpha *= fo; ctx.translate(X, Y + R * 0.06); ctx.scale(k, k);
+  if (sw < 1) { const gone = eIO(seg(t, lT, lT + 0.35)); ctx.save(); ctx.globalAlpha *= 1 - sw; wolfGhost(ctx, s * 1.05, gone); ctx.globalAlpha *= 1 - gone; wolfIcon(ctx, s * 1.05); ctx.restore(); }
+  if (sw > 0) { const alive = [1 - eIO(seg(t, aT - 0.05, aT + 0.25)), 1 - 0.65 * eIO(seg(t, dT, dT + 0.5)), 1 - eIO(seg(t, aT + 0.2, aT + 0.5))];
+    ctx.save(); ctx.globalAlpha *= sw; DOG3.forEach(([x, y], i) => { ctx.save(); ctx.translate(x * s, y * s); ctx.beginPath(); DOG_SIL.forEach(([qx, qy], j) => ctx[j ? 'lineTo' : 'moveTo'](qx * s * 0.62, qy * s * 0.62)); ctx.closePath(); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(250,200,58,0.35)'; ctx.stroke();
+      ctx.globalAlpha *= alive[i]; dogSil(ctx, s * (i === 1 ? 0.72 : 0.62)); ctx.restore(); }); ctx.restore(); }
   ctx.restore();
-  pop(ctx, X, Y, R, pT + 0.1, t, fo, 5);
-  if (t > cT && t < cT + 0.8) sparks(ctx, X, Y - s * 0.02, cT, t, 10, 13, 120, 0.6);
+  pop(ctx, X, Y, R, lT + 0.05, t, fo, 5); pop(ctx, X, Y, R, dT + 0.05, t, fo, 7);
 };
-// ---- hill: one medallion (left, in the sky above the trees; the Wartburg, the dog and the man stay free) shows a gold guard dog (pop on "GUARD"), an eye on "ALERT", a shield on "FEARLESS", a heart on "LOYAL"
-FX.hill = (ctx, t, sc) => {
-  const gT = rv(ws(7, 'GUARD')), aT = rv(ws(7, 'ALERT')), fT = rv(ws(7, 'FEARLESS')), lT = rv(ws(7, 'LOYAL')), fo = scFo(sc, t, 0.12), X = 140, Y = 660, R = 82;
-  const ap = clamp((t - sc.t0 - 0.05) / 0.3); if (ap <= 0) return;
-  ringBadge(ctx, X, Y, R, fo, eBack(ap));
-  const items = [[(c, s) => dogSil(c, s * 1.25), sc.t0 + 0.05], [eyeIcon, aT], [(c, s) => shieldIcon(c, s, (t - fT - 0.1) / 0.3), fT], [heartIcon, rv(ws(7, 'AND'))]];
-  items.forEach(([ic, T0], i) => { const nx = items[i + 1] ? items[i + 1][1] : 1e9, a = clamp((t - T0 + 0.08) / 0.18) * (1 - clamp((t - nx + 0.08) / 0.12)); if (a <= 0) return;
-    const k = eBack(clamp((t - T0 + 0.08) / 0.3)); ctx.save(); ctx.globalAlpha *= fo * a; ctx.translate(X, Y + R * 0.04); ctx.scale(k * Math.max(ap, 0.01), k * Math.max(ap, 0.01)); ic(ctx, R * 0.6); ctx.restore(); });
-  pop(ctx, X, Y, R, gT + 0.08, t, fo, 3); for (const [, T0] of items.slice(1)) pop(ctx, X, Y, R, T0 + 0.08, t, fo, 5);
+// ---- graham: the same medallion (right, over the stable wall) with the three faint dog outlines; on "BROUGHT IT BACK" they fill with gold one by one
+FX.graham = (ctx, t, sc) => {
+  const bT = rv(ws(14, 'BROUGHT')), kT = rv(ws(14, 'BACK')), gT = rv(ws(13, 'GRAHAM')), fo = scFo(sc, t, 0.12), X = 880, Y = 590, R = 88;
+  const ap = clamp((t - sc.t0 - 0.05) / 0.3); if (ap <= 0) return; ringBadge(ctx, X, Y, R, fo, eBack(ap));
+  const k = eBack(ap), s = R * 0.62, T = [bT, (bT + kT) / 2, kT];
+  ctx.save(); ctx.globalAlpha *= fo; ctx.translate(X, Y + R * 0.06); ctx.scale(k, k);
+  DOG3.forEach(([x, y], i) => { const al = eOut(clamp((t - T[i] + 0.05) / 0.25)); ctx.save(); ctx.translate(x * s, y * s); ctx.beginPath(); DOG_SIL.forEach(([qx, qy], j) => ctx[j ? 'lineTo' : 'moveTo'](qx * s * 0.62, qy * s * 0.62)); ctx.closePath(); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(250,200,58,0.45)'; ctx.stroke();
+    if (al > 0) { const g = 1 + 0.25 * (1 - al); ctx.scale(g, g); ctx.globalAlpha *= al; dogSil(ctx, s * (i === 1 ? 0.72 : 0.62)); } ctx.restore(); });
+  ctx.restore();
+  pop(ctx, X, Y, R, gT + 0.05, t, fo, 3); T.forEach((T0, i) => { if (t > T0 && t < T0 + 0.8) sparks(ctx, X + DOG3[i][0] * s, Y + DOG3[i][1] * s, T0, t, 8, 11 + i, 110, 0.6); });
 };
-// ---- hall: a gold scroll medallion (left, over the stone wall) writes itself from "AFTER HIS DEATH"; its seal is stamped on "NAMED"
-FX.hall = (ctx, t, sc) => {
-  const nT = rv(ws(9, 'NAMED')), fo = scFo(sc, t, 0.12), X = 170, Y = 1000, R = 96;
-  iconBadge(ctx, (c, s) => scrollIcon(c, s * 0.85, (t - sc.t0 - 0.1) / 1.0, (t - nT) / 0.3), X, Y, R, (t - sc.t0 - 0.05) / 0.3, fo);
-  pop(ctx, X, Y, R, nT + 0.15, t, fo, 7);
+// ---- home: a gold house medallion with a red heart (on the wall between the mantel and the window) on "HOME"; the heart glows on "GENTLE GIANT"
+FX.home = (ctx, t, sc) => {
+  const hT = rv(ws(15, 'HOME')), gT = rv(ws(15, 'GENTLE')), fo = scFo(sc, t, 0.12), X = 590, Y = 660, R = 76;
+  iconBadge(ctx, homeIcon, X, Y, R, (t - hT + 0.15) / 0.3, fo);
+  pop(ctx, X, Y, R, hT + 0.08, t, fo, 5);
+  if (t > gT) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, X, Y + R * 0.2, 110, 0.32 * Math.exp(-(t - gT) * 2.2) * fo); ctx.restore(); }
 };
-// ---- guam: a medal medallion (left, over the jungle) on "WORLD WAR TWO"; a gold military tag drops in on "A DOBERMAN" and "KURT" engraves on "KURT";
-// the crosshair flies out of the tag and locks on the jungle where the dog looks on "HIDDEN" (nothing is shown there);
-// on "HE DIDN'T SURVIVE" the picture darkens slowly at the edges
-FX.guam = (ctx, t, sc) => {
-  const g10 = rv(GRP[10].s), wT = rv(ws(10, 'WAR')), g11 = rv(GRP[11].s), kT = rv(ws(11, 'KURT')), g12 = rv(GRP[12].s), hT = rv(ws(12, 'HIDDEN')), g13 = rv(GRP[13].s), fo = scFo(sc, t, 0.12);
-  const dk = eIO(seg(t, g13 - 0.05, g13 + 0.9));   // not tied to the 0.12 s FX fade: it leaves with the cut itself
-  if (dk > 0) { const g = ctx.createRadialGradient(W / 2, H * 0.5, 200, W / 2, H * 0.5, 1150); g.addColorStop(0, `rgba(0,0,0,${0.18 * dk})`); g.addColorStop(1, `rgba(0,0,0,${0.62 * dk})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
-  const mo = 1 - seg(t, g11 - 0.1, g11 + 0.15);
-  if (mo > 0) iconBadge(ctx, medalIcon, 170, 1490, 96, (t - g10 + 0.05) / 0.3, fo * mo);
-  pop(ctx, 170, 1490, 96, wT + 0.1, t, fo * mo, 5);
-  const TX = 230, TY = 1500, ta = clamp((t - g11 + 0.05) / 0.3);
-  if (ta > 0) { const drop = 1 - eOut(ta), sw = Math.sin((t - g11) * 5) * 0.1 * Math.exp(-Math.max(0, t - g11) * 1.6);
-    goldTag(ctx, TX, TY - 120 * drop, 360, 150, 'KURT', (t - kT) / 0.3, fo * eOut(clamp(ta * 1.6)) * (1 - 0.35 * dk), sw, 64, 'chain'); }
-  pop(ctx, TX, TY, 150, kT + 0.3, t, fo, 9);
-  if (t > g12 - 0.1 && t < g13 + 0.2) { const [x, y] = lockAt(ctx, t, sc, ...px(950, 730), hT + 0.05, 72, [TX, TY - 40], 1, g12 - 0.1, g13 + 0.2); if (t > hT + 0.1 && t < hT + 0.9) sparks(ctx, x, y, hT + 0.1, t, 10, 3, 140, 0.55); }
+// ---- chase: a medallion (left, over the grass between the cliffs and the hare; cliffs and sea stay free) with a gold arrow pointing the way the dog runs, pops on "CHASE";
+// on "MOVES" a warm light flares on the real hare it is chasing
+FX.chase = (ctx, t, sc) => {
+  const cT = rv(ws(16, 'CHASE')), mT = rv(ws(17, 'MOVES')), fo = scFo(sc, t, 0.12), X = 190, Y = 1065, R = 80;
+  const k = clamp((t - cT + 0.15) / 0.3);
+  if (k > 0) { ringBadge(ctx, X, Y, R, fo, eBack(k)); ctx.save(); ctx.globalAlpha *= fo; ctx.translate(X + Math.sin((t - cT) * 7) * 4 * (t > cT ? 1 : 0), Y); ctx.scale(eBack(k), eBack(k)); chaseIcon(ctx, R * 0.58); ctx.restore(); }
+  pop(ctx, X, Y, R, cT + 0.08, t, fo, 5);
+  if (t > mT) { const [x, y] = camPoint(sc, t, ...px(150, 1355)), u = clamp((t - mT) / 0.3), br = 0.75 + 0.25 * Math.sin((t - mT) * 6);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, x, y, 120 * eOut(u), 0.4 * br * fo); ctx.restore(); sparks(ctx, x, y - 20, mT, t, 10, 15, 130, 0.6); }
 };
-// ---- walk: a stopwatch medallion (left, over the Rhine; the cathedral stays free) runs from "TODAY"; it becomes a gold paw on "WALKS" and a whistle on "TRAINING"
-FX.walk = (ctx, t, sc) => {
-  const tdT = rv(GRP[14].s), dT = rv(ws(15, 'DAILY')), wkT = rv(ws(15, 'WALKS')), trT = rv(ws(15, 'TRAINING')), fo = scFo(sc, t, 0.12), X = 160, Y = 1125, R = 88;
-  const s1 = seg(t, wkT - 0.1, wkT + 0.12), s2 = seg(t, trT - 0.1, trT + 0.1);
-  if (s1 < 1) stopwatch(ctx, X, Y, R * 0.92, clamp((t - tdT - 0.1) / 0.3), t, (t - tdT) * 4.5, fo * (1 - s1));
-  if (s1 > 0) ringBadge(ctx, X, Y, R, fo, eBack(clamp(0.6 + 0.4 * s1)));
-  if (s1 > 0 && s2 < 1) { ctx.save(); ctx.globalAlpha *= fo * s1 * (1 - s2); ctx.translate(X, Y); const k = eBack(clamp(s1)); ctx.scale(k, k); pawIcon(ctx, R * 0.55); ctx.restore(); }
-  if (s2 > 0) { ctx.save(); ctx.globalAlpha *= fo * s2; ctx.translate(X + 6, Y + 4); const k = eBack(clamp(s2)); ctx.scale(k, k); whistleIcon(ctx, R * 0.6); ctx.restore();
-    soundArcs(ctx, X, Y, trT + 0.05, trT + 0.6, t, fo, R + 6, 60, 0.3); }
-  pop(ctx, X, Y, R, dT + 0.1, t, fo * (1 - s1), 3); pop(ctx, X, Y, R, wkT + 0.1, t, fo, 5); pop(ctx, X, Y, R, trT + 0.08, t, fo, 7);
+// ---- fence: a shield medallion with a black check mark (right, over the field above the tail) on "FENCED SPACE"
+FX.fence = (ctx, t, sc) => {
+  const fT = rv(ws(18, 'FENCED')), gT = rv(ws(18, 'GALLOP')), fo = scFo(sc, t, 0.12), X = 880, Y = 640, R = 80;
+  iconBadge(ctx, (c, s) => shieldIcon(c, s, (t - fT - 0.1) / 0.3), X, Y, R, (t - fT + 0.15) / 0.3, fo);
+  pop(ctx, X, Y, R, fT + 0.08, t, fo, 5); pop(ctx, X, Y, R, gT + 0.08, t, fo, 7);
 };
-// ---- family: a gold house medallion with a heart (top left, over the wall) on "FAMILY"
-FX.family = (ctx, t, sc) => {
-  const fT = rv(ws(16, 'FAMILY')), fo = scFo(sc, t, 0.12), X = 160, Y = 660, R = 84;
-  iconBadge(ctx, homeIcon, X, Y, R, (t - sc.t0 - 0.05) / 0.3, fo);
-  pop(ctx, X, Y, R, fT + 0.1, t, fo, 5);
-  if (t > fT) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, X, Y + R * 0.2, 120, 0.3 * Math.exp(-(t - fT) * 2.2) * fo); ctx.restore(); }
+// ---- couch: a gold length bar with end arrows draws itself along the dog's back (from its head to the man's knee) from "DOG THIS BIG";
+// a comment bubble (right, over the paintings) on "TELL ME IN THE COMMENTS"
+FX.couch = (ctx, t, sc) => {
+  const bT = rv(ws(19, 'DOG')), g20 = rv(GRP[20].s), cT = rv(ws(20, 'COMMENTS')), fo = scFo(sc, t, 0.12);
+  const [x0, y] = camPoint(sc, t, ...px(40, 905)), [x1] = camPoint(sc, t, ...px(850, 905)), p = eIO(clamp((t - bT) / 0.45)), bo = 1 - seg(t, g20 - 0.1, g20 + 0.15);
+  if (p > 0 && bo > 0) { const xm = (x0 + x1) / 2, a = lerp(xm, x0, p), b = lerp(xm, x1, p);
+    strokeGold(ctx, () => { ctx.beginPath(); ctx.moveTo(a, y); ctx.lineTo(b, y); ctx.moveTo(a + 34, y - 30); ctx.lineTo(a, y); ctx.lineTo(a + 34, y + 30); ctx.moveTo(b - 34, y - 30); ctx.lineTo(b, y); ctx.lineTo(b - 34, y + 30); }, 9, y - 30, y + 30, fo * bo);
+    if (p >= 1) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, xm, y, 90, 0.25 * fo * bo * Math.exp(-(t - bT - 0.45) * 2)); ctx.restore(); } }
+  const sw = clamp((t - g20 + 0.05) / 0.3);
+  if (sw > 0) { bubble(ctx, 900, 560, 250, 140, sw, t, fo); if (t > cT) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, 900, 560, 190, 0.35 * Math.exp(-(t - cT) * 2.5) * fo); ctx.restore(); } }
 };
-// ---- night: a shield-and-paw medallion (left, over the houses) on "SAFE"; it becomes a comment bubble on "TELL ME IN THE COMMENTS"
-FX.night = (ctx, t, sc) => {
-  const sT = rv(ws(17, 'SAFE')), g18 = rv(GRP[18].s), ck = rv(ws(18, 'COMMENTS')), fo = scFo(sc, t, 0.12), X = 165, Y = 820;
-  const sw = seg(t, g18 - 0.05, g18 + 0.2);
-  iconBadge(ctx, shieldPawIcon, X, Y, 86, (t - sc.t0 - 0.05) / 0.3, fo * (1 - sw));
-  pop(ctx, X, Y, 86, sT + 0.1, t, fo * (1 - sw), 5);
-  if (sw > 0) { bubble(ctx, X + 30, Y, 250, 140, 0.5 + 0.5 * sw, t, fo * sw);
-    if (t > ck) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glowDot(ctx, X, Y, 190, 0.35 * Math.exp(-(t - ck) * 2.5) * fo); ctx.restore(); } }
-};
-// ---- follow (ending): the FOLLOW pill (left, over the old wall) turns into FOLLOWING; a gold "?" pops above it on "BREED" (which breed is next?)
+// ---- follow (ending): the FOLLOW pill (left, over the hedge) turns into FOLLOWING; a gold "?" pops above it on "BREED" (which breed is next?)
 FX.follow = (ctx, t, sc) => {
-  const tf = rv(ws(19, 'FOLLOW')), tb = rv(ws(19, 'BREED')), fo = scFo(sc, t, 0.12), x = 250, y = 840;
+  const tf = rv(ws(21, 'FOLLOW')), tb = rv(ws(21, 'BREED')), fo = scFo(sc, t, 0.12), x = 230, y = 730;
   const k = clamp((t - tf + 0.05) / 0.3);
   if (k > 0) { const w = 280, h = 88, pressed = clamp((t - tf - 0.35) / 0.2), s = eBack(k) * (1 - 0.06 * Math.sin(pressed * Math.PI));
     ctx.save(); ctx.globalAlpha *= fo; ctx.translate(x, y); ctx.scale(s, s);
@@ -552,6 +578,7 @@ FX.follow = (ctx, t, sc) => {
   iconBadge(ctx, qIcon, x, y - 122, 48, (t - tb + 0.05) / 0.3, fo);
   if (t > tb && t < tb + 0.8) sparks(ctx, x, y - 122, tb, t, 12, 13, 150, 0.6);
 };
+
 // ---- logo outro ----
 let LOGO_IMG = null;
 function drawLogoMark(ctx, cx, cy, r, t) {

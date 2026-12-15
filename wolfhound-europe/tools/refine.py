@@ -1,29 +1,31 @@
 #!/usr/bin/env python3
-"""Caption groups for the Doberman video (Pasmine Imperija; Europe), timed from audio/words.json.
+"""Caption groups for the Irish Wolfhound video (Pasmine Imperija; Europe, Ireland easter egg), timed from audio/words.json.
 On-screen words == spoken words. Markup per token:
   !WORD  RED (warning)    ^WORD  GREEN (good / protection, sheen + sparkle)    *WORD  GOLD    -- all three: black edge, 1.5x bigger
   |      line break       A=B     spoken token A shown as B      A+B=C  two spoken tokens shown as one word C
-FIX: group start (first spoken word). Forced-alignment starts are all 0.02-0.16 s BEFORE the silencedetect pause ends (never late), so only the hook is fixed."""
+FIX: group start (first spoken word). Forced-alignment starts are all 0.02-0.16 s BEFORE the silencedetect pause ends (never late), so only the hook is fixed (wolfhound: 0.05-0.10 s before, checked against silencedetect)."""
 import json, re
-GROUPS = [   # breed series: highlighted words GOLD (no real danger or solution in this script)
-    "THIS DOG WAS CREATED | TO *PROTECT | A *TAX *COLLECTOR.",
-    "AND IT STILL | CARRIES HIS *NAME.",
-    "IN THE EIGHTEEN | HUNDREDS IN *EUROPE,",
-    "LOUIS DOBERMANN | COLLECTED *TAXES | ON *DANGEROUS ROADS,",
-    "AND WORKED NIGHTS | AS A *WATCHMAN.",
-    "HE ALSO RAN | THE TOWN'S | *DOG *POUND,",
-    "SO HE HAD DOGS | TO *CHOOSE FROM.",
-    "HE BRED A GUARD | THAT WAS *ALERT, | *FEARLESS AND *LOYAL.",
-    "AFTER HIS DEATH,",
-    "THE BREED WAS | *NAMED AFTER HIM.",
-    "IN WORLD WAR TWO,",
-    "A DOBERMAN | NAMED *KURT",
-    "WARNED US=U.S. MARINES | OF *HIDDEN | ENEMY SOLDIERS.",
-    "HE DIDN'T | *SURVIVE.",
-    "TODAY, A DOBERMAN | STILL NEEDS",
-    "LONG DAILY *WALKS, | *TRAINING,",
-    "AND ITS *FAMILY | CLOSE BY.",
-    "WOULD YOU FEEL *SAFE | WITH A DOBERMAN | AT YOUR SIDE?",
+GROUPS = [   # breed series: highlighted words GOLD; GREEN only for the owner's solution (FENCED SPACE)
+    "THIS DOG WAS | SO GOOD AT | HUNTING *WOLVES,",
+    "IT PUT ITSELF | *OUT OF A *JOB.",
+    "IT'S THE *IRISH | *WOLFHOUND,",
+    "THE *TALLEST DOG | BREED ON *EARTH.",
+    "FOR *CENTURIES | IN *EUROPE,",
+    "*KINGS GAVE | THESE HOUNDS | AS *GIFTS,",
+    "AND THEY HUNTED | THE *WOLVES",
+    "THAT KILLED | THE *HERDS.",
+    "IN *SEVENTEEN | *EIGHTY+SIX=EIGHTY-SIX,",
+    "HOUNDS RAN DOWN | THE *LAST *WOLF | IN THE LAND.",
+    "WITH NO WOLVES | *LEFT,",
+    "THE BREED | ALMOST | *DISAPPEARED.",
+    "IN THE *EIGHTEEN | *SIXTIES,",
+    "A BRITISH | ARMY CAPTAIN | NAMED *GRAHAM",
+    "*BROUGHT IT *BACK.",
+    "AT *HOME, | IT'S A *GENTLE | *GIANT.",
+    "BUT IT WAS | BRED TO *CHASE,",
+    "SO IT STILL RUNS | AFTER *ANYTHING | THAT *MOVES.",
+    "GIVE IT A | ^FENCED ^SPACE | TO *GALLOP.",
+    "WOULD YOU SHARE | YOUR *COUCH | WITH A DOG | THIS *BIG?",
     "TELL ME IN THE | *COMMENTS.",
     "AND *FOLLOW | TO MEET THE | NEXT *BREED.",
 ]

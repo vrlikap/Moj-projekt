@@ -41,7 +41,7 @@ function camPoint(sc, t, ix, iy) { const c = camera(sc, t); return [W / 2 + (ix 
 // ---- captions: black letters with gold edge, key words solid gold (glow / full effect) ----
 const SIZE0 = 74, MAXW = 980, CAPY = 250, BIG = 1.5;   // coloured words (red / green / gold) are 1.5x bigger
 // FULL effect (sheen + one sparkle with gold sparks + glow): green words always, plus these very important gold words
-const FULL = { 0: ['TWENTY-NINE'], 1: ['DINGO', 'BLOOD'], 7: ['DINGOES'], 11: ['BLUEY'], 14: ['OLDEST'] };   // 5 gold + green DAILY WORK = 6 full effects
+const FULL = { 0: ['TWENTY-NINE'], 1: ['DINGO', 'BLOOD'], 7: ['DINGOES'], 11: ['BLUEY'], 14: ['OLDEST'], 16: ['DAILY', 'WORK'] };   // 6 full effects; v2: DAILY WORK gold (was green), keeps its sheen
 const isFull = (g, wd) => wd.k === 4 || ((wd.k === 1 || wd.k === 3) && (FULL[g] || []).includes(wd.t.replace(/[.,:;?!]/g, '')));
 const capCache = {};
 function capLayout(ctx, g) {

@@ -40,3 +40,10 @@ Projekt kopiran iz `wolfhound-europe/` (engine, alati).
   10. Kraj: FOLLOW → FOLLOWING (lijevo), "?" na BREED.
 - QA: cijeli video, prijelazi samo rezovi od 3–4 kadra; jedini "skok" na 4,97 s je medaljon s kravom koji iskoči na CATTLE. Smooth: 0 smrznutih kadrova. errs: gl ok. Riječi nikad ne kasne (0,06–0,18 s ranije). Miks bez tišina osim kraja loga, −14,9 LUFS.
 - Izvoz: `export/cattledog_v1.mp4`.
+
+## Verzija 2 (isti link: https://claude.ai/artifact/WXT2zZA3oH8n3SB3gNb8wM)
+- Korisnik: "ovo su priče o psima, tu ne triba zeleno crveno". Jedina promjena boja:
+  - "IT MAY *NIP AT…": NIP iz crvene u ZLATNU.
+  - "WITHOUT *DAILY *WORK,": DAILY WORK iz zelene u ZLATNU (zadržan puni efekt, FULL 16).
+- Ništa drugo nije mijenjano (slike, grafike, tajming, miks isti). Cues 0 LATE.
+- Izvoz: `export/cattledog_v2.mp4`.

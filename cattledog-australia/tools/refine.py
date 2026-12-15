@@ -5,7 +5,7 @@ On-screen words == spoken words. Markup per token:
   |      line break       A=B     spoken token A shown as B      A+B=C  two spoken tokens shown as one word C
 FIX: group start (first spoken word). Forced-alignment starts are all 0.02-0.16 s BEFORE the silencedetect pause ends (never late), so only the hook is fixed (wolfhound: 0.05-0.10 s before, checked against silencedetect)."""
 import json, re
-GROUPS = [   # breed series: highlighted words GOLD; GREEN only for the owner's solution (DAILY WORK), RED only for the warning (NIP)
+GROUPS = [   # breed series: ALL highlighted words GOLD (v2, user: no green / red in breed stories)
     "ONE OF THESE | DOGS LIVED TO | *TWENTY+NINE=TWENTY-NINE.",
     "AND THE BREED | CARRIES WILD | *DINGO *BLOOD.",
     "IT'S THE *AUSTRALIAN | *CATTLE *DOG.",
@@ -22,8 +22,8 @@ GROUPS = [   # breed series: highlighted words GOLD; GREEN only for the owner's 
     "AND LIVED TO | *TWENTY+NINE=TWENTY-NINE,",
     "ONE OF THE | *OLDEST DOGS | EVER *RECORDED.",
     "THAT *DRIVE | NEVER *LEFT.",
-    "WITHOUT | ^DAILY ^WORK,",
-    "IT MAY !NIP AT | THE HEELS OF | RUNNING *KIDS.",
+    "WITHOUT | *DAILY *WORK,",
+    "IT MAY *NIP AT | THE HEELS OF | RUNNING *KIDS.",
     "WOULD YOU *TRUST | A DOG WITH | *DINGO *BLOOD?",
     "TELL ME IN THE | *COMMENTS.",
     "AND *FOLLOW | TO MEET THE | NEXT *BREED.",

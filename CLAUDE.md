@@ -213,6 +213,7 @@ Videi su na engleskom; ovo su ideje na hrvatskom. Prije pisanja teksta svaku či
 - SRCA SU UVIJEK CRVENA (crni rub, crveni sjaj) u SVIM videima, ne samo u suzama (doberman). Ikona mora stajati dovoljno dugo da ne "bljesne" pred rez (doberman: srce 0,4 s pred rez).
 - ŠTIT (zaštita, hrabrost) uvijek ima CRNU KVAČICU unutra, osim kad je u njemu druga ikona (šapa) (krpelji, doberman).
 - ŠTOPERICA MORA RADITI: kazaljka se vrti, `stopwatch(ctx, x, y, r, appear, t, (t - T0) * 4.5, a)`; sedmi argument je KUT kazaljke, ne brzina (doberman).
+- REGIONALNE TEME SU U REDU (korisnik, gusjenice/cane corso): neki video je za Europu, neki za druge regije. U tekstu se kaže samo regija na koju se odnosi (npr. "In southern Europe"), da netko drugdje ne misli da se to odnosi na njega.
 - TEMPO glasa je 1.10, ne 1.20 (korisniku je 1.20 bio prebrz; svi videi od njuškanja).
 - BROJKE U TITLU pišu se RIJEČIMA, kao što ih glas izgovara ("TWO WEEKS", "FOUR DEGREES CELSIUS", "FORTY FAHRENHEIT"), ne "2" ni "4" (njuškanje, krpelji). I godine i postoci (bernardinac: "SEVENTEEN OH SEVEN", mops: "FIFTY PERCENT"). Znakovi i kartice (npr. 4°C, 40°F, +50 %) mogu imati brojke.
 - PREGLED se u artifactu pušta u pola rezolucije, izvoz MP4 ostaje 1080×1920 (suze).

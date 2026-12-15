@@ -41,3 +41,5 @@ Projekt kopiran iz `doberman-europe/` (engine, alati).
 ## Verzija 2
 - Korisnik: "makni strelicu, stavi nišan na zeca" → medaljon sa strelicom izbačen. Nišan traži po travi lijevo od psa (nikad preko glave) i zaključa se na pravog zeca na CHASE (trepne 3 puta). Na MOVES opet bljesne (zlatni krugovi i iskre).
 - Korisnik: kod Grahama "ne stoje tri prazna psa, nego se pale jedan po jedan odmah, s riječima" → nema praznih obrisa. Medaljon izroni sa srednjim psom na EIGHTEEN, lijevi pas se upali na GRAHAM, a desni na BACK (svaki s kratkim sjajem i iskrama).
+
+- Korisnik je odobrio verziju 2 ("Dobro je za hrta"), s glazbom "Nature Report" (ostaje). Cover 1,9 s (cijeli hook na ekranu, toranj).

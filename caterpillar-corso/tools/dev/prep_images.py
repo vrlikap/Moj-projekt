@@ -14,7 +14,6 @@ SRC = {
     'lead':  'ref/img/07_lead.jpg',    # the owner walks the corso on a lead, Colosseum and stone pines behind (Rome)
     'rinse': 'ref/img/08_rinse.jpg',   # the owner in blue gloves rinses the dog's mouth with a bottle, stone farmhouse
     'vet':   'ref/img/09_vet.jpg',     # (3:4) vet examines the mouth; window: Florence Cathedral dome and Giotto's bell tower
-    'pisa':  'ref/img/10_sit.jpg',     # the corso sits in front of the Leaning Tower of Pisa
     'sea':   'ref/img/11_sea.jpg',     # (3:4) owner and dog walk away under stone pines toward the sea
 }
 FLIP = set()

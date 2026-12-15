@@ -44,3 +44,10 @@ Korisnik: "Makni onaj zub i stit jedva da se vidi kako brzo prođe".
 - lick (catch): medaljon sa zubom maknut, scena je bez grafike.
 - lead (Kolosej): štit je veći (R 100) i dolazi odmah s rezom. Kvačica se crta na "KEEP" (prije na "LEAD", pa se vidjela ~0,1 s), a na "LEAD" bljesne još jednom. Vidi se ~1,8 s.
 - Izvoz: `export/caterpillar_v2.mp4`.
+
+## Verzija 3
+Korisnik: "Makni sliku u pisi i namisti video jer je pre kratka i previse je italije".
+- Scena Pisa izbačena (slika maknuta iz `media/`, original ostaje u `ref/img/10_sit.jpg`). "IN SOUTHERN | EUROPE," sad ide na sliku gnijezda (scena nest počinje na grupi 3, 4,4 s), tekst u 2 retka kao i ostale grupe na toj slici (capY 640).
+- Medaljon Europe premješten u gnijezdo: gore desno (930, 300), iscrta se i ispuni na "EUROPE", nestane na "PINE PROCESSIONARY"; zatim nišan traži i zaključa se na gnijezdo kao prije.
+- Italija ostaje na Koloseju (povodac) i Firenci (veterinar).
+- Izvoz: `export/caterpillar_v3.mp4`.

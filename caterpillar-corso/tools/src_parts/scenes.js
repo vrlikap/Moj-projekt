@@ -14,8 +14,7 @@ const INK = '#0B0805';
 const SC = [
   { key: 'hook',  img: 'hook',  g: 0,  cam: { s: [1.00, 1.06], p: [.50, .78] }, capY: 200, capSize: 66 },   // text over the pines above the dog's back
   { key: 'lick',  img: 'lick',  g: 2,  cam: { s: [1.06, 1.00], p: [.40, .60] }, capY: 200, capSize: 58 },   // catch; head top ~460
-  { key: 'pisa',  img: 'pisa',  g: 3,  cam: { s: [1.00, 1.04], p: [.50, .30] }, capY: 1165, capX: 245, maxW: 430, capSize: 52, minSize: 44 },   // text on the grass left of the dog: the tower fills the middle and must stay clear
-  { key: 'nest',  img: 'nest',  g: 4,  cam: { s: [1.06, 1.00], p: [.62, .25] }, capY: 640, capSize: 62 },   // text between the nest (~y 440) and the dog's head (~y 1130)
+  { key: 'nest',  img: 'nest',  g: 3,  cam: { s: [1.06, 1.00], p: [.62, .25] }, capY: 640, capSize: 62 },   // text between the nest (~y 440) and the dog's head (~y 1130)
   { key: 'line',  img: 'line',  g: 6,  cam: { s: [1.00, 1.06], p: [.35, .70] }, capY: 200, capSize: 62 },
   { key: 'macro', img: 'macro', g: 8,  cam: { s: [1.05, 1.00], p: [.45, .75] }, capY: 200, capSize: 60 },   // eyes ~y 460
   { key: 'mouth', img: 'mouth', g: 10, cam: { s: [1.00, 1.06], p: [.55, .40] }, capY: 200, capSize: 56 },   // man's head top ~520
@@ -559,16 +558,14 @@ FX.hook = (ctx, t, sc) => {
 };
 // ---- lick (catch): no graphic (v2: tooth medallion removed by the user)
 FX.lick = () => {};
-// ---- pisa: a Europe medallion (right, in the sky beside the tower) draws itself and fills on "EUROPE" (no country marked)
-FX.pisa = (ctx, t, sc) => {
-  const eT = rv(ws(3, 'EUROPE')), sT = rv(ws(3, 'SOUTHERN')), fo = scFo(sc, t, 0.12), X = 905, Y = 330, R = 84;
-  europeBadge(ctx, X, Y, R, (t - sc.t0 + 0.05) / 0.25, (t - sc.t0) / Math.max(0.4, eT + 0.2 - sc.t0), (t - eT - 0.05) / 0.3, fo);
-  pop(ctx, X, Y, R, sT + 0.1, t, fo, 5); pop(ctx, X, Y, R, eT + 0.25, t, fo, 7);
-};
-// ---- nest: a round crosshair searches the pine crown from "PINE PROCESSIONARY" and locks onto the white silk nest on "NEST" (blinks 3x); flares on "TREES"
+// ---- nest (from "IN SOUTHERN EUROPE"): Europe medallion, then a round crosshair searches the pine crown from "PINE PROCESSIONARY" and locks onto the white silk nest on "NEST" (blinks 3x); flares on "TREES"
 FX.nest = (ctx, t, sc) => {
-  const nT = rv(ws(5, 'NEST')), tT = rv(ws(5, 'TREES'));
-  const [x, y] = lockAt(ctx, t, sc, ...px(712, 445), nT, 96, [930, 250], 1, sc.t0 + 0.05);
+  const nT = rv(ws(5, 'NEST')), tT = rv(ws(5, 'TREES')), eT = rv(ws(3, 'EUROPE')), sT = rv(ws(3, 'SOUTHERN')), g4 = rv(GRP[4].s), X = 930, Y = 300, R = 84;
+  // v3 (Pisa image removed): the Europe medallion (top right, beside the nest) draws itself and fills on "EUROPE", goes on "PINE PROCESSIONARY"
+  const bo = 1 - seg(t, g4 - 0.05, g4 + 0.2);
+  europeBadge(ctx, X, Y, R, (t - sc.t0 + 0.05) / 0.25, (t - sc.t0) / Math.max(0.4, eT + 0.2 - sc.t0), (t - eT - 0.05) / 0.3, bo);
+  pop(ctx, X, Y, R, sT + 0.1, t, bo, 5); pop(ctx, X, Y, R, eT + 0.25, t, bo, 7);
+  const [x, y] = lockAt(ctx, t, sc, ...px(712, 445), nT, 96, [930, 250], 1, g4 + 0.05);
   pop(ctx, x, y, 96, nT + 0.05, t, scFo(sc, t), 5); pop(ctx, x, y, 96, tT + 0.05, t, scFo(sc, t), 7);
 };
 // ---- line: a medallion (right, beside the dog) shows a snowflake on "LATE WINTER", turns into a flower on "SPRING";

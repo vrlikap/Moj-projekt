@@ -10,7 +10,7 @@ GROUPS = [   # serijal 1: RED danger, GREEN solution (LEAD, RINSE, VET, SAFE = f
     "IF YOUR DOG | *SNIFFS THIS | *CATERPILLAR,",
     "IT CAN !LOSE | PART OF ITS | !TONGUE.",
     "AND IT !DOESN'T | EVEN HAVE TO | *BITE IT.",
-    "IN | *SOUTHERN | *EUROPE,",
+    "IN *SOUTHERN | *EUROPE,",
     "PINE | *PROCESSIONARY | *CATERPILLARS",
     "NEST IN | *PINE *TREES.",
     "FROM *LATE *WINTER | TO *SPRING,",

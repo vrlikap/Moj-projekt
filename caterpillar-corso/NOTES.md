@@ -17,4 +17,24 @@ Glazba: "Breaking news suspense" (iz `algae-lab/audio/song.mp3`). Glas: Dean. Te
 - Slike 02, 04, 05, 09 i 11 su 3:4 (864×1152), pa se režu na 9:16. Kod Pise tekst ne smije prekriti toranj (toranj zauzima cijelu sredinu gore).
 
 ## Glas
-- Prvi glas (`audio/vo_part1_incomplete.mp3`, 23,6 s) je nepotpun: završava nakon "Near pines, keep your dog on a lead." (+ ~0,8 s fragmenta). Čeka se cijeli glas ili nastavak.
+- Prvi glas (`audio/vo_part1_incomplete.mp3`, 23,6 s) je nepotpun: završava nakon "Near pines, keep your dog on a lead." (+ ~0,8 s fragmenta).
+- Cijeli glas: `audio/vo_orig.mp3` (32,29 s), Dean potvrđen (F0 114 Hz, centroid 1146 Hz). Nakon tighten (TEMPO 1.10): 27,78 s. Forced alignment: sve riječi pogođene.
+
+## Verzija 1
+Artifact: https://claude.ai/artifact/L5mzeoEZSPRAygf9zzdWkQ. Trajanje 31,99 s (ispod 40 s). Izvoz: `export/caterpillar_v1.mp4`.
+- Glazba: "Breaking news suspense" od 16,5 s pjesme (SONG_OFF 16.50), jaki udarac (pjesma 19,73 s) pada na catch "And" (3,23 s). BED_DB −19,9 (dio pjesme −13,2 LUFS), ducking od catcha (DUCK_A 3.23, DUCK_B 4.6). Melodija iznad 400 Hz od prvog kadra (−22 dB RMS u prve 4 s). Logo `logo_sound_bark.wav`, LOGO_DB −10,2, LOGO_T 27,69.
+- FIX (refine.py): 2 → 3,23; 6 → 8,41; 10 → 15,24; 12 → 19,42; 13 → 20,42; 14 → 21,87 ("and" iza "water", energija); 15 → 23,21; 16 → 24,50. cues: sve riječi na vrijeme.
+- Boje (serijal 1): crveno LOSE, TONGUE, DOESN'T, TOXIN, SWELL, DIE; zeleno LEAD, RINSE, VET, SAFE; ostalo zlato. Puni efekt: CATERPILLAR, TONGUE + 4 zelene.
+- Scene:
+  1. hook (0–3,1): zlatni okrugli nišan luta po tlu od prvog kadra, na "CATERPILLAR" se zaključa na kolonu gusjenica (3× trepne), ponovno bljesne na "TONGUE".
+  2. lick (catch, 3,1–4,4): medaljon lijevo (borovi kraj uha) sa zlatnim zubom; na "BITE" ga prekriži kosa crta (ne treba ugriz).
+  3. pisa (4,4–5,4, "In southern Europe"): kosi toranj; tekst na travi lijevo dolje (manji, jer toranj zauzima sredinu i ne smije se prekriti); medaljon Europe desno u nebu se iscrta i ispuni na "EUROPE".
+  4. nest (5,4–8,2): tekst između gnijezda i psa (capY 640); nišan traži krošnju i zaključa se na bijelo gnijezdo na "NEST", bljesne na "TREES".
+  5. line (8,2–11,9): medaljon desno: pahulja na "LATE WINTER", cvijet na "SPRING"; zatim se kolona gusjenica pozlati uz rubove na "CRAWL" i bljesne na "LONG LINES".
+  6. macro (11,9–15,1): crno-zlatna leća dolje desno uvećava dlačice gusjenice od "HAIRS", 3× trepne na "TOXIN", bljesne na "SNIFF" i "LICK".
+  7. mouth (15,1–17,2): medaljon desno sa zlatnim jezikom ispod usana: na "SWELL" natekne, na "DIE" pocrni.
+  8. lead (Kolosej, 17,2–19,2): tekst iznad Koloseja (capSize 54); štit s crnom kvačicom dolje lijevo na "LEAD".
+  9. rinse (19,2–21,7): medaljon desno: zlatni "!" na "TOUCHES", kap vode s kvačicom na "RINSE", bljesak na "COLD WATER".
+  10. vet (Firenca, 21,7–23,0): tekst ispod kupole, lijevo od vlasnikove glave; prava štoperica (kazaljka se vrti) na zidu lijevo, bljesne na "FAST".
+  11. sea (23,0–kraj): medaljon "?" lijevo na "SEEN", oblačić na "COMMENTS", FOLLOW → FOLLOWING na "FOLLOW". Zatim logo.
+- Pisa je pomaknuta s 15–16 na "In southern Europe" jer "CATERPILLARS?" nigdje ne stane bez prekrivanja tornja ili psa; pitanje i FOLLOW idu na sliku s morem.

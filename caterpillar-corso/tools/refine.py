@@ -1,34 +1,32 @@
 #!/usr/bin/env python3
-"""Caption groups for the Australian Cattle Dog video (Pasmine Imperija; Australia), timed from audio/words.json.
+"""Caption groups for the pine processionary caterpillar video (serijal 1; cane corso, Italy), timed from audio/words.json.
 On-screen words == spoken words. Markup per token:
   !WORD  RED (warning)    ^WORD  GREEN (good / protection, sheen + sparkle)    *WORD  GOLD    -- all three: black edge, 1.5x bigger
   |      line break       A=B     spoken token A shown as B      A+B=C  two spoken tokens shown as one word C
-FIX: group start (first spoken word). Forced-alignment starts are all 0.02-0.16 s BEFORE the silencedetect pause ends (never late), so only the hook is fixed (wolfhound: 0.05-0.10 s before, checked against silencedetect)."""
+FIX: group start (first spoken word). Where the aligner put a start at the START of the pause before it (0.12-0.18 s early),
+the start is set 0.06 s before the pause END (silencedetect -36 dB / 0.12 s on audio/vo.wav): never late."""
 import json, re
-GROUPS = [   # breed series: ALL highlighted words GOLD (v2, user: no green / red in breed stories)
-    "ONE OF THESE | DOGS LIVED TO | *TWENTY+NINE=TWENTY-NINE.",
-    "AND THE BREED | CARRIES WILD | *DINGO *BLOOD.",
-    "IT'S THE *AUSTRALIAN | *CATTLE *DOG.",
-    "IN *AUSTRALIA, | AROUND *EIGHTEEN | *FORTY,",
-    "A FARMER NAMED | *THOMAS *HALL | HAD A *PROBLEM.",
-    "THE USUAL | DROVING DOGS | *BARKED",
-    "AND *BIT THE | CATTLE'S *NOSES.",
-    "SO HE CROSSED | *COLLIES WITH | WILD *DINGOES.",
-    "THE NEW DOGS | WORKED IN | *SILENCE,",
-    "THROUGH | *BRUTAL *HEAT,",
-    "AND *NIPPED THE | CATTLE'S *HEELS | TO MOVE THEM.",
-    "ONE CATTLE DOG | NAMED *BLUEY | HERDED CATTLE",
-    "FOR ALMOST | *TWENTY *YEARS,",
-    "AND LIVED TO | *TWENTY+NINE=TWENTY-NINE,",
-    "ONE OF THE | *OLDEST DOGS | EVER *RECORDED.",
-    "THAT *DRIVE | NEVER *LEFT.",
-    "WITHOUT | *DAILY *WORK,",
-    "IT MAY *NIP AT | THE HEELS OF | RUNNING *KIDS.",
-    "WOULD YOU *TRUST | A DOG WITH | *DINGO *BLOOD?",
+GROUPS = [   # serijal 1: RED danger, GREEN solution (LEAD, RINSE, VET, SAFE = full effect), GOLD important
+    "IF YOUR DOG | *SNIFFS THIS | *CATERPILLAR,",
+    "IT CAN !LOSE | PART OF ITS | !TONGUE.",
+    "AND IT !DOESN'T | EVEN HAVE TO | *BITE IT.",
+    "IN | *SOUTHERN | *EUROPE,",
+    "PINE | *PROCESSIONARY | *CATERPILLARS",
+    "NEST IN | *PINE *TREES.",
+    "FROM *LATE *WINTER | TO *SPRING,",
+    "THEY *CRAWL ACROSS | THE GROUND IN | *LONG *LINES.",
+    "THEIR *HAIRS | CARRY A !TOXIN.",
+    "ONE *SNIFF, | ONE *LICK,",
+    "AND THE *TONGUE | CAN !SWELL AND | START TO !DIE.",
+    "NEAR *PINES, | KEEP YOUR DOG | ON A ^LEAD.",
+    "IF IT *TOUCHES | ONE,",
+    "^RINSE ITS MOUTH | WITH *COLD *WATER",
+    "AND SEE A | ^VET *FAST.",
+    "HAVE YOU SEEN | THESE *CATERPILLARS?",
     "TELL ME IN THE | *COMMENTS.",
-    "AND *FOLLOW | TO MEET THE | NEXT *BREED.",
+    "AND *FOLLOW FOR | MORE TIPS THAT | KEEP YOUR DOG ^SAFE.",
 ]
-FIX = {0: 0.04}
+FIX = {2: 3.23, 6: 8.41, 10: 15.24, 12: 19.42, 13: 20.42, 14: 21.87, 15: 23.21, 16: 24.50}   # pause ends 3.29 / 8.47 / 15.30 / 19.44 / 20.42 / 23.27 / 24.56; "and (see)" starts 21.89 (energy dip after "water" 21.84)
 W = json.load(open('audio/words.json')); words = W['words']; k = 0; out = []
 norm = lambda s: re.sub(r"[^a-z0-9']", '', s.lower())
 for gi, g in enumerate(GROUPS):

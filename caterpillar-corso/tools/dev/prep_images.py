@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
-"""Prepare every image for the Australian Cattle Dog video (Pasmine Imperija; Australia) -> media/out/<key>.jpg (1080x1920).
+"""Prepare every image for the pine processionary caterpillar video (serijal 1; cane corso, Italy) -> media/out/<key>.jpg (1080x1920).
 Natural colours (no grading). Sources are 9:16 (756x1344) or 3:4 (864x1152); a 3:4 image is cover-fitted and XO picks
 the horizontal position of the 9:16 window (0 = left edge, 0.5 = centre, 1 = right edge)."""
 import os
 from PIL import Image, ImageFilter
 SRC = {
-    'hook':   'ref/img/01.jpg',   # the dog stands alert on red earth, Brahman cattle in dust behind, stockyard rails, gum trees
-    'breed':  'ref/img/02.jpg',   # the dog sits under a big pale-barked gum tree
-    'hall':   'ref/img/03.jpg',   # ~1840: a farmer on his horse (seen from behind) looks over green hills, slab homestead, cattle
-    'smith':  'ref/img/04.jpg',   # ~1840: a shaggy old-type droving dog barks in a cow's face, cattle and rider behind
-    'dingo':  'ref/img/05.jpg',   # a wild dingo in the red bush
-    'heel':   'ref/img/06.jpg',   # ~1840: the dog nips a cow's heel in red dust, rider behind
-    'bluey':  'ref/img/07.jpg',   # the dog lies on a farmhouse veranda (corrugated roof), cattle and gum trees behind
-    'kids':   'ref/img/08.jpg',   # backyard: two children run, the dog herds them; rotary washing line (FLIPPED: the mask must be on the dog's left eye as everywhere else)
-    'trust':  'ref/img/09.jpg',   # the dog sits on the veranda steps and looks into the camera, sunset
-    'follow': 'ref/img/10.jpg',   # the dog runs toward the camera on a red dirt track at sunset
+    'hook':  'ref/img/01_hook.jpg',    # the corso sniffs the caterpillar line on a sandy path under stone pines
+    'lick':  'ref/img/02_lick.jpg',    # (3:4) the corso lies and licks its front paw
+    'nest':  'ref/img/03_nest.jpg',    # the corso looks up at a white silky nest in a stone pine
+    'line':  'ref/img/04_line.jpg',    # (3:4) the caterpillar line crosses the path, the corso walks toward it
+    'macro': 'ref/img/05_macro.jpg',   # (3:4) the corso's nose over one caterpillar
+    'mouth': 'ref/img/06_mouth.jpg',   # the owner kneels and checks the dog's mouth
+    'lead':  'ref/img/07_lead.jpg',    # the owner walks the corso on a lead, Colosseum and stone pines behind (Rome)
+    'rinse': 'ref/img/08_rinse.jpg',   # the owner in blue gloves rinses the dog's mouth with a bottle, stone farmhouse
+    'vet':   'ref/img/09_vet.jpg',     # (3:4) vet examines the mouth; window: Florence Cathedral dome and Giotto's bell tower
+    'pisa':  'ref/img/10_sit.jpg',     # the corso sits in front of the Leaning Tower of Pisa
+    'sea':   'ref/img/11_sea.jpg',     # (3:4) owner and dog walk away under stone pines toward the sea
 }
-FLIP = {'kids'}
-XO = {}
+FLIP = set()
+XO = {'line': 0.4, 'sea': 0.46}
 # SKY: (s, d) -> the band 0..s px (in the 1080x1920 frame) is stretched to 0..s+d, so the picture moves d px down (room for the text above the dog's head); the bottom d px fall off
 SKY = {}
 os.makedirs('media/src', exist_ok=True); os.makedirs('media/out', exist_ok=True)

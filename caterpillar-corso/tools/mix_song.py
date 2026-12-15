@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mix for the Australian Cattle Dog video (Pasmine Imperija) -> audio/mix.mp3 (length = voice + 4.2 s logo tail).
+"""Mix for the pine processionary caterpillar video (serijal 1; cane corso, Italy) -> audio/mix.mp3 (length = voice + 4.2 s logo tail).
 - bed: audio/song.mp3 = "Epic Opener Trailer" (Hot_Dope, Pixabay 125629; same file as basenji v16), the climax after the big slam at 75.6 s
    from SONG_OFF; NOT ducked under the hook (it has no pause), ducked under the voice (sidechain) from the catch; fades out in 0.35 s at the logo.
 - logo: audio/logo_sound_bark.wav (Dog Imperium sonic signature: 'Elegant piano logo' + ONE quiet bark near the end of the last note; the plain piano is audio/logo_sound.mp3),
@@ -9,9 +9,9 @@ import json, subprocess, os
 TAIL, FPS = 4.2, 30
 VO = json.load(open('audio/cues.json'))['duration']
 T_END = round((VO + TAIL) * FPS) / FPS
-LOGO_T = float(os.environ.get("LOGO_T", "37.39"))   # last word "breed." ends 37.36; must match scenes.js
-BED_DB = float(os.environ.get("BED_DB", "-27.6"))   # used part (76.04-113.43) is -5.5 LUFS; -33.1 - LUFS = the level the user approved on the basenji (v7/v16)
-SONG_OFF = float(os.environ.get("SONG_OFF", "76.04"))   # Hot_Dope climax: starts 0.44 s after the big slam (full band, melody >400 Hz at -11..-12 dB the whole time, no quiet hole), the strong beat at 78.08 s lands on the catch "And (the breed carries wild dingo blood)" at 2.04 s; the section stays full to 114.0 (logo at song 113.43)
+LOGO_T = float(os.environ.get("LOGO_T", "27.69"))   # last word "safe." ends 27.66; must match scenes.js
+BED_DB = float(os.environ.get("BED_DB", "-19.9"))   # used part (16.5-44.19) is -13.2 LUFS; -33.1 - LUFS = the level the user approved on the basenji (v7/v16)
+SONG_OFF = float(os.environ.get("SONG_OFF", "16.50"))   # "Breaking news suspense": the strong hit at song 19.73 lands on the catch "And (it doesn't even have to bite it)" at 3.23 s; melody >400 Hz from the first frame, no quiet hole
 # v8: user: "Muzika krene sekundu posli" -> under the ducked bed that quiet stretch was inaudible, so the music seemed to start only at the slam.
 # Fix: the bed opens with the full-energy bars just before the quiet stretch (song 44.47-45.85) and cuts straight to 46.97,
 # so music plays from the first frame and the slam (47.04) still lands at 1.45 s, on the catch. HEAD=0 restores v2-v7.
@@ -29,8 +29,8 @@ LIFT_DB = float(os.environ.get("LIFT_DB", "0"))   # v14: 0 (the un-ducked start 
 # v13: user: "Opet na pocetku nema zvuka daj da krene uz govor" -> the hook voice runs without a pause until "bark." (1.3 s), so the
 # sidechain held the music down the whole time and it was only heard on the catch (that is why v7-v12 all "started late").
 # Fix: no ducking at the start: the un-ducked bed plays until DUCK_A, then crossfades into the ducked bed by DUCK_B.
-DUCK_A = float(os.environ.get("DUCK_A", "2.04"))   # the catch "And"
-DUCK_B = float(os.environ.get("DUCK_B", "3.5"))
+DUCK_A = float(os.environ.get("DUCK_A", "3.23"))   # the catch "And"
+DUCK_B = float(os.environ.get("DUCK_B", "4.6"))
 START_DB = float(os.environ.get("START_DB", "0"))   # level of the un-ducked start relative to the bed
 import os
 LOGO_DB = float(os.environ.get('LOGO_DB', '-10.2'))   # 'Elegant piano logo' (Universfield, Pixabay): 3 notes on ring start / ring / logo reveal

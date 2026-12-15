@@ -43,3 +43,8 @@ Projekt kopiran iz `doberman-europe/` (engine, alati).
 - Korisnik: kod Grahama "ne stoje tri prazna psa, nego se pale jedan po jedan odmah, s riječima" → nema praznih obrisa. Medaljon izroni sa srednjim psom na EIGHTEEN, lijevi pas se upali na GRAHAM, a desni na BACK (svaki s kratkim sjajem i iskrama).
 
 - Korisnik je odobrio verziju 2 ("Dobro je za hrta"), s glazbom "Nature Report" (ostaje). Cover 1,9 s (cijeli hook na ekranu, toranj).
+
+## Verzija 3
+- Korisnik: "vuk odma stoji u krugu kod velikog psa i ostane do kraja slike, to triba stavit kad dean kaze vuk" → hook (scena 1): medaljon s vukom više nije u kadru od početka. Pojavi se ODMAH (bez skaliranja) na WOLVES (reveal 1,53 s) s vukom već u krugu; zlatni krugovi i iskre na riječi ostaju. Vuk više ne blijedi u obris na OUT OF A JOB (maknuti obris i iskre na JOB); ostaje do kraja scene (3,58 s), gasi se samo uobičajenim fade-outom scene.
+- Promijenjeno samo `FX.hook` u `tools/src_parts/scenes.js`. node_modules u ovom folderu je symlink na `../barrel-stbernard/node_modules` koji nije u repou (nema mp4-muxer ni fontova), pa `node build.mjs` ne radi bez njih: `build/app.js` je složen s `assemble_src.py`, a novi kod je ubačen u postojeći `preview.html` zamjenom starog `build/app.js` (točno jedno podudaranje).
+- QA: kadrovi 1,30 / 1,52 (nema medaljona), 1,60 (vuk u krugu), 1,75 (krugovi i iskre), 2,30 / 3,20 (stoji), 3,50 (fade scene). Cijeli video: skokovi samo na rezovima scena (3–4 kadra), isti jedini "skok" na 28,00 s (sjaj zelenih FENCED SPACE) kao u v1/v2.

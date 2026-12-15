@@ -2819,16 +2819,14 @@ function chaseIcon(ctx, s) {
 // dogs that are gone / come back: three gold dogs, alive[i] 0..1 (0 = only a faint outline)
 const DOG3 = [[-0.62, 0.22], [0, -0.02], [0.62, 0.22]];
 
-// ---- hook: a wolf medallion (left, over the hills under the text) from frame 0, pops on "WOLVES"; on "OUT OF A JOB" the wolf fades away
-// until only its faint outline is left (the hounds did their job too well)
+// ---- hook: the wolf medallion (left, over the hills under the text) appears at once, with the wolf already standing in the circle, when the voice says "WOLVES",
+// and stays there until the end of the scene
 FX.hook = (ctx, t, sc) => {
-  const wT = rv(ws(0, 'WOLVES')), oT = rv(ws(1, 'OUT')), jT = rv(ws(1, 'JOB')), fo = scFo(sc, t), X = 170, Y = 590, R = 80;
-  const ap = clamp((t + 0.25) / 0.3); ringBadge(ctx, X, Y, R, fo, eBack(ap));
-  const gone = eIO(seg(t, oT, jT + 0.15)), k = eBack(ap);
-  ctx.save(); ctx.globalAlpha *= fo; ctx.translate(X, Y + R * 0.06); ctx.scale(k, k);
-  wolfGhost(ctx, R * 0.66, gone); ctx.globalAlpha *= 1 - gone; wolfIcon(ctx, R * 0.66); ctx.restore();
+  const wT = rv(ws(0, 'WOLVES')), fo = scFo(sc, t), X = 170, Y = 590, R = 80;
+  if (t < wT) return;
+  ringBadge(ctx, X, Y, R, fo, 1);
+  ctx.save(); ctx.globalAlpha *= fo; ctx.translate(X, Y + R * 0.06); wolfIcon(ctx, R * 0.66); ctx.restore();
   pop(ctx, X, Y, R, wT + 0.05, t, fo, 5);
-  if (t > jT && t < jT + 0.9) sparks(ctx, X, Y, jT, t, 12, 7, 150, 0.6);
 };
 // ---- size: a gold height scale (left, over the cottage wall) grows from "IRISH WOLFHOUND" and reaches the dog's head height on "TALLEST";
 // a thin gold line then runs from the top of the scale over the man's head to the dog's head

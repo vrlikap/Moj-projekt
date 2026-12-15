@@ -15,3 +15,6 @@ Glazba: "Breaking news suspense" (iz `algae-lab/audio/song.mp3`). Glas: Dean. Te
 - 01 hook, 02 liže šapu, 03 gnijezdo, 04 kolona, 05 nos izbliza, 06 vlasnik gleda u usta, 08 ispiranje (toskanska kamena kuća), 11 prema moru.
 - Zamjena (korisnik: "ne vidi se da je Italija"): 07 povodac (stara slika: pas s kupiranim ušima), 09 veterinar (američka ordinacija), 10 pas sjedi (ista staza kao hook). Korisnik: zemlja se mora PREPOZNATI (nešto što svi znaju). Konačne nove slike: 07 Kolosej s pinjevima (šetnja na povocu), 09 ordinacija u Firenci, kroz prozor katedrala i Giottov zvonik, 10 pas sjedi ispred kosog tornja u Pisi.
 - Slike 02, 04, 05, 09 i 11 su 3:4 (864×1152), pa se režu na 9:16. Kod Pise tekst ne smije prekriti toranj (toranj zauzima cijelu sredinu gore).
+
+## Glas
+- Prvi glas (`audio/vo_part1_incomplete.mp3`, 23,6 s) je nepotpun: završava nakon "Near pines, keep your dog on a lead." (+ ~0,8 s fragmenta). Čeka se cijeli glas ili nastavak.

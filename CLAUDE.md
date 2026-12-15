@@ -228,12 +228,8 @@ Videi su na engleskom; ovo su ideje na hrvatskom. Prije pisanja teksta svaku či
 - U poruci mi daj:
   - link;
   - kratko što je u videu po scenama;
-  - naslov;
-  - opis s hashtagovima (#dogsoftiktok #dogtips #dogowner …);
-  - prikvačeni komentar koji tjera ljude da komentiraju;
-  - YouTube Shorts (dogovoreno: objavljujemo na TikTok i YouTube, ne na Instagram): naslov za PRETRAGU (što ljudi upisuju, + #shorts), opis od 2–3 rečenice s ključnim riječima i 3 hashtaga; uploada se čisti MP4 iz artifacta, nikad video skinut s TikToka;
-  - sekundu kadra za cover;
   - iskrene rizike.
+- NIŠTA ZA OBJAVU (korisnik, australski govedar: "Nemoj izbacivat za yt i tiktok nista jer samo radimo videje"): bez naslova, opisa, hashtagova, prikvačenog komentara, YouTube teksta i covera, osim ako to izričito traži.
 
 ## Sponzori (dogovoreno, za kad se jave)
 - **Proizvod na slici:** NIKAD AI crtež pakiranja (AI pokvari logo, slova i boje). Sponzor šalje prave fotografije proizvoda (packshot, najbolje PNG bez pozadine, visoka rezolucija) ili korisnik slika proizvod mobitelom u svojoj kuhinji uz dnevno svjetlo. Pravu fotku ugrađujem u engineu kao sloj (sjena, zlatni okvir/kartica, kruti pokret, odsjaj); pakiranje ostaje 100 % originalno. AI scene oko toga (pas u zemlji podrijetla, zdjela, vlasnik sipa hranu) su BEZ vidljive marke.
